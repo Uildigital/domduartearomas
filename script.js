@@ -233,10 +233,10 @@ function handleAddFeaturedKit(kitType = "caixa") {
     const activePill = box ? box.querySelector(".scent-pill.active") : null;
     const scent = activePill ? activePill.textContent.trim() : "Chá Branco Real";
     addToCart(
-      "Kit Riviera (Sacola Cristal com Alça de Couro + Vela + Difusor)",
+      "Kit Riviera (Sacola Transparente com Alça de Couro + Vela + Difusor)",
       scent,
       199.00,
-      "assets/mockup-linha.jpg"
+      "assets/sacola-transparente-alca-couro.jpg"
     );
   }
 }
