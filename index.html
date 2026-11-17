@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dom Duarte | Atelier de Aromas — Presentes Elegantes & Alta Perfumaria</title>
+  <meta name="description" content="Velas botânicas em cera de coco pura com pavio de madeira crepitante, difusores e kits presentes de luxo em caixas rígidas magnéticas. Entrega expressa para Recife e região.">
+  
+  <!-- Open Graph / Redes Sociais / WhatsApp Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dom Duarte | Atelier de Aromas — A Arte do Luxo Silencioso">
+  <meta property="og:description" content="Presentes inesquecíveis em caixas magnéticas rígidas com laço. Velas artesanais com pavio de madeira e difusores nobres. Entrega expressa em Recife e Região Metropolitana.">
+  <meta property="og:image" content="assets/mockup-linha.jpg">
+
+  <!-- Google Fonts: Cormorant Garamond & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome para Ícones Nobres -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Estilos Customizados -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 1. BARRA SUPERIOR DE CONVENIÊNCIA & LUXO -->
+  <div class="top-bar">
+    <span>✦ <strong>ENTREGA EXPRESSA NO MESMO DIA</strong> VIA MOTOBOY PARA RECIFE E JABOATÃO | KITS PRONTOS PARA PRESENTEAR COM CAIXA RÍGIDA E LAÇO ✦</span>
+  </div>
+
+  <!-- 2. HEADER & NAVEGAÇÃO -->
+  <header class="header">
+    <div class="container header-container">
+      
+      <!-- Logo da Marca -->
+      <a href="#hero" class="brand-logo">
+        <span class="brand-title">Dom Duarte</span>
+        <span class="brand-subtitle">Atelier de Aromas</span>
+      </a>
+
+      <!-- Links de Navegação -->
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#experiencia" class="nav-link">A Experiência</a></li>
+          <li><a href="#kit-luxo" class="nav-link">Kit de Presente</a></li>
+          <li><a href="#catalogo" class="nav-link">Coleção Individual</a></li>
+          <li><a href="#menu-olfativo" class="nav-link">Menu Olfativo</a></li>
+          <li><a href="#entrega-local" class="nav-link">Entrega Local</a></li>
+          <li><a href="#faq" class="nav-link">Dúvidas</a></li>
+        </ul>
+      </nav>
+
+      <!-- Ações do Header -->
+      <div class="nav-actions">
+        <a href="https://wa.me/5581999999999?text=Ol%C3%A1%2C%20Dom%20Duarte!%20Gostaria%20de%20ajuda%20para%20escolher%20um%20presente%20especial." target="_blank" class="btn-whatsapp-header">
+          <i class="fab fa-whatsapp"></i>
+          <span>Concierge</span>
+        </a>
+
+        <!-- Botão Abrir Sacola -->
+        <button id="cartToggleBtn" class="cart-icon-btn" aria-label="Abrir Sacola de Presentes">
+          <i class="fas fa-shopping-bag"></i>
+          <span id="cartCount" class="cart-count">0</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- 3. HERO SECTION: PRIMEIRO IMPACTO MEMORÁVEL -->
+  <section id="hero" class="hero">
+    <div class="container hero-grid">
+      
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fas fa-leaf"></i>
+          <span>Alta Perfumaria & Botânica Artesanal</span>
+        </div>
+        
+        <h1 class="hero-title">
+          A arte da luz suave, do tempo desacelerado e de <em>memórias inesquecíveis.</em>
+        </h1>
+        
+        <p class="hero-desc">
+          Velas botânicas em cera de coco pura com pavio de madeira crepitante e difusores de alta perfumaria. Feitos à mão no nosso ateliê em Recife para transformar lares em refúgios e presentear com requinte inconfundível.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#kit-luxo" class="btn-primary">
+            <span>Conhecer o Kit Presente</span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+          <a href="#catalogo" class="btn-secondary">
+            <span>Ver Catálogo</span>
+          </a>
+        </div>
+
+        <div class="hero-perks">
+          <div class="perk-item">
+            <span class="perk-title">100% Vegetal</span>
+            <span class="perk-sub">Cera pura de coco e queima limpa</span>
+          </div>
+          <div class="perk-item">
+            <span class="perk-title">Pavio de Madeira</span>
+            <span class="perk-sub">Crepitação relaxante de lareira</span>
+          </div>
+          <div class="perk-item">
+            <span class="perk-title">Pronto p/ Presentear</span>
+            <span class="perk-sub">Caixa magnética rígida com laço</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mídia Principal da Hero -->
+      <div class="hero-media-wrapper">
+        <div class="hero-main-card">
+          <img src="assets/mockup-linha.jpg" alt="Dom Duarte Atelier de Aromas - Linha Completa de Presentes" loading="eager">
+        </div>
+        
+        <div class="hero-floating-badge">
+          <div class="floating-badge-title">Feito à Mão em Recife</div>
+          <div class="floating-badge-desc">Edições limitadas produzidas sob encomenda com maceração lenta e essências de perfumaria fina.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. PILARES DA EXCELÊNCIA (A EXPERIÊNCIA SENSORIAL) -->
+  <section id="experiencia" class="section section-bg-cream">
+    <div class="container">
+      
+      <div class="section-header">
+        <span class="section-tag">A Filosofia do Atelier</span>
+        <h2 class="section-title">O que torna a experiência Dom Duarte única</h2>
+        <p class="section-desc">
+          Cada detalhe foi desenhado para quem aprecia o luxo despretensioso, o acabamento impecável e o aconchego de uma fragrância envolvente.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        
+        <div class="pillar-card">
+          <div class="pillar-icon-box">
+            <i class="fas fa-fire-alt"></i>
+          </div>
+          <h3 class="pillar-title">Pavio de Madeira</h3>
+          <p class="pillar-desc">
+            Produz uma chama horizontal dourada e estala suavemente como uma lareira, criando um ritual sonoro e visual inesquecível.
+          </p>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-icon-box">
+            <i class="fas fa-seedling"></i>
+          </div>
+          <h3 class="pillar-title">Cera 100% de Coco</h3>
+          <p class="pillar-desc">
+            Fórmula botânica nobre e vegana. Zero derivados de petróleo ou parafina. Proporciona uma queima pura, limpa e aveludada.
+          </p>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-icon-box">
+            <i class="fas fa-wind"></i>
+          </div>
+          <h3 class="pillar-title">Alta Perfumaria</h3>
+          <p class="pillar-desc">
+            Essências premium com notas olfativas equilibradas. Exalação constante e elegante que perfuma o cômodo sem sobrecarregar.
+          </p>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-icon-box">
+            <i class="fas fa-gift"></i>
+          </div>
+          <h3 class="pillar-title">Unboxing de Luxo</h3>
+          <p class="pillar-desc">
+            Caixa cartonada rígida preta com fecho magnético, fita de cetim, sacola cristal com alça de couro e cartão caligrafado.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. PRODUTO ESTRELA: KIT PRESENTE MAGNÉTICO LUXO -->
+  <section id="kit-luxo" class="section">
+    <div class="container">
+      
+      <div id="featuredKitBox" class="featured-box" data-product-box>
+        
+        <!-- Mídia do Kit -->
+        <div class="featured-media">
+          <img src="assets/campanha-reveillon.png" alt="Kit Presente Magnético Dom Duarte" style="object-position: center;">
+          <span class="featured-tag-badge">Carro-Chefe • O Presente Perfeito</span>
+        </div>
+
+        <!-- Conteúdo do Kit -->
+        <div class="featured-content">
+          <span class="featured-eyebrow">A Experiência Completa de Presentear</span>
+          <h2 class="featured-title">Kit Presente Magnético de Luxo</h2>
+          <p class="featured-desc">
+            Criado para quem deseja causar uma primeira impressão inesquecível. Uma combinação harmônica entre iluminação aconchegante e difusão aromática contínua, embalada com a nobreza de uma caixa rígida com fecho magnético.
+          </p>
+
+          <ul class="kit-items-list">
+            <li class="kit-item">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>1x Vela Aromática 160g</strong> em copo Nadir Rocks, pavio de madeira e tampa torneada.</span>
+            </li>
+            <li class="kit-item">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>1x Difusor de Ambientes 200ml</strong> em vidro quadrado nobre com 6 varetas de fibra preta.</span>
+            </li>
+            <li class="kit-item">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>1x Caixa Rígida Cartonada Preta Yushima</strong> (22x17x9cm) com fecho magnético e laço de fita.</span>
+            </li>
+            <li class="kit-item">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>1x Sacola de Presente Transparente PVC</strong> com alça em couro marrom nobre.</span>
+            </li>
+            <li class="kit-item">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Cartão de Dedicatória com Caligrafia</strong> (opcional, sem custo adicional).</span>
+            </li>
+          </ul>
+
+          <!-- Seletor de Aroma para o Kit -->
+          <div class="scent-selector-group">
+            <label class="scent-label">Escolha a Fragrância do seu Kit:</label>
+            <div class="scent-options">
+              <button class="scent-pill active">Chá Branco Real</button>
+              <button class="scent-pill">Bamboo & Alecrim</button>
+              <button class="scent-pill">Lavanda Francesa</button>
+              <button class="scent-pill">Vanilla Bourbon</button>
+              <button class="scent-pill">Capim-Limão</button>
+            </div>
+          </div>
+
+          <!-- Preço Promocional de Abertura -->
+          <div class="price-row">
+            <span class="old-price">R$ 289,00</span>
+            <span class="current-price">R$ 249,00</span>
+            <span class="installment-text">ou 3x de R$ 83,00 sem juros</span>
+          </div>
+
+          <!-- Botões de Ação -->
+          <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+            <button onclick="handleAddFeaturedKit()" class="btn-primary" style="flex: 1;">
+              <i class="fas fa-shopping-bag"></i>
+              <span>Encomendar Kit de Presente</span>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 6. CATÁLOGO INDIVIDUAL: VELAS & DIFUSORES -->
+  <section id="catalogo" class="section section-bg-sand">
+    <div class="container">
+      
+      <div class="section-header">
+        <span class="section-tag">Coleção de Lançamento</span>
+        <h2 class="section-title">Peças Avulsas para o seu Lar</h2>
+        <p class="section-desc">
+          Adicione aconchego e perfume refinado aos seus momentos de leitura, descanso ou recepção de amigos.
+        </p>
+      </div>
+
+      <div class="catalog-grid">
+        
+        <!-- CARD 1: VELA AROMÁTICA 160G -->
+        <div class="product-card" data-product-box>
+          <div class="product-media-box">
+            <img src="assets/foto-vela-banheiro.png" alt="Vela Aromática Artesanal 160g">
+            <span class="product-badge">Pavio de Madeira</span>
+          </div>
+          
+          <div class="product-info">
+            <span class="product-category">Velas Botânicas</span>
+            <h3 class="product-title">Vela Aromática 160g</h3>
+            <p class="product-excerpt">
+              Copo de vidro lapidado Nadir Rocks com tampa em madeira pinus natural e pavio de madeira crepitante.
+            </p>
+
+            <div class="product-specs">
+              <span><i class="far fa-clock"></i> ~32h de queima</span>
+              <span><i class="fas fa-weight-hanging"></i> 160g líquido</span>
+            </div>
+
+            <div class="scent-selector-group">
+              <label class="scent-label" style="font-size: 0.72rem;">Fragrância:</label>
+              <div class="scent-options">
+                <button class="scent-pill active">Chá Branco</button>
+                <button class="scent-pill">Bamboo</button>
+                <button class="scent-pill">Lavanda</button>
+                <button class="scent-pill">Vanilla</button>
+              </div>
+            </div>
+
+            <div class="product-footer">
+              <span class="product-card-price">R$ 85,00</span>
+              <button onclick="handleAddProduct(this.closest('.product-card'), 'Vela Aromática Artesanal 160g', 85.00, 'assets/foto-vela-banheiro.png')" class="btn-card-add">
+                Adicionar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: DIFUSOR DE AMBIENTES 200ML -->
+        <div class="product-card" data-product-box>
+          <div class="product-media-box">
+            <img src="assets/mockup-linha.jpg" alt="Difusor de Ambientes 200ml" style="object-position: right center;">
+            <span class="product-badge">Difusão Contínua</span>
+          </div>
+          
+          <div class="product-info">
+            <span class="product-category">Aromatizadores</span>
+            <h3 class="product-title">Difusor de Ambientes 200ml</h3>
+            <p class="product-excerpt">
+              Frasco de vidro quadrado elegante com varetas de fibra preta condutora de alta performance olfativa.
+            </p>
+
+            <div class="product-specs">
+              <span><i class="far fa-calendar-alt"></i> ~60 dias</span>
+              <span><i class="fas fa-tint"></i> 200ml líquido</span>
+            </div>
+
+            <div class="scent-selector-group">
+              <label class="scent-label" style="font-size: 0.72rem;">Fragrância:</label>
+              <div class="scent-options">
+                <button class="scent-pill active">Chá Branco</button>
+                <button class="scent-pill">Bamboo</button>
+                <button class="scent-pill">Capim-Limão</button>
+                <button class="scent-pill">Lavanda</button>
+              </div>
+            </div>
+
+            <div class="product-footer">
+              <span class="product-card-price">R$ 95,00</span>
+              <button onclick="handleAddProduct(this.closest('.product-card'), 'Difusor de Ambientes 200ml', 95.00, 'assets/mockup-linha.jpg')" class="btn-card-add">
+                Adicionar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3: VELA EDIÇÃO SPA & RELAX -->
+        <div class="product-card" data-product-box>
+          <div class="product-media-box">
+            <img src="assets/foto-vela-spa.jpeg" alt="Vela Edição Spa & Banho Relaxante">
+            <span class="product-badge">Ritual Zen</span>
+          </div>
+          
+          <div class="product-info">
+            <span class="product-category">Edição Especial</span>
+            <h3 class="product-title">Vela Ritual Relax 160g</h3>
+            <p class="product-excerpt">
+              Ideal para colocar ao lado da banheira ou no lavabo. Proporciona iluminação intimista e atmosfera de spa europeu.
+            </p>
+
+            <div class="product-specs">
+              <span><i class="far fa-clock"></i> ~32h de queima</span>
+              <span><i class="fas fa-spa"></i> Relaxamento</span>
+            </div>
+
+            <div class="scent-selector-group">
+              <label class="scent-label" style="font-size: 0.72rem;">Fragrância:</label>
+              <div class="scent-options">
+                <button class="scent-pill active">Lavanda Francesa</button>
+                <button class="scent-pill">Bamboo & Alecrim</button>
+              </div>
+            </div>
+
+            <div class="product-footer">
+              <span class="product-card-price">R$ 85,00</span>
+              <button onclick="handleAddProduct(this.closest('.product-card'), 'Vela Ritual Relax 160g', 85.00, 'assets/foto-vela-spa.jpeg')" class="btn-card-add">
+                Adicionar
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 7. MENU OLFATIVO INTERATIVO: GUIA DAS FRAGRÂNCIAS -->
+  <section id="menu-olfativo" class="section">
+    <div class="container">
+      
+      <div class="section-header">
+        <span class="section-tag">Menu Olfativo</span>
+        <h2 class="section-title">Sinta o aroma através da tela</h2>
+        <p class="section-desc">
+          Nossas criações seguem a estrutura clássica da perfumaria fina com notas de saída, corpo e fundo para uma evolução aromática rica.
+        </p>
+      </div>
+
+      <!-- Abas de Seleção da Fragrância -->
+      <div class="fragrances-nav">
+        <button class="fragrance-tab-btn active" data-scent-key="cha_branco">Chá Branco Real</button>
+        <button class="fragrance-tab-btn" data-scent-key="bamboo">Bamboo & Alecrim</button>
+        <button class="fragrance-tab-btn" data-scent-key="lavanda">Lavanda Francesa</button>
+        <button class="fragrance-tab-btn" data-scent-key="vanilla">Vanilla Bourbon</button>
+        <button class="fragrance-tab-btn" data-scent-key="capim_limao">Capim-Limão</button>
+      </div>
+
+      <!-- Card com Detalhes da Pirâmide Olfativa -->
+      <div class="fragrance-details-card">
+        <div style="text-align: center; max-width: 650px; margin: 0 auto;">
+          <h3 id="olfativeName" class="section-title" style="font-size: 2.1rem; margin-bottom: 6px;">Chá Branco Real</h3>
+          <span id="olfativeTagline" class="section-tag" style="margin-bottom: 16px;">Serenidade, Clareza & Sofisticação Nobre</span>
+          <p id="olfativeDesc" class="section-desc">
+            Inspirada nos lounges de luxo e resorts cinco estrelas. Uma fragrância luminosa, floral cítrica com fundo amadeirado sutil que transmite paz imediata e sensação de ambiente impecavelmente limpo.
+          </p>
+        </div>
+
+        <div class="pyramid-grid">
+          <div class="pyramid-level">
+            <span class="pyramid-title">Notas de Saída (Primeiro Contato)</span>
+            <div id="olfativeTop" class="pyramid-notes">Lavanda Suave, Lima da Pérsia & Bambu</div>
+          </div>
+          <div class="pyramid-level">
+            <span class="pyramid-title">Notas de Corpo (A Personalidade)</span>
+            <div id="olfativeHeart" class="pyramid-notes">Chá Branco, Jasmim Nobre & Violeta</div>
+          </div>
+          <div class="pyramid-level">
+            <span class="pyramid-title">Notas de Fundo (A Fixação)</span>
+            <div id="olfativeBase" class="pyramid-notes">Sândalo, Âmbar Dourado & Almíscar Branco</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 8. ENTREGA LOCAL & EXCLUSIVIDADE RECIFE / JABOATÃO -->
+  <section id="entrega-local" class="section section-bg-cream">
+    <div class="container">
+      
+      <div class="local-banner">
+        <div>
+          <span class="section-tag" style="color: var(--color-gold); margin-bottom: 8px;">Conveniência & Agilidade Local</span>
+          <h2 class="local-banner-title">
+            Precisa presentear <em>hoje mesmo</em> em Recife ou Região?
+          </h2>
+          <p class="local-banner-desc">
+            Nosso atelier está localizado em Piedade. Enviamos seu pedido diretamente via <strong>motoboy express no mesmo dia</strong> para que seu presente chegue intacto, pontual e pronto para emocionar quem você ama.
+          </p>
+          <div class="local-regions">
+            <span class="region-tag">Piedade & Candeias</span>
+            <span class="region-tag">Boa Viagem & Pina</span>
+            <span class="region-tag">Graças & Espinheiro</span>
+            <span class="region-tag">Jaqueira & Casa Forte</span>
+            <span class="region-tag">Ilha do Leite & Derby</span>
+            <span class="region-tag">Olinda & Região</span>
+          </div>
+        </div>
+
+        <div style="text-align: center; background: rgba(0,0,0,0.2); padding: 36px 24px; border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.15);">
+          <i class="fas fa-motorcycle" style="font-size: 3rem; color: var(--color-gold); margin-bottom: 16px;"></i>
+          <h4 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 8px;">Entrega Expressa Agendada</h4>
+          <p style="font-size: 0.85rem; color: rgba(255,255,255,0.8); margin-bottom: 20px;">Combine o melhor horário de entrega diretamente com nosso concierge no WhatsApp.</p>
+          <a href="https://wa.me/5581999999999?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20a%20entrega%20expressa%20por%20motoboy%20para%20o%20meu%20bairro." target="_blank" class="btn-primary" style="background-color: var(--color-gold); color: var(--color-primary-dark); font-weight: 700;">
+            <span>Consultar Meu Bairro</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 9. DEPOIMENTOS: O EFEITO "UAU" -->
+  <section class="section">
+    <div class="container">
+      
+      <div class="section-header">
+        <span class="section-tag">A Voz de Quem Presenteia</span>
+        <h2 class="section-title">O Encanto do Unboxing</h2>
+        <p class="section-desc">
+          Veja o que dizem clientes que já transformaram datas especiais com os kits da Dom Duarte.
+        </p>
+      </div>
+
+      <div class="testimonials-grid">
+        
+        <div class="testimonial-card">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+            "Comprei o Kit Magnético para presentear uma amiga médica em Boa Viagem. Ela ficou encantada com a sacola de couro e a caixa preta. O pavio estalando parece mágica pura. Simplesmente outro nível!"
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">MC</div>
+            <div>
+              <div class="author-name">Mariana Cavalcanti</div>
+              <div class="author-location">Boa Viagem • Recife</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+            "O cheiro de Chá Branco é indescritível de tão chique. Não enjoa, perfuma a sala inteira e o difusor tem um acabamento impecável. A entrega no mesmo dia em Piedade me salvou para o aniversário da minha mãe."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">RA</div>
+            <div>
+              <div class="author-name">Rodrigo Albuquerque</div>
+              <div class="author-location">Piedade • Jaboatão</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">
+            "Excelente alternativa às lojas de shopping que cobram uma fortuna por produtos comuns. A embalagem da Dom Duarte parece joia. Virei cliente fiel para todos os presentes da família!"
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">CL</div>
+            <div>
+              <div class="author-name">Camila Linhares</div>
+              <div class="author-location">Jaqueira • Recife</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 10. PERGUNTAS FREQUENTES (FAQ) -->
+  <section id="faq" class="section section-bg-sand">
+    <div class="container">
+      
+      <div class="section-header">
+        <span class="section-tag">Transparência & Cuidado</span>
+        <h2 class="section-title">Perguntas Frequentes</h2>
+        <p class="section-desc">Tire suas dúvidas sobre conservação, queima e entregas da Dom Duarte.</p>
+      </div>
+
+      <div class="faq-wrapper">
+        
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Como funciona a entrega expressa via motoboy?</span>
+            <i class="fas fa-chevron-down faq-icon"></i>
+          </button>
+          <div class="faq-answer">
+            Para compras confirmadas até as 14h em dias úteis, entregamos no mesmo dia para Recife, Piedade, Candeias e imediações. Para os demais horários ou fins de semana, agendamos o envio no turno da sua preferência diretamente no WhatsApp.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Por que usar cera de coco em vez de parafina comum?</span>
+            <i class="fas fa-chevron-down faq-icon"></i>
+          </button>
+          <div class="faq-answer">
+            A parafina tradicional é derivada do petróleo e libera fuligem tóxica na queima. A nossa cera vegetal 100% de coco é vegana, queima mais lentamente, não mancha os móveis e retém os óleos essenciais com muito mais fidelidade, proporcionando uma exalação aromática pura e saudável.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Como cuidar da vela com pavio de madeira?</span>
+            <i class="fas fa-chevron-down faq-icon"></i>
+          </button>
+          <div class="faq-answer">
+            Na primeira queima, deixe a vela acesa até que toda a superfície derreta até as bordas do copo (cerca de 1h30 a 2h), evitando a formação de túnel. Antes de reacender, retire com os dedos a pontinha carbonizada do pavio para manter a chama viva e constante.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Posso enviar uma dedicatória personalizada no presente?</span>
+            <i class="fas fa-chevron-down faq-icon"></i>
+          </button>
+          <div class="faq-answer">
+            Sim! Ao finalizar seu pedido pelo WhatsApp, basta informar o texto que deseja. Nossa equipe escreve o cartão de presente à mão com caligrafia caprichada e anexa dentro da caixa com laço.
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 11. FOOTER NOBRE -->
+  <footer class="footer">
+    <div class="container">
+      
+      <div class="footer-grid">
+        
+        <div>
+          <div class="footer-brand-title">Dom Duarte</div>
+          <div class="footer-brand-sub">Atelier de Aromas</div>
+          <p class="footer-desc">
+            Perfumaria botânica artesanal, velas com pavio de madeira e presentes de alta elegância. Feito com afeto e rigor técnico em Recife.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Navegação</h4>
+          <ul class="footer-links">
+            <li><a href="#hero" class="footer-link">Início</a></li>
+            <li><a href="#kit-luxo" class="footer-link">Kit Presente Magnético</a></li>
+            <li><a href="#catalogo" class="footer-link">Velas e Difusores</a></li>
+            <li><a href="#menu-olfativo" class="footer-link">Menu de Fragrâncias</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Fragrâncias</h4>
+          <ul class="footer-links">
+            <li><span class="footer-link">Chá Branco Real</span></li>
+            <li><span class="footer-link">Bamboo & Alecrim</span></li>
+            <li><span class="footer-link">Lavanda Francesa</span></li>
+            <li><span class="footer-link">Vanilla Bourbon</span></li>
+            <li><span class="footer-link">Capim-Limão</span></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Atelier & Contato</h4>
+          <p class="footer-desc" style="margin-bottom: 12px;">
+            <i class="fas fa-map-marker-alt" style="color: var(--color-gold); margin-right: 6px;"></i>
+            Piedade, Jaboatão dos Guararapes • PE
+          </p>
+          <p class="footer-desc" style="margin-bottom: 16px;">
+            <i class="fab fa-whatsapp" style="color: var(--color-gold); margin-right: 6px;"></i>
+            Atendimento Concierge: (81) 99999-9999
+          </p>
+          <div style="font-size: 0.8rem; color: rgba(235, 229, 216, 0.6);">
+            Disponível para encomendas corporativas, kits de casamento e eventos exclusivos.
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Dom Duarte Atelier de Aromas. Todos os direitos reservados.</div>
+        <div>Design & Estratégia de Marca — Quiet Luxury</div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- 12. DRAWER LATERAL DO CARRINHO (CART DRAWER) -->
+  <div id="cartOverlay" class="cart-drawer-overlay">
+    <div class="cart-drawer">
+      
+      <div class="cart-header">
+        <h3 class="cart-header-title">Sacola de Presentes</h3>
+        <button id="cartCloseBtn" class="cart-close-btn" aria-label="Fechar Sacola">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div id="cartItemsContainer" class="cart-body">
+        <!-- Renderizado dinamicamente via script.js -->
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-subtotal-row">
+          <span>Subtotal:</span>
+          <span id="cartSubtotal">R$ 0,00</span>
+        </div>
+        <div class="cart-total-row">
+          <span>Total Estimado:</span>
+          <span id="cartTotal">R$ 0,00</span>
+        </div>
+        <button id="checkoutWhatsappBtn" class="btn-checkout-whatsapp">
+          <i class="fab fa-whatsapp" style="font-size: 1.25rem;"></i>
+          <span>Finalizar Pedido no WhatsApp</span>
+        </button>
+        <p style="font-size: 0.72rem; color: var(--color-text-muted); text-align: center; margin-top: 10px;">
+          ✦ Pagamento seguro via Pix ou Cartão em até 3x sem juros.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 13. BOTÃO FLUTUANTE DO WHATSAPP -->
+  <a href="https://wa.me/5581999999999?text=Ol%C3%A1!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20as%20velas%20e%20kits%20da%20Dom%20Duarte." target="_blank" class="whatsapp-float-btn" title="Falar com o Concierge Dom Duarte">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Script JS Interativo -->
+  <script src="script.js"></script>
+</body>
+</html>

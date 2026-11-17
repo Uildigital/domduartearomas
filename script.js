@@ -1,0 +1,287 @@
+/**
+ * DOM DUARTE | ATELIER DE AROMAS
+ * Interatividade, Carrinho de Compras & Integração WhatsApp Concierge
+ */
+
+// Configuração do WhatsApp Comercial (Substitua pelo seu número comercial com DDD 81)
+const WHATSAPP_NUMBER = "5581999999999"; 
+
+// Estado Global do Carrinho
+let cart = [];
+
+// Base de Dados das Fragrâncias
+const fragrancesData = {
+  cha_branco: {
+    name: "Chá Branco Real",
+    tagline: "Serenidade, Clareza & Sofisticação Nobre",
+    description: "Inspirada nos lounges de luxo e resorts cinco estrelas. Uma fragrância luminosa, floral cítrica com fundo amadeirado sutil que transmite paz imediata e sensação de ambiente impecavelmente limpo.",
+    top: "Lavanda Suave, Lima da Pérsia & Bambu",
+    heart: "Chá Branco, Jasmim Nobre & Violeta",
+    base: "Sândalo, Âmbar Dourado & Almíscar Branco"
+  },
+  bamboo: {
+    name: "Bamboo & Alecrim Botânico",
+    tagline: "Vitalidade Verde, Frescor & Harmonia",
+    description: "Um mergulho na natureza orvalhada. Equilibra o frescor herbáceo do alecrim colhido na horta com a serenidade zen do bambu verde. Perfeito para salas de estar, home offices e ambientes que pedem concentração e leveza.",
+    top: "Alecrim Fresco, Bergamota & Folhas Verdes",
+    heart: "Bambu Asiático, Lírio do Vale & Jacinto",
+    base: "Cedro Branco, Musgo de Carvalho & Vetiver"
+  },
+  lavanda: {
+    name: "Lavanda Francesa Provençal",
+    tagline: "Calmaria, Acolhimento & Noites de Sono Profundo",
+    description: "Longe da lavanda sintética comum, nossa formulação utiliza notas nobres dos campos do sul da França. Uma fragrância floral aveludada que abraça o ambiente, desacelera o ritmo e induz ao relaxamento pleno.",
+    top: "Flores de Lavanda Silvestre & Eucalipto Glóbulo",
+    heart: "Lavandim Francês, Gerânio Bourbon & Rosa Branca",
+    base: "Fava Tonka, Baunilha Macia & Patchouli Suave"
+  },
+  vanilla: {
+    name: "Vanilla Bourbon & Especiarias",
+    tagline: "Sensualidade Doce, Aconchego & Requinte",
+    description: "Uma baunilha quente e amadeirada, que foge completamente do doce infantil. Remete a bibliotecas elegantes, noites de vinho e sofisticação pura com notas de âmbar e madeiras quentes.",
+    top: "Fava de Baunilha, Flor de Laranjeira & Toque de Canela",
+    heart: "Caramelo Dourado, Orquídea Negra & Mel",
+    base: "Bourbon Amadeirado, Âmbar e Almíscar"
+  },
+  capim_limao: {
+    name: "Capim-Limão da Fazenda",
+    tagline: "Frescor Solar, Revigorante & Alegria Olfativa",
+    description: "A essência do calor acolhedor e da energia renovada. Traz notas cítricas efervescentes que limpam o ar, afastam o cansaço mental e deixam o lar com perfume vibrante e receptivo.",
+    top: "Capim-Limão Fresco, Cidreira & Casca de Limão Siciliano",
+    heart: "Capim-Santo, Verbena & Flor de Laranjeira",
+    base: "Madeiras Claras & Almíscar Verde"
+  }
+};
+
+// Inicialização após o DOM carregar
+document.addEventListener("DOMContentLoaded", () => {
+  initDrawerCart();
+  initScentSelectors();
+  initFragranceTabs();
+  initFAQ();
+});
+
+/* ==========================================================================
+   1. Carrinho Drawer & Eventos
+   ========================================================================== */
+function initDrawerCart() {
+  const cartBtn = document.getElementById("cartToggleBtn");
+  const cartClose = document.getElementById("cartCloseBtn");
+  const overlay = document.getElementById("cartOverlay");
+
+  if (cartBtn) cartBtn.addEventListener("click", openCart);
+  if (cartClose) cartClose.addEventListener("click", closeCart);
+  if (overlay) {
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeCart();
+    });
+  }
+
+  // Evento do botão de checkout via WhatsApp
+  const checkoutBtn = document.getElementById("checkoutWhatsappBtn");
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener("click", proceedToWhatsApp);
+  }
+}
+
+function openCart() {
+  const overlay = document.getElementById("cartOverlay");
+  if (overlay) overlay.classList.add("open");
+}
+
+function closeCart() {
+  const overlay = document.getElementById("cartOverlay");
+  if (overlay) overlay.classList.remove("open");
+}
+
+function addToCart(title, scent, price, image) {
+  const existingIndex = cart.findIndex(item => item.title === title && item.scent === scent);
+  if (existingIndex > -1) {
+    cart[existingIndex].quantity += 1;
+  } else {
+    cart.push({
+      title,
+      scent,
+      price: parseFloat(price),
+      quantity: 1,
+      image
+    });
+  }
+  updateCartUI();
+  openCart();
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const cartBody = document.getElementById("cartItemsContainer");
+  const cartCountEl = document.getElementById("cartCount");
+  const subtotalEl = document.getElementById("cartSubtotal");
+  const totalEl = document.getElementById("cartTotal");
+
+  if (!cartBody) return;
+
+  const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
+  if (cartCountEl) cartCountEl.textContent = totalItems;
+
+  if (cart.length === 0) {
+    cartBody.innerHTML = `
+      <div class="cart-empty-message">
+        <i class="fas fa-shopping-bag" style="font-size: 2.2rem; color: var(--color-gold); margin-bottom: 12px; display: block;"></i>
+        Sua sacola de presentes está vazia.<br>
+        Escolha uma vela, difusor ou kit para começar.
+      </div>
+    `;
+    if (subtotalEl) subtotalEl.textContent = "R$ 0,00";
+    if (totalEl) totalEl.textContent = "R$ 0,00";
+    return;
+  }
+
+  let subtotal = 0;
+  cartBody.innerHTML = "";
+
+  cart.forEach((item, index) => {
+    subtotal += item.price * item.quantity;
+    const itemEl = document.createElement("div");
+    itemEl.className = "cart-item";
+    itemEl.innerHTML = `
+      <img src="${item.image}" alt="${item.title}" class="cart-item-img">
+      <div class="cart-item-details">
+        <h4 class="cart-item-title">${item.title}</h4>
+        <div class="cart-item-scent">Aroma: ${item.scent}</div>
+        <div class="cart-item-price">${item.quantity}x R$ ${item.price.toFixed(2).replace('.', ',')}</div>
+        <button class="cart-item-remove" onclick="removeFromCart(${index})">Remover</button>
+      </div>
+    `;
+    cartBody.appendChild(itemEl);
+  });
+
+  const formattedTotal = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
+  if (subtotalEl) subtotalEl.textContent = formattedTotal;
+  if (totalEl) totalEl.textContent = formattedTotal;
+}
+
+/* ==========================================================================
+   2. Checkout WhatsApp Inteligente
+   ========================================================================== */
+function proceedToWhatsApp() {
+  if (cart.length === 0) {
+    alert("Adicione um produto à sua sacola antes de finalizar o pedido.");
+    return;
+  }
+
+  let subtotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+  
+  let msg = `🌿 *NOVO PEDIDO - DOM DUARTE ATELIER DE AROMAS*\n`;
+  msg += `Olá! Gostaria de encomendar os seguintes itens de presente:\n\n`;
+
+  cart.forEach(item => {
+    msg += `• *${item.quantity}x ${item.title}*\n`;
+    msg += `  ▫ Fragrância: ${item.scent}\n`;
+    msg += `  ▫ Valor: R$ ${(item.price * item.quantity).toFixed(2).replace('.', ',')}\n\n`;
+  });
+
+  msg += `━━━━━━━━━━━━━━━━━━━━\n`;
+  msg += `*TOTAL DO PEDIDO:* R$ ${subtotal.toFixed(2).replace('.', ',')}\n`;
+  msg += `📍 *Entrega:* Recife / Jaboatão / Região Metropolitana\n`;
+  msg += `▫ Gostaria de verificar a entrega expressa via motoboy e os dados para pagamento.\n`;
+  msg += `▫ (Opcional) Nome para dedicatória no cartão de presente: _____________\n`;
+
+  const encodedMsg = encodeURIComponent(msg);
+  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMsg}`;
+  window.open(whatsappUrl, "_blank");
+}
+
+/* ==========================================================================
+   3. Seletores de Aroma nos Cards
+   ========================================================================== */
+function initScentSelectors() {
+  const pillGroups = document.querySelectorAll(".scent-options");
+  pillGroups.forEach(group => {
+    const pills = group.querySelectorAll(".scent-pill");
+    pills.forEach(pill => {
+      pill.addEventListener("click", () => {
+        pills.forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        
+        // Atualiza data-selected-scent no pai ou no botão
+        const targetContainer = pill.closest("[data-product-box]");
+        if (targetContainer) {
+          targetContainer.setAttribute("data-current-scent", pill.textContent.trim());
+        }
+      });
+    });
+  });
+}
+
+function handleAddFeaturedKit() {
+  const box = document.getElementById("featuredKitBox");
+  const activePill = box.querySelector(".scent-pill.active");
+  const scent = activePill ? activePill.textContent.trim() : "Chá Branco Real";
+  addToCart(
+    "Kit Presente Magnético Luxo (Vela + Difusor + Caixa Yushima + Sacola Couro)",
+    scent,
+    249.00,
+    "assets/campanha-reveillon.png"
+  );
+}
+
+function handleAddProduct(cardElement, defaultTitle, defaultPrice, defaultImage) {
+  const activePill = cardElement.querySelector(".scent-pill.active");
+  const scent = activePill ? activePill.textContent.trim() : "Chá Branco Real";
+  addToCart(defaultTitle, scent, defaultPrice, defaultImage);
+}
+
+/* ==========================================================================
+   4. Menu Olfativo (Abas de Fragrâncias)
+   ========================================================================== */
+function initFragranceTabs() {
+  const tabs = document.querySelectorAll(".fragrance-tab-btn");
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      tabs.forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      
+      const scentKey = tab.getAttribute("data-scent-key");
+      const data = fragrancesData[scentKey];
+      if (data) {
+        document.getElementById("olfativeName").textContent = data.name;
+        document.getElementById("olfativeTagline").textContent = data.tagline;
+        document.getElementById("olfativeDesc").textContent = data.description;
+        document.getElementById("olfativeTop").textContent = data.top;
+        document.getElementById("olfativeHeart").textContent = data.heart;
+        document.getElementById("olfativeBase").textContent = data.base;
+      }
+    });
+  });
+}
+
+/* ==========================================================================
+   5. Acordeão do FAQ
+   ========================================================================== */
+function initFAQ() {
+  const faqItems = document.querySelectorAll(".faq-item");
+  faqItems.forEach(item => {
+    const questionBtn = item.querySelector(".faq-question");
+    const answer = item.querySelector(".faq-answer");
+
+    questionBtn.addEventListener("click", () => {
+      const isActive = item.classList.contains("active");
+
+      // Fecha todos
+      faqItems.forEach(otherItem => {
+        otherItem.classList.remove("active");
+        otherItem.querySelector(".faq-answer").style.maxHeight = null;
+      });
+
+      // Abre o clicado se não estava ativo
+      if (!isActive) {
+        item.classList.add("active");
+        answer.style.maxHeight = answer.scrollHeight + 30 + "px";
+      }
+    });
+  });
+}
