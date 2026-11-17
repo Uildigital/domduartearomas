@@ -93,7 +93,7 @@
 
         <div class="hero-cta-group">
           <a href="#kit-luxo" class="btn-primary">
-            <span>Conhecer o Kit Presente</span>
+            <span>Conhecer os Kits de Presente</span>
             <i class="fas fa-arrow-right"></i>
           </a>
           <a href="#catalogo" class="btn-secondary">
@@ -112,7 +112,7 @@
           </div>
           <div class="perk-item">
             <span class="perk-title">Pronto p/ Presentear</span>
-            <span class="perk-sub">Caixa magnética rígida com laço</span>
+            <span class="perk-sub">Caixas rígidas ou sacolas com couro</span>
           </div>
         </div>
       </div>
@@ -191,30 +191,39 @@
     </div>
   </section>
 
-  <!-- 5. PRODUTO ESTRELA: KIT PRESENTE MAGNÉTICO LUXO -->
+  <!-- 5. KITS DE PRESENTES: DUAS APRESENTAÇÕES EXCLUSIVAS -->
   <section id="kit-luxo" class="section">
     <div class="container">
       
-      <div id="featuredKitBox" class="featured-box" data-product-box>
+      <div class="section-header">
+        <span class="section-tag">A Arte de Presentear</span>
+        <h2 class="section-title">Duas Apresentações Exclusivas de Presente</h2>
+        <p class="section-desc">
+          Desenvolvidos para encantar e impressionar. Escolha entre o requinte aristocrático da Caixa Magnética Rígida ou o charme contemporâneo da Sacola Cristal com Alça em Couro Nobre.
+        </p>
+      </div>
+
+      <!-- OPÇÃO 1: KIT GRAND LUXO (CAIXA CARTONADA MAGNÉTICA) -->
+      <div id="featuredKitCaixaBox" class="featured-box" data-product-box style="margin-bottom: 50px;">
         
-        <!-- Mídia do Kit -->
+        <!-- Mídia do Kit Caixa -->
         <div class="featured-media">
-          <img src="assets/campanha-reveillon.png" alt="Kit Presente Magnético Dom Duarte" style="object-position: center;">
-          <span class="featured-tag-badge">Carro-Chefe • O Presente Perfeito</span>
+          <img src="assets/campanha-reveillon.png" alt="Kit Grand Luxo Caixa Magnética Dom Duarte" style="object-position: center;">
+          <span class="featured-tag-badge">✦ O Mais Nobre • Caixa Cartonada</span>
         </div>
 
-        <!-- Conteúdo do Kit -->
+        <!-- Conteúdo do Kit Caixa -->
         <div class="featured-content">
-          <span class="featured-eyebrow">A Experiência Completa de Presentear</span>
-          <h2 class="featured-title">Kit Presente Magnético de Luxo</h2>
+          <span class="featured-eyebrow">Edição Nobre • Caixa Yushima</span>
+          <h2 class="featured-title">Kit Grand Luxo (Caixa Magnética)</h2>
           <p class="featured-desc">
-            Criado para quem deseja causar uma primeira impressão inesquecível. Uma combinação harmônica entre iluminação aconchegante e difusão aromática contínua, embalada com a nobreza de uma caixa rígida com fecho magnético.
+            O ápice da elegância tradicional. Abertura solene com fecho magnético e laço acetinado preto. Uma embalagem rígida e duradoura que se torna um item permanente de decoração no quarto ou lavabo.
           </p>
 
           <ul class="kit-items-list">
             <li class="kit-item">
               <i class="fas fa-check-circle"></i>
-              <span><strong>1x Vela Aromática 160g</strong> em copo Nadir Rocks, pavio de madeira e tampa torneada.</span>
+              <span><strong>1x Vela Aromática 160g</strong> em copo Nadir Rocks, pavio de madeira crepitante e tampa torneada.</span>
             </li>
             <li class="kit-item">
               <i class="fas fa-check-circle"></i>
@@ -222,11 +231,7 @@
             </li>
             <li class="kit-item">
               <i class="fas fa-check-circle"></i>
-              <span><strong>1x Caixa Rígida Cartonada Preta Yushima</strong> (22x17x9cm) com fecho magnético e laço de fita.</span>
-            </li>
-            <li class="kit-item">
-              <i class="fas fa-check-circle"></i>
-              <span><strong>1x Sacola de Presente Transparente PVC</strong> com alça em couro marrom nobre.</span>
+              <span><strong>1x Caixa Rígida Cartonada Preta Yushima</strong> (22x17x9cm) com fecho magnético e laço de cetim.</span>
             </li>
             <li class="kit-item">
               <i class="fas fa-check-circle"></i>
@@ -234,7 +239,7 @@
             </li>
           </ul>
 
-          <!-- Seletor de Aroma para o Kit -->
+          <!-- Seletor de Aroma para o Kit Caixa -->
           <div class="scent-selector-group">
             <label class="scent-label">Escolha a Fragrância do seu Kit:</label>
             <div class="scent-options">
@@ -246,18 +251,83 @@
             </div>
           </div>
 
-          <!-- Preço Promocional de Abertura -->
+          <!-- Preço Promocional -->
           <div class="price-row">
             <span class="old-price">R$ 289,00</span>
             <span class="current-price">R$ 249,00</span>
             <span class="installment-text">ou 3x de R$ 83,00 sem juros</span>
           </div>
 
-          <!-- Botões de Ação -->
           <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-            <button onclick="handleAddFeaturedKit()" class="btn-primary" style="flex: 1;">
+            <button onclick="handleAddFeaturedKit('caixa')" class="btn-primary" style="flex: 1;">
               <i class="fas fa-shopping-bag"></i>
-              <span>Encomendar Kit de Presente</span>
+              <span>Encomendar Kit Caixa Magnética</span>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- OPÇÃO 2: KIT RIVIERA (SACOLA CRISTAL COM ALÇA DE COURO) -->
+      <div id="featuredKitSacolaBox" class="featured-box" data-product-box>
+        
+        <!-- Mídia do Kit Sacola -->
+        <div class="featured-media">
+          <img src="assets/mockup-linha.jpg" alt="Kit Riviera Sacola Cristal com Couro Dom Duarte" style="object-position: center;">
+          <span class="featured-tag-badge" style="background-color: var(--color-primary-dark);">✦ Estilo Boutique • Sacola de Couro</span>
+        </div>
+
+        <!-- Conteúdo do Kit Sacola -->
+        <div class="featured-content">
+          <span class="featured-eyebrow">Edição Contemporânea • Couro & Cristal</span>
+          <h2 class="featured-title">Kit Riviera (Sacola Cristal & Couro)</h2>
+          <p class="featured-desc">
+            A elegância descontraída das boutiques de luxo européias. A transparência do PVC cristal valoriza a beleza dos frascos de vidro e madeira, arrematada pela alça nobre em couro marrom e fita de fechamento.
+          </p>
+
+          <ul class="kit-items-list">
+            <li class="kit-item">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>1x Vela Aromática 160g</strong> em copo Nadir Rocks, pavio de madeira crepitante e tampa torneada.</span>
+            </li>
+            <li class="kit-item">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>1x Difusor de Ambientes 200ml</strong> em vidro quadrado nobre com 6 varetas de fibra preta.</span>
+            </li>
+            <li class="kit-item">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>1x Sacola de Presente Cristal PVC</strong> com alça legítima em couro marrom nobre e laço.</span>
+            </li>
+            <li class="kit-item">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Forração Protetora em Papel Colmeia Kraft</strong> e Cartão de Dedicatória Caligrafado.</span>
+            </li>
+          </ul>
+
+          <!-- Seletor de Aroma para o Kit Sacola -->
+          <div class="scent-selector-group">
+            <label class="scent-label">Escolha a Fragrância do seu Kit:</label>
+            <div class="scent-options">
+              <button class="scent-pill active">Chá Branco Real</button>
+              <button class="scent-pill">Bamboo & Alecrim</button>
+              <button class="scent-pill">Lavanda Francesa</button>
+              <button class="scent-pill">Vanilla Bourbon</button>
+              <button class="scent-pill">Capim-Limão</button>
+            </div>
+          </div>
+
+          <!-- Preço Promocional -->
+          <div class="price-row">
+            <span class="old-price">R$ 239,00</span>
+            <span class="current-price">R$ 199,00</span>
+            <span class="installment-text">ou 3x de R$ 66,33 sem juros</span>
+          </div>
+
+          <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+            <button onclick="handleAddFeaturedKit('sacola')" class="btn-primary" style="flex: 1; background-color: var(--color-primary-dark);">
+              <i class="fas fa-shopping-bag"></i>
+              <span>Encomendar Kit Sacola de Couro</span>
             </button>
           </div>
 

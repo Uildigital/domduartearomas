@@ -217,16 +217,28 @@ function initScentSelectors() {
   });
 }
 
-function handleAddFeaturedKit() {
-  const box = document.getElementById("featuredKitBox");
-  const activePill = box.querySelector(".scent-pill.active");
-  const scent = activePill ? activePill.textContent.trim() : "Chá Branco Real";
-  addToCart(
-    "Kit Presente Magnético Luxo (Vela + Difusor + Caixa Yushima + Sacola Couro)",
-    scent,
-    249.00,
-    "assets/campanha-reveillon.png"
-  );
+function handleAddFeaturedKit(kitType = "caixa") {
+  if (kitType === "caixa") {
+    const box = document.getElementById("featuredKitCaixaBox");
+    const activePill = box ? box.querySelector(".scent-pill.active") : null;
+    const scent = activePill ? activePill.textContent.trim() : "Chá Branco Real";
+    addToCart(
+      "Kit Grand Luxo (Caixa Magnética Yushima + Vela + Difusor)",
+      scent,
+      249.00,
+      "assets/campanha-reveillon.png"
+    );
+  } else {
+    const box = document.getElementById("featuredKitSacolaBox");
+    const activePill = box ? box.querySelector(".scent-pill.active") : null;
+    const scent = activePill ? activePill.textContent.trim() : "Chá Branco Real";
+    addToCart(
+      "Kit Riviera (Sacola Cristal com Alça de Couro + Vela + Difusor)",
+      scent,
+      199.00,
+      "assets/mockup-linha.jpg"
+    );
+  }
 }
 
 function handleAddProduct(cardElement, defaultTitle, defaultPrice, defaultImage) {
