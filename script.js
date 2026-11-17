@@ -3,8 +3,8 @@
  * Interatividade, Carrinho de Compras & Integração WhatsApp Concierge
  */
 
-// Configuração do WhatsApp Comercial (Substitua pelo seu número comercial com DDD 81)
-const WHATSAPP_NUMBER = "5581999999999"; 
+// Configuração do WhatsApp Comercial Oficial da Dom Duarte
+const WHATSAPP_NUMBER = "5581920047133"; 
 
 // Estado Global do Carrinho
 let cart = [];
