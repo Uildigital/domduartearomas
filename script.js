@@ -262,6 +262,20 @@ function updateContainerImageWithFade(container, newSrc) {
   }, 180);
 }
 
+// Manipulador de clique nas miniaturas (thumbnails)
+function handleThumbClick(btnElement, targetSrc) {
+  const mediaContainer = btnElement.closest(".featured-media, .product-media-box");
+  if (!mediaContainer) return;
+
+  // Atualiza borda ativa dos botões de miniaturas dentro deste container
+  const allThumbs = mediaContainer.querySelectorAll(".thumb-btn");
+  allThumbs.forEach(b => b.classList.remove("active"));
+  btnElement.classList.add("active");
+
+  // Transiciona a imagem principal
+  updateContainerImageWithFade(mediaContainer, targetSrc);
+}
+
 /* ==========================================================================
    3. Seletores de Aroma nos Cards
    ========================================================================== */
