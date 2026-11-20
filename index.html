@@ -531,8 +531,8 @@
 
       <!-- Filtros Rápidos de Categoria -->
       <div class="catalog-filters">
-        <button class="catalog-filter-btn active" data-filter="all" onclick="filterCatalog('all', this)">Coleção Completa (8)</button>
-        <button class="catalog-filter-btn" data-filter="velas" onclick="filterCatalog('velas', this)">Velas Botânicas 160g (4)</button>
+        <button class="catalog-filter-btn active" data-filter="all" onclick="filterCatalog('all', this)">Coleção Completa (9)</button>
+        <button class="catalog-filter-btn" data-filter="velas" onclick="filterCatalog('velas', this)">Velas Botânicas 160g (5)</button>
         <button class="catalog-filter-btn" data-filter="difusores" onclick="filterCatalog('difusores', this)">Difusores de Ambientes 200ml (4)</button>
       </div>
 
@@ -685,6 +685,45 @@
             <div class="product-footer">
               <span class="product-card-price">R$ 85,00</span>
               <button onclick="handleAddSingleProduct('Vela Bamboo 160g', 'Bamboo', 85.00, 'assets/produtos/vela-bamboo-1.jpg')" class="btn-card-add">
+                Adicionar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUTO 5: VELA CHÁ BRANCO REAL -->
+        <div class="product-card" data-category="velas" data-product-box>
+          <div class="product-media-box">
+            <img src="assets/produtos/vela-cha-branco-1.jpg" alt="Vela Botânica Chá Branco Real">
+            <span class="product-badge">Pavio de Madeira</span>
+            <div class="media-thumbs">
+              <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/vela-cha-branco-1.jpg')">
+                <img src="assets/produtos/vela-cha-branco-1.jpg" alt="Vela Chá Branco 1">
+              </button>
+              <button class="thumb-btn" title="Cenário Nobre" onclick="handleThumbClick(this, 'assets/produtos/vela-cha-branco-2.jpg')">
+                <img src="assets/produtos/vela-cha-branco-2.jpg" alt="Vela Chá Branco 2">
+              </button>
+              <button class="thumb-btn" title="Close do Rótulo" onclick="handleThumbClick(this, 'assets/produtos/vela-cha-branco-3.jpg')">
+                <img src="assets/produtos/vela-cha-branco-3.jpg" alt="Vela Chá Branco 3">
+              </button>
+            </div>
+          </div>
+          
+          <div class="product-info">
+            <span class="product-category">Vela Botânica • Floral Cítrico Nobre</span>
+            <h3 class="product-title">Vela Chá Branco Real 160g</h3>
+            <p class="product-excerpt">
+              Aroma requintado de lounge 5 estrelas. Notas de jasmim, lima da pérsia e sândalo com sensação de elegância impecável.
+            </p>
+
+            <div class="product-specs">
+              <span><i class="far fa-clock"></i> ~32h queima</span>
+              <span><i class="fas fa-seedling"></i> Cera de Coco</span>
+            </div>
+
+            <div class="product-footer">
+              <span class="product-card-price">R$ 85,00</span>
+              <button onclick="handleAddSingleProduct('Vela Chá Branco Real 160g', 'Chá Branco Real', 85.00, 'assets/produtos/vela-cha-branco-1.jpg')" class="btn-card-add">
                 Adicionar
               </button>
             </div>

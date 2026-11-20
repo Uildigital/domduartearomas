@@ -243,13 +243,14 @@ const scentImagesMap = {
     "Capim-Limão": "assets/produtos/kit-sacola-capim-limao.jpg"
   },
   vela: {
-    "Chá Branco": "assets/produtos/vela-venilla-livro.jpg",
-    "Lavanda": "assets/produtos/vela-lavanda.jpg",
-    "Lavanda Francesa": "assets/produtos/vela-lavanda.jpg",
-    "Vanilla": "assets/produtos/vela-venilla.jpg",
-    "Vanilla Bourbon": "assets/produtos/vela-venilla.jpg",
-    "Capim-Limão": "assets/produtos/vela-capim-limao-quarto.jpg",
-    "Bamboo": "assets/produtos/vela-capim-limao-banheiro-spa.jpg"
+    "Chá Branco": "assets/produtos/vela-cha-branco-1.jpg",
+    "Chá Branco Real": "assets/produtos/vela-cha-branco-1.jpg",
+    "Lavanda": "assets/produtos/vela-lavanda-2.jpg",
+    "Lavanda Francesa": "assets/produtos/vela-lavanda-2.jpg",
+    "Vanilla": "assets/produtos/vela-vanilla-2b.jpg",
+    "Vanilla Bourbon": "assets/produtos/vela-vanilla-2b.jpg",
+    "Capim-Limão": "assets/produtos/vela-capim-limao-2.jpg",
+    "Bamboo": "assets/produtos/vela-bamboo-1.jpg"
   },
   difusor: {
     "Chá Branco": "assets/produtos/difusor-cha-branco.jpg",
