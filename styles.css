@@ -534,6 +534,43 @@ button {
   line-height: 1.6;
 }
 
+.btn-wood-sound {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 8px 16px;
+  background-color: rgba(197, 168, 128, 0.12);
+  border: 1px solid var(--color-gold);
+  color: var(--color-primary);
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-wood-sound:hover {
+  background-color: var(--color-gold);
+  color: var(--color-white);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(197, 168, 128, 0.35);
+}
+
+.btn-wood-sound.playing {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border-color: var(--color-primary);
+  animation: pulse-sound 1.8s infinite;
+}
+
+@keyframes pulse-sound {
+  0% { box-shadow: 0 0 0 0 rgba(45, 64, 48, 0.4); }
+  70% { box-shadow: 0 0 0 8px rgba(45, 64, 48, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(45, 64, 48, 0); }
+}
+
 /* ==========================================================================
    Produto Estrela: Kit Presente Magnético Luxo
    ========================================================================== */
