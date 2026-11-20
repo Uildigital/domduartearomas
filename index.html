@@ -370,67 +370,175 @@
       
       <div class="section-header">
         <span class="section-tag">Coleção de Lançamento</span>
-        <h2 class="section-title">Peças Avulsas para o seu Lar</h2>
+        <h2 class="section-title">Nossas Criações Perfumadas</h2>
         <p class="section-desc">
-          Adicione aconchego e perfume refinado aos seus momentos de leitura, descanso ou recepção de amigos.
+          Cada fragrância conta uma história única. Escolha suas notas preferidas em velas botânicas ou difusores contínuos.
         </p>
       </div>
 
-      <div class="catalog-grid">
+      <!-- Filtros Rápidos de Categoria -->
+      <div class="catalog-filters">
+        <button class="catalog-filter-btn active" data-filter="all" onclick="filterCatalog('all', this)">Coleção Completa (8)</button>
+        <button class="catalog-filter-btn" data-filter="velas" onclick="filterCatalog('velas', this)">Velas Botânicas 160g (4)</button>
+        <button class="catalog-filter-btn" data-filter="difusores" onclick="filterCatalog('difusores', this)">Difusores de Ambientes 200ml (4)</button>
+      </div>
+
+      <div class="catalog-grid" id="mainCatalogGrid">
         
-        <!-- CARD 1: VELA AROMÁTICA 160G -->
-        <div class="product-card" data-product-box>
+        <!-- PRODUTO 1: VELA LAVANDA FRANCESA -->
+        <div class="product-card" data-category="velas" data-product-box>
           <div class="product-media-box">
-            <img src="assets/produtos/vela-lavanda.jpg" alt="Vela Aromática Artesanal 160g">
+            <img src="assets/produtos/vela-lavanda.jpg" alt="Vela Botânica Lavanda Francesa">
             <span class="product-badge">Pavio de Madeira</span>
             <div class="media-thumbs">
               <button class="thumb-btn active" title="Close do Frasco" onclick="handleThumbClick(this, 'assets/produtos/vela-lavanda.jpg')">
                 <img src="assets/produtos/vela-lavanda.jpg" alt="Vela Lavanda">
               </button>
-              <button class="thumb-btn" title="Cenário com Livro" onclick="handleThumbClick(this, 'assets/produtos/vela-lavanda-livro.jpg')">
+              <button class="thumb-btn" title="Cenário de Leitura" onclick="handleThumbClick(this, 'assets/produtos/vela-lavanda-livro.jpg')">
                 <img src="assets/produtos/vela-lavanda-livro.jpg" alt="Vela Livro">
               </button>
-              <button class="thumb-btn" title="Ambiente Aconchegante" onclick="handleThumbClick(this, 'assets/produtos/vela-lavanda-quarto-tarde.jpg')">
-                <img src="assets/produtos/vela-lavanda-quarto-tarde.jpg" alt="Vela Quarto">
+              <button class="thumb-btn" title="Ambiente de Spa" onclick="handleThumbClick(this, 'assets/produtos/vela-lavanda-banheiro.jpg')">
+                <img src="assets/produtos/vela-lavanda-banheiro.jpg" alt="Vela Banheiro">
               </button>
             </div>
           </div>
           
           <div class="product-info">
-            <span class="product-category">Velas Botânicas</span>
-            <h3 class="product-title">Vela Aromática 160g</h3>
+            <span class="product-category">Vela Botânica • Floral Aveludado</span>
+            <h3 class="product-title">Vela Lavanda Francesa 160g</h3>
             <p class="product-excerpt">
-              Copo de vidro lapidado Nadir Rocks com tampa em madeira pinus natural e pavio de madeira crepitante.
+              Campos de lavandim da Provença com notas de fava tonka. Calmaria e noites de sono profundo.
             </p>
 
             <div class="product-specs">
-              <span><i class="far fa-clock"></i> ~32h de queima</span>
-              <span><i class="fas fa-weight-hanging"></i> 160g líquido</span>
-            </div>
-
-            <div class="scent-selector-group">
-              <label class="scent-label" style="font-size: 0.72rem;">Fragrância:</label>
-              <div class="scent-options">
-                <button class="scent-pill active">Lavanda</button>
-                <button class="scent-pill">Vanilla</button>
-                <button class="scent-pill">Capim-Limão</button>
-                <button class="scent-pill">Chá Branco</button>
-              </div>
+              <span><i class="far fa-clock"></i> ~32h queima</span>
+              <span><i class="fas fa-seedling"></i> Cera de Coco</span>
             </div>
 
             <div class="product-footer">
               <span class="product-card-price">R$ 85,00</span>
-              <button onclick="handleAddProduct(this.closest('.product-card'), 'Vela Aromática Artesanal 160g', 85.00, 'assets/produtos/vela-lavanda.jpg')" class="btn-card-add">
+              <button onclick="handleAddSingleProduct('Vela Lavanda Francesa 160g', 'Lavanda Francesa', 85.00, 'assets/produtos/vela-lavanda.jpg')" class="btn-card-add">
                 Adicionar
               </button>
             </div>
           </div>
         </div>
 
-        <!-- CARD 2: DIFUSOR DE AMBIENTES 200ML -->
-        <div class="product-card" data-product-box>
+        <!-- PRODUTO 2: VELA VANILLA BOURBON -->
+        <div class="product-card" data-category="velas" data-product-box>
           <div class="product-media-box">
-            <img src="assets/produtos/difusor-cha-branco.jpg" alt="Difusor de Ambientes 200ml">
+            <img src="assets/produtos/vela-venilla.jpg" alt="Vela Botânica Vanilla Bourbon">
+            <span class="product-badge">Pavio de Madeira</span>
+            <div class="media-thumbs">
+              <button class="thumb-btn active" title="Frasco Principal" onclick="handleThumbClick(this, 'assets/produtos/vela-venilla.jpg')">
+                <img src="assets/produtos/vela-venilla.jpg" alt="Vela Vanilla">
+              </button>
+              <button class="thumb-btn" title="Cenário com Livro" onclick="handleThumbClick(this, 'assets/produtos/vela-venilla-livro.jpg')">
+                <img src="assets/produtos/vela-venilla-livro.jpg" alt="Vela Vanilla Livro">
+              </button>
+              <button class="thumb-btn" title="Ambiente Íntimo" onclick="handleThumbClick(this, 'assets/produtos/vela-venilla-banheiro.jpg')">
+                <img src="assets/produtos/vela-venilla-banheiro.jpg" alt="Vela Vanilla Banheiro">
+              </button>
+            </div>
+          </div>
+          
+          <div class="product-info">
+            <span class="product-category">Vela Botânica • Oriental Amadeirado</span>
+            <h3 class="product-title">Vela Vanilla Bourbon 160g</h3>
+            <p class="product-excerpt">
+              Baunilha quente com notas ambaradas e especiarias. Foge do doce comum: aconchego e sensualidade pura.
+            </p>
+
+            <div class="product-specs">
+              <span><i class="far fa-clock"></i> ~32h queima</span>
+              <span><i class="fas fa-seedling"></i> Cera de Coco</span>
+            </div>
+
+            <div class="product-footer">
+              <span class="product-card-price">R$ 85,00</span>
+              <button onclick="handleAddSingleProduct('Vela Vanilla Bourbon 160g', 'Vanilla Bourbon', 85.00, 'assets/produtos/vela-venilla.jpg')" class="btn-card-add">
+                Adicionar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUTO 3: VELA CAPIM-LIMÃO -->
+        <div class="product-card" data-category="velas" data-product-box>
+          <div class="product-media-box">
+            <img src="assets/produtos/vela-capim-limao-quarto.jpg" alt="Vela Botânica Capim-Limão">
+            <span class="product-badge">Pavio de Madeira</span>
+            <div class="media-thumbs">
+              <button class="thumb-btn active" title="Frasco Principal" onclick="handleThumbClick(this, 'assets/produtos/vela-capim-limao-quarto.jpg')">
+                <img src="assets/produtos/vela-capim-limao-quarto.jpg" alt="Vela Capim-Limão">
+              </button>
+              <button class="thumb-btn" title="Cenário Spa" onclick="handleThumbClick(this, 'assets/produtos/vela-capim-limao-banheiro-spa.jpg')">
+                <img src="assets/produtos/vela-capim-limao-banheiro-spa.jpg" alt="Vela Capim-Limão Spa">
+              </button>
+            </div>
+          </div>
+          
+          <div class="product-info">
+            <span class="product-category">Vela Botânica • Cítrico Solar</span>
+            <h3 class="product-title">Vela Capim-Limão 160g</h3>
+            <p class="product-excerpt">
+              Frescor revigorante de capim-santo e cidreira com raspas de limão. Limpa a mente e traz energia ao lar.
+            </p>
+
+            <div class="product-specs">
+              <span><i class="far fa-clock"></i> ~32h queima</span>
+              <span><i class="fas fa-seedling"></i> Cera de Coco</span>
+            </div>
+
+            <div class="product-footer">
+              <span class="product-card-price">R$ 85,00</span>
+              <button onclick="handleAddSingleProduct('Vela Capim-Limão 160g', 'Capim-Limão', 85.00, 'assets/produtos/vela-capim-limao-quarto.jpg')" class="btn-card-add">
+                Adicionar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUTO 4: VELA CHÁ BRANCO REAL -->
+        <div class="product-card" data-category="velas" data-product-box>
+          <div class="product-media-box">
+            <img src="assets/produtos/vela-lavanda-quarto-tarde.jpg" alt="Vela Botânica Chá Branco Real">
+            <span class="product-badge">Pavio de Madeira</span>
+            <div class="media-thumbs">
+              <button class="thumb-btn active" title="Ambiente Nobre" onclick="handleThumbClick(this, 'assets/produtos/vela-lavanda-quarto-tarde.jpg')">
+                <img src="assets/produtos/vela-lavanda-quarto-tarde.jpg" alt="Vela Chá Branco">
+              </button>
+              <button class="thumb-btn" title="Ambiente Spa" onclick="handleThumbClick(this, 'assets/produtos/vela-lavanda-banheiro.jpg')">
+                <img src="assets/produtos/vela-lavanda-banheiro.jpg" alt="Vela Spa">
+              </button>
+            </div>
+          </div>
+          
+          <div class="product-info">
+            <span class="product-category">Vela Botânica • Floral Cítrico</span>
+            <h3 class="product-title">Vela Chá Branco Real 160g</h3>
+            <p class="product-excerpt">
+              Aroma de resort 5 estrelas. Notas de jasmim, lima da pérsia e sândalo com sensação de ar puro e nobre.
+            </p>
+
+            <div class="product-specs">
+              <span><i class="far fa-clock"></i> ~32h queima</span>
+              <span><i class="fas fa-seedling"></i> Cera de Coco</span>
+            </div>
+
+            <div class="product-footer">
+              <span class="product-card-price">R$ 85,00</span>
+              <button onclick="handleAddSingleProduct('Vela Chá Branco Real 160g', 'Chá Branco Real', 85.00, 'assets/produtos/vela-lavanda-quarto-tarde.jpg')" class="btn-card-add">
+                Adicionar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUTO 5: DIFUSOR CHÁ BRANCO REAL -->
+        <div class="product-card" data-category="difusores" data-product-box>
+          <div class="product-media-box">
+            <img src="assets/produtos/difusor-cha-branco.jpg" alt="Difusor de Ambientes Chá Branco Real">
             <span class="product-badge">Difusão Contínua</span>
             <div class="media-thumbs">
               <button class="thumb-btn active" title="Frasco Principal" onclick="handleThumbClick(this, 'assets/produtos/difusor-cha-branco.jpg')">
@@ -440,16 +548,16 @@
                 <img src="assets/produtos/difusor-cha-branco-sala-fim-de-tarde.jpg" alt="Difusor Sala">
               </button>
               <button class="thumb-btn" title="Banheiro Spa" onclick="handleThumbClick(this, 'assets/produtos/colocar-o-difusor-de-ch-branco-do-banheiro-spa-em.jpg')">
-                <img src="assets/produtos/colocar-o-difusor-de-ch-branco-do-banheiro-spa-em.jpg" alt="Difusor Banheiro">
+                <img src="assets/produtos/colocar-o-difusor-de-ch-branco-do-banheiro-spa-em.jpg" alt="Difusor Spa">
               </button>
             </div>
           </div>
           
           <div class="product-info">
-            <span class="product-category">Aromatizadores</span>
-            <h3 class="product-title">Difusor de Ambientes 200ml</h3>
+            <span class="product-category">Difusor 200ml • Floral Cítrico</span>
+            <h3 class="product-title">Difusor Chá Branco Real 200ml</h3>
             <p class="product-excerpt">
-              Frasco de vidro quadrado elegante com varetas de fibra preta condutora de alta performance olfativa.
+              Frasco quadrado nobre com 6 varetas condutoras de fibra preta. Perfume constante e acolhedor.
             </p>
 
             <div class="product-specs">
@@ -457,55 +565,117 @@
               <span><i class="fas fa-tint"></i> 200ml líquido</span>
             </div>
 
-            <div class="scent-selector-group">
-              <label class="scent-label" style="font-size: 0.72rem;">Fragrância:</label>
-              <div class="scent-options">
-                <button class="scent-pill active">Chá Branco</button>
-                <button class="scent-pill">Capim-Limão</button>
-                <button class="scent-pill">Vanilla</button>
-                <button class="scent-pill">Lavanda</button>
-              </div>
-            </div>
-
             <div class="product-footer">
               <span class="product-card-price">R$ 95,00</span>
-              <button onclick="handleAddProduct(this.closest('.product-card'), 'Difusor de Ambientes 200ml', 95.00, 'assets/produtos/difusor-cha-branco.jpg')" class="btn-card-add">
+              <button onclick="handleAddSingleProduct('Difusor Chá Branco Real 200ml', 'Chá Branco Real', 95.00, 'assets/produtos/difusor-cha-branco.jpg')" class="btn-card-add">
                 Adicionar
               </button>
             </div>
           </div>
         </div>
 
-        <!-- CARD 3: VELA EDIÇÃO SPA & RELAX -->
-        <div class="product-card" data-product-box>
+        <!-- PRODUTO 6: DIFUSOR CAPIM-LIMÃO -->
+        <div class="product-card" data-category="difusores" data-product-box>
           <div class="product-media-box">
-            <img src="assets/produtos/vela-lavanda-banheiro.jpg" alt="Vela Edição Spa & Banho Relaxante">
-            <span class="product-badge">Ritual Zen</span>
+            <img src="assets/produtos/difusor-capim-limao.jpg" alt="Difusor de Ambientes Capim-Limão">
+            <span class="product-badge">Difusão Contínua</span>
+            <div class="media-thumbs">
+              <button class="thumb-btn active" title="Frasco Principal" onclick="handleThumbClick(this, 'assets/produtos/difusor-capim-limao.jpg')">
+                <img src="assets/produtos/difusor-capim-limao.jpg" alt="Difusor Capim-Limão">
+              </button>
+              <button class="thumb-btn" title="Banheiro Spa" onclick="handleThumbClick(this, 'assets/produtos/difusor-capim-limao-banheirospa.jpg')">
+                <img src="assets/produtos/difusor-capim-limao-banheirospa.jpg" alt="Difusor Banheiro">
+              </button>
+            </div>
           </div>
           
           <div class="product-info">
-            <span class="product-category">Edição Especial</span>
-            <h3 class="product-title">Vela Ritual Relax 160g</h3>
+            <span class="product-category">Difusor 200ml • Cítrico Solar</span>
+            <h3 class="product-title">Difusor Capim-Limão 200ml</h3>
             <p class="product-excerpt">
-              Ideal para colocar ao lado da banheira ou no lavabo. Proporciona iluminação intimista e atmosfera de spa europeu.
+              Energia revigorante cítrica para lavabos, salas e cozinhas gourmet. Neutraliza odores e alegra o espaço.
             </p>
 
             <div class="product-specs">
-              <span><i class="far fa-clock"></i> ~32h de queima</span>
-              <span><i class="fas fa-spa"></i> Relaxamento</span>
-            </div>
-
-            <div class="scent-selector-group">
-              <label class="scent-label" style="font-size: 0.72rem;">Fragrância:</label>
-              <div class="scent-options">
-                <button class="scent-pill active">Lavanda Francesa</button>
-                <button class="scent-pill">Vanilla Bourbon</button>
-              </div>
+              <span><i class="far fa-calendar-alt"></i> ~60 dias</span>
+              <span><i class="fas fa-tint"></i> 200ml líquido</span>
             </div>
 
             <div class="product-footer">
-              <span class="product-card-price">R$ 85,00</span>
-              <button onclick="handleAddProduct(this.closest('.product-card'), 'Vela Ritual Relax 160g', 85.00, 'assets/produtos/vela-lavanda-banheiro.jpg')" class="btn-card-add">
+              <span class="product-card-price">R$ 95,00</span>
+              <button onclick="handleAddSingleProduct('Difusor Capim-Limão 200ml', 'Capim-Limão', 95.00, 'assets/produtos/difusor-capim-limao.jpg')" class="btn-card-add">
+                Adicionar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUTO 7: DIFUSOR VANILLA BOURBON -->
+        <div class="product-card" data-category="difusores" data-product-box>
+          <div class="product-media-box">
+            <img src="assets/produtos/difusor-vanilla-quarto.jpg" alt="Difusor de Ambientes Vanilla Bourbon">
+            <span class="product-badge">Difusão Contínua</span>
+            <div class="media-thumbs">
+              <button class="thumb-btn active" title="Ambiente de Quarto" onclick="handleThumbClick(this, 'assets/produtos/difusor-vanilla-quarto.jpg')">
+                <img src="assets/produtos/difusor-vanilla-quarto.jpg" alt="Difusor Vanilla">
+              </button>
+              <button class="thumb-btn" title="Banheiro Spa" onclick="handleThumbClick(this, 'assets/produtos/difusor-venilla-banheiro-spa.jpg')">
+                <img src="assets/produtos/difusor-venilla-banheiro-spa.jpg" alt="Difusor Vanilla Spa">
+              </button>
+            </div>
+          </div>
+          
+          <div class="product-info">
+            <span class="product-category">Difusor 200ml • Oriental Amadeirado</span>
+            <h3 class="product-title">Difusor Vanilla Bourbon 200ml</h3>
+            <p class="product-excerpt">
+              Fragrância envolvente de baunilha madura e madeiras nobres. Perfeito para suítes e salas de estar aconchegantes.
+            </p>
+
+            <div class="product-specs">
+              <span><i class="far fa-calendar-alt"></i> ~60 dias</span>
+              <span><i class="fas fa-tint"></i> 200ml líquido</span>
+            </div>
+
+            <div class="product-footer">
+              <span class="product-card-price">R$ 95,00</span>
+              <button onclick="handleAddSingleProduct('Difusor Vanilla Bourbon 200ml', 'Vanilla Bourbon', 95.00, 'assets/produtos/difusor-vanilla-quarto.jpg')" class="btn-card-add">
+                Adicionar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUTO 8: DIFUSOR LAVANDA PROVENÇAL -->
+        <div class="product-card" data-category="difusores" data-product-box>
+          <div class="product-media-box">
+            <img src="assets/produtos/colocar-o-difusor-de-ch-branco-do-banheiro-spa-em.jpg" alt="Difusor de Ambientes Lavanda Francesa">
+            <span class="product-badge">Difusão Contínua</span>
+            <div class="media-thumbs">
+              <button class="thumb-btn active" title="Ambiente Spa" onclick="handleThumbClick(this, 'assets/produtos/colocar-o-difusor-de-ch-branco-do-banheiro-spa-em.jpg')">
+                <img src="assets/produtos/colocar-o-difusor-de-ch-branco-do-banheiro-spa-em.jpg" alt="Difusor Lavanda">
+              </button>
+              <button class="thumb-btn" title="Sala Fim de Tarde" onclick="handleThumbClick(this, 'assets/produtos/difusor-cha-branco-sala-fim-de-tarde.jpg')">
+                <img src="assets/produtos/difusor-cha-branco-sala-fim-de-tarde.jpg" alt="Difusor Sala">
+              </button>
+            </div>
+          </div>
+          
+          <div class="product-info">
+            <span class="product-category">Difusor 200ml • Floral Aveludado</span>
+            <h3 class="product-title">Difusor Lavanda Francesa 200ml</h3>
+            <p class="product-excerpt">
+              Difusão suave de lavanda pura. Ideal para cabeceiras de cama, mesas de leitura e lavabos relaxantes.
+            </p>
+
+            <div class="product-specs">
+              <span><i class="far fa-calendar-alt"></i> ~60 dias</span>
+              <span><i class="fas fa-tint"></i> 200ml líquido</span>
+            </div>
+
+            <div class="product-footer">
+              <span class="product-card-price">R$ 95,00</span>
+              <button onclick="handleAddSingleProduct('Difusor Lavanda Francesa 200ml', 'Lavanda Francesa', 95.00, 'assets/produtos/colocar-o-difusor-de-ch-branco-do-banheiro-spa-em.jpg')" class="btn-card-add">
                 Adicionar
               </button>
             </div>

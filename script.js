@@ -283,6 +283,28 @@ function updateContainerImageWithFade(container, newSrc) {
   }, 180);
 }
 
+function handleAddSingleProduct(title, scent, price, image) {
+  addToCart(title, scent, price, image);
+}
+
+// Filtro rápido de categorias no catálogo
+function filterCatalog(category, btnElement) {
+  const filterBtns = document.querySelectorAll(".catalog-filter-btn");
+  filterBtns.forEach(btn => btn.classList.remove("active"));
+  if (btnElement) btnElement.classList.add("active");
+
+  const cards = document.querySelectorAll("#mainCatalogGrid .product-card");
+  cards.forEach(card => {
+    const cardCategory = card.getAttribute("data-category");
+    if (category === "all" || cardCategory === category) {
+      card.style.display = "flex";
+      card.classList.add("revealed");
+    } else {
+      card.style.display = "none";
+    }
+  });
+}
+
 // Manipulador de clique nas miniaturas (thumbnails)
 function handleThumbClick(btnElement, targetSrc) {
   const mediaContainer = btnElement.closest(".featured-media, .product-media-box");
