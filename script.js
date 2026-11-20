@@ -195,6 +195,63 @@ function proceedToWhatsApp() {
   window.open(whatsappUrl, "_blank");
 }
 
+// Mapeamento dinâmico de fotos por aroma e tipo de produto
+const scentImagesMap = {
+  caixa: {
+    "Chá Branco Real": "assets/produtos/kit-caixa-capim-limao.jpg",
+    "Bamboo & Alecrim": "assets/produtos/kit-caixa-capim-limao2.jpg",
+    "Lavanda Francesa": "assets/produtos/kit-caixa-lavanda.jpg",
+    "Vanilla Bourbon": "assets/produtos/kit-caixa-vanila.jpg",
+    "Capim-Limão": "assets/produtos/kit-caixa-capim-limao.jpg"
+  },
+  sacola: {
+    "Chá Branco Real": "assets/produtos/kit-sacola-vanilla.jpg",
+    "Bamboo & Alecrim": "assets/produtos/kit-sacola-capim-limao.jpg",
+    "Lavanda Francesa": "assets/produtos/kit-sacola-lavanda.jpg",
+    "Vanilla Bourbon": "assets/produtos/kit-sacola-vanilla.jpg",
+    "Capim-Limão": "assets/produtos/kit-sacola-capim-limao.jpg"
+  },
+  vela: {
+    "Chá Branco": "assets/produtos/vela-venilla-livro.jpg",
+    "Lavanda": "assets/produtos/vela-lavanda.jpg",
+    "Lavanda Francesa": "assets/produtos/vela-lavanda.jpg",
+    "Vanilla": "assets/produtos/vela-venilla.jpg",
+    "Vanilla Bourbon": "assets/produtos/vela-venilla.jpg",
+    "Capim-Limão": "assets/produtos/vela-capim-limao-quarto.jpg",
+    "Bamboo": "assets/produtos/vela-capim-limao-banheiro-spa.jpg"
+  },
+  difusor: {
+    "Chá Branco": "assets/produtos/difusor-cha-branco.jpg",
+    "Chá Branco Real": "assets/produtos/difusor-cha-branco.jpg",
+    "Capim-Limão": "assets/produtos/difusor-capim-limao.jpg",
+    "Vanilla": "assets/produtos/difusor-vanilla-quarto.jpg",
+    "Vanilla Bourbon": "assets/produtos/difusor-vanilla-quarto.jpg",
+    "Lavanda": "assets/produtos/colocar-o-difusor-de-ch-branco-do-banheiro-spa-em.jpg",
+    "Lavanda Francesa": "assets/produtos/colocar-o-difusor-de-ch-branco-do-banheiro-spa-em.jpg",
+    "Bamboo": "assets/produtos/difusor-capim-limao-banheirospa.jpg"
+  },
+  relax: {
+    "Lavanda Francesa": "assets/produtos/vela-lavanda-banheiro.jpg",
+    "Vanilla Bourbon": "assets/produtos/vela-venilla-banheiro.jpg"
+  }
+};
+
+function updateContainerImageWithFade(container, newSrc) {
+  if (!container || !newSrc) return;
+  const img = container.querySelector("img");
+  if (!img || img.getAttribute("src") === newSrc) return;
+
+  img.classList.add("img-fade-out");
+  setTimeout(() => {
+    img.src = newSrc;
+    img.onload = () => {
+      img.classList.remove("img-fade-out");
+    };
+    // Fallback de segurança se carregar do cache
+    setTimeout(() => img.classList.remove("img-fade-out"), 250);
+  }, 180);
+}
+
 /* ==========================================================================
    3. Seletores de Aroma nos Cards
    ========================================================================== */
@@ -207,10 +264,31 @@ function initScentSelectors() {
         pills.forEach(p => p.classList.remove("active"));
         pill.classList.add("active");
         
-        // Atualiza data-selected-scent no pai ou no botão
+        const scentText = pill.textContent.trim();
         const targetContainer = pill.closest("[data-product-box]");
         if (targetContainer) {
-          targetContainer.setAttribute("data-current-scent", pill.textContent.trim());
+          targetContainer.setAttribute("data-current-scent", scentText);
+
+          // Identifica o tipo de produto e troca a imagem dinamicamente
+          let productType = targetContainer.getAttribute("data-product-type");
+          if (!productType) {
+            if (targetContainer.id === "featuredKitCaixaBox") productType = "caixa";
+            else if (targetContainer.id === "featuredKitSacolaBox") productType = "sacola";
+            else {
+              const titleEl = targetContainer.querySelector(".product-title");
+              const title = titleEl ? titleEl.textContent : "";
+              if (title.includes("Ritual Relax")) productType = "relax";
+              else if (title.includes("Vela")) productType = "vela";
+              else if (title.includes("Difusor")) productType = "difusor";
+            }
+          }
+
+          if (productType && scentImagesMap[productType]) {
+            const mappedImg = scentImagesMap[productType][scentText];
+            if (mappedImg) {
+              updateContainerImageWithFade(targetContainer, mappedImg);
+            }
+          }
         }
       });
     });
@@ -222,21 +300,25 @@ function handleAddFeaturedKit(kitType = "caixa") {
     const box = document.getElementById("featuredKitCaixaBox");
     const activePill = box ? box.querySelector(".scent-pill.active") : null;
     const scent = activePill ? activePill.textContent.trim() : "Chá Branco Real";
+    const imgEl = box ? box.querySelector("img") : null;
+    const currentImg = imgEl ? imgEl.getAttribute("src") : "assets/produtos/kit-caixa-lavanda.jpg";
     addToCart(
       "Kit Grand Luxo (Caixa Magnética Yushima + Vela + Difusor)",
       scent,
       249.00,
-      "assets/produtos/kit-caixa-lavanda.jpg"
+      currentImg
     );
   } else {
     const box = document.getElementById("featuredKitSacolaBox");
     const activePill = box ? box.querySelector(".scent-pill.active") : null;
     const scent = activePill ? activePill.textContent.trim() : "Chá Branco Real";
+    const imgEl = box ? box.querySelector("img") : null;
+    const currentImg = imgEl ? imgEl.getAttribute("src") : "assets/produtos/kit-sacola-lavanda.jpg";
     addToCart(
       "Kit Riviera (Sacola Transparente com Alça de Couro + Vela + Difusor)",
       scent,
       199.00,
-      "assets/produtos/kit-sacola-lavanda.jpg"
+      currentImg
     );
   }
 }
@@ -244,7 +326,9 @@ function handleAddFeaturedKit(kitType = "caixa") {
 function handleAddProduct(cardElement, defaultTitle, defaultPrice, defaultImage) {
   const activePill = cardElement.querySelector(".scent-pill.active");
   const scent = activePill ? activePill.textContent.trim() : "Chá Branco Real";
-  addToCart(defaultTitle, scent, defaultPrice, defaultImage);
+  const imgEl = cardElement.querySelector("img");
+  const imageToUse = imgEl ? imgEl.getAttribute("src") : defaultImage;
+  addToCart(defaultTitle, scent, defaultPrice, imageToUse);
 }
 
 /* ==========================================================================
