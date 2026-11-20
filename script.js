@@ -59,7 +59,28 @@ document.addEventListener("DOMContentLoaded", () => {
   initScentSelectors();
   initFragranceTabs();
   initFAQ();
+  initScrollReveal();
 });
+
+function initScrollReveal() {
+  const targets = document.querySelectorAll(".pillar-card, .featured-box, .product-card, .testimonial-card, .local-banner");
+  targets.forEach(el => el.classList.add("reveal-on-scroll"));
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("revealed");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    targets.forEach(el => observer.observe(el));
+  } else {
+    targets.forEach(el => el.classList.add("revealed"));
+  }
+}
 
 /* ==========================================================================
    1. Carrinho Drawer & Eventos
