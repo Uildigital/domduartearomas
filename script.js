@@ -253,14 +253,14 @@ const scentImagesMap = {
     "Bamboo": "assets/produtos/vela-bamboo-1.jpg"
   },
   difusor: {
-    "Chá Branco": "assets/produtos/difusor-cha-branco.jpg",
-    "Chá Branco Real": "assets/produtos/difusor-cha-branco.jpg",
-    "Capim-Limão": "assets/produtos/difusor-capim-limao.jpg",
-    "Vanilla": "assets/produtos/difusor-vanilla-quarto.jpg",
-    "Vanilla Bourbon": "assets/produtos/difusor-vanilla-quarto.jpg",
-    "Lavanda": "assets/produtos/colocar-o-difusor-de-ch-branco-do-banheiro-spa-em.jpg",
-    "Lavanda Francesa": "assets/produtos/colocar-o-difusor-de-ch-branco-do-banheiro-spa-em.jpg",
-    "Bamboo": "assets/produtos/difusor-capim-limao-banheirospa.jpg"
+    "Chá Branco": "assets/produtos/difusor-cha-branco-1.jpg",
+    "Chá Branco Real": "assets/produtos/difusor-cha-branco-1.jpg",
+    "Bamboo": "assets/produtos/difusor-bamboo-main.jpg",
+    "Capim-Limão": "assets/produtos/difusor-capim-limao-1.jpg",
+    "Vanilla": "assets/produtos/difusor-vanilla-1.jpg",
+    "Vanilla Bourbon": "assets/produtos/difusor-vanilla-1.jpg",
+    "Lavanda": "assets/produtos/difusor-lavanda-1.jpg",
+    "Lavanda Francesa": "assets/produtos/difusor-lavanda-1.jpg"
   },
   relax: {
     "Lavanda Francesa": "assets/produtos/vela-lavanda-banheiro.jpg",
