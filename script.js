@@ -226,7 +226,7 @@ function handleAddFeaturedKit(kitType = "caixa") {
       "Kit Grand Luxo (Caixa Magnética Yushima + Vela + Difusor)",
       scent,
       249.00,
-      "assets/campanha-reveillon.png"
+      "assets/produtos/kit-caixa-lavanda.jpg"
     );
   } else {
     const box = document.getElementById("featuredKitSacolaBox");
@@ -236,7 +236,7 @@ function handleAddFeaturedKit(kitType = "caixa") {
       "Kit Riviera (Sacola Transparente com Alça de Couro + Vela + Difusor)",
       scent,
       199.00,
-      "assets/sacola-transparente-alca-couro.jpg"
+      "assets/produtos/kit-sacola-lavanda.jpg"
     );
   }
 }
