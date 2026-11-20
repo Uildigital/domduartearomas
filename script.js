@@ -20,11 +20,11 @@ const fragrancesData = {
     base: "Sândalo, Âmbar Dourado & Almíscar Branco"
   },
   bamboo: {
-    name: "Bamboo & Alecrim Botânico",
-    tagline: "Vitalidade Verde, Frescor & Harmonia",
-    description: "Um mergulho na natureza orvalhada. Equilibra o frescor herbáceo do alecrim colhido na horta com a serenidade zen do bambu verde. Perfeito para salas de estar, home offices e ambientes que pedem concentração e leveza.",
-    top: "Alecrim Fresco, Bergamota & Folhas Verdes",
-    heart: "Bambu Asiático, Lírio do Vale & Jacinto",
+    name: "Bamboo Zen",
+    tagline: "Vitalidade Verde, Frescor & Serenidade",
+    description: "Um mergulho na natureza orvalhada. O frescor do bambu verde que traz sensação de ar puro, concentração e renovação para o ambiente.",
+    top: "Bambu Verde, Bergamota & Folhas Frescas",
+    heart: "Folhas de Bambu, Lírio do Vale & Jacinto",
     base: "Cedro Branco, Musgo de Carvalho & Vetiver"
   },
   lavanda: {
@@ -230,14 +230,14 @@ function proceedToWhatsApp() {
 const scentImagesMap = {
   caixa: {
     "Chá Branco Real": "assets/produtos/kit-caixa-capim-limao.jpg",
-    "Bamboo & Alecrim": "assets/produtos/kit-caixa-capim-limao2.jpg",
+    "Bamboo": "assets/produtos/kit-caixa-capim-limao2.jpg",
     "Lavanda Francesa": "assets/produtos/kit-caixa-lavanda.jpg",
     "Vanilla Bourbon": "assets/produtos/kit-caixa-vanila.jpg",
     "Capim-Limão": "assets/produtos/kit-caixa-capim-limao.jpg"
   },
   sacola: {
     "Chá Branco Real": "assets/produtos/kit-sacola-vanilla.jpg",
-    "Bamboo & Alecrim": "assets/produtos/kit-sacola-capim-limao.jpg",
+    "Bamboo": "assets/produtos/kit-sacola-capim-limao.jpg",
     "Lavanda Francesa": "assets/produtos/kit-sacola-lavanda.jpg",
     "Vanilla Bourbon": "assets/produtos/kit-sacola-vanilla.jpg",
     "Capim-Limão": "assets/produtos/kit-sacola-capim-limao.jpg"
