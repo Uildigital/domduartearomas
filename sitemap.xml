@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.domduarteatelier.com.br/</loc>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.domduarteatelier.com.br/assets/produtos/kit-caixa-lavanda.jpg</image:loc>
+      <image:title>Kit Grand Luxo Caixa Magnética Dom Duarte</image:title>
+      <image:caption>Vela Botânica 160g e Difusor de Ambientes 200ml em Caixa Cartonada com Laço</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.domduarteatelier.com.br/assets/produtos/kit-sacola-lavanda.jpg</image:loc>
+      <image:title>Kit Riviera Sacola Transparente com Alça de Couro</image:title>
+      <image:caption>Apresentação estilo boutique europeia para presentes inesquecíveis</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.domduarteatelier.com.br/assets/produtos/vela-lavanda.jpg</image:loc>
+      <image:title>Vela Aromática Artesanal 160g com Pavio de Madeira</image:title>
+      <image:caption>Cera 100% de coco vegetal e queima crepitante</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.domduarteatelier.com.br/assets/produtos/difusor-cha-branco.jpg</image:loc>
+      <image:title>Difusor de Ambientes 200ml em Vidro Nobre</image:title>
+      <image:caption>Varetas condutoras de fibra preta para difusão contínua</image:caption>
+    </image:image>
+  </url>
+</urlset>
