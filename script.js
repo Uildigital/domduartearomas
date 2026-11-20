@@ -175,6 +175,10 @@ function proceedToWhatsApp() {
 
   let subtotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
   
+  // Captura mensagem opcional de dedicatória para o cartão de presente
+  const noteEl = document.getElementById("giftCardNote");
+  const giftNote = noteEl ? noteEl.value.trim() : "";
+
   let msg = `🌿 *NOVO PEDIDO - DOM DUARTE ATELIER DE AROMAS*\n`;
   msg += `Olá! Gostaria de encomendar os seguintes itens de presente:\n\n`;
 
@@ -187,8 +191,14 @@ function proceedToWhatsApp() {
   msg += `━━━━━━━━━━━━━━━━━━━━\n`;
   msg += `*TOTAL DO PEDIDO:* R$ ${subtotal.toFixed(2).replace('.', ',')}\n`;
   msg += `📍 *Entrega:* Recife / Jaboatão / Região Metropolitana\n`;
+  
+  if (giftNote) {
+    msg += `✍ *Dedicatória para o Cartão:* "${giftNote}"\n`;
+  } else {
+    msg += `▫ (Opcional) Nome para dedicatória no cartão: _____________\n`;
+  }
+  
   msg += `▫ Gostaria de verificar a entrega expressa via motoboy e os dados para pagamento.\n`;
-  msg += `▫ (Opcional) Nome para dedicatória no cartão de presente: _____________\n`;
 
   const encodedMsg = encodeURIComponent(msg);
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMsg}`;
