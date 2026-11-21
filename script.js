@@ -186,7 +186,7 @@ function updateCartUI() {
 }
 
 /* ==========================================================================
-   2. Checkout WhatsApp Inteligente
+   2. Checkout WhatsApp Inteligente & Profissional
    ========================================================================== */
 function proceedToWhatsApp() {
   if (cart.length === 0) {
@@ -194,32 +194,33 @@ function proceedToWhatsApp() {
     return;
   }
 
-  let subtotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+  const subtotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+  const formattedTotal = subtotal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   
   // Captura mensagem opcional de dedicatória para o cartão de presente
   const noteEl = document.getElementById("giftCardNote");
   const giftNote = noteEl ? noteEl.value.trim() : "";
 
-  let msg = `🌿 *NOVO PEDIDO - DOM DUARTE ATELIER DE AROMAS*\n`;
-  msg += `Olá! Gostaria de encomendar os seguintes itens de presente:\n\n`;
+  // Montagem da mensagem limpa, elegante e profissional
+  let msg = `Olá, Dom Duarte Atelier! 🌿\n`;
+  msg += `Gostaria de formalizar o meu pedido pelo site:\n\n`;
+  msg += `*RESUMO DO PEDIDO:*\n`;
 
   cart.forEach(item => {
-    msg += `• *${item.quantity}x ${item.title}*\n`;
-    msg += `  ▫ Fragrância: ${item.scent}\n`;
-    msg += `  ▫ Valor: R$ ${(item.price * item.quantity).toFixed(2).replace('.', ',')}\n\n`;
+    const itemSubtotal = (item.price * item.quantity).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    msg += `• ${item.quantity}x ${item.title}\n`;
+    msg += `  Fragrância: ${item.scent}\n`;
+    msg += `  Valor: ${itemSubtotal}\n\n`;
   });
 
-  msg += `━━━━━━━━━━━━━━━━━━━━\n`;
-  msg += `*TOTAL DO PEDIDO:* R$ ${subtotal.toFixed(2).replace('.', ',')}\n`;
-  msg += `📍 *Entrega:* Recife / Jaboatão / Região Metropolitana\n`;
-  
+  msg += `*Subtotal:* ${formattedTotal}\n`;
+  msg += `*Destino:* Recife / Jaboatão dos Guararapes (Região Metropolitana)\n`;
+
   if (giftNote) {
-    msg += `✍ *Dedicatória para o Cartão:* "${giftNote}"\n`;
-  } else {
-    msg += `▫ (Opcional) Nome para dedicatória no cartão: _____________\n`;
+    msg += `\n*Cartão Caligrafado de Presente:*\n"${giftNote}"\n`;
   }
-  
-  msg += `▫ Gostaria de verificar a entrega expressa via motoboy e os dados para pagamento.\n`;
+
+  msg += `\nPor gentileza, poderiam me informar o valor do frete/entrega expressa e a chave PIX para pagamento?`;
 
   const encodedMsg = encodeURIComponent(msg);
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMsg}`;
