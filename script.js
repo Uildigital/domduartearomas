@@ -373,7 +373,7 @@ function handleAddFeaturedKit(kitType = "caixa") {
     addToCart(
       "Kit Grand Luxo (Caixa Magnética Yushima + Vela + Difusor)",
       scent,
-      249.00,
+      219.00,
       currentImg
     );
   } else {
@@ -385,7 +385,7 @@ function handleAddFeaturedKit(kitType = "caixa") {
     addToCart(
       "Kit Riviera (Sacola Transparente com Alça de Couro + Vela + Difusor)",
       scent,
-      199.00,
+      169.00,
       currentImg
     );
   }
