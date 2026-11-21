@@ -49,7 +49,7 @@
 
     .header-bar {
       text-align: center;
-      margin-bottom: 30px;
+      margin-bottom: 25px;
     }
 
     .brand-eyebrow {
@@ -71,7 +71,7 @@
 
     .page-desc {
       color: var(--color-text-muted);
-      max-width: 700px;
+      max-width: 750px;
       margin: 0 auto;
       font-size: 0.95rem;
     }
@@ -80,23 +80,24 @@
     .product-tabs-container {
       display: flex;
       justify-content: center;
-      gap: 16px;
+      gap: 12px;
       margin-bottom: 32px;
+      flex-wrap: wrap;
     }
 
     .product-tab-btn {
-      padding: 14px 32px;
+      padding: 12px 22px;
       background: var(--color-white);
       border: 2px solid var(--color-border);
       border-radius: 30px;
       font-family: var(--font-sans);
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--color-primary);
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       transition: all 0.25s ease;
       box-shadow: var(--shadow-card);
     }
@@ -325,17 +326,23 @@
       <span class="brand-eyebrow">Dom Duarte • Atelier de Aromas</span>
       <h1 class="page-title">Simulador Financeiro & Custos</h1>
       <p class="page-desc">
-        Ajuste as variáveis em tempo real para visualizar o lucro líquido limpo no bolso de cada produto da linha.
+        Ajuste as variáveis em tempo real para visualizar o lucro líquido limpo no bolso de cada produto e kit de presente da marca.
       </p>
     </header>
 
-    <!-- ABAS DE PRODUTO: VELA VS. DIFUSOR -->
+    <!-- ABAS DE PRODUTO: VELA, DIFUSOR, KIT CAIXA E KIT SACOLA -->
     <div class="product-tabs-container">
-      <button id="tabBtnVela" class="product-tab-btn active" onclick="switchProduct('vela')">
-        <i class="fas fa-fire-alt"></i> Vela Aromática 160g
+      <button id="tabBtn_vela" class="product-tab-btn active" onclick="switchProduct('vela')">
+        <i class="fas fa-fire-alt"></i> Vela 160g
       </button>
-      <button id="tabBtnDifusor" class="product-tab-btn" onclick="switchProduct('difusor')">
-        <i class="fas fa-wind"></i> Difusor de Ambientes 200ml
+      <button id="tabBtn_difusor" class="product-tab-btn" onclick="switchProduct('difusor')">
+        <i class="fas fa-wind"></i> Difusor 200ml
+      </button>
+      <button id="tabBtn_kit_caixa" class="product-tab-btn" onclick="switchProduct('kit_caixa')">
+        <i class="fas fa-box-open"></i> Kit Grand Luxo (Caixa)
+      </button>
+      <button id="tabBtn_kit_sacola" class="product-tab-btn" onclick="switchProduct('kit_sacola')">
+        <i class="fas fa-shopping-bag"></i> Kit Riviera (Sacola Couro)
       </button>
     </div>
 
@@ -370,17 +377,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label">Rótulo Frontal (R$):</label>
-          <input type="number" id="inputRotuloFrontal" class="form-input" value="0.80" step="0.01" oninput="calculateDRE()">
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">Rótulo Fundo / Segurança (R$):</label>
-          <input type="number" id="inputRotuloFundo" class="form-input" value="0.80" step="0.01" oninput="calculateDRE()">
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">Caixa Envio Individual + Papel Colmeia (R$):</label>
+          <label class="form-label">Embalagem Individual de Proteção/Envio (R$):</label>
           <input type="number" id="inputEmbalagemEnvio" class="form-input" value="2.50" step="0.01" oninput="calculateDRE()">
         </div>
 
@@ -504,22 +501,54 @@
       vela: {
         title: "Parâmetros da Vela 160g",
         defaultPrice: 85.00,
+        defaultAds: 15.00,
+        defaultEmbalagem: 2.50,
         insumos: [
           { id: "copo", label: "Copo Nadir Rocks + Tampa Torneada (R$)", val: 6.58 },
           { id: "cera", label: "Cera de Coco (144g) (R$)", val: 9.92 },
           { id: "essencia", label: "Essência Premium (16g) (R$)", val: 6.06 },
           { id: "pavio", label: "1/2 Pavio de Madeira + Ilhós + Fita (R$)", val: 1.26 },
-          { id: "lacre", label: "Lacre Termoencolhível (R$)", val: 0.25 }
+          { id: "lacre", label: "Lacre Termoencolhível (R$)", val: 0.25 },
+          { id: "rotulo_frente", label: "Rótulo Frontal da Marca (R$)", val: 0.80 },
+          { id: "rotulo_fundo", label: "Rótulo de Segurança Fundo (R$)", val: 0.80 }
         ]
       },
       difusor: {
         title: "Parâmetros do Difusor 200ml",
         defaultPrice: 95.00,
+        defaultAds: 15.00,
+        defaultEmbalagem: 2.50,
         insumos: [
           { id: "frasco", label: "Frasco Vidro Quadrado 250ml + Tampa (R$)", val: 13.15 },
           { id: "base", label: "180ml Base Pronta p/ Perfume (R$)", val: 5.76 },
           { id: "essencia", label: "20ml Essência Pura Premium (R$)", val: 7.58 },
-          { id: "varetas", label: "Kit 6 Varetas de Fibra Preta (R$)", val: 2.50 }
+          { id: "varetas", label: "Kit 6 Varetas de Fibra Preta (R$)", val: 2.50 },
+          { id: "rotulo_frente", label: "Rótulo Frontal da Marca (R$)", val: 0.80 },
+          { id: "rotulo_fundo", label: "Rótulo de Instruções Fundo (R$)", val: 0.80 }
+        ]
+      },
+      kit_caixa: {
+        title: "Kit Grand Luxo (Caixa Rígida Magnética)",
+        defaultPrice: 249.00,
+        defaultAds: 25.00,
+        defaultEmbalagem: 3.50,
+        insumos: [
+          { id: "vela_pronta", label: "1x Vela Aromática 160g Pronta (R$)", val: 25.67 },
+          { id: "difusor_pronto", label: "1x Difusor de Ambientes 200ml Pronto (R$)", val: 30.59 },
+          { id: "caixa_yushima", label: "Caixa Rígida Cartonada Preta Yushima c/ Laço (R$)", val: 33.00 },
+          { id: "cartao_ritual", label: "Cartão de Cuidados + Dedicatória Caligrafada (R$)", val: 1.20 }
+        ]
+      },
+      kit_sacola: {
+        title: "Kit Riviera (Sacola Transparente Couro)",
+        defaultPrice: 199.00,
+        defaultAds: 22.00,
+        defaultEmbalagem: 3.00,
+        insumos: [
+          { id: "vela_pronta", label: "1x Vela Aromática 160g Pronta (R$)", val: 25.67 },
+          { id: "difusor_pronto", label: "1x Difusor de Ambientes 200ml Pronto (R$)", val: 30.59 },
+          { id: "sacola_pvc", label: "Sacola Cristal PVC com Alça de Couro Marrom (R$)", val: 11.09 },
+          { id: "cartao_ritual", label: "Cartão de Cuidados + Dedicatória Caligrafada (R$)", val: 1.20 }
         ]
       }
     };
@@ -527,20 +556,17 @@
     function switchProduct(productType) {
       currentProduct = productType;
       
-      const tabVela = document.getElementById("tabBtnVela");
-      const tabDifusor = document.getElementById("tabBtnDifusor");
-
-      if (productType === "vela") {
-        tabVela.classList.add("active");
-        tabDifusor.classList.remove("active");
-      } else {
-        tabDifusor.classList.add("active");
-        tabVela.classList.remove("active");
-      }
+      const buttons = document.querySelectorAll(".product-tab-btn");
+      buttons.forEach(btn => btn.classList.remove("active"));
+      
+      const activeBtn = document.getElementById("tabBtn_" + productType);
+      if (activeBtn) activeBtn.classList.add("active");
 
       const template = productTemplates[productType];
       document.getElementById("titleParametros").textContent = template.title;
       document.getElementById("inputPrecoVenda").value = template.defaultPrice.toFixed(2);
+      document.getElementById("inputAds").value = template.defaultAds.toFixed(2);
+      document.getElementById("inputEmbalagemEnvio").value = template.defaultEmbalagem.toFixed(2);
 
       renderInsumos(template.insumos);
       calculateDRE();
@@ -565,15 +591,11 @@
       const precoVenda = parseFloat(document.getElementById("inputPrecoVenda").value) || 0;
       
       // Soma dos insumos dinâmicos
-      let insumosTotal = 0;
+      let cmv = 0;
       const dynamicInputs = document.querySelectorAll(".dynamic-insumo-input");
       dynamicInputs.forEach(input => {
-        insumosTotal += parseFloat(input.value) || 0;
+        cmv += parseFloat(input.value) || 0;
       });
-
-      const rotuloFrontal = parseFloat(document.getElementById("inputRotuloFrontal").value) || 0;
-      const rotuloFundo = parseFloat(document.getElementById("inputRotuloFundo").value) || 0;
-      const cmv = insumosTotal + rotuloFrontal + rotuloFundo;
 
       const embalagemEnvio = parseFloat(document.getElementById("inputEmbalagemEnvio").value) || 0;
       const taxaCartaoPerc = parseFloat(document.getElementById("inputTaxaCartao").value) || 0;
