@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Atelier | Dom Duarte Gestão de Clientes & Pedidos</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --primary: #2D4030;
+      --primary-dark: #1E2D22;
+      --gold: #C5A880;
+      --bg: #F4EFE6;
+      --card-bg: #FFFFFF;
+      --text: #2C2C2C;
+      --text-muted: #666666;
+      --border: #E5DEC9;
+      --success: #1EBE5D;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Montserrat', sans-serif; background-color: var(--bg); color: var(--text); padding-bottom: 60px; }
+
+    header {
+      background-color: var(--primary);
+      color: #FFF;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; color: var(--gold); }
+    .brand-sub { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: #FFF; }
+
+    .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+
+    .tabs { display: flex; gap: 12px; margin-bottom: 24px; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+    .tab-btn {
+      background: none; border: none; font-family: 'Montserrat', sans-serif; font-size: 0.95rem; font-weight: 600;
+      color: var(--text-muted); padding: 10px 18px; cursor: pointer; border-radius: 6px; transition: all 0.2s;
+    }
+    .tab-btn.active { background-color: var(--primary); color: #FFF; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1.6fr; gap: 24px; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card { background: var(--card-bg); border-radius: 10px; border: 1px solid var(--border); padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.04); }
+    .card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--primary); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px; }
+    .form-control {
+      width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; font-size: 0.9rem;
+    }
+    .form-control:focus { outline: none; border-color: var(--primary); }
+
+    .btn {
+      background-color: var(--primary); color: #FFF; border: none; padding: 12px 20px; border-radius: 6px; font-weight: 600;
+      cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+    }
+    .btn:hover { background-color: var(--primary-dark); }
+    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+    .btn-outline:hover { background: var(--primary); color: #FFF; }
+
+    .search-box { display: flex; gap: 10px; margin-bottom: 16px; }
+    .table-responsive { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background-color: rgba(45, 64, 48, 0.05); color: var(--primary); font-weight: 600; text-transform: uppercase; font-size: 0.75rem; }
+    tr:hover { background-color: rgba(197, 168, 128, 0.08); }
+
+    .badge { display: inline-block; padding: 4px 8px; border-radius: 12px; font-size: 0.72rem; font-weight: 600; }
+    .badge-success { background: #E6F9EE; color: var(--success); }
+    .badge-gold { background: #FAF5EB; color: #9A7B4F; border: 1px solid var(--border); }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat-card { background: #FFF; padding: 18px; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
+    .stat-num { font-size: 1.8rem; font-family: 'Cormorant Garamond', serif; font-weight: 700; color: var(--primary); }
+    .stat-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <div class="brand-title">Dom Duarte</div>
+      <div class="brand-sub">Atelier de Aromas • Painel Concierge</div>
+    </div>
+    <div>
+      <a href="index.html" target="_blank" style="color: var(--gold); text-decoration: none; font-size: 0.85rem; font-weight: 600;">
+        <i class="fas fa-external-link-alt"></i> Ver Loja Online
+      </a>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- Indicadores Rápidos -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div id="statTotalPedidos" class="stat-num">-</div>
+        <div class="stat-label">Pedidos Registrados</div>
+      </div>
+      <div class="stat-card">
+        <div id="statTotalClientes" class="stat-num">-</div>
+        <div class="stat-label">Clientes Cadastrados</div>
+      </div>
+      <div class="stat-card">
+        <div id="statTotalFaturamento" class="stat-num">-</div>
+        <div class="stat-label">Volume de Vendas (R$)</div>
+      </div>
+    </div>
+
+    <!-- Abas de Navegação -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('clientes')"><i class="fas fa-users"></i> Clientes & Recompra</button>
+      <button class="tab-btn" onclick="switchTab('pedidos')"><i class="fas fa-receipt"></i> Histórico de Pedidos</button>
+    </div>
+
+    <!-- CONTEÚDO 1: CLIENTES & CADASTRO -->
+    <div id="tabContentClientes" class="grid-2">
+      <!-- Formulário de Cadastro/Atualização de Cliente -->
+      <div class="card">
+        <h3 class="card-title"><i class="fas fa-user-plus"></i> Novo / Editar Cliente</h3>
+        <form id="clienteForm" onsubmit="handleSalvarCliente(event)">
+          <div class="form-group">
+            <label>Nome Completo *</label>
+            <input type="text" id="cliNome" class="form-control" required placeholder="Ex: Mariana Cavalcanti">
+          </div>
+          <div class="form-group">
+            <label>WhatsApp / Telefone *</label>
+            <input type="text" id="cliWhatsapp" class="form-control" required placeholder="Ex: 81999998888">
+          </div>
+          <div class="form-group">
+            <label>Bairro & Cidade</label>
+            <input type="text" id="cliBairro" class="form-control" placeholder="Ex: Piedade / Jaboatão">
+          </div>
+          <div class="form-group">
+            <label>Aromas Favoritos</label>
+            <input type="text" id="cliAromas" class="form-control" placeholder="Ex: Lavanda Francesa, Bamboo">
+          </div>
+          <div class="form-group">
+            <label>Observações / Preferências</label>
+            <textarea id="cliObs" class="form-control" rows="2" placeholder="Ex: Gosta de fita preta nos presentes, cliente médica"></textarea>
+          </div>
+          <button type="submit" class="btn"><i class="fas fa-save"></i> Salvar Cliente no Neon</button>
+        </form>
+      </div>
+
+      <!-- Lista e Busca de Clientes -->
+      <div class="card">
+        <h3 class="card-title"><i class="fas fa-address-book"></i> Base de Clientes (CRM)</h3>
+        <div class="search-box">
+          <input type="text" id="searchClienteInput" class="form-control" placeholder="Buscar por nome, WhatsApp ou bairro..." oninput="carregarClientes(this.value)">
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>WhatsApp</th>
+                <th>Bairro</th>
+                <th>Aromas</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="clientesTableBody">
+              <tr><td colspan="5" style="text-align: center; color: var(--text-muted);">Carregando clientes...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTEÚDO 2: HISTÓRICO DE PEDIDOS DO SITE -->
+    <div id="tabContentPedidos" class="card" style="display: none;">
+      <h3 class="card-title"><i class="fas fa-shopping-bag"></i> Histórico de Pedidos Registrados pelo Site</h3>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Data/Hora</th>
+              <th>Itens do Pedido</th>
+              <th>Subtotal (PIX)</th>
+              <th>Dedicatória Caligrafada</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="pedidosTableBody">
+            <tr><td colspan="6" style="text-align: center; color: var(--text-muted);">Carregando pedidos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (tab === 'clientes') {
+        event.target.classList.add('active');
+        document.getElementById('tabContentClientes').style.display = 'grid';
+        document.getElementById('tabContentPedidos').style.display = 'none';
+      } else {
+        event.target.classList.add('active');
+        document.getElementById('tabContentClientes').style.display = 'none';
+        document.getElementById('tabContentPedidos').style.display = 'block';
+        carregarPedidos();
+      }
+    }
+
+    async function carregarClientes(search = '') {
+      try {
+        const url = search ? `/api/clientes?search=${encodeURIComponent(search)}` : '/api/clientes';
+        const res = await fetch(url);
+        const data = await res.json();
+        const tbody = document.getElementById('clientesTableBody');
+
+        if (!data.success || !data.clientes || data.clientes.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">Nenhum cliente cadastrado ainda.</td></tr>';
+          document.getElementById('statTotalClientes').textContent = '0';
+          return;
+        }
+
+        document.getElementById('statTotalClientes').textContent = data.clientes.length;
+        tbody.innerHTML = '';
+
+        data.clientes.forEach(c => {
+          const tr = document.createElement('tr');
+          const zapClean = (c.whatsapp || '').replace(/\\D/g, '');
+          tr.innerHTML = `
+            <td><strong>${c.nome}</strong></td>
+            <td>
+              <a href="https://wa.me/${zapClean}" target="_blank" style="color: #1EBE5D; text-decoration: none; font-weight: 600;">
+                <i class="fab fa-whatsapp"></i> ${c.whatsapp}
+              </a>
+            </td>
+            <td>${c.bairro || '-'}</td>
+            <td><span class="badge badge-gold">${c.aromas_favoritos || 'Não informado'}</span></td>
+            <td>
+              <button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.75rem;" onclick="preencherForm('${c.nome}', '${c.whatsapp}', '${c.bairro || ''}', '${c.aromas_favoritos || ''}', '${c.observacoes || ''}')">
+                Editar
+              </button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } catch (e) {
+        console.error('Erro ao carregar clientes:', e);
+      }
+    }
+
+    function preencherForm(nome, zap, bairro, aromas, obs) {
+      document.getElementById('cliNome').value = nome;
+      document.getElementById('cliWhatsapp').value = zap;
+      document.getElementById('cliBairro').value = bairro;
+      document.getElementById('cliAromas').value = aromas;
+      document.getElementById('cliObs').value = obs;
+      window.scrollTo({ top: 100, behavior: 'smooth' });
+    }
+
+    async function handleSalvarCliente(e) {
+      e.preventDefault();
+      const payload = {
+        nome: document.getElementById('cliNome').value.trim(),
+        whatsapp: document.getElementById('cliWhatsapp').value.trim(),
+        bairro: document.getElementById('cliBairro').value.trim(),
+        aromas_favoritos: document.getElementById('cliAromas').value.trim(),
+        observacoes: document.getElementById('cliObs').value.trim()
+      };
+
+      try {
+        const res = await fetch('/api/clientes', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.success) {
+          alert('Cliente salvo com sucesso no banco Neon!');
+          document.getElementById('clienteForm').reset();
+          carregarClientes();
+        } else {
+          alert('Erro ao salvar: ' + (data.error || 'Verifique os dados.'));
+        }
+      } catch (err) {
+        alert('Erro ao conectar com a API: ' + err.message);
+      }
+    }
+
+    async function carregarPedidos() {
+      try {
+        const res = await fetch('/api/pedidos');
+        const data = await res.json();
+        const tbody = document.getElementById('pedidosTableBody');
+
+        if (!data.success || !data.pedidos || data.pedidos.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">Nenhum pedido registrado ainda.</td></tr>';
+          document.getElementById('statTotalPedidos').textContent = '0';
+          document.getElementById('statTotalFaturamento').textContent = 'R$ 0,00';
+          return;
+        }
+
+        document.getElementById('statTotalPedidos').textContent = data.pedidos.length;
+        
+        let somaFaturamento = 0;
+        tbody.innerHTML = '';
+
+        data.pedidos.forEach(p => {
+          const valor = parseFloat(p.subtotal) || 0;
+          somaFaturamento += valor;
+          const dataFormatada = new Date(p.created_at).toLocaleString('pt-BR');
+          
+          let itensHtml = '';
+          if (Array.isArray(p.itens)) {
+            itensHtml = p.itens.map(i => `• ${i.quantidade || 1}x ${i.titulo || i.title} (${i.aroma || i.scent})`).join('<br>');
+          }
+
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>#${p.id}</td>
+            <td>${dataFormatada}</td>
+            <td style="font-size: 0.8rem;">${itensHtml}</td>
+            <td><strong>R$ ${valor.toFixed(2).replace('.', ',')}</strong></td>
+            <td style="font-size: 0.8rem; font-style: italic;">${p.dedicatoria_cartao ? `"${p.dedicatoria_cartao}"` : '-'}</td>
+            <td><span class="badge badge-success">${p.status || 'iniciado'}</span></td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        document.getElementById('statTotalFaturamento').textContent = `R$ ${somaFaturamento.toFixed(2).replace('.', ',')}`;
+      } catch (e) {
+        console.error('Erro ao carregar pedidos:', e);
+      }
+    }
+
+    // Inicialização
+    carregarClientes();
+    carregarPedidos();
+  </script>
+</body>
+</html>
