@@ -722,26 +722,49 @@ button {
 
 .price-row {
   display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 24px;
+}
+
+.price-card-line {
+  display: flex;
   align-items: baseline;
-  gap: 14px;
-  margin-bottom: 28px;
+  gap: 10px;
 }
 
 .old-price {
-  font-size: 1.15rem;
-  color: var(--color-text-light);
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.old-price span {
   text-decoration: line-through;
 }
 
 .current-price {
   font-family: var(--font-serif);
-  font-size: 2.2rem;
+  font-size: 2.35rem;
   font-weight: 700;
   color: var(--color-primary-dark);
+  line-height: 1;
+}
+
+.pix-highlight-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #1EBE5D;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 2px;
 }
 
 .installment-text {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--color-text-muted);
 }
 
@@ -908,11 +931,35 @@ button {
   margin-top: auto;
 }
 
+.product-price-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card-old {
+  font-size: 0.76rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.product-card-old span {
+  text-decoration: line-through;
+}
+
 .product-card-price {
   font-family: var(--font-serif);
-  font-size: 1.55rem;
+  font-size: 1.6rem;
   font-weight: 700;
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
+  line-height: 1.1;
+}
+
+.product-card-pix {
+  font-size: 0.68rem;
+  color: #1EBE5D;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .btn-card-add {
