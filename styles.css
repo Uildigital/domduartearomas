@@ -1619,39 +1619,18 @@ button {
 
   /* Primeira Dobra (Hero) Perfeita no Smartphone - Padrão Boutique */
   .hero {
-    padding: 20px 0 36px;
+    padding: 16px 0 32px;
   }
   .hero-grid {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-  }
-  .hero-content {
-    order: 1;
-    text-align: center;
-  }
-  .hero-badge {
-    margin-bottom: 10px;
-    font-size: 0.68rem;
-    padding: 4px 12px;
-  }
-  .hero-title {
-    font-size: 1.85rem;
-    line-height: 1.2;
-    margin-bottom: 10px;
-    letter-spacing: -0.01em;
-  }
-  .hero-desc {
-    font-size: 0.88rem;
-    line-height: 1.5;
-    margin-bottom: 14px;
-    color: var(--color-text-muted);
+    gap: 14px;
   }
 
-  /* No Mobile: A Imagem Vem Imediatamente em Destaque Visual */
+  /* No Mobile: A Imagem é o PRIMEIRO elemento visual visível */
   .hero-media-wrapper {
-    order: 2;
-    margin-bottom: 6px;
+    order: 1;
+    margin-bottom: 4px;
     position: relative;
   }
   .hero-main-card {
@@ -1660,7 +1639,7 @@ button {
   }
   .hero-main-card img {
     height: auto;
-    max-height: 240px;
+    max-height: 250px;
     object-fit: cover;
     object-position: center;
     display: block;
@@ -1688,13 +1667,35 @@ button {
     line-height: 1.35;
   }
 
-  /* Botões de Ação Logo Abaixo da Imagem no Mobile */
+  /* O Texto e Título vêm logo após o impacto da imagem */
+  .hero-content {
+    order: 2;
+    text-align: center;
+  }
+  .hero-badge {
+    margin-bottom: 8px;
+    font-size: 0.68rem;
+    padding: 4px 12px;
+  }
+  .hero-title {
+    font-size: 1.85rem;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .hero-desc {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin-bottom: 14px;
+    color: var(--color-text-muted);
+  }
+
+  /* Botões de Ação Logo Abaixo do Texto */
   .hero-cta-group {
-    order: 3;
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin-top: 10px;
+    margin-top: 6px;
     margin-bottom: 16px;
   }
   .hero-cta-group .btn-primary,
@@ -1706,7 +1707,7 @@ button {
   }
 
   .hero-perks {
-    order: 4;
+    order: 3;
     grid-template-columns: 1fr;
     gap: 8px;
     padding-top: 14px;
