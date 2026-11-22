@@ -186,7 +186,7 @@ function updateCartUI() {
 }
 
 /* ==========================================================================
-   2. Checkout WhatsApp Inteligente & Profissional
+   2. Checkout WhatsApp Inteligente & Profissional com Registro no Neon
    ========================================================================== */
 function proceedToWhatsApp() {
   if (cart.length === 0) {
@@ -201,7 +201,29 @@ function proceedToWhatsApp() {
   const noteEl = document.getElementById("giftCardNote");
   const giftNote = noteEl ? noteEl.value.trim() : "";
 
-  // Montagem da mensagem limpa, elegante e profissional
+  // 1. Registro assíncrono e instantâneo no Neon Database (sem travar o WhatsApp)
+  try {
+    const payload = {
+      itens: cart.map(item => ({
+        titulo: item.title,
+        aroma: item.scent,
+        quantidade: item.quantity,
+        precoUnitario: item.price
+      })),
+      subtotal: subtotal,
+      dedicatoria_cartao: giftNote || null
+    };
+
+    fetch('/api/pedidos', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(err => console.log('Registro local de pedido:', err));
+  } catch (e) {
+    console.error('Neon track err:', e);
+  }
+
+  // 2. Montagem da mensagem limpa, elegante e profissional
   let msg = `Olá, Dom Duarte Atelier! 🌿\n`;
   msg += `Gostaria de formalizar o meu pedido pelo site:\n\n`;
   msg += `*RESUMO DO PEDIDO:*\n`;

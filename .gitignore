@@ -2,3 +2,6 @@
 Thumbs.db
 *.tmp
 *.log
+.neon
+node_modules/
+.env.local
