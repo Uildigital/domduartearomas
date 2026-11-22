@@ -482,8 +482,32 @@
             </tbody>
           </table>
 
-          <div style="background-color: var(--color-bg-ivory); border-left: 4px solid var(--color-gold); padding: 14px 18px; border-radius: 4px; font-size: 0.82rem; color: var(--color-text-muted);">
+          <div style="background-color: var(--color-bg-ivory); border-left: 4px solid var(--color-gold); padding: 14px 18px; border-radius: 4px; font-size: 0.82rem; color: var(--color-text-muted); margin-bottom: 20px;">
             <strong>✦ Projeção Operacional:</strong> A cada <strong>50 unidades</strong> vendidas neste cenário, seu lucro líquido consolidado no bolso será de <strong id="proj50" style="color: var(--color-primary-dark);">R$ 1.709,50</strong> (já livre de anúncios e taxas!).
+          </div>
+
+          <!-- SALVAR NO BANCO DE DADOS -->
+          <div style="border-top: 1px solid var(--color-border); padding-top: 18px;">
+            <div style="display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;">
+              <input type="text" id="inputTituloOrcamento" class="form-input" style="flex: 1; min-width: 200px;" placeholder="Ex: Lote Especial 100 Velas - Dia das Mães">
+              <button type="button" class="btn" style="background: var(--color-primary); color: #fff; padding: 10px 18px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px;" onclick="salvarOrcamentoBD()">
+                <i class="fas fa-cloud-arrow-up"></i> Salvar no Banco
+              </button>
+            </div>
+            <div id="msgStatusOrcamento" style="display: none; padding: 10px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 12px;"></div>
+
+            <!-- Lista de Orçamentos Salvos -->
+            <div style="margin-top: 15px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span style="font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-primary);">Orçamentos Salvos no Banco:</span>
+                <button type="button" onclick="carregarOrcamentosBD()" style="background: none; border: none; color: var(--color-gold); font-size: 0.8rem; cursor: pointer; font-weight: 600;">
+                  <i class="fas fa-rotate"></i> Atualizar
+                </button>
+              </div>
+              <div id="listaOrcamentosSalvos" style="max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;">
+                <p style="font-size: 0.82rem; color: var(--color-text-muted);">Carregando orçamentos...</p>
+              </div>
+            </div>
           </div>
 
         </div>
@@ -664,8 +688,139 @@
       calculateDRE();
     }
 
-    // Inicializa com Vela
+    // Integração com Banco de Dados Neon (/api/orcamentos)
+    async function salvarOrcamentoBD() {
+      const tituloInput = document.getElementById("inputTituloOrcamento");
+      const titulo = tituloInput.value.trim();
+      const msgBox = document.getElementById("msgStatusOrcamento");
+
+      if (!titulo) {
+        msgBox.style.display = "block";
+        msgBox.style.background = "#fee2e2";
+        msgBox.style.color = "#991b1b";
+        msgBox.textContent = "Por favor, digite um título ou nome para identificar este orçamento.";
+        tituloInput.focus();
+        return;
+      }
+
+      const precoVenda = parseFloat(document.getElementById("inputPrecoVenda").value) || 0;
+      let cmv = 0;
+      const dynamicInsumos = [];
+      document.querySelectorAll(".dynamic-insumo-input").forEach(input => {
+        const val = parseFloat(input.value) || 0;
+        cmv += val;
+        dynamicInsumos.push({ id: input.id, val: val });
+      });
+
+      const embalagemEnvio = parseFloat(document.getElementById("inputEmbalagemEnvio").value) || 0;
+      const taxaCartaoPerc = parseFloat(document.getElementById("inputTaxaCartao").value) || 0;
+      const impostoPerc = parseFloat(document.getElementById("inputImposto").value) || 0;
+      const ads = parseFloat(document.getElementById("inputAds").value) || 0;
+      const frete = parseFloat(document.getElementById("inputFrete").value) || 0;
+
+      const taxaCartaoValor = (precoVenda * taxaCartaoPerc) / 100;
+      const impostoValor = (precoVenda * impostoPerc) / 100;
+      const totalCustos = cmv + embalagemEnvio + taxaCartaoValor + impostoValor + ads + frete;
+      const lucroLiquido = precoVenda - totalCustos;
+      const margemLiquidaPerc = precoVenda > 0 ? (lucroLiquido / precoVenda) * 100 : 0;
+
+      const payload = {
+        titulo: titulo,
+        tipo_produto: currentProduct,
+        preco_venda: precoVenda,
+        cmv: cmv,
+        custos_totais: totalCustos,
+        lucro_liquido: lucroLiquido,
+        margem_perc: parseFloat(margemLiquidaPerc.toFixed(2)),
+        dados_json: {
+          embalagemEnvio,
+          taxaCartaoPerc,
+          impostoPerc,
+          ads,
+          frete,
+          insumos: dynamicInsumos
+        }
+      };
+
+      try {
+        msgBox.style.display = "block";
+        msgBox.style.background = "#fef3c7";
+        msgBox.style.color = "#92400e";
+        msgBox.textContent = "Salvando orçamento no banco Neon...";
+
+        const res = await fetch('/api/orcamentos', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.error || 'Falha ao salvar no banco.');
+        }
+
+        msgBox.style.background = "#dcfce7";
+        msgBox.style.color = "#166534";
+        msgBox.textContent = `✓ Orçamento "${titulo}" salvo com sucesso no banco de dados!`;
+        tituloInput.value = "";
+        carregarOrcamentosBD();
+      } catch (err) {
+        msgBox.style.background = "#fee2e2";
+        msgBox.style.color = "#991b1b";
+        msgBox.textContent = "Erro ao salvar: " + err.message;
+      }
+    }
+
+    async function carregarOrcamentosBD() {
+      const container = document.getElementById("listaOrcamentosSalvos");
+      container.innerHTML = `<p style="font-size: 0.82rem; color: var(--color-text-muted);">Consultando banco Neon...</p>`;
+
+      try {
+        const res = await fetch('/api/orcamentos');
+        if (!res.ok) throw new Error('Não foi possível carregar os orçamentos.');
+        const data = await res.json();
+        const lista = data.orcamentos || [];
+
+        if (lista.length === 0) {
+          container.innerHTML = `<p style="font-size: 0.82rem; color: var(--color-text-muted);">Nenhum orçamento salvo no banco ainda.</p>`;
+          return;
+        }
+
+        container.innerHTML = lista.map(item => {
+          const dataFormatada = new Date(item.data_criacao).toLocaleDateString('pt-BR');
+          return `
+            <div style="background: var(--color-bg-ivory); border: 1px solid var(--color-border); border-radius: 8px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+              <div>
+                <strong style="font-size: 0.86rem; color: var(--color-primary-dark); display: block;">${item.titulo}</strong>
+                <span style="font-size: 0.75rem; color: var(--color-text-muted);">
+                  ${item.tipo_produto.toUpperCase()} • Venda: R$ ${parseFloat(item.preco_venda).toFixed(2).replace('.', ',')} • Lucro: <b style="color: #2E7D32;">R$ ${parseFloat(item.lucro_liquido).toFixed(2).replace('.', ',')} (${item.margem_perc}%)</b> • ${dataFormatada}
+                </span>
+              </div>
+              <button onclick="excluirOrcamentoBD(${item.id})" style="background: none; border: none; color: #dc2626; cursor: pointer; font-size: 0.85rem; padding: 4px 6px;" title="Excluir">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        container.innerHTML = `<p style="font-size: 0.82rem; color: #dc2626;">Erro ao carregar: ${err.message}</p>`;
+      }
+    }
+
+    async function excluirOrcamentoBD(id) {
+      if (!confirm("Deseja realmente excluir este orçamento salvo?")) return;
+      try {
+        const res = await fetch(`/api/orcamentos?id=${id}`, { method: 'DELETE' });
+        if (!res.ok) throw new Error('Erro ao excluir.');
+        carregarOrcamentosBD();
+      } catch (err) {
+        alert("Erro ao excluir orçamento: " + err.message);
+      }
+    }
+
+    // Inicializa com Vela e carrega orçamentos
     switchProduct("vela");
+    carregarOrcamentosBD();
   </script>
 </body>
 </html>
