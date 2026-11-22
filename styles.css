@@ -1617,74 +1617,106 @@ button {
     letter-spacing: 0.16em;
   }
 
-  /* Primeira Dobra (Hero) Perfeita no Smartphone */
+  /* Primeira Dobra (Hero) Perfeita no Smartphone - Padrão Boutique */
   .hero {
-    padding: 30px 0 50px;
+    padding: 20px 0 36px;
   }
   .hero-grid {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 16px;
   }
   .hero-content {
     order: 1;
-    text-align: left;
+    text-align: center;
   }
   .hero-badge {
-    margin-bottom: 14px;
-    font-size: 0.7rem;
-    padding: 5px 12px;
+    margin-bottom: 10px;
+    font-size: 0.68rem;
+    padding: 4px 12px;
   }
   .hero-title {
-    font-size: 2.15rem;
-    line-height: 1.18;
-    margin-bottom: 14px;
+    font-size: 1.85rem;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
   }
   .hero-desc {
-    font-size: 0.95rem;
-    line-height: 1.6;
-    margin-bottom: 24px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin-bottom: 14px;
+    color: var(--color-text-muted);
   }
+
+  /* No Mobile: A Imagem Vem Imediatamente em Destaque Visual */
+  .hero-media-wrapper {
+    order: 2;
+    margin-bottom: 6px;
+    position: relative;
+  }
+  .hero-main-card {
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 24px rgba(45, 64, 48, 0.12);
+  }
+  .hero-main-card img {
+    height: auto;
+    max-height: 240px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    width: 100%;
+  }
+  .hero-floating-badge {
+    position: static;
+    margin-top: 8px;
+    max-width: none;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--color-border);
+    box-shadow: none;
+  }
+  .floating-badge-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+  .floating-badge-desc {
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    line-height: 1.35;
+  }
+
+  /* Botões de Ação Logo Abaixo da Imagem no Mobile */
   .hero-cta-group {
+    order: 3;
+    display: flex;
     flex-direction: column;
-    gap: 12px;
-    margin-bottom: 24px;
+    gap: 10px;
+    margin-top: 10px;
+    margin-bottom: 16px;
   }
   .hero-cta-group .btn-primary,
   .hero-cta-group .btn-secondary {
     width: 100%;
     justify-content: center;
-    padding: 14px 20px;
-  }
-
-  /* Imagem da Hero no Mobile */
-  .hero-media-wrapper {
-    order: 2;
-    margin-bottom: 10px;
-  }
-  .hero-main-card img {
-    height: 320px;
-  }
-  .hero-floating-badge {
-    bottom: 12px;
-    left: 12px;
-    right: 12px;
-    max-width: none;
-    padding: 12px 16px;
-    font-size: 0.78rem;
+    padding: 13px 18px;
+    font-size: 0.85rem;
   }
 
   .hero-perks {
-    order: 3;
+    order: 4;
     grid-template-columns: 1fr;
-    gap: 10px;
-    padding-top: 18px;
+    gap: 8px;
+    padding-top: 14px;
   }
   .perk-item {
-    padding: 10px 14px;
-    background: rgba(255, 255, 255, 0.6);
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.7);
     border-radius: var(--radius-sm);
     border: 1px solid var(--color-border);
+    text-align: center;
   }
 
   /* Pilares da Marca */
