@@ -1284,12 +1284,15 @@
         </div>
 
         <div class="cart-subtotal-row">
-          <span>Subtotal:</span>
+          <span>Subtotal no Cartão:</span>
           <span id="cartSubtotal">R$ 0,00</span>
         </div>
-        <div class="cart-total-row">
-          <span>Total Estimado:</span>
-          <span id="cartTotal">R$ 0,00</span>
+        <div class="cart-total-row" style="margin-bottom: 4px;">
+          <span>Total no PIX (5% OFF):</span>
+          <span id="cartTotalPix" style="color: #1EBE5D; font-weight: 700; font-size: 1.35rem;">R$ 0,00</span>
+        </div>
+        <div style="font-size: 0.75rem; color: var(--color-text-muted); margin-bottom: 14px; text-align: right;">
+          ou no cartão em até 3x de <span id="cartCardInstallment">R$ 0,00</span>
         </div>
         <button id="checkoutWhatsappBtn" class="btn-checkout-whatsapp">
           <i class="fab fa-whatsapp" style="font-size: 1.25rem;"></i>

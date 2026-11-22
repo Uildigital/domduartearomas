@@ -141,7 +141,8 @@ function updateCartUI() {
   const cartBody = document.getElementById("cartItemsContainer");
   const cartCountEl = document.getElementById("cartCount");
   const subtotalEl = document.getElementById("cartSubtotal");
-  const totalEl = document.getElementById("cartTotal");
+  const totalPixEl = document.getElementById("cartTotalPix");
+  const cardInstallmentEl = document.getElementById("cartCardInstallment");
 
   if (!cartBody) return;
 
@@ -157,15 +158,23 @@ function updateCartUI() {
       </div>
     `;
     if (subtotalEl) subtotalEl.textContent = "R$ 0,00";
-    if (totalEl) totalEl.textContent = "R$ 0,00";
+    if (totalPixEl) totalPixEl.textContent = "R$ 0,00";
+    if (cardInstallmentEl) cardInstallmentEl.textContent = "R$ 0,00";
     return;
   }
 
-  let subtotal = 0;
+  let totalPix = 0;
+  let totalCartao = 0;
   cartBody.innerHTML = "";
 
   cart.forEach((item, index) => {
-    subtotal += item.price * item.quantity;
+    // Cálculo do valor no PIX (preço promocional) e Cartão (+5%)
+    const pricePix = item.price;
+    const priceCard = item.cardPrice || (item.price === 69.90 ? 74.90 : item.price === 79.90 ? 84.90 : item.price === 169.00 ? 179.00 : item.price === 219.00 ? 229.00 : item.price * 1.05);
+
+    totalPix += pricePix * item.quantity;
+    totalCartao += priceCard * item.quantity;
+
     const itemEl = document.createElement("div");
     itemEl.className = "cart-item";
     itemEl.innerHTML = `
@@ -173,16 +182,23 @@ function updateCartUI() {
       <div class="cart-item-details">
         <h4 class="cart-item-title">${item.title}</h4>
         <div class="cart-item-scent">Aroma: ${item.scent}</div>
-        <div class="cart-item-price">${item.quantity}x R$ ${item.price.toFixed(2).replace('.', ',')}</div>
+        <div class="cart-item-price" style="font-size: 0.85rem; color: var(--color-primary-dark); font-weight: 700;">
+          ${item.quantity}x R$ ${pricePix.toFixed(2).replace('.', ',')} <span style="color: #1EBE5D; font-size: 0.72rem; font-weight: 700;">(PIX)</span>
+          <div style="font-size: 0.72rem; color: var(--color-text-muted); font-weight: 400;">ou R$ ${priceCard.toFixed(2).replace('.', ',')} no cartão</div>
+        </div>
         <button class="cart-item-remove" onclick="removeFromCart(${index})">Remover</button>
       </div>
     `;
     cartBody.appendChild(itemEl);
   });
 
-  const formattedTotal = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
-  if (subtotalEl) subtotalEl.textContent = formattedTotal;
-  if (totalEl) totalEl.textContent = formattedTotal;
+  const formattedTotalPix = `R$ ${totalPix.toFixed(2).replace('.', ',')}`;
+  const formattedTotalCartao = `R$ ${totalCartao.toFixed(2).replace('.', ',')}`;
+  const installmentVal = `R$ ${(totalCartao / 3).toFixed(2).replace('.', ',')}`;
+
+  if (subtotalEl) subtotalEl.textContent = formattedTotalCartao;
+  if (totalPixEl) totalPixEl.textContent = formattedTotalPix;
+  if (cardInstallmentEl) cardInstallmentEl.textContent = installmentVal;
 }
 
 /* ==========================================================================
@@ -194,8 +210,19 @@ function proceedToWhatsApp() {
     return;
   }
 
-  const subtotal = cart.reduce((acc, item) => acc + (item.price * item.quantity), 0);
-  const formattedTotal = subtotal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  let totalPix = 0;
+  let totalCartao = 0;
+
+  cart.forEach(item => {
+    const pricePix = item.price;
+    const priceCard = item.cardPrice || (item.price === 69.90 ? 74.90 : item.price === 79.90 ? 84.90 : item.price === 169.00 ? 179.00 : item.price === 219.00 ? 229.00 : item.price * 1.05);
+
+    totalPix += pricePix * item.quantity;
+    totalCartao += priceCard * item.quantity;
+  });
+
+  const formattedTotalPix = totalPix.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const formattedTotalCartao = totalCartao.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   
   // Captura mensagem opcional de dedicatória para o cartão de presente
   const noteEl = document.getElementById("giftCardNote");
@@ -208,9 +235,10 @@ function proceedToWhatsApp() {
         titulo: item.title,
         aroma: item.scent,
         quantidade: item.quantity,
-        precoUnitario: item.price
+        precoPix: item.price
       })),
-      subtotal: subtotal,
+      subtotal: totalPix,
+      subtotalCartao: totalCartao,
       dedicatoria_cartao: giftNote || null
     };
 
@@ -235,14 +263,15 @@ function proceedToWhatsApp() {
     msg += `  Valor: ${itemSubtotal}\n\n`;
   });
 
-  msg += `*Subtotal:* ${formattedTotal}\n`;
+  msg += `*Total no PIX (com 5% OFF):* ${formattedTotalPix}\n`;
+  msg += `*Ou no Cartão:* ${formattedTotalCartao} (em até 3x de R$ ${(totalCartao / 3).toFixed(2).replace('.', ',')})\n`;
   msg += `*Destino:* Recife / Jaboatão dos Guararapes (Região Metropolitana)\n`;
 
   if (giftNote) {
     msg += `\n*Cartão Caligrafado de Presente:*\n"${giftNote}"\n`;
   }
 
-  msg += `\nPor gentileza, poderiam me informar o valor do frete/entrega expressa e a chave PIX para pagamento?`;
+  msg += `\nPor gentileza, poderiam me informar o valor do frete e a chave PIX para eu aproveitar o desconto?`;
 
   const encodedMsg = encodeURIComponent(msg);
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMsg}`;
