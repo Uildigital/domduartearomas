@@ -13,9 +13,16 @@ export default async function handler(req, res) {
     return res.status(200).end();
   }
 
-  const databaseUrl = process.env.DATABASE_URL;
+  const databaseUrl = process.env.DATABASE_URL || 
+                      process.env.POSTGRES_URL || 
+                      process.env.STORAGE_URL || 
+                      process.env.NEON_DATABASE_URL;
+
   if (!databaseUrl) {
-    return res.status(500).json({ error: 'DATABASE_URL não configurada.' });
+    return res.status(500).json({ 
+      success: false, 
+      error: 'Variável de conexão DATABASE_URL não encontrada no ambiente da Vercel. Configure DATABASE_URL em Settings > Environment Variables.' 
+    });
   }
 
   const sql = neon(databaseUrl);
