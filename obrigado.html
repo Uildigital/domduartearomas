@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedido Confirmado | Dom Duarte Atelier de Aromas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --color-primary: #2D4030;
+      --color-primary-dark: #1E2D20;
+      --color-gold: #C5A880;
+      --color-gold-hover: #b09166;
+      --color-bg-ivory: #F9F6F0;
+      --color-bg-sand: #EBE5D8;
+      --color-text-dark: #2C2C2C;
+      --color-text-muted: #666666;
+      --color-border: #DCD4C5;
+      --color-white: #FFFFFF;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Montserrat', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--color-bg-ivory);
+      color: var(--color-text-dark);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .card-confirmacao {
+      background: var(--color-white);
+      max-width: 580px;
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--color-border);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.06);
+      padding: 40px 32px;
+      text-align: center;
+      position: relative;
+    }
+
+    .badge-icon {
+      width: 72px;
+      height: 72px;
+      background: var(--color-bg-ivory);
+      border: 2px solid var(--color-gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      color: var(--color-primary);
+      font-size: 28px;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .title {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      color: var(--color-primary-dark);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .desc {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .box-etapas {
+      background: var(--color-bg-ivory);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: left;
+      margin-bottom: 28px;
+    }
+
+    .box-etapas-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      color: var(--color-text-dark);
+    }
+
+    .step-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      background: var(--color-primary);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: #25D366;
+      color: #ffffff;
+      padding: 16px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: background 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.25);
+      margin-bottom: 12px;
+    }
+
+    .btn-whatsapp:hover {
+      background: #1eb857;
+      transform: translateY(-2px);
+    }
+
+    .btn-home {
+      display: inline-block;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .btn-home:hover {
+      color: var(--color-primary);
+      text-decoration: underline;
+    }
+
+    .footer-brand {
+      margin-top: 24px;
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+  </style>
+
+  <!-- META PIXEL CODE (FACEBOOK & INSTAGRAM ADS) -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    
+    // Inicia o Pixel (insira o seu ID no Meta Ads)
+    // Se você tiver o ID do Pixel, ele é configurado aqui:
+    // fbq('init', 'SEU_PIXEL_ID_AQUI');
+    // fbq('track', 'PageView');
+
+    // Rastreia o Evento de Compra Oficial (Purchase)
+    // Lê parâmetros de valor da URL se existirem (ex: obrigado.html?valor=74.90)
+    const urlParams = new URLSearchParams(window.location.search);
+    const purchaseValue = parseFloat(urlParams.get('valor')) || 74.90;
+    const orderId = urlParams.get('pedido_id') || ('DD-' + Math.floor(1000 + Math.random() * 9000));
+
+    if (window.fbq) {
+      fbq('track', 'Purchase', {
+        value: purchaseValue,
+        currency: 'BRL',
+        content_type: 'product',
+        order_id: orderId
+      });
+      console.log('Meta Pixel: Compra registrada com sucesso!', { value: purchaseValue, orderId });
+    }
+  </script>
+</head>
+<body>
+
+  <div class="card-confirmacao">
+    <div class="badge-icon">
+      <i class="fas fa-check"></i>
+    </div>
+
+    <span class="eyebrow">Dom Duarte | Atelier de Aromas</span>
+    <h1 class="title">Seu pedido foi confirmado!</h1>
+    
+    <p class="desc">
+      Obrigado por escolher a Dom Duarte. Nosso atelier em Piedade já foi notificado e estamos preparando o seu ritual com todo o cuidado artesanal.
+    </p>
+
+    <div class="box-etapas">
+      <div class="box-etapas-title">
+        <i class="fas fa-route"></i> Próximos Passos:
+      </div>
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div><strong>Curadoria & Embalagem:</strong> Seu lote aromático está sendo separado e preparado com nossa assinatura olfativa e embalagem de proteção.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div><strong>Dedicatória Manuscrita:</strong> Se o seu pedido inclui cartão, nossa equipe caligrafa a sua mensagem à mão.</div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div><strong>Envio Express:</strong> O motoboy entrará em rota e você receberá o aviso de saída diretamente no WhatsApp.</div>
+      </div>
+    </div>
+
+    <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Acabei%20de%20concluir%20meu%20pagamento%20e%20gostaria%20de%20acompanhar%20meu%20pedido." class="btn-whatsapp" target="_blank" rel="noopener">
+      <i class="fab fa-whatsapp"></i> Acompanhar no WhatsApp
+    </a>
+
+    <br>
+    <a href="/" class="btn-home">
+      ← Voltar para a Página Inicial
+    </a>
+
+    <div class="footer-brand">
+      ✦ Lotes Artesanais Exclusivos • Feito à mão em Piedade ✦
+    </div>
+  </div>
+
+</body>
+</html>
