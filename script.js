@@ -230,6 +230,17 @@ function proceedToWhatsApp() {
 
   // 1. Registro assíncrono e instantâneo no Neon Database (sem travar o WhatsApp)
   try {
+    // Dispara Evento no Meta Pixel (InitiateCheckout / Lead Qualificado)
+    if (window.fbq) {
+      window.fbq('track', 'InitiateCheckout', {
+        value: totalPix,
+        currency: 'BRL',
+        num_items: cart.reduce((acc, item) => acc + item.quantity, 0),
+        content_name: 'Checkout WhatsApp'
+      });
+      window.fbq('track', 'Contact');
+    }
+
     const payload = {
       itens: cart.map(item => ({
         titulo: item.title,
