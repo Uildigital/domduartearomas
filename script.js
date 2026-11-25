@@ -1,69 +1,160 @@
 /**
  * DOM DUARTE | ATELIER DE AROMAS
- * Interatividade, Carrinho de Compras & Integração WhatsApp Concierge
+ * Versão 2.0 — Refinamento Comercial & Experiência de Compra
+ * Preços centralizados, Carrinho Responsivo, Gestão de Consentimento e Checkout WhatsApp
  */
 
-// Configuração do WhatsApp Comercial Oficial da Dom Duarte
-const WHATSAPP_NUMBER = "5581920047133"; 
+// 1. Configuração Comercial Oficial da Dom Duarte
+const WHATSAPP_NUMBER = "5581920047133";
 
-// Estado Global do Carrinho
+// Tabela de Preços e Economia Oficial Centralizada
+const PRICING_TABLE = {
+  "Vela Aromática 160g": { pix: 69.90, card: 74.90, diff: 5.00 },
+  "Difusor 200ml": { pix: 79.90, card: 84.90, diff: 5.00 },
+  "Kit Riviera": { pix: 169.00, card: 179.00, diff: 10.00 },
+  "Kit Grand Luxo": { pix: 219.00, card: 229.00, diff: 10.00 }
+};
+
+// Estado Global do Carrinho (Persistência no localStorage)
 let cart = [];
+try {
+  const savedCart = localStorage.getItem("domduarte_cart");
+  if (savedCart) {
+    cart = JSON.parse(savedCart);
+  }
+} catch (e) {
+  cart = [];
+}
 
-// Base de Dados das Fragrâncias
+function saveCartState() {
+  try {
+    localStorage.setItem("domduarte_cart", JSON.stringify(cart));
+  } catch (e) {
+    console.error("Erro ao salvar carrinho:", e);
+  }
+}
+
+// 2. Base de Dados das Fragrâncias com Descrições Sensoriais Objetivas (Sem alegações sanitárias)
 const fragrancesData = {
   cha_branco: {
     name: "Chá Branco Real",
-    tagline: "Serenidade, Clareza & Sofisticação Nobre",
-    description: "Inspirada nos lounges de luxo e resorts cinco estrelas. Uma fragrância luminosa, floral cítrica com fundo amadeirado sutil que transmite paz imediata e sensação de ambiente impecavelmente limpo.",
+    short: "Floral, fresco e elegante.",
+    tagline: "Elegância e Delicadeza • Floral Cítrico",
+    description: "Fragrância refinada inspirada na atmosfera acolhedora de hotéis boutique. Combina notas florais e cítricas leves com base sutil amadeirada. Transmite frescor e requinte imediato ao ambiente.",
     top: "Lavanda Suave, Lima da Pérsia & Bambu",
     heart: "Chá Branco, Jasmim Nobre & Violeta",
     base: "Sândalo, Âmbar Dourado & Almíscar Branco"
   },
   bamboo: {
-    name: "Bamboo Zen",
-    tagline: "Vitalidade Verde, Frescor & Serenidade",
-    description: "Um mergulho na natureza orvalhada. O frescor do bambu verde que traz sensação de ar puro, concentração e renovação para o ambiente.",
+    name: "Bamboo",
+    short: "Verde, leve e amadeirado.",
+    tagline: "Frescor Verde e Natural",
+    description: "Inspirada na exuberância botânica. O frescor de folhas de bambu e notas verdes traz leveza e agradável sensação de natureza ao ambiente.",
     top: "Bambu Verde, Bergamota & Folhas Frescas",
     heart: "Folhas de Bambu, Lírio do Vale & Jacinto",
     base: "Cedro Branco, Musgo de Carvalho & Vetiver"
   },
   lavanda: {
-    name: "Lavanda Francesa Provençal",
-    tagline: "Calmaria, Acolhimento & Noites de Sono Profundo",
-    description: "Longe da lavanda sintética comum, nossa formulação utiliza notas nobres dos campos do sul da França. Uma fragrância floral aveludada que abraça o ambiente, desacelera o ritmo e induz ao relaxamento pleno.",
-    top: "Flores de Lavanda Silvestre & Eucalipto Glóbulo",
-    heart: "Lavandim Francês, Gerânio Bourbon & Rosa Branca",
-    base: "Fava Tonka, Baunilha Macia & Patchouli Suave"
+    name: "Lavanda Francesa",
+    short: "Floral, suave e acolhedor.",
+    tagline: "Atmosfera Suave e Acolhedora",
+    description: "Formulação floral aveludada inspirada nos campos da Provença. Um perfume delicado que abraça os ambientes de descanso com elegância discreta.",
+    top: "Flores de Lavanda Silvestre & Toque Cítrico Leve",
+    heart: "Lavandim Francês, Gerânio & Rosa Suave",
+    base: "Fava Tonka, Baunilha Suave & Toque Amadeirado"
   },
   vanilla: {
-    name: "Vanilla Bourbon & Especiarias",
-    tagline: "Sensualidade Doce, Aconchego & Requinte",
-    description: "Uma baunilha quente e amadeirada, que foge completamente do doce infantil. Remete a bibliotecas elegantes, noites de vinho e sofisticação pura com notas de âmbar e madeiras quentes.",
-    top: "Fava de Baunilha, Flor de Laranjeira & Toque de Canela",
-    heart: "Caramelo Dourado, Orquídea Negra & Mel",
+    name: "Vanilla Bourbon",
+    short: "Adocicado, quente e envolvente.",
+    tagline: "Aconchego e Sofisticação Oriental",
+    description: "Baunilha madura e amadeirada com nuances de especiarias nobres e âmbar. Cria um ambiente acolhedor, sofisticado e marcante.",
+    top: "Fava de Baunilha, Flor de Laranjeira & Especiarias",
+    heart: "Caramelo Dourado, Orquídea & Toque de Mel",
     base: "Bourbon Amadeirado, Âmbar e Almíscar"
   },
   capim_limao: {
-    name: "Capim-Limão da Fazenda",
-    tagline: "Frescor Solar, Revigorante & Alegria Olfativa",
-    description: "A essência do calor acolhedor e da energia renovada. Traz notas cítricas efervescentes que limpam o ar, afastam o cansaço mental e deixam o lar com perfume vibrante e receptivo.",
+    name: "Capim-Limão",
+    short: "Cítrico, herbal e refrescante.",
+    tagline: "Sensação Olfativa de Frescor e Energia",
+    description: "Notas cítricas efervescentes de capim-santo e cidreira com raspas de limão. Perfuma o ambiente com notas vibrantes, solares e refrescantes.",
     top: "Capim-Limão Fresco, Cidreira & Casca de Limão Siciliano",
     heart: "Capim-Santo, Verbena & Flor de Laranjeira",
-    base: "Madeiras Claras & Almíscar Verde"
+    base: "Madeiras Claras & Toque Herbal"
   }
 };
 
-// Inicialização após o DOM carregar
+// Mapeamento dinâmico de fotos por aroma e apresentação
+const scentImagesMap = {
+  caixa: {
+    "Chá Branco Real": "assets/produtos/kit-caixa-capim-limao.jpg",
+    "Bamboo": "assets/produtos/kit-caixa-capim-limao2.jpg",
+    "Lavanda Francesa": "assets/produtos/kit-caixa-lavanda.jpg",
+    "Vanilla Bourbon": "assets/produtos/kit-caixa-vanila.jpg",
+    "Capim-Limão": "assets/produtos/kit-caixa-capim-limao.jpg"
+  },
+  sacola: {
+    "Chá Branco Real": "assets/produtos/kit-sacola-vanilla.jpg",
+    "Bamboo": "assets/produtos/kit-sacola-capim-limao.jpg",
+    "Lavanda Francesa": "assets/produtos/kit-sacola-lavanda.jpg",
+    "Vanilla Bourbon": "assets/produtos/kit-sacola-vanilla.jpg",
+    "Capim-Limão": "assets/produtos/kit-sacola-capim-limao.jpg"
+  }
+};
+
+// 3. Inicialização DOM
 document.addEventListener("DOMContentLoaded", () => {
+  initConsentBanner();
   initDrawerCart();
   initScentSelectors();
   initFragranceTabs();
   initFAQ();
   initScrollReveal();
+  updateCartUI();
 });
 
+/* ==========================================================================
+   GESTAO DE CONSENTIMENTO LGPD & META PIXEL
+   ========================================================================== */
+function initConsentBanner() {
+  const consent = localStorage.getItem("domduarte_cookie_consent");
+  const banner = document.getElementById("cookieConsentBanner");
+
+  if (!consent && banner) {
+    banner.style.display = "block";
+  }
+
+  // Se já recusou, revoga rastreamento Meta Pixel se disponível
+  if (consent === "rejected" && window.fbq) {
+    try { window.fbq('consent', 'revoke'); } catch (e) {}
+  }
+}
+
+function acceptCookies() {
+  localStorage.setItem("domduarte_cookie_consent", "accepted");
+  const banner = document.getElementById("cookieConsentBanner");
+  if (banner) banner.style.display = "none";
+  if (window.fbq) {
+    try {
+      window.fbq('consent', 'grant');
+      window.fbq('track', 'PageView');
+    } catch (e) {}
+  }
+}
+
+function rejectCookies() {
+  localStorage.setItem("domduarte_cookie_consent", "rejected");
+  const banner = document.getElementById("cookieConsentBanner");
+  if (banner) banner.style.display = "none";
+  if (window.fbq) {
+    try { window.fbq('consent', 'revoke'); } catch (e) {}
+  }
+}
+
+/* ==========================================================================
+   SCROLL REVEAL SUAVE
+   ========================================================================== */
 function initScrollReveal() {
-  const targets = document.querySelectorAll(".pillar-card, .featured-box, .product-card, .testimonial-card, .local-banner");
+  const targets = document.querySelectorAll(".pillar-card, .featured-box, .product-card, .local-banner, .comparison-card, .occasion-card");
   targets.forEach(el => el.classList.add("reveal-on-scroll"));
 
   if ("IntersectionObserver" in window) {
@@ -74,7 +165,7 @@ function initScrollReveal() {
           obs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
 
     targets.forEach(el => observer.observe(el));
   } else {
@@ -83,7 +174,7 @@ function initScrollReveal() {
 }
 
 /* ==========================================================================
-   1. Carrinho Drawer & Eventos
+   CARRINHO DE COMPRAS & PREÇOS EXATOS
    ========================================================================== */
 function initDrawerCart() {
   const cartBtn = document.getElementById("cartToggleBtn");
@@ -98,7 +189,6 @@ function initDrawerCart() {
     });
   }
 
-  // Evento do botão de checkout via WhatsApp
   const checkoutBtn = document.getElementById("checkoutWhatsappBtn");
   if (checkoutBtn) {
     checkoutBtn.addEventListener("click", proceedToWhatsApp);
@@ -115,25 +205,62 @@ function closeCart() {
   if (overlay) overlay.classList.remove("open");
 }
 
+function getItemPricing(title) {
+  if (title.includes("Riviera")) return PRICING_TABLE["Kit Riviera"];
+  if (title.includes("Grand Luxo")) return PRICING_TABLE["Kit Grand Luxo"];
+  if (title.includes("Vela")) return PRICING_TABLE["Vela Aromática 160g"];
+  if (title.includes("Difusor")) return PRICING_TABLE["Difusor 200ml"];
+  return { pix: 69.90, card: 74.90, diff: 5.00 };
+}
+
 function addToCart(title, scent, price, image) {
+  const pricing = getItemPricing(title);
   const existingIndex = cart.findIndex(item => item.title === title && item.scent === scent);
+
   if (existingIndex > -1) {
     cart[existingIndex].quantity += 1;
   } else {
     cart.push({
       title,
       scent,
-      price: parseFloat(price),
+      pricePix: pricing.pix,
+      priceCard: pricing.card,
+      diffPix: pricing.diff,
       quantity: 1,
       image
     });
   }
+
+  saveCartState();
   updateCartUI();
   openCart();
+
+  // Disparo do evento AddToCart no Meta Pixel (com valor PIX exato)
+  if (window.fbq && localStorage.getItem("domduarte_cookie_consent") !== "rejected") {
+    try {
+      window.fbq('track', 'AddToCart', {
+        content_name: title,
+        content_category: scent,
+        value: pricing.pix,
+        currency: 'BRL'
+      });
+    } catch (e) {}
+  }
+}
+
+function changeItemQuantity(index, delta) {
+  if (!cart[index]) return;
+  cart[index].quantity += delta;
+  if (cart[index].quantity <= 0) {
+    cart.splice(index, 1);
+  }
+  saveCartState();
+  updateCartUI();
 }
 
 function removeFromCart(index) {
   cart.splice(index, 1);
+  saveCartState();
   updateCartUI();
 }
 
@@ -142,6 +269,8 @@ function updateCartUI() {
   const cartCountEl = document.getElementById("cartCount");
   const subtotalEl = document.getElementById("cartSubtotal");
   const totalPixEl = document.getElementById("cartTotalPix");
+  const totalCardEl = document.getElementById("cartTotalCard");
+  const economyPixEl = document.getElementById("cartEconomyPix");
   const cardInstallmentEl = document.getElementById("cartCardInstallment");
 
   if (!cartBody) return;
@@ -159,21 +288,26 @@ function updateCartUI() {
     `;
     if (subtotalEl) subtotalEl.textContent = "R$ 0,00";
     if (totalPixEl) totalPixEl.textContent = "R$ 0,00";
+    if (totalCardEl) totalCardEl.textContent = "R$ 0,00";
+    if (economyPixEl) economyPixEl.textContent = "R$ 0,00";
     if (cardInstallmentEl) cardInstallmentEl.textContent = "R$ 0,00";
     return;
   }
 
   let totalPix = 0;
-  let totalCartao = 0;
+  let totalCard = 0;
+  let totalEconomy = 0;
   cartBody.innerHTML = "";
 
   cart.forEach((item, index) => {
-    // Cálculo do valor no PIX (preço promocional) e Cartão (+5%)
-    const pricePix = item.price;
-    const priceCard = item.cardPrice || (item.price === 69.90 ? 74.90 : item.price === 79.90 ? 84.90 : item.price === 169.00 ? 179.00 : item.price === 219.00 ? 229.00 : item.price * 1.05);
+    const itemPricing = getItemPricing(item.title);
+    const itemPix = itemPricing.pix;
+    const itemCard = itemPricing.card;
+    const itemDiff = itemPricing.diff;
 
-    totalPix += pricePix * item.quantity;
-    totalCartao += priceCard * item.quantity;
+    totalPix += itemPix * item.quantity;
+    totalCard += itemCard * item.quantity;
+    totalEconomy += itemDiff * item.quantity;
 
     const itemEl = document.createElement("div");
     itemEl.className = "cart-item";
@@ -181,28 +315,38 @@ function updateCartUI() {
       <img src="${item.image}" alt="${item.title}" class="cart-item-img">
       <div class="cart-item-details">
         <h4 class="cart-item-title">${item.title}</h4>
-        <div class="cart-item-scent">Aroma: ${item.scent}</div>
-        <div class="cart-item-price" style="font-size: 0.85rem; color: var(--color-primary-dark); font-weight: 700;">
-          ${item.quantity}x R$ ${pricePix.toFixed(2).replace('.', ',')} <span style="color: #1EBE5D; font-size: 0.72rem; font-weight: 700;">(PIX)</span>
-          <div style="font-size: 0.72rem; color: var(--color-text-muted); font-weight: 400;">ou R$ ${priceCard.toFixed(2).replace('.', ',')} no cartão</div>
+        <div class="cart-item-scent">Fragrância: ${item.scent}</div>
+        <div class="cart-item-price">
+          R$ ${itemPix.toFixed(2).replace('.', ',')} <span style="color: #1EBE5D; font-weight: 700; font-size: 0.75rem;">no PIX</span>
+          <div style="font-size: 0.75rem; color: var(--color-text-muted);">ou R$ ${itemCard.toFixed(2).replace('.', ',')} no cartão</div>
         </div>
-        <button class="cart-item-remove" onclick="removeFromCart(${index})">Remover</button>
+        <div class="cart-item-qty-row">
+          <div class="qty-control">
+            <button class="qty-btn" onclick="changeItemQuantity(${index}, -1)" aria-label="Diminuir quantidade">−</button>
+            <span class="qty-val">${item.quantity}</span>
+            <button class="qty-btn" onclick="changeItemQuantity(${index}, 1)" aria-label="Aumentar quantidade">+</button>
+          </div>
+          <button class="cart-item-remove" onclick="removeFromCart(${index})">Remover</button>
+        </div>
       </div>
     `;
     cartBody.appendChild(itemEl);
   });
 
   const formattedTotalPix = `R$ ${totalPix.toFixed(2).replace('.', ',')}`;
-  const formattedTotalCartao = `R$ ${totalCartao.toFixed(2).replace('.', ',')}`;
-  const installmentVal = `R$ ${(totalCartao / 3).toFixed(2).replace('.', ',')}`;
+  const formattedTotalCard = `R$ ${totalCard.toFixed(2).replace('.', ',')}`;
+  const formattedEconomy = `R$ ${totalEconomy.toFixed(2).replace('.', ',')}`;
+  const installmentVal = `R$ ${(totalCard / 3).toFixed(2).replace('.', ',')}`;
 
-  if (subtotalEl) subtotalEl.textContent = formattedTotalCartao;
+  if (subtotalEl) subtotalEl.textContent = formattedTotalCard;
   if (totalPixEl) totalPixEl.textContent = formattedTotalPix;
+  if (totalCardEl) totalCardEl.textContent = formattedTotalCard;
+  if (economyPixEl) economyPixEl.textContent = formattedEconomy;
   if (cardInstallmentEl) cardInstallmentEl.textContent = installmentVal;
 }
 
 /* ==========================================================================
-   2. Checkout WhatsApp Inteligente & Profissional com Registro no Neon
+   FINALIZAÇÃO PELO WHATSAPP (ORGANIZADA & COMPLETA)
    ========================================================================== */
 function proceedToWhatsApp() {
   if (cart.length === 0) {
@@ -211,125 +355,120 @@ function proceedToWhatsApp() {
   }
 
   let totalPix = 0;
-  let totalCartao = 0;
+  let totalCard = 0;
+  let totalEconomy = 0;
 
   cart.forEach(item => {
-    const pricePix = item.price;
-    const priceCard = item.cardPrice || (item.price === 69.90 ? 74.90 : item.price === 79.90 ? 84.90 : item.price === 169.00 ? 179.00 : item.price === 219.00 ? 229.00 : item.price * 1.05);
-
-    totalPix += pricePix * item.quantity;
-    totalCartao += priceCard * item.quantity;
+    const itemPricing = getItemPricing(item.title);
+    totalPix += itemPricing.pix * item.quantity;
+    totalCard += itemPricing.card * item.quantity;
+    totalEconomy += itemPricing.diff * item.quantity;
   });
 
-  const formattedTotalPix = totalPix.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-  const formattedTotalCartao = totalCartao.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-  
-  // Captura mensagem opcional de dedicatória para o cartão de presente
+  const formattedTotalPix = `R$ ${totalPix.toFixed(2).replace('.', ',')}`;
+  const formattedTotalCard = `R$ ${totalCard.toFixed(2).replace('.', ',')}`;
+  const formattedEconomy = `R$ ${totalEconomy.toFixed(2).replace('.', ',')}`;
+  const installmentVal = `R$ ${(totalCard / 3).toFixed(2).replace('.', ',')}`;
+
   const noteEl = document.getElementById("giftCardNote");
   const giftNote = noteEl ? noteEl.value.trim() : "";
 
-  // 1. Registro assíncrono e instantâneo no Neon Database (sem travar o WhatsApp)
-  try {
-    // Dispara Evento no Meta Pixel (InitiateCheckout / Lead Qualificado)
-    if (window.fbq) {
+  // Dispara eventos Meta Pixel (InitiateCheckout e Contact) sem dados pessoais
+  if (window.fbq && localStorage.getItem("domduarte_cookie_consent") !== "rejected") {
+    try {
       window.fbq('track', 'InitiateCheckout', {
         value: totalPix,
         currency: 'BRL',
         num_items: cart.reduce((acc, item) => acc + item.quantity, 0),
-        content_name: 'Checkout WhatsApp'
+        content_name: 'Sacola WhatsApp'
       });
       window.fbq('track', 'Contact');
-    }
-
-    const payload = {
-      itens: cart.map(item => ({
-        titulo: item.title,
-        aroma: item.scent,
-        quantidade: item.quantity,
-        precoPix: item.price
-      })),
-      subtotal: totalPix,
-      subtotalCartao: totalCartao,
-      dedicatoria_cartao: giftNote || null
-    };
-
-    fetch('/api/pedidos', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    }).catch(err => console.log('Registro local de pedido:', err));
-  } catch (e) {
-    console.error('Neon track err:', e);
+    } catch (e) {}
   }
 
-  // 2. Montagem da mensagem limpa, elegante e profissional
-  let msg = `Olá, Dom Duarte Atelier! 🌿\n`;
-  msg += `Gostaria de formalizar o meu pedido pelo site:\n\n`;
-  msg += `*RESUMO DO PEDIDO:*\n`;
+  // Modelo de mensagem oficial estruturado conforme briefing v2.0
+  let msg = `Olá, Dom Duarte! Gostaria de finalizar meu pedido.\n\n`;
+  msg += `*Meu pedido:*\n`;
 
   cart.forEach(item => {
-    const itemSubtotal = (item.price * item.quantity).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-    msg += `• ${item.quantity}x ${item.title}\n`;
+    const itemPricing = getItemPricing(item.title);
+    const itemSubtotal = (itemPricing.pix * item.quantity).toFixed(2).replace('.', ',');
+    msg += `• Produto: ${item.title}\n`;
     msg += `  Fragrância: ${item.scent}\n`;
-    msg += `  Valor: ${itemSubtotal}\n\n`;
+    msg += `  Quantidade: ${item.quantity}\n`;
+    msg += `  Subtotal no PIX: R$ ${itemSubtotal}\n\n`;
   });
 
-  msg += `*Total no PIX (com 5% OFF):* ${formattedTotalPix}\n`;
-  msg += `*Ou no Cartão:* ${formattedTotalCartao} (em até 3x de R$ ${(totalCartao / 3).toFixed(2).replace('.', ',')})\n`;
-  msg += `*Destino:* Recife / Jaboatão dos Guararapes (Região Metropolitana)\n`;
+  msg += `*Totais do pedido:*\n`;
+  msg += `• Total no PIX: ${formattedTotalPix} (Economia de ${formattedEconomy})\n`;
+  msg += `• Total no cartão: ${formattedTotalCard} (em até 3x de ${installmentVal})\n\n`;
 
+  msg += `*Informações para entrega:*\n`;
+  msg += `• Bairro:\n`;
+  msg += `• Data desejada:\n`;
+  msg += `• Forma de pagamento:\n`;
+  msg += `• Gostaria de personalizar o cartão: ${giftNote ? "Sim" : "Sim/Não"}\n`;
   if (giftNote) {
-    msg += `\n*Cartão Caligrafado de Presente:*\n"${giftNote}"\n`;
+    msg += `• Mensagem do cartão: "${giftNote}"\n`;
+  } else {
+    msg += `• Mensagem do cartão:\n`;
   }
 
-  msg += `\nPor gentileza, poderiam me informar o valor do frete e a chave PIX para eu aproveitar o desconto?`;
+  msg += `\nAguardo a confirmação da disponibilidade e do valor da entrega.`;
 
   const encodedMsg = encodeURIComponent(msg);
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMsg}`;
   window.open(whatsappUrl, "_blank");
 }
 
-// Mapeamento dinâmico de fotos por aroma e tipo de produto
-const scentImagesMap = {
-  caixa: {
-    "Chá Branco Real": "assets/produtos/kit-caixa-capim-limao.jpg",
-    "Bamboo": "assets/produtos/kit-caixa-capim-limao2.jpg",
-    "Lavanda Francesa": "assets/produtos/kit-caixa-lavanda.jpg",
-    "Vanilla Bourbon": "assets/produtos/kit-caixa-vanila.jpg",
-    "Capim-Limão": "assets/produtos/kit-caixa-capim-limao.jpg"
-  },
-  sacola: {
-    "Chá Branco Real": "assets/produtos/kit-sacola-vanilla.jpg",
-    "Bamboo": "assets/produtos/kit-sacola-capim-limao.jpg",
-    "Lavanda Francesa": "assets/produtos/kit-sacola-lavanda.jpg",
-    "Vanilla Bourbon": "assets/produtos/kit-sacola-vanilla.jpg",
-    "Capim-Limão": "assets/produtos/kit-sacola-capim-limao.jpg"
-  },
-  vela: {
-    "Chá Branco": "assets/produtos/vela-cha-branco-1.jpg",
-    "Chá Branco Real": "assets/produtos/vela-cha-branco-1.jpg",
-    "Lavanda": "assets/produtos/vela-lavanda-2.jpg",
-    "Lavanda Francesa": "assets/produtos/vela-lavanda-2.jpg",
-    "Vanilla": "assets/produtos/vela-vanilla-2b.jpg",
-    "Vanilla Bourbon": "assets/produtos/vela-vanilla-2b.jpg",
-    "Capim-Limão": "assets/produtos/vela-capim-limao-2.jpg",
-    "Bamboo": "assets/produtos/vela-bamboo-1.jpg"
-  },
-  difusor: {
-    "Chá Branco": "assets/produtos/difusor-cha-branco-1.jpg",
-    "Chá Branco Real": "assets/produtos/difusor-cha-branco-1.jpg",
-    "Bamboo": "assets/produtos/difusor-bamboo-main.jpg",
-    "Capim-Limão": "assets/produtos/difusor-capim-limao-1.jpg",
-    "Vanilla": "assets/produtos/difusor-vanilla-1.jpg",
-    "Vanilla Bourbon": "assets/produtos/difusor-vanilla-1.jpg",
-    "Lavanda": "assets/produtos/difusor-lavanda-1.jpg",
-    "Lavanda Francesa": "assets/produtos/difusor-lavanda-1.jpg"
-  },
-  relax: {
-    "Lavanda Francesa": "assets/produtos/vela-lavanda-banheiro.jpg",
-    "Vanilla Bourbon": "assets/produtos/vela-venilla-banheiro.jpg"
-  }
-};
+/* ==========================================================================
+   SELETORES DE FRAGRÂNCIA COM FEEDBACK SENSORIAL E IMAGEM
+   ========================================================================== */
+function initScentSelectors() {
+  const pillGroups = document.querySelectorAll(".scent-options");
+  pillGroups.forEach(group => {
+    const pills = group.querySelectorAll(".scent-pill");
+    const container = group.closest("[data-product-box]");
+    const descHintEl = container ? container.querySelector(".scent-desc-hint") : null;
+
+    pills.forEach(pill => {
+      pill.addEventListener("click", () => {
+        pills.forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+
+        const scentText = pill.textContent.trim();
+        const scentKey = pill.getAttribute("data-scent") || getScentKeyFromName(scentText);
+
+        // Atualiza a microcopy sensorial abaixo dos botões
+        if (descHintEl && fragrancesData[scentKey]) {
+          descHintEl.textContent = fragrancesData[scentKey].short;
+        }
+
+        // Atualiza imagem dinâmica do kit se disponível
+        if (container) {
+          container.setAttribute("data-current-scent", scentText);
+          let kitType = container.getAttribute("data-kit-type");
+          if (!kitType) {
+            if (container.id === "featuredKitSacolaBox") kitType = "sacola";
+            else if (container.id === "featuredKitCaixaBox") kitType = "caixa";
+          }
+          if (kitType && scentImagesMap[kitType] && scentImagesMap[kitType][scentText]) {
+            updateContainerImageWithFade(container, scentImagesMap[kitType][scentText]);
+          }
+        }
+      });
+    });
+  });
+}
+
+function getScentKeyFromName(name) {
+  if (name.includes("Chá Branco")) return "cha_branco";
+  if (name.includes("Bamboo")) return "bamboo";
+  if (name.includes("Lavanda")) return "lavanda";
+  if (name.includes("Vanilla")) return "vanilla";
+  if (name.includes("Capim-Limão")) return "capim_limao";
+  return "cha_branco";
+}
 
 function updateContainerImageWithFade(container, newSrc) {
   if (!container || !newSrc) return;
@@ -339,19 +478,43 @@ function updateContainerImageWithFade(container, newSrc) {
   img.classList.add("img-fade-out");
   setTimeout(() => {
     img.src = newSrc;
-    img.onload = () => {
-      img.classList.remove("img-fade-out");
-    };
-    // Fallback de segurança se carregar do cache
+    img.onload = () => img.classList.remove("img-fade-out");
     setTimeout(() => img.classList.remove("img-fade-out"), 250);
   }, 180);
+}
+
+function handleAddFeaturedKit(kitType = "sacola") {
+  if (kitType === "sacola") {
+    const box = document.getElementById("featuredKitSacolaBox");
+    const activePill = box ? box.querySelector(".scent-pill.active") : null;
+    const scent = activePill ? activePill.textContent.trim() : "Chá Branco Real";
+    const imgEl = box ? box.querySelector("img") : null;
+    const currentImg = imgEl ? imgEl.getAttribute("src") : "assets/produtos/kit-sacola-lavanda.jpg";
+    addToCart(
+      "Kit Riviera (Sacola Cristal com Alça de Couro + Vela + Difusor)",
+      scent,
+      169.00,
+      currentImg
+    );
+  } else {
+    const box = document.getElementById("featuredKitCaixaBox");
+    const activePill = box ? box.querySelector(".scent-pill.active") : null;
+    const scent = activePill ? activePill.textContent.trim() : "Chá Branco Real";
+    const imgEl = box ? box.querySelector("img") : null;
+    const currentImg = imgEl ? imgEl.getAttribute("src") : "assets/produtos/kit-caixa-lavanda.jpg";
+    addToCart(
+      "Kit Grand Luxo (Caixa Rígida Magnética + Vela + Difusor)",
+      scent,
+      219.00,
+      currentImg
+    );
+  }
 }
 
 function handleAddSingleProduct(title, scent, price, image) {
   addToCart(title, scent, price, image);
 }
 
-// Filtro rápido de categorias no catálogo
 function filterCatalog(category, btnElement) {
   const filterBtns = document.querySelectorAll(".catalog-filter-btn");
   filterBtns.forEach(btn => btn.classList.remove("active"));
@@ -369,101 +532,19 @@ function filterCatalog(category, btnElement) {
   });
 }
 
-// Manipulador de clique nas miniaturas (thumbnails)
 function handleThumbClick(btnElement, targetSrc) {
   const mediaContainer = btnElement.closest(".featured-media, .product-media-box");
   if (!mediaContainer) return;
 
-  // Atualiza borda ativa dos botões de miniaturas dentro deste container
   const allThumbs = mediaContainer.querySelectorAll(".thumb-btn");
   allThumbs.forEach(b => b.classList.remove("active"));
   btnElement.classList.add("active");
 
-  // Transiciona a imagem principal
   updateContainerImageWithFade(mediaContainer, targetSrc);
 }
 
 /* ==========================================================================
-   3. Seletores de Aroma nos Cards
-   ========================================================================== */
-function initScentSelectors() {
-  const pillGroups = document.querySelectorAll(".scent-options");
-  pillGroups.forEach(group => {
-    const pills = group.querySelectorAll(".scent-pill");
-    pills.forEach(pill => {
-      pill.addEventListener("click", () => {
-        pills.forEach(p => p.classList.remove("active"));
-        pill.classList.add("active");
-        
-        const scentText = pill.textContent.trim();
-        const targetContainer = pill.closest("[data-product-box]");
-        if (targetContainer) {
-          targetContainer.setAttribute("data-current-scent", scentText);
-
-          // Identifica o tipo de produto e troca a imagem dinamicamente
-          let productType = targetContainer.getAttribute("data-product-type");
-          if (!productType) {
-            if (targetContainer.id === "featuredKitCaixaBox") productType = "caixa";
-            else if (targetContainer.id === "featuredKitSacolaBox") productType = "sacola";
-            else {
-              const titleEl = targetContainer.querySelector(".product-title");
-              const title = titleEl ? titleEl.textContent : "";
-              if (title.includes("Ritual Relax")) productType = "relax";
-              else if (title.includes("Vela")) productType = "vela";
-              else if (title.includes("Difusor")) productType = "difusor";
-            }
-          }
-
-          if (productType && scentImagesMap[productType]) {
-            const mappedImg = scentImagesMap[productType][scentText];
-            if (mappedImg) {
-              updateContainerImageWithFade(targetContainer, mappedImg);
-            }
-          }
-        }
-      });
-    });
-  });
-}
-
-function handleAddFeaturedKit(kitType = "caixa") {
-  if (kitType === "caixa") {
-    const box = document.getElementById("featuredKitCaixaBox");
-    const activePill = box ? box.querySelector(".scent-pill.active") : null;
-    const scent = activePill ? activePill.textContent.trim() : "Chá Branco Real";
-    const imgEl = box ? box.querySelector("img") : null;
-    const currentImg = imgEl ? imgEl.getAttribute("src") : "assets/produtos/kit-caixa-lavanda.jpg";
-    addToCart(
-      "Kit Grand Luxo (Caixa Magnética Yushima + Vela + Difusor)",
-      scent,
-      219.00,
-      currentImg
-    );
-  } else {
-    const box = document.getElementById("featuredKitSacolaBox");
-    const activePill = box ? box.querySelector(".scent-pill.active") : null;
-    const scent = activePill ? activePill.textContent.trim() : "Chá Branco Real";
-    const imgEl = box ? box.querySelector("img") : null;
-    const currentImg = imgEl ? imgEl.getAttribute("src") : "assets/produtos/kit-sacola-lavanda.jpg";
-    addToCart(
-      "Kit Riviera (Sacola Transparente com Alça de Couro + Vela + Difusor)",
-      scent,
-      169.00,
-      currentImg
-    );
-  }
-}
-
-function handleAddProduct(cardElement, defaultTitle, defaultPrice, defaultImage) {
-  const activePill = cardElement.querySelector(".scent-pill.active");
-  const scent = activePill ? activePill.textContent.trim() : "Chá Branco Real";
-  const imgEl = cardElement.querySelector("img");
-  const imageToUse = imgEl ? imgEl.getAttribute("src") : defaultImage;
-  addToCart(defaultTitle, scent, defaultPrice, imageToUse);
-}
-
-/* ==========================================================================
-   4. Menu Olfativo (Abas de Fragrâncias)
+   MENU OLFATIVO (GUIA DE FRAGRÂNCIAS)
    ========================================================================== */
 function initFragranceTabs() {
   const tabs = document.querySelectorAll(".fragrance-tab-btn");
@@ -471,7 +552,7 @@ function initFragranceTabs() {
     tab.addEventListener("click", () => {
       tabs.forEach(t => t.classList.remove("active"));
       tab.classList.add("active");
-      
+
       const scentKey = tab.getAttribute("data-scent-key");
       const data = fragrancesData[scentKey];
       if (data) {
@@ -487,28 +568,17 @@ function initFragranceTabs() {
 }
 
 /* ==========================================================================
-   5. Acordeão do FAQ
+   ACORDEÃO DO FAQ
    ========================================================================== */
 function initFAQ() {
   const faqItems = document.querySelectorAll(".faq-item");
   faqItems.forEach(item => {
     const questionBtn = item.querySelector(".faq-question");
-    const answer = item.querySelector(".faq-answer");
-
+    if (!questionBtn) return;
     questionBtn.addEventListener("click", () => {
       const isActive = item.classList.contains("active");
-
-      // Fecha todos
-      faqItems.forEach(otherItem => {
-        otherItem.classList.remove("active");
-        otherItem.querySelector(".faq-answer").style.maxHeight = null;
-      });
-
-      // Abre o clicado se não estava ativo
-      if (!isActive) {
-        item.classList.add("active");
-        answer.style.maxHeight = answer.scrollHeight + 30 + "px";
-      }
+      faqItems.forEach(i => i.classList.remove("active"));
+      if (!isActive) item.classList.add("active");
     });
   });
 }

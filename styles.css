@@ -1826,15 +1826,294 @@ button {
     right: 20px;
   }
 
-  .pyramid-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
+/* ==========================================================================
+   Banner LGPD & Gestão de Consentimento
+   ========================================================================== */
+.cookie-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--color-primary-dark);
+  color: var(--color-white);
+  padding: 16px 0;
+  z-index: 1050;
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.25);
+  font-size: 0.85rem;
+}
+
+.cookie-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.cookie-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-cookie-accept {
+  padding: 8px 18px;
+  background-color: var(--color-gold);
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.btn-cookie-reject {
+  padding: 8px 18px;
+  background-color: transparent;
+  color: var(--color-bg-sand);
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   Microcopy Sensorial nos Seletores
+   ========================================================================== */
+.scent-desc-hint {
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--color-primary);
+  margin-top: 8px;
+  font-weight: 500;
+  min-height: 20px;
+}
+
+/* ==========================================================================
+   Comparação entre os Kits
+   ========================================================================== */
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.comparison-card {
+  background-color: var(--color-white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  padding: 24px;
+  box-shadow: var(--shadow-subtle);
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.comparison-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+}
+
+.comparison-title {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: var(--color-primary-dark);
+  margin-bottom: 4px;
+}
+
+.comparison-style {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.comparison-price {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  margin-bottom: 2px;
+}
+
+.comparison-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+  text-align: left;
+  border-top: 1px solid rgba(0,0,0,0.06);
+  padding-top: 16px;
+  flex-grow: 1;
+}
+
+.comparison-features li {
+  font-size: 0.85rem;
+  color: var(--color-text-dark);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.comparison-features li i {
+  color: #1EBE5D;
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   Seção de Ocasiões para Presentear
+   ========================================================================== */
+.occasions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.occasion-card {
+  background-color: var(--color-white);
+  padding: 24px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  text-align: center;
+  box-shadow: var(--shadow-subtle);
+  transition: var(--transition-smooth);
+}
+
+.occasion-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.occasion-icon {
+  font-size: 2rem;
+  color: var(--color-gold);
+  margin-bottom: 12px;
+  display: inline-block;
+}
+
+.occasion-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--color-primary-dark);
+  margin-bottom: 6px;
+}
+
+.occasion-desc {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   Galeria de Demonstração Real (Substituição de Depoimentos)
+   ========================================================================== */
+.unboxing-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.unboxing-card {
+  background-color: var(--color-white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  box-shadow: var(--shadow-subtle);
+}
+
+.unboxing-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.unboxing-info {
+  padding: 16px;
+}
+
+.unboxing-title {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--color-primary-dark);
+  margin-bottom: 4px;
+}
+
+.unboxing-desc {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   Controles de Quantidade no Carrinho
+   ========================================================================== */
+.cart-item-qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.qty-control {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background-color: var(--color-bg-sand);
+}
+
+.qty-btn {
+  background: none;
+  border: none;
+  padding: 4px 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.qty-val {
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0 6px;
+  min-width: 20px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .occasions-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
-  .testimonials-grid {
-    grid-template-columns: 1fr;
-  }
-  .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
+  .unboxing-gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
+
+@media (max-width: 600px) {
+  .comparison-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .occasions-grid {
+    grid-template-columns: 1fr;
+  }
+  .unboxing-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  .cookie-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  .cookie-buttons {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
