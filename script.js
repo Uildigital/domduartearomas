@@ -109,6 +109,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initFragranceTabs();
   initFAQ();
   initScrollReveal();
+  initCardLivePreview();
   updateCartUI();
 });
 
@@ -245,6 +246,25 @@ function addToCart(title, scent, price, image) {
         currency: 'BRL'
       });
     } catch (e) {}
+  }
+}
+
+// Interatividade em tempo real da Pré-Visualização do Cartão
+function initCardLivePreview() {
+  const noteEl = document.getElementById("giftCardNote");
+  const previewBox = document.getElementById("cardPreviewBox");
+  const previewText = document.getElementById("cardPreviewText");
+
+  if (noteEl && previewBox && previewText) {
+    noteEl.addEventListener("input", () => {
+      const val = noteEl.value.trim();
+      if (val.length > 0) {
+        previewBox.style.display = "block";
+        previewText.textContent = `"${val}"`;
+      } else {
+        previewBox.style.display = "none";
+      }
+    });
   }
 }
 

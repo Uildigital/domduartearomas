@@ -2117,3 +2117,30 @@ button {
   }
 }
 
+/* Pré-visualização do Cartão Caligrafado no Carrinho */
+.card-preview-container {
+  margin-top: 10px;
+  padding: 12px 14px;
+  background-color: var(--color-bg-sand);
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--color-gold);
+}
+
+.card-preview-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+.card-preview-letter {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--color-primary-dark);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+
