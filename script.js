@@ -86,15 +86,15 @@ const fragrancesData = {
 // Mapeamento dinâmico de fotos por aroma e apresentação
 const scentImagesMap = {
   caixa: {
-    "Chá Branco Real": "assets/produtos/kit-caixa-capim-limao.jpg",
-    "Bamboo": "assets/produtos/kit-caixa-capim-limao2.jpg",
+    "Chá Branco Real": "assets/produtos/colecao-cha-branco.png",
+    "Bamboo": "assets/produtos/colecao-bamboo.png",
     "Lavanda Francesa": "assets/produtos/kit-caixa-lavanda.jpg",
     "Vanilla Bourbon": "assets/produtos/kit-caixa-vanila.jpg",
     "Capim-Limão": "assets/produtos/kit-caixa-capim-limao.jpg"
   },
   sacola: {
-    "Chá Branco Real": "assets/produtos/kit-sacola-vanilla.jpg",
-    "Bamboo": "assets/produtos/kit-sacola-capim-limao.jpg",
+    "Chá Branco Real": "assets/produtos/colecao-cha-branco.png",
+    "Bamboo": "assets/produtos/colecao-bamboo.png",
     "Lavanda Francesa": "assets/produtos/kit-sacola-lavanda.jpg",
     "Vanilla Bourbon": "assets/produtos/kit-sacola-vanilla.jpg",
     "Capim-Limão": "assets/produtos/kit-sacola-capim-limao.jpg"
@@ -508,25 +508,23 @@ function handleAddFeaturedKit(kitType = "sacola") {
     const box = document.getElementById("featuredKitSacolaBox");
     const activePill = box ? box.querySelector(".scent-pill.active") : null;
     const scent = activePill ? activePill.textContent.trim() : "Chá Branco Real";
-    const imgEl = box ? box.querySelector("img") : null;
-    const currentImg = imgEl ? imgEl.getAttribute("src") : "assets/produtos/kit-sacola-lavanda.jpg";
+    const mappedImg = scentImagesMap.sacola[scent] || "assets/produtos/kit-sacola-lavanda.jpg";
     addToCart(
       "Kit Riviera (Sacola Cristal com Alça de Couro + Vela + Difusor)",
       scent,
       169.00,
-      currentImg
+      mappedImg
     );
   } else {
     const box = document.getElementById("featuredKitCaixaBox");
     const activePill = box ? box.querySelector(".scent-pill.active") : null;
     const scent = activePill ? activePill.textContent.trim() : "Chá Branco Real";
-    const imgEl = box ? box.querySelector("img") : null;
-    const currentImg = imgEl ? imgEl.getAttribute("src") : "assets/produtos/kit-caixa-lavanda.jpg";
+    const mappedImg = scentImagesMap.caixa[scent] || "assets/produtos/kit-caixa-lavanda.jpg";
     addToCart(
       "Kit Grand Luxo (Caixa Rígida Magnética + Vela + Difusor)",
       scent,
       219.00,
-      currentImg
+      mappedImg
     );
   }
 }
