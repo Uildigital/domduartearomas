@@ -1,27 +1,23 @@
 import { neon } from '@neondatabase/serverless';
+import { verifySessionToken } from './auth.js';
 
 export default async function handler(req, res) {
   // CORS
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Admin-Key');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Session-Token');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
   }
 
-  // Autenticação Administrativa Segura
-  // Aceita header Authorization: Bearer <token> ou X-Admin-Key
-  const authHeader = req.headers['authorization'];
-  const customKey = req.headers['x-admin-key'];
-  const token = authHeader ? authHeader.replace(/^Bearer\s+/i, '').trim() : (customKey ? String(customKey).trim() : '');
-  const expectedAuth = process.env.ADMIN_TOKEN || 'domduarte2026';
+  // Verificação de Autenticação Segura via Sessão Criptografada
+  const authHeader = req.headers['authorization'] || '';
+  const token = authHeader.replace(/^Bearer\s+/i, '').trim() || req.headers['x-session-token'] || '';
 
-  // Se for método modificador (POST, PUT, DELETE), exige autenticação válida
-  if (['POST', 'PUT', 'DELETE'].includes(req.method)) {
-    if (!token || token !== expectedAuth) {
-      return res.status(401).json({ error: 'Acesso não autorizado. Chave administrativa inválida.' });
-    }
+  // Para TODAS as operações de gravação (POST, PUT, DELETE) e consulta detalhada, exige sessão válida
+  if (!verifySessionToken(token)) {
+    return res.status(401).json({ error: 'Acesso restrito. Faça login como administrador para acessar os dados financeiros.' });
   }
 
   const databaseUrl = process.env.DATABASE_URL || process.env.POSTGRES_URL;
@@ -32,7 +28,7 @@ export default async function handler(req, res) {
   const sql = neon(databaseUrl);
 
   try {
-    // Garante que a tabela orcamentos existe com campos estruturados
+    // 1. Tabela de orçamentos e simulações completas
     await sql`
       CREATE TABLE IF NOT EXISTS orcamentos (
         id SERIAL PRIMARY KEY,
@@ -52,7 +48,52 @@ export default async function handler(req, res) {
       )
     `;
 
+    // 2. Tabela de configurações globais persistentes (insumos mestre, parâmetros centrais, despesas e metas)
+    await sql`
+      CREATE TABLE IF NOT EXISTS config_financeira (
+        id VARCHAR(50) PRIMARY KEY,
+        dados JSONB NOT NULL,
+        data_atualizacao TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+      )
+    `;
+
+    const { type, id } = req.query;
+
+    // Rota para manipulação de Configurações Globais Persistentes (Cadastro Mestre, Metas, Parâmetros)
+    if (type === 'config') {
+      if (req.method === 'GET') {
+        const rows = await sql`SELECT dados, data_atualizacao FROM config_financeira WHERE id = 'global_settings'`;
+        if (rows.length === 0) {
+          return res.status(200).json({ config: null });
+        }
+        return res.status(200).json({ config: rows[0].dados, data_atualizacao: rows[0].data_atualizacao });
+      }
+
+      if (req.method === 'POST' || req.method === 'PUT') {
+        const configData = req.body;
+        if (!configData || typeof configData !== 'object') {
+          return res.status(400).json({ error: 'Dados de configuração inválidos.' });
+        }
+
+        await sql`
+          INSERT INTO config_financeira (id, dados, data_atualizacao)
+          VALUES ('global_settings', ${JSON.stringify(configData)}, CURRENT_TIMESTAMP)
+          ON CONFLICT (id) DO UPDATE
+          SET dados = ${JSON.stringify(configData)}, data_atualizacao = CURRENT_TIMESTAMP
+        `;
+
+        return res.status(200).json({ success: true, message: 'Configurações globais salvas com sucesso.' });
+      }
+    }
+
+    // Rotas de Simulações e Orçamentos
     if (req.method === 'GET') {
+      if (id) {
+        const item = await sql`SELECT * FROM orcamentos WHERE id = ${parseInt(id, 10)}`;
+        if (item.length === 0) return res.status(404).json({ error: 'Orçamento não encontrado.' });
+        return res.status(200).json({ orcamento: item[0] });
+      }
+
       const orcamentos = await sql`
         SELECT 
           id,
@@ -71,7 +112,7 @@ export default async function handler(req, res) {
           data_atualizacao
         FROM orcamentos 
         ORDER BY data_atualizacao DESC 
-        LIMIT 50
+        LIMIT 100
       `;
       return res.status(200).json({ orcamentos });
     }
@@ -95,14 +136,15 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: 'Título do orçamento é obrigatório.' });
       }
 
-      // Validação estrita e recálculo dinâmico matemático no backend
-      const pv = Math.max(0, parseFloat(preco_venda) || 0);
-      const custoCMV = Math.max(0, parseFloat(cmv) || 0);
-      const ct = Math.max(0, parseFloat(custos_totais) || 0);
+      // Validação numérica rigorosa (diferenciando 0 de nulo)
+      const pv = Number.isFinite(parseFloat(preco_venda)) ? parseFloat(preco_venda) : 0;
+      const custoCMV = Number.isFinite(parseFloat(cmv)) ? parseFloat(cmv) : 0;
+      const ct = Number.isFinite(parseFloat(custos_totais)) ? parseFloat(custos_totais) : 0;
       const mc = pv - ct;
       const mcPerc = pv > 0 ? (mc / pv) * 100 : 0;
-      const pe = Math.max(0, parseFloat(ponto_equilibrio) || 0);
-      const cacMax = Math.max(0, parseFloat(cac_maximo) || 0);
+      const pe = Number.isFinite(parseFloat(ponto_equilibrio)) ? parseFloat(ponto_equilibrio) : 0;
+      const cacMax = Number.isFinite(parseFloat(cac_maximo)) ? parseFloat(cac_maximo) : 0;
+
       const safeTitulo = titulo.trim().slice(0, 255);
       const safeTipo = (tipo_produto || 'personalizado').toString().slice(0, 50);
       const safeCenario = (cenario || 'base').toString().slice(0, 50);
@@ -142,7 +184,6 @@ export default async function handler(req, res) {
     }
 
     if (req.method === 'PUT') {
-      const { id } = req.query;
       if (!id || isNaN(parseInt(id, 10))) {
         return res.status(400).json({ error: 'ID válido é obrigatório para atualização.' });
       }
@@ -159,11 +200,13 @@ export default async function handler(req, res) {
         dados_json
       } = req.body || {};
 
-      const pv = Math.max(0, parseFloat(preco_venda) || 0);
-      const custoCMV = Math.max(0, parseFloat(cmv) || 0);
-      const ct = Math.max(0, parseFloat(custos_totais) || 0);
+      const pv = Number.isFinite(parseFloat(preco_venda)) ? parseFloat(preco_venda) : 0;
+      const custoCMV = Number.isFinite(parseFloat(cmv)) ? parseFloat(cmv) : 0;
+      const ct = Number.isFinite(parseFloat(custos_totais)) ? parseFloat(custos_totais) : 0;
       const mc = pv - ct;
       const mcPerc = pv > 0 ? (mc / pv) * 100 : 0;
+      const pe = Number.isFinite(parseFloat(ponto_equilibrio)) ? parseFloat(ponto_equilibrio) : 0;
+      const cacMax = Number.isFinite(parseFloat(cac_maximo)) ? parseFloat(cac_maximo) : 0;
 
       const result = await sql`
         UPDATE orcamentos SET
@@ -174,8 +217,8 @@ export default async function handler(req, res) {
           custos_totais = ${ct},
           margem_contribuicao = ${mc},
           margem_perc = ${parseFloat(mcPerc.toFixed(2))},
-          ponto_equilibrio = ${Math.max(0, parseFloat(ponto_equilibrio) || 0)},
-          cac_maximo = ${Math.max(0, parseFloat(cac_maximo) || 0)},
+          ponto_equilibrio = ${pe},
+          cac_maximo = ${cacMax},
           cenario = COALESCE(${cenario ? String(cenario).slice(0, 50) : null}, cenario),
           dados_json = COALESCE(${dados_json ? JSON.stringify(dados_json) : null}, dados_json),
           data_atualizacao = CURRENT_TIMESTAMP
@@ -191,7 +234,6 @@ export default async function handler(req, res) {
     }
 
     if (req.method === 'DELETE') {
-      const { id } = req.query;
       if (!id || isNaN(parseInt(id, 10))) {
         return res.status(400).json({ error: 'ID válido do orçamento é obrigatório.' });
       }
