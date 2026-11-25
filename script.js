@@ -109,7 +109,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initFragranceTabs();
   initFAQ();
   initScrollReveal();
-  initCardLivePreview();
   updateCartUI();
 });
 
@@ -334,19 +333,36 @@ function updateCartUI() {
     itemEl.innerHTML = `
       <img src="${item.image}" alt="${item.title}" class="cart-item-img">
       <div class="cart-item-details">
-        <h4 class="cart-item-title">${item.title}</h4>
-        <div class="cart-item-scent">Fragrância: ${item.scent}</div>
-        <div class="cart-item-price">
-          R$ ${itemPix.toFixed(2).replace('.', ',')} <span style="color: #1EBE5D; font-weight: 700; font-size: 0.75rem;">no PIX</span>
-          <div style="font-size: 0.75rem; color: var(--color-text-muted);">ou R$ ${itemCard.toFixed(2).replace('.', ',')} no cartão</div>
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
+          <h4 class="cart-item-title">${item.title}</h4>
+          <button class="cart-item-remove-btn" onclick="removeFromCart(${index})" title="Remover item">
+            <i class="fas fa-trash-alt"></i>
+          </button>
         </div>
-        <div class="cart-item-qty-row">
-          <div class="qty-control">
-            <button class="qty-btn" onclick="changeItemQuantity(${index}, -1)" aria-label="Diminuir quantidade">−</button>
-            <span class="qty-val">${item.quantity}</span>
-            <button class="qty-btn" onclick="changeItemQuantity(${index}, 1)" aria-label="Aumentar quantidade">+</button>
+        <div class="cart-item-scent">Fragrância: <strong>${item.scent}</strong></div>
+        
+        <div class="cart-item-price-row">
+          <div class="cart-item-price">
+            R$ ${itemPix.toFixed(2).replace('.', ',')} <span class="pix-tag">no PIX</span>
           </div>
-          <button class="cart-item-remove" onclick="removeFromCart(${index})">Remover</button>
+          <div class="cart-item-card-sub">
+            ou R$ ${itemCard.toFixed(2).replace('.', ',')} no cartão
+          </div>
+        </div>
+
+        <!-- Linha de Quantidade Visível e Fácil de Clicar no Mobile -->
+        <div class="cart-item-qty-row">
+          <div class="qty-control-wrapper">
+            <span class="qty-label">Qtd:</span>
+            <div class="qty-control">
+              <button class="qty-btn" onclick="changeItemQuantity(${index}, -1)" aria-label="Diminuir quantidade">−</button>
+              <span class="qty-val">${item.quantity}</span>
+              <button class="qty-btn" onclick="changeItemQuantity(${index}, 1)" aria-label="Aumentar quantidade">+</button>
+            </div>
+          </div>
+          <div class="item-subtotal-val">
+            Total: <strong>R$ ${(itemPix * item.quantity).toFixed(2).replace('.', ',')}</strong>
+          </div>
         </div>
       </div>
     `;

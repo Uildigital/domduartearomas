@@ -2052,13 +2052,59 @@ button {
 }
 
 /* ==========================================================================
-   Controles de Quantidade no Carrinho
+   Controles de Quantidade no Carrinho - Otimizado Mobile
    ========================================================================== */
+.cart-item-remove-btn {
+  background: none;
+  border: none;
+  color: #B23B3B;
+  font-size: 0.95rem;
+  padding: 4px;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.cart-item-remove-btn:hover {
+  opacity: 1;
+}
+
+.cart-item-price-row {
+  margin: 4px 0 8px;
+}
+
+.pix-tag {
+  color: #1EBE5D;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.cart-item-card-sub {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+
 .cart-item-qty-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 8px;
+  margin-top: 10px;
+  background-color: var(--color-bg-sand);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+}
+
+.qty-control-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
 }
 
 .qty-control {
@@ -2066,25 +2112,44 @@ button {
   align-items: center;
   border: 1px solid var(--color-border);
   border-radius: 4px;
-  background-color: var(--color-bg-sand);
+  background-color: var(--color-white);
 }
 
 .qty-btn {
   background: none;
   border: none;
-  padding: 4px 10px;
-  font-size: 1rem;
+  width: 32px;
+  height: 32px;
+  font-size: 1.1rem;
   font-weight: 700;
   color: var(--color-primary);
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qty-btn:active {
+  background-color: var(--color-bg-ivory);
 }
 
 .qty-val {
-  font-size: 0.82rem;
-  font-weight: 700;
-  padding: 0 6px;
-  min-width: 20px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  padding: 0 8px;
+  min-width: 24px;
   text-align: center;
+  color: var(--color-primary-dark);
+}
+
+.item-subtotal-val {
+  font-size: 0.8rem;
+  color: var(--color-primary-dark);
+}
+
+.item-subtotal-val strong {
+  color: #1EBE5D;
+  font-size: 0.9rem;
 }
 
 @media (max-width: 900px) {
