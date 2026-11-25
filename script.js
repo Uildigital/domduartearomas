@@ -197,12 +197,22 @@ function initDrawerCart() {
 
 function openCart() {
   const overlay = document.getElementById("cartOverlay");
-  if (overlay) overlay.classList.add("open");
+  if (overlay) {
+    overlay.classList.add("open");
+    // Trava a rolagem do site de fundo
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+  }
 }
 
 function closeCart() {
   const overlay = document.getElementById("cartOverlay");
-  if (overlay) overlay.classList.remove("open");
+  if (overlay) {
+    overlay.classList.remove("open");
+    // Destrava a rolagem do site
+    document.body.style.overflow = "";
+    document.documentElement.style.overflow = "";
+  }
 }
 
 function getItemPricing(title) {
