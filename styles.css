@@ -2117,7 +2117,25 @@ button {
   }
 }
 
-/* Pré-visualização do Cartão Caligrafado no Carrinho */
+/* Destaque das Condições de Entrega Expressa Junto à Oferta */
+.kit-delivery-highlight {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background-color: var(--color-bg-sand);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-top: 14px;
+  font-size: 0.8rem;
+  color: var(--color-text-dark);
+  line-height: 1.4;
+}
+
+.kit-delivery-highlight strong {
+  color: var(--color-primary-dark);
+}
 .card-preview-container {
   margin-top: 10px;
   padding: 12px 14px;

@@ -421,7 +421,7 @@ function proceedToWhatsApp() {
 
   msg += `*Totais do pedido:*\n`;
   msg += `• Total no PIX: ${formattedTotalPix} (Economia de ${formattedEconomy})\n`;
-  msg += `• Total no cartão: ${formattedTotalCard} (em até 3x de ${installmentVal})\n\n`;
+  msg += `• Total no cartão: ${formattedTotalCard} (em até 3x sem juros de ${installmentVal})\n\n`;
 
   msg += `*Informações para entrega:*\n`;
   msg += `• Bairro:\n`;

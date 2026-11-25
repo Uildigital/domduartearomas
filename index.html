@@ -228,7 +228,23 @@
             "name": "Quais são as formas de pagamento?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Aceitamos PIX (com condições especiais e economia imediata) e cartões de crédito em até 3x sem juros. O pagamento é processado com total segurança ao confirmar com nosso atendimento no WhatsApp."
+              "text": "Aceitamos PIX (com condições especiais e economia imediata) e cartões de crédito em até 3x sem juros. O pagamento é processado com total segurança na confirmação do pedido com nosso atendimento no WhatsApp."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quais são os cuidados de uso e conservação da vela?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Na primeira queima, mantenha a vela acesa até que a cera líquida atinja todas as bordas do frasco (aproximadamente 1h30 a 2h), evitando a formação de túnel. Antes de reacender, retire delicadamente com os dedos a pontinha carbonizada do pavio para manter a chama estável."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Como funcionam as trocas e devoluções?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Respeitamos o Código de Defesa do Consumidor. Caso o produto apresente qualquer divergência ou avaria de transporte, entre em contato com nosso atendimento em até 7 dias corridos após o recebimento para providenciarmos a troca ou reembolso."
             }
           }
         ]
@@ -456,7 +472,7 @@
           <!-- Preço Oficial -->
           <div class="price-row">
             <div class="price-card-line">
-              <span class="old-price">Cartão: <span>R$ 179,00</span> em até 3x de R$ 59,66</span>
+              <span class="old-price">Cartão: <span>R$ 179,00</span> em até 3x sem juros</span>
             </div>
             <div style="display: flex; align-items: baseline; gap: 8px;">
               <span class="current-price">R$ 169,00</span>
@@ -471,8 +487,10 @@
             </button>
           </div>
 
-          <div style="font-size: 0.82rem; color: var(--color-text-muted); margin-top: 10px;">
-            <i class="fas fa-truck" style="color: var(--color-gold); margin-right: 4px;"></i> Pronto para presentear. Consulte a entrega expressa para seu bairro.
+          <!-- Condições de Entrega Expressa Junto à Oferta -->
+          <div class="kit-delivery-highlight">
+            <i class="fas fa-motorcycle" style="color: var(--color-gold); font-size: 1rem;"></i>
+            <span><strong>Entrega Expressa Local:</strong> Pedidos confirmados até as 14h em dias úteis com opção de entrega no mesmo dia via motoboy para Recife, Jaboatão e Reserva do Paiva.</span>
           </div>
 
         </div>
@@ -549,7 +567,7 @@
           <!-- Preço Oficial -->
           <div class="price-row">
             <div class="price-card-line">
-              <span class="old-price">Cartão: <span>R$ 229,00</span> em até 3x de R$ 76,33</span>
+              <span class="old-price">Cartão: <span>R$ 229,00</span> em até 3x sem juros</span>
             </div>
             <div style="display: flex; align-items: baseline; gap: 8px;">
               <span class="current-price">R$ 219,00</span>
@@ -564,8 +582,10 @@
             </button>
           </div>
 
-          <div style="font-size: 0.82rem; color: var(--color-text-muted); margin-top: 10px;">
-            <i class="fas fa-gift" style="color: var(--color-gold); margin-right: 4px;"></i> Uma apresentação especial, pronta para surpreender.
+          <!-- Condições de Entrega Expressa Junto à Oferta -->
+          <div class="kit-delivery-highlight">
+            <i class="fas fa-motorcycle" style="color: var(--color-gold); font-size: 1rem;"></i>
+            <span><strong>Entrega Expressa Local:</strong> Pedidos confirmados até as 14h em dias úteis com opção de entrega no mesmo dia via motoboy para Recife, Jaboatão e Reserva do Paiva.</span>
           </div>
 
         </div>
@@ -1553,8 +1573,8 @@
         <div style="font-size: 0.78rem; color: #1EBE5D; font-weight: 600; text-align: right; margin-bottom: 2px;">
           Economia no PIX: <span id="cartEconomyPix">R$ 0,00</span>
         </div>
-        <div style="font-size: 0.75rem; color: var(--color-text-muted); margin-bottom: 14px; text-align: right;">
-          ou no cartão em até 3x de <span id="cartCardInstallment">R$ 0,00</span>
+        <div style="font-size: 0.78rem; color: var(--color-text-muted); margin-bottom: 14px; text-align: right;">
+          ou no cartão em até 3x sem juros de <span id="cartCardInstallment">R$ 0,00</span>
         </div>
         <button id="checkoutWhatsappBtn" class="btn-checkout-whatsapp">
           <i class="fab fa-whatsapp" style="font-size: 1.25rem;"></i>
