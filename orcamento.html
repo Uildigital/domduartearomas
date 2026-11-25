@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dom Duarte | Sistema de Gestão Financeira & Precificação</title>
+  <title>Dom Duarte | Sistema de Gestão Financeira & Precificação 2.0</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -21,6 +21,7 @@
       --color-border: #DCD4C5;
       --color-white: #FFFFFF;
       --color-success: #1EBE5D;
+      --color-warning: #D97706;
       --color-danger: #D32F2F;
       --font-serif: 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'Montserrat', sans-serif;
@@ -59,6 +60,13 @@
       align-items: center;
       gap: 6px;
     }
+    .top-nav a:hover { color: var(--color-gold); }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
     .admin-badge {
       font-size: 0.75rem;
       font-weight: 700;
@@ -69,6 +77,9 @@
       padding: 6px 14px;
       border-radius: 20px;
       border: 1px solid var(--color-border);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .header-bar { text-align: center; margin-bottom: 30px; }
@@ -89,12 +100,12 @@
     }
     .page-desc {
       color: var(--color-text-muted);
-      max-width: 800px;
+      max-width: 860px;
       margin: 0 auto;
       font-size: 0.92rem;
     }
 
-    /* Abas de Navegação do Módulo */
+    /* Abas de Navegação */
     .view-tabs {
       display: flex;
       justify-content: center;
@@ -117,56 +128,82 @@
       gap: 8px;
       transition: all 0.2s ease;
     }
+    .view-tab-btn:hover {
+      background: var(--color-bg-sand);
+    }
     .view-tab-btn.active {
       background: var(--color-primary);
       color: var(--color-white);
       border-color: var(--color-primary);
-      box-shadow: 0 4px 14px rgba(45, 64, 48, 0.2);
     }
 
-    /* Cards e Containers */
-    .card {
-      background: var(--color-white);
-      border-radius: var(--radius-md);
-      border: 1px solid var(--color-border);
-      box-shadow: var(--shadow-card);
-      padding: 26px;
-      margin-bottom: 24px;
-    }
-    .card-title {
-      font-family: var(--font-serif);
-      font-size: 1.5rem;
-      color: var(--color-primary);
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--color-border);
-      padding-bottom: 12px;
-    }
-    .card-title i { color: var(--color-gold); font-size: 1.25rem; }
-
-    /* Grid do Painel de Produto */
+    /* Grid Layouts */
     .dashboard-grid {
       display: grid;
-      grid-template-columns: 1.1fr 1.25fr;
+      grid-template-columns: 1fr 1fr;
       gap: 28px;
     }
     @media (max-width: 992px) {
       .dashboard-grid { grid-template-columns: 1fr; }
+      .page-title { font-size: 2.1rem; }
     }
 
-    /* Formulários e Inputs */
+    /* Cards */
+    .card {
+      background: var(--color-white);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--color-border);
+      margin-bottom: 24px;
+    }
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      color: var(--color-primary-dark);
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 12px;
+    }
+    .card-title i { color: var(--color-gold); font-size: 1.2rem; }
+
+    .section-subtitle {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-gold);
+      margin: 22px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Formulários */
     .form-group { margin-bottom: 16px; }
-    .form-row { display: flex; gap: 12px; }
-    .form-row .form-group { flex: 1; }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
     .form-label {
+      display: block;
       font-size: 0.82rem;
       font-weight: 600;
       color: var(--color-text-dark);
-      display: flex;
-      justify-content: space-between;
       margin-bottom: 6px;
+    }
+    .form-label-hint {
+      font-size: 0.75rem;
+      font-weight: normal;
+      color: var(--color-text-muted);
+      margin-left: 4px;
     }
     .form-input, .form-select {
       width: 100%;
@@ -174,27 +211,22 @@
       border: 1px solid var(--color-border);
       border-radius: var(--radius-sm);
       font-family: var(--font-sans);
-      font-size: 0.88rem;
-      background: var(--color-white);
+      font-size: 0.9rem;
+      background: var(--color-bg-ivory);
       color: var(--color-text-dark);
-      transition: border 0.2s;
+      transition: border-color 0.2s;
     }
     .form-input:focus, .form-select:focus {
       outline: none;
       border-color: var(--color-primary);
+      background: var(--color-white);
     }
-    .section-subtitle {
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-gold);
-      margin: 22px 0 12px;
-      border-left: 3px solid var(--color-gold);
-      padding-left: 8px;
+    .form-input:read-only {
+      background: var(--color-bg-sand);
+      cursor: not-allowed;
     }
 
-    /* Presets de Pagamento e Cenários */
+    /* Botões Presets */
     .presets-row {
       display: flex;
       gap: 8px;
@@ -203,17 +235,20 @@
     }
     .btn-preset {
       flex: 1;
+      min-width: 120px;
       padding: 9px 12px;
-      background: var(--color-bg-ivory);
+      background: var(--color-bg-sand);
       border: 1px solid var(--color-border);
-      border-radius: 6px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
       font-size: 0.8rem;
       font-weight: 600;
-      color: var(--color-text-dark);
+      color: var(--color-primary-dark);
       cursor: pointer;
       text-align: center;
       transition: all 0.2s;
     }
+    .btn-preset:hover { background: #ded6c5; }
     .btn-preset.active {
       background: var(--color-primary);
       color: var(--color-white);
@@ -223,38 +258,36 @@
     /* KPIs */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-    @media (max-width: 600px) {
-      .kpi-grid { grid-template-columns: 1fr; }
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
     }
     .kpi-box {
-      background: var(--color-bg-sand);
+      background: var(--color-bg-ivory);
       border: 1px solid var(--color-border);
       border-radius: var(--radius-sm);
-      padding: 16px;
+      padding: 14px;
       text-align: center;
     }
     .kpi-box-label {
       font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
       color: var(--color-text-muted);
       margin-bottom: 4px;
     }
     .kpi-box-val {
       font-family: var(--font-serif);
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       font-weight: 700;
       color: var(--color-primary-dark);
     }
     .kpi-box-val.green { color: var(--color-success); }
     .kpi-box-val.red { color: var(--color-danger); }
+    .kpi-box-val.gold { color: var(--color-gold); }
 
-    /* Tabela DRE */
+    /* DRE & Tabelas */
     .dre-table, .data-table {
       width: 100%;
       border-collapse: collapse;
@@ -268,105 +301,197 @@
     }
     .dre-table th, .data-table th {
       background: var(--color-bg-sand);
-      font-weight: 700;
       color: var(--color-primary-dark);
       text-align: left;
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
+    .dre-table td.val { text-align: right; font-weight: 600; }
+    .dre-table td.val.pos { color: var(--color-success); }
+    .dre-table td.val.neg { color: var(--color-danger); }
     .dre-table tr.total-row {
-      background: var(--color-bg-ivory);
+      background: var(--color-bg-sand);
       font-weight: 700;
-      font-size: 0.95rem;
       border-top: 2px solid var(--color-primary);
       border-bottom: 2px solid var(--color-primary);
     }
-    .dre-table .val.pos { color: var(--color-success); font-weight: 700; text-align: right; }
-    .dre-table .val.neg { color: var(--color-danger); text-align: right; }
+
+    .data-table tbody tr:hover { background: rgba(197, 168, 128, 0.08); }
+
+    /* Caixas de Alerta e Destaque */
+    .info-card {
+      background: var(--color-bg-sand);
+      border-left: 4px solid var(--color-gold);
+      padding: 16px 20px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .alert-card {
+      background: #fef2f2;
+      border-left: 4px solid var(--color-danger);
+      padding: 14px 18px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.84rem;
+      color: #991b1b;
+      margin-bottom: 18px;
+      display: none;
+    }
 
     /* Botões de Ação */
     .btn {
-      padding: 10px 20px;
-      border-radius: var(--radius-sm);
-      font-family: var(--font-sans);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      border: none;
-      transition: all 0.2s;
-    }
-    .btn-primary { background: var(--color-primary); color: var(--color-white); }
-    .btn-primary:hover { background: var(--color-primary-dark); }
-    .btn-gold { background: var(--color-gold); color: var(--color-primary-dark); }
-    .btn-gold:hover { background: var(--color-gold-hover); }
-    .btn-outline { background: transparent; border: 1px solid var(--color-border); color: var(--color-text-dark); }
-    .btn-outline:hover { background: var(--color-bg-sand); }
-
-    /* Indicadores Avançados */
-    .advanced-kpis {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      background: var(--color-bg-ivory);
-      padding: 16px;
+      padding: 11px 20px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--color-border);
-      margin-bottom: 20px;
-      font-size: 0.82rem;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      border: none;
     }
-    .advanced-kpis strong { color: var(--color-primary-dark); }
+    .btn-primary {
+      background: var(--color-primary);
+      color: var(--color-white);
+    }
+    .btn-primary:hover {
+      background: var(--color-primary-dark);
+    }
+    .btn-gold {
+      background: var(--color-gold);
+      color: var(--color-white);
+    }
+    .btn-gold:hover {
+      background: var(--color-gold-hover);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--color-border);
+      color: var(--color-primary);
+    }
+    .btn-outline:hover {
+      background: var(--color-bg-sand);
+    }
+
+    .badge-mode {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .badge-mode.mode-a { background: #e0e7ff; color: #3730a3; }
+    .badge-mode.mode-b { background: #fef3c7; color: #92400e; }
+
+    /* Modal de Autenticação */
+    .auth-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(30, 45, 32, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+    .auth-modal {
+      background: var(--color-white);
+      max-width: 420px;
+      width: 100%;
+      border-radius: var(--radius-md);
+      padding: 30px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+    }
+
+    .break-even-target {
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+      border: 1px solid var(--color-border);
+      background: var(--color-bg-ivory);
+    }
+    .break-even-target.active-target {
+      border-color: var(--color-gold);
+      background: #fdfbf7;
+    }
+    .break-even-target h4 {
+      font-size: 0.88rem;
+      color: var(--color-primary-dark);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
   </style>
 </head>
 <body>
-
   <div class="container">
     
-    <!-- Top Nav -->
-    <div class="top-nav">
-      <a href="index.html"><i class="fas fa-arrow-left"></i> Voltar à Loja Virtual</a>
-      <span class="admin-badge"><i class="fas fa-shield-alt"></i> Módulo Financeiro Homologado 2.0</span>
-      <button onclick="exportarRelatorioCSV()" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.78rem;">
-        <i class="fas fa-download"></i> Exportar Dados
-      </button>
-    </div>
+    <!-- Barra Superior de Navegação -->
+    <header class="top-nav">
+      <a href="index.html">
+        <i class="fas fa-arrow-left"></i> Retornar à Loja Oficial
+      </a>
+      <div class="top-actions">
+        <button class="btn btn-outline" style="padding: 6px 14px; font-size: 0.78rem;" onclick="exportarRelatorioCSV()">
+          <i class="fas fa-file-csv"></i> Exportar Dados CSV
+        </button>
+        <button class="btn btn-outline" style="padding: 6px 14px; font-size: 0.78rem;" onclick="openAuthModal()">
+          <i class="fas fa-key"></i> <span id="lblAuthStatus">Chave de Acesso</span>
+        </button>
+        <span class="admin-badge">
+          <i class="fas fa-lock"></i> Sistema Interno
+        </span>
+      </div>
+    </header>
 
-    <!-- Header -->
+    <!-- Cabeçalho Principal -->
     <div class="header-bar">
-      <span class="brand-eyebrow">Dom Duarte Atelier</span>
-      <h1 class="page-title">Gestão Financeira, Custos & Rentabilidade</h1>
+      <span class="brand-eyebrow">DOM DUARTE • ATELIER DE AROMAS</span>
+      <h1 class="page-title">Sistema de Gestão Financeira & Precificação 2.0</h1>
       <p class="page-desc">
-        Planejamento orçamentário mestre, formação de preços oficiais no PIX e Cartão, cálculo de Margem de Contribuição, Ponto de Equilíbrio, CAC e projeções operacionais.
+        Motor central de viabilidade econômica: cálculo unificado de mão de obra direta, remuneração pró-labore de R$ 3.000, ponto de equilíbrio operacional e planejamento de vendas.
       </p>
     </div>
 
-    <!-- Abas de Visão do Sistema -->
-    <div class="view-tabs">
+    <!-- Abas de Navegação -->
+    <nav class="view-tabs">
       <button class="view-tab-btn active" onclick="switchView('simulador')">
-        <i class="fas fa-calculator"></i> 1. Simulador de Produtos
+        <i class="fas fa-calculator"></i> 1. Simulador Unitário & DRE
+      </button>
+      <button class="view-tab-btn" onclick="switchView('remuneracao')">
+        <i class="fas fa-user-clock"></i> 2. Mão de Obra & Remuneração
       </button>
       <button class="view-tab-btn" onclick="switchView('insumos')">
-        <i class="fas fa-boxes"></i> 2. Cadastro Mestre de Insumos
+        <i class="fas fa-boxes"></i> 3. Cadastro Mestre de Insumos
       </button>
       <button class="view-tab-btn" onclick="switchView('despesas')">
-        <i class="fas fa-building"></i> 3. Despesas Fixas & Ponto de Equilíbrio
+        <i class="fas fa-balance-scale"></i> 4. Despesas Fixas & Ponto de Equilíbrio
       </button>
       <button class="view-tab-btn" onclick="switchView('planejamento')">
-        <i class="fas fa-chart-line"></i> 4. Planejamento Mensal & Cenários
+        <i class="fas fa-chart-line"></i> 5. Planejamento Mensal & Metas
       </button>
-    </div>
+    </nav>
 
     <!-- =====================================================================
          VISÃO 1: SIMULADOR DE PRODUTOS & DRE UNITÁRIO
          ===================================================================== -->
-    <div id="viewSimulador">
+    <main id="viewSimulador">
       
       <!-- Seletor de Produtos -->
-      <div class="presets-row" style="max-width: 800px; margin: 0 auto 24px;">
+      <div class="presets-row" style="max-width: 900px; margin: 0 auto 24px;">
         <button class="btn-preset active" id="tabProd_vela" onclick="switchProduct('vela')">Vela Aromática 160g</button>
         <button class="btn-preset" id="tabProd_difusor" onclick="switchProduct('difusor')">Difusor 200ml</button>
         <button class="btn-preset" id="tabProd_kit_sacola" onclick="switchProduct('kit_sacola')">Kit Riviera (Sacola Cristal)</button>
-        <button class="btn-preset" id="tabProd_kit_caixa" onclick="switchProduct('kit_caixa')">Kit Grand Luxo (Caixa Magnética)</button>
+        <button class="btn-preset" id="tabProd_kit_caixa" onclick="switchProduct('kit_caixa')">Kit Grand Luxo (Caixa Rígida)</button>
       </div>
 
       <div class="dashboard-grid">
@@ -378,72 +503,83 @@
             <i class="fas fa-sliders-h"></i>
           </h2>
 
-          <label class="form-label">Condição de Pagamento:</label>
+          <label class="form-label">Condição Comercial de Pagamento:</label>
           <div class="presets-row">
-            <button class="btn-preset active" id="btnPag_cartao" onclick="setPaymentPreset('cartao')">Cartão (em até 3x sem juros)</button>
-            <button class="btn-preset" id="btnPag_pix" onclick="setPaymentPreset('pix')">PIX Oficial</button>
+            <button class="btn-preset active" id="btnPag_cartao" onclick="setPaymentPreset('cartao')">Cartão de Crédito (3x s/ juros)</button>
+            <button class="btn-preset" id="btnPag_pix" onclick="setPaymentPreset('pix')">PIX Oficial (Preço com Desconto)</button>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">Preço de Venda (R$):</label>
-              <input type="number" id="inputPrecoVenda" class="form-input" min="0" step="0.50" oninput="runFinancialCalculation()">
+              <label class="form-label">Preço de Venda Praticado (R$):</label>
+              <input type="number" id="inputPrecoVenda" class="form-input" min="0" step="0.50" oninput="onCustomPriceChange()">
             </div>
             <div class="form-group">
-              <label class="form-label">Preço Mínimo Viável (R$):</label>
-              <input type="text" id="kpiPrecoMinimo" class="form-input" readonly style="background: var(--color-bg-sand); font-weight: 700;">
+              <label class="form-label">Preço Mínimo Viável (15% MC) (R$):</label>
+              <input type="text" id="kpiPrecoMinimo" class="form-input" readonly>
             </div>
           </div>
 
-          <!-- Insumos da Fórmula (Alimentação Automática nos Kits) -->
-          <div class="section-subtitle">1. Insumos & Matérias-Primas (CMV)</div>
+          <!-- Insumos Alimentados pelo Cadastro Mestre -->
+          <div class="section-subtitle">
+            <i class="fas fa-layer-group"></i> 1. Matérias-Primas & Insumos Diretos (CMV)
+          </div>
           <div id="containerInsumosDinamicos">
-            <!-- Gerado via script -->
+            <!-- Alimentado dinamicamente -->
           </div>
 
-          <!-- Custos Operacionais e Mão de Obra -->
-          <div class="section-subtitle">2. Mão de Obra, Perdas & Embalagem</div>
+          <!-- Custos de Produção e Mão de Obra -->
+          <div class="section-subtitle">
+            <i class="fas fa-hand-holding-usd"></i> 2. Mão de Obra Direta & Perdas Operacionais
+          </div>
+          
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">Mão de Obra Direta (R$):</label>
-              <input type="number" id="inputMaoDeObra" class="form-input" min="0" step="0.50" oninput="runFinancialCalculation()">
+              <label class="form-label">
+                Mão de Obra Direta Unitária (R$):
+                <span class="form-label-hint" id="hintMaoDeObra">(calculada)</span>
+              </label>
+              <input type="number" id="inputMaoDeObra" class="form-input" min="0" step="0.10" oninput="onMaoDeObraManualChange()">
             </div>
             <div class="form-group">
-              <label class="form-label">Perdas & Desperdício (%):</label>
-              <input type="number" id="inputPercPerda" class="form-input" min="0" step="0.50" oninput="runFinancialCalculation()">
+              <label class="form-label">Perdas & Desperdício Técnico (%):</label>
+              <input type="number" id="inputPercPerda" class="form-input" min="0" step="0.50" value="2.0" oninput="recalcularTudo()">
             </div>
           </div>
+          
           <div class="form-group">
-            <label class="form-label">Embalagem Adicional de Proteção/Envio (R$):</label>
-            <input type="number" id="inputEmbalagemProtecao" class="form-input" min="0" step="0.50" oninput="runFinancialCalculation()">
+            <label class="form-label">Embalagem Adicional de Envio / Papel Seda / Fita (R$):</label>
+            <input type="number" id="inputEmbalagemProtecao" class="form-input" min="0" step="0.50" oninput="recalcularTudo()">
           </div>
 
           <!-- Custos Variáveis Comerciais -->
-          <div class="section-subtitle">3. Despesas Variáveis Comerciais</div>
+          <div class="section-subtitle">
+            <i class="fas fa-percentage"></i> 3. Despesas Variáveis Comerciais & Impostos
+          </div>
           <div class="form-row">
             <div class="form-group">
               <label class="form-label">Taxa Gateway / Cartão (%):</label>
-              <input type="number" id="inputTaxaCartao" class="form-input" min="0" step="0.01" oninput="runFinancialCalculation()">
+              <input type="number" id="inputTaxaCartao" class="form-input" min="0" step="0.01" oninput="recalcularTudo()">
             </div>
             <div class="form-group">
-              <label class="form-label">Imposto / Tributação (%):</label>
-              <input type="number" id="inputImposto" class="form-input" min="0" step="0.01" oninput="runFinancialCalculation()">
+              <label class="form-label">Imposto sobre Venda (%):</label>
+              <input type="number" id="inputImposto" class="form-input" min="0" step="0.01" oninput="recalcularTudo()">
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">CAC Previsto / Tráfego (R$):</label>
-              <input type="number" id="inputCAC" class="form-input" min="0" step="1.00" oninput="runFinancialCalculation()">
+              <label class="form-label">CAC Previsto / Tráfego Pago (R$):</label>
+              <input type="number" id="inputCAC" class="form-input" min="0" step="1.00" oninput="recalcularTudo()">
             </div>
             <div class="form-group">
               <label class="form-label">Subsídio de Frete da Loja (R$):</label>
-              <input type="number" id="inputFreteSubsidio" class="form-input" min="0" step="1.00" oninput="runFinancialCalculation()">
+              <input type="number" id="inputFreteSubsidio" class="form-input" min="0" step="1.00" value="0.00" oninput="recalcularTudo()">
             </div>
           </div>
 
         </div>
 
-        <!-- COLUNA 2: INDICADORES E DRE UNITÁRIO -->
+        <!-- COLUNA 2: DRE UNITÁRIO & INDICADORES -->
         <div>
           
           <div class="kpi-grid">
@@ -461,7 +597,11 @@
             </div>
           </div>
 
-          <!-- DRE Unitário Estruturado -->
+          <div class="alert-card" id="alertMargemNegativa">
+            <i class="fas fa-exclamation-triangle"></i> <strong>Atenção:</strong> A Margem de Contribuição deste produto está negativa ou nula. Cada venda gerará prejuízo direto se o preço ou os custos não forem revistos.
+          </div>
+
+          <!-- Demonstrativo Unitário -->
           <div class="card">
             <h2 class="card-title">
               <span>Demonstrativo Unitário (DRE)</span>
@@ -471,14 +611,14 @@
             <table class="dre-table">
               <thead>
                 <tr>
-                  <th>Item do Demonstrativo</th>
+                  <th>Componente do DRE</th>
                   <th style="text-align: right;">Valor (R$)</th>
                   <th style="text-align: right;">% da Venda</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Receita Bruta</strong></td>
+                  <td><strong>(=) Receita Bruta Unitária</strong></td>
                   <td class="val pos" id="dreReceita">R$ 0,00</td>
                   <td style="text-align: right;">100,0%</td>
                 </tr>
@@ -488,7 +628,7 @@
                   <td style="text-align: right;" id="drePercInsumos">0,0%</td>
                 </tr>
                 <tr>
-                  <td>(-) Mão de Obra Direta & Perdas de Produção</td>
+                  <td>(-) Mão de Obra Direta & Perdas Técnicas</td>
                   <td class="val neg" id="dreMaoDeObra">- R$ 0,00</td>
                   <td style="text-align: right;" id="drePercMaoDeObra">0,0%</td>
                 </tr>
@@ -503,7 +643,7 @@
                   <td style="text-align: right;" id="drePercTaxaFin">0,0%</td>
                 </tr>
                 <tr>
-                  <td>(-) Impostos / DAS MEI Rateado</td>
+                  <td>(-) Impostos sobre Venda</td>
                   <td class="val neg" id="dreImposto">- R$ 0,00</td>
                   <td style="text-align: right;" id="drePercImposto">0,0%</td>
                 </tr>
@@ -518,25 +658,25 @@
                   <td style="text-align: right;" id="drePercFrete">0,0%</td>
                 </tr>
                 <tr class="total-row">
-                  <td><strong>MARGEM DE CONTRIBUIÇÃO (Sobram p/ Fixos)</strong></td>
+                  <td><strong>(=) MARGEM DE CONTRIBUIÇÃO UNITÁRIA</strong></td>
                   <td class="val pos" id="dreMargemTotal">R$ 0,00</td>
                   <td style="text-align: right;" id="drePercMargemTotal">0,0%</td>
                 </tr>
               </tbody>
             </table>
 
-            <!-- Indicadores Avançados de Decisão -->
-            <div class="advanced-kpis">
-              <div><strong>CAC Máximo Teórico:</strong> <span id="indCACMax">R$ 0,00</span></div>
-              <div><strong>Preço Sugerido (40% Margem):</strong> <span id="indPrecoSugerido">R$ 0,00</span></div>
-              <div><strong>Custo Variável Total:</strong> <span id="indCustoVariavel">R$ 0,00</span></div>
-              <div><strong>Contribuição a cada 50 vendas:</strong> <span id="indProj50">R$ 0,00</span></div>
+            <!-- Indicadores Avançados de Decisão Comercial -->
+            <div style="background: var(--color-bg-sand); padding: 16px; border-radius: var(--radius-sm); font-size: 0.85rem; line-height: 1.8; margin-bottom: 20px;">
+              <div><strong>CAC Máximo Teórico (Teto de Anúncios):</strong> <span id="indCACMax" style="font-weight: 700; color: var(--color-primary-dark);">R$ 0,00</span></div>
+              <div><strong>Preço Sugerido p/ Margem Alvo (40% MC):</strong> <span id="indPrecoSugerido" style="font-weight: 700; color: var(--color-primary-dark);">R$ 0,00</span></div>
+              <div><strong>Custo Variável Total da Unidade:</strong> <span id="indCustoVariavel" style="font-weight: 700;">R$ 0,00</span></div>
+              <div><strong>Sobra em Caixa a cada 50 vendas:</strong> <span id="indProj50" style="font-weight: 700; color: var(--color-success);">R$ 0,00</span></div>
             </div>
 
-            <!-- Gravação e Histórico -->
-            <div style="border-top: 1px solid var(--color-border); padding-top: 16px;">
+            <!-- Gravação e Histórico com Banco Neon -->
+            <div style="border-top: 1px solid var(--color-border); padding-top: 18px;">
               <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;">
-                <input type="text" id="inputTituloOrcamento" class="form-input" style="flex: 1;" placeholder="Identificação do orçamento (ex: Lote Dia das Mães)">
+                <input type="text" id="inputTituloOrcamento" class="form-input" style="flex: 1;" placeholder="Identificação da simulação (ex: Lote Dia das Mães)">
                 <button onclick="salvarOrcamento()" class="btn btn-primary">
                   <i class="fas fa-save"></i> Salvar Simulação
                 </button>
@@ -544,13 +684,13 @@
               <div id="statusSalvar" style="display: none; padding: 10px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 12px;"></div>
               
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <span style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: var(--color-primary);">Histórico de Simulações:</span>
+                <span style="font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: var(--color-primary);">Histórico de Simulações Gravadas:</span>
                 <button onclick="carregarHistorico()" style="background: none; border: none; color: var(--color-gold); font-size: 0.78rem; cursor: pointer; font-weight: 600;">
                   <i class="fas fa-sync"></i> Atualizar
                 </button>
               </div>
-              <div id="historicoContainer" style="max-height: 200px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;">
-                <!-- Carregado via JS -->
+              <div id="historicoContainer" style="max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;">
+                <!-- Carregado via JS com renderização segura sem innerHTML de dados de usuário -->
               </div>
             </div>
 
@@ -560,19 +700,167 @@
 
       </div>
 
-    </div>
+    </main>
 
     <!-- =====================================================================
-         VISÃO 2: CADASTRO MESTRE DE INSUMOS
+         VISÃO 2: MÃO DE OBRA & REMUNERAÇÃO PESSOAL (PRÓ-LABORE R$ 3.000)
          ===================================================================== -->
-    <div id="viewInsumos" style="display: none;">
+    <section id="viewRemuneracao" style="display: none;">
+      <div class="card">
+        <h2 class="card-title">
+          <span>Módulo de Mão de Obra & Remuneração do Artesão</span>
+          <i class="fas fa-user-clock"></i>
+        </h2>
+        
+        <div class="info-card">
+          <strong>Objetivo do Módulo:</strong> Viabilizar a retirada mensal almejada de <strong>R$ 3.000,00</strong> para o artesão/gestor, calculando com precisão o custo da hora de trabalho e a mão de obra ativa incorporada em cada lote e unidade produzida.
+        </div>
+
+        <div class="dashboard-grid">
+          
+          <!-- PARÂMETROS DE TEMPO E REMUNERAÇÃO -->
+          <div>
+            <div class="section-subtitle"><i class="fas fa-calendar-alt"></i> 1. Disponibilidade de Horas & Pró-Labore Alvo</div>
+
+            <div class="form-group">
+              <label class="form-label">Remuneração Mensal Desejada (R$):</label>
+              <input type="number" id="remRemuneracaoAlvo" class="form-input" value="3000.00" min="0" step="100.00" oninput="recalcularTudo()">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Dias Trabalhados / Mês:</label>
+                <input type="number" id="remDiasMes" class="form-input" value="22" min="1" max="31" oninput="recalcularTudo()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Horas Disponíveis / Dia:</label>
+                <input type="number" id="remHorasDia" class="form-input" value="8" min="1" max="24" oninput="recalcularTudo()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Horas Produtivas / Oficina (%):</label>
+                <input type="number" id="remPercProdutivo" class="form-input" value="75" min="10" max="100" oninput="recalcularTudo()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Horas Administrativas / Vendas (%):</label>
+                <input type="text" id="remPercAdm" class="form-input" readonly value="25%">
+              </div>
+            </div>
+
+            <div class="section-subtitle"><i class="fas fa-cogs"></i> 2. Modelo de Apropriação Contábil</div>
+            <div class="form-group">
+              <label class="form-label">Forma de Alocação da Remuneração:</label>
+              <select id="remModeloAlocacao" class="form-select" onchange="recalcularTudo()">
+                <option value="A">Modelo A: Pró-labore integral como Despesa Fixa Mensal (MO direta no DRE = R$ 0)</option>
+                <option value="B" selected>Modelo B: Mão de obra nos produtos + Horas Administrativas na Despesa Fixa (Reconciliado)</option>
+              </select>
+            </div>
+            <p style="font-size: 0.78rem; color: var(--color-text-muted);">
+              * No <strong>Modelo B</strong>, o valor da hora produtiva é absorvido no custo direto de cada produto, enquanto as horas administrativas restantes entram nas Despesas Fixas, evitando qualquer dupla contabilização.
+            </p>
+          </div>
+
+          <!-- TEMPOS ATIVOS POR PRODUTO E LOTE -->
+          <div>
+            <div class="section-subtitle"><i class="fas fa-stopwatch"></i> 3. Tempos Ativos de Produção & Montagem</div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Tempo Ativo Lote Velas (minutos):</label>
+                <input type="number" id="remTempoLoteVela" class="form-input" value="90" min="5" oninput="recalcularTudo()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Unidades Aprovadas por Lote de Velas:</label>
+                <input type="number" id="remQtdLoteVela" class="form-input" value="12" min="1" oninput="recalcularTudo()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Tempo Ativo Lote Difusores (minutos):</label>
+                <input type="number" id="remTempoLoteDif" class="form-input" value="60" min="5" oninput="recalcularTudo()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Unidades Aprovadas por Lote de Difusores:</label>
+                <input type="number" id="remQtdLoteDif" class="form-input" value="12" min="1" oninput="recalcularTudo()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Montagem Sacola Riviera (minutos/un):</label>
+                <input type="number" id="remTempoKitRiviera" class="form-input" value="8" min="0" oninput="recalcularTudo()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Montagem Caixa Grand Luxo (minutos/un):</label>
+                <input type="number" id="remTempoKitLuxo" class="form-input" value="12" min="0" oninput="recalcularTudo()">
+              </div>
+            </div>
+
+            <!-- RESULTADOS DO CÁLCULO DE MÃO DE OBRA -->
+            <div class="kpi-grid" style="margin-top: 20px;">
+              <div class="kpi-box">
+                <div class="kpi-box-label">Valor da Hora Base</div>
+                <div id="kpiValorHora" class="kpi-box-val gold">R$ 0,00</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-box-label">Horas Produtivas/Mês</div>
+                <div id="kpiHorasProdutivas" class="kpi-box-val">0 h</div>
+              </div>
+            </div>
+
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Produto / Kit</th>
+                  <th style="text-align: right;">Tempo Unit.</th>
+                  <th style="text-align: right;">Custo Mão de Obra</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Vela Aromática 160g</strong></td>
+                  <td style="text-align: right;" id="moTempoVela">7,5 min</td>
+                  <td style="text-align: right; font-weight: 700; color: var(--color-primary);" id="moValorVela">R$ 0,00</td>
+                </tr>
+                <tr>
+                  <td><strong>Difusor 200ml</strong></td>
+                  <td style="text-align: right;" id="moTempoDif">5,0 min</td>
+                  <td style="text-align: right; font-weight: 700; color: var(--color-primary);" id="moValorDif">R$ 0,00</td>
+                </tr>
+                <tr>
+                  <td><strong>Kit Riviera</strong> (Vela + Dif + Montagem)</td>
+                  <td style="text-align: right;" id="moTempoRiviera">20,5 min</td>
+                  <td style="text-align: right; font-weight: 700; color: var(--color-primary);" id="moValorRiviera">R$ 0,00</td>
+                </tr>
+                <tr>
+                  <td><strong>Kit Grand Luxo</strong> (Vela + Dif + Montagem)</td>
+                  <td style="text-align: right;" id="moTempoLuxo">24,5 min</td>
+                  <td style="text-align: right; font-weight: 700; color: var(--color-primary);" id="moValorLuxo">R$ 0,00</td>
+                </tr>
+              </tbody>
+            </table>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VISÃO 3: CADASTRO MESTRE DE INSUMOS
+         ===================================================================== -->
+    <section id="viewInsumos" style="display: none;">
       <div class="card">
         <h2 class="card-title">
           <span>Cadastro Mestre de Insumos & Matérias-Primas</span>
           <i class="fas fa-boxes"></i>
         </h2>
         <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 20px;">
-          Os custos cadastrados aqui alimentam automaticamente o cálculo da Vela 160g e do Difusor 200ml, que por sua vez alimentam os Kits Riviera e Grand Luxo.
+          Edite as cotações de compra e fretes abaixo. O motor recalculará automaticamente o custo de cada produto e atualizará os kits Riviera e Grand Luxo sem duplicar custos de embalagens e produtos acabados.
         </p>
 
         <div style="overflow-x: auto;">
@@ -581,13 +869,13 @@
               <tr>
                 <th>Insumo</th>
                 <th>Fornecedor</th>
-                <th>Qtd Adquirida</th>
-                <th>Unidade</th>
-                <th>Preço Compra (R$)</th>
-                <th>Frete (R$)</th>
-                <th>Custo Total/Unid</th>
-                <th>Uso no Produto</th>
-                <th>Custo na Fórmula (R$)</th>
+                <th style="width: 100px;">Qtd Lote</th>
+                <th>Unid</th>
+                <th style="width: 120px;">Preço Compra (R$)</th>
+                <th style="width: 100px;">Frete (R$)</th>
+                <th style="text-align: right;">Custo Unit. Efetivo</th>
+                <th>Uso na Produção</th>
+                <th style="text-align: right;">Custo Absorvido</th>
               </tr>
             </thead>
             <tbody id="tbodyInsumos">
@@ -595,110 +883,173 @@
             </tbody>
           </table>
         </div>
+
+        <div style="text-align: right; margin-top: 16px;">
+          <button class="btn btn-primary" onclick="recalcularTudo()">
+            <i class="fas fa-sync"></i> Atualizar Insumos e Recalcular Todos os Módulos
+          </button>
+        </div>
       </div>
-    </div>
+    </section>
 
     <!-- =====================================================================
-         VISÃO 3: DESPESAS FIXAS & PONTO DE EQUILÍBRIO
+         VISÃO 4: DESPESAS FIXAS & PONTO DE EQUILÍBRIO
          ===================================================================== -->
-    <div id="viewDespesas" style="display: none;">
+    <section id="viewDespesas" style="display: none;">
       <div class="dashboard-grid">
+        
+        <!-- DESPESAS FIXAS -->
         <div class="card">
           <h2 class="card-title">
-            <span>Despesas Fixas Operacionais Mensais</span>
+            <span>Despesas Fixas Mensais da Operação</span>
             <i class="fas fa-building"></i>
           </h2>
 
           <div class="form-group">
-            <label class="form-label">Modelo Tributário:</label>
-            <select id="selectRegimeTributario" class="form-select" onchange="calcularPontoEquilibrio()">
-              <option value="mei">MEI (Taxa fixa mensal ~R$ 75)</option>
-              <option value="simples">Simples Nacional (Alíquota sobre faturamento)</option>
+            <label class="form-label">Regime Tributário:</label>
+            <select id="selectRegimeTributario" class="form-select" onchange="onRegimeTributarioChange()">
+              <option value="mei">MEI (DAS fixo mensal de ~R$ 75,00 | Alíquota sobre faturamento = 0%)</option>
+              <option value="simples">Simples Nacional (Alíquota sobre faturamento | Sem cobrança de DAS MEI)</option>
             </select>
           </div>
 
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label">Hospedagem & Domínio (R$/mês):</label>
-              <input type="number" id="fixoHospedagem" class="form-input" value="65.00" oninput="calcularPontoEquilibrio()">
-            </div>
-            <div class="form-group">
-              <label class="form-label">Sistemas / Softwares (R$/mês):</label>
-              <input type="number" id="fixoSistemas" class="form-input" value="80.00" oninput="calcularPontoEquilibrio()">
-            </div>
+          <div id="boxAvisoSimples" style="display: none; background: #eff6ff; border-left: 4px solid #3b82f6; padding: 10px 14px; font-size: 0.8rem; color: #1e40af; margin-bottom: 16px;">
+            <i class="fas fa-info-circle"></i> No <strong>Simples Nacional</strong>, a tributação é cobrada como percentual das vendas no simulador (ex: 4,0%), e a linha do DAS MEI nas despesas fixas é desconsiderada para evitar bitributação.
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">DAS MEI / Taxas Fixas (R$/mês):</label>
-              <input type="number" id="fixoDAS" class="form-input" value="75.00" oninput="calcularPontoEquilibrio()">
+              <label class="form-label">Hospedagem, Domínio & E-mail (R$/mês):</label>
+              <input type="number" id="fixoHospedagem" class="form-input" value="65.00" min="0" step="5.00" oninput="recalcularTudo()">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Softwares / ERP / WhatsApp API (R$/mês):</label>
+              <input type="number" id="fixoSistemas" class="form-input" value="80.00" min="0" step="5.00" oninput="recalcularTudo()">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group" id="grpFixoDAS">
+              <label class="form-label">DAS MEI (R$/mês):</label>
+              <input type="number" id="fixoDAS" class="form-input" value="75.00" min="0" step="1.00" oninput="recalcularTudo()">
             </div>
             <div class="form-group">
               <label class="form-label">Energia & Água do Atelier (R$/mês):</label>
-              <input type="number" id="fixoEnergia" class="form-input" value="150.00" oninput="calcularPontoEquilibrio()">
+              <input type="number" id="fixoEnergia" class="form-input" value="150.00" min="0" step="10.00" oninput="recalcularTudo()">
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">Pró-labore Inicial Almejado (R$/mês):</label>
-              <input type="number" id="fixoProlabore" class="form-input" value="2000.00" oninput="calcularPontoEquilibrio()">
+              <label class="form-label">Depreciação de Equipamentos & Moldes (R$):</label>
+              <input type="number" id="fixoDepreciacao" class="form-input" value="50.00" min="0" step="5.00" oninput="recalcularTudo()">
             </div>
             <div class="form-group">
-              <label class="form-label">Outras Despesas Administrativas (R$):</label>
-              <input type="number" id="fixoOutros" class="form-input" value="100.00" oninput="calcularPontoEquilibrio()">
+              <label class="form-label">Outras Despesas Administrativas / Contador (R$):</label>
+              <input type="number" id="fixoOutros" class="form-input" value="50.00" min="0" step="5.00" oninput="recalcularTudo()">
             </div>
           </div>
+
+          <div class="section-subtitle">
+            <i class="fas fa-hand-holding-usd"></i> Pró-labore Integrado (Conforme Módulo de Remuneração)
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">
+              Parcela de Pró-labore Absorvida no Fixo:
+              <span id="badgeModeloAtual" class="badge-mode mode-b">Modelo B</span>
+            </label>
+            <input type="text" id="fixoProlaboreExibicao" class="form-input" readonly style="font-weight: 700; color: var(--color-primary-dark);">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Reserva Empresarial / Lucro Alvo Desejado (R$/mês):</label>
+            <input type="number" id="fixoReservaLucro" class="form-input" value="1000.00" min="0" step="100.00" oninput="recalcularTudo()">
+          </div>
+
         </div>
 
+        <!-- PONTO DE EQUILÍBRIO DINÂMICO MULTI-NÍVEL -->
         <div class="card">
           <h2 class="card-title">
-            <span>Ponto de Equilíbrio (Break-Even)</span>
+            <span>Ponto de Equilíbrio Dinâmico (Break-Even)</span>
             <i class="fas fa-balance-scale"></i>
           </h2>
 
           <div class="kpi-grid">
             <div class="kpi-box">
-              <div class="kpi-box-label">Custo Fixo Total</div>
-              <div id="kpiTotalFixos" class="kpi-box-val">R$ 2.470,00</div>
+              <div class="kpi-box-label">Margem Contrib. Média</div>
+              <div id="kpiMCMediaMix" class="kpi-box-val green">R$ 0,00</div>
             </div>
             <div class="kpi-box">
-              <div class="kpi-box-label">Ponto de Equilíbrio</div>
-              <div id="kpiPontoEquilibrioQtd" class="kpi-box-val green">0 un.</div>
-            </div>
-            <div class="kpi-box">
-              <div class="kpi-box-label">Faturamento Mínimo</div>
-              <div id="kpiFaturamentoMinimo" class="kpi-box-val green">R$ 0,00</div>
+              <div class="kpi-box-label">Ticket Médio Estimado</div>
+              <div id="kpiTicketMedio" class="kpi-box-val">R$ 0,00</div>
             </div>
           </div>
 
-          <div style="background: var(--color-bg-sand); padding: 18px; border-radius: var(--radius-sm); font-size: 0.85rem; line-height: 1.6;">
-            <strong>✦ Interpretação do Ponto de Equilíbrio:</strong><br>
-            Com a estrutura atual de despesas fixas (<span id="txtResumoFixos">R$ 2.470,00</span>/mês), a Dom Duarte precisa comercializar exatamente <strong id="txtQtdBreakEven" style="color: var(--color-primary-dark);">0 unidades</strong> no mix médio para cobrir todas as contas e o pró-labore, sem ter prejuízo. A partir desse volume, cada produto vendido gera lucro líquido direto para a empresa.
+          <!-- 3 Níveis de Ponto de Equilíbrio -->
+          <div class="break-even-target">
+            <h4>
+              <span>1. Ponto de Equilíbrio Operacional (Sem Pró-labore)</span>
+              <strong id="peOperacionalQtd" style="color: var(--color-primary-dark);">0 un.</strong>
+            </h4>
+            <p style="font-size: 0.78rem; color: var(--color-text-muted);">
+              Cobre estritamente as despesas de manutenção da empresa (<strong id="peOperacionalCusto">R$ 0,00</strong>). Não remunera o artesão.
+            </p>
           </div>
+
+          <div class="break-even-target active-target">
+            <h4>
+              <span>2. Ponto de Equilíbrio com Remuneração (R$ 3.000)</span>
+              <strong id="peComRemuneracaoQtd" style="color: var(--color-success); font-size: 1.15rem;">0 un.</strong>
+            </h4>
+            <p style="font-size: 0.78rem; color: var(--color-text-muted);">
+              Volume de vendas necessário para pagar todas as contas e garantir os <strong>R$ 3.000/mês</strong> do artesão. Faturamento mínimo: <strong id="peComRemuneracaoFat">R$ 0,00</strong>.
+            </p>
+          </div>
+
+          <div class="break-even-target">
+            <h4>
+              <span>3. Meta com Reserva Empresarial / Lucro da Loja</span>
+              <strong id="peComReservaQtd" style="color: var(--color-gold); font-size: 1.15rem;">0 un.</strong>
+            </h4>
+            <p style="font-size: 0.78rem; color: var(--color-text-muted);">
+              Cobre as contas, paga a remuneração de R$ 3.000 e retém <strong id="peValorReserva">R$ 1.000,00</strong> para reinvestimento e capital de giro. Faturamento alvo: <strong id="peComReservaFat">R$ 0,00</strong>.
+            </p>
+          </div>
+
+          <div class="info-card" style="margin-top: 16px;">
+            <i class="fas fa-lightbulb"></i> <strong>Cálculo Dinâmico Conectado:</strong> O ponto de equilíbrio é recalculado em tempo real conforme as alterações de custos de insumos, frete, comissões e mix de vendas configurado na aba de Planejamento.
+          </div>
+
         </div>
+
       </div>
-    </div>
+    </section>
 
     <!-- =====================================================================
-         VISÃO 4: PLANEJAMENTO MENSAL & CENÁRIOS
+         VISÃO 5: PLANEJAMENTO MENSAL & CENÁRIOS
          ===================================================================== -->
-    <div id="viewPlanejamento" style="display: none;">
+    <section id="viewPlanejamento" style="display: none;">
       <div class="card">
         <h2 class="card-title">
-          <span>Planejamento de Vendas & Análise de 3 Cenários</span>
+          <span>Planejamento de Vendas Mensal & Análise de Cenários</span>
           <i class="fas fa-chart-line"></i>
         </h2>
 
+        <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 20px;">
+          Configure as quantidades projetadas de vendas para cada produto e a divisão entre pagamentos via PIX e Cartão. Todos os preços e margens de contribuição vêm diretamente do motor central sem valores estáticos.
+        </p>
+
         <div class="presets-row" style="margin-bottom: 24px;">
-          <button class="btn-preset active" id="btnCen_base" onclick="setScenarioPreset('base')">Cenário Base (Realista)</button>
+          <button class="btn-preset active" id="btnCen_base" onclick="setScenarioPreset('base')">Cenário Base (Equilibrado)</button>
           <button class="btn-preset" id="btnCen_conservador" onclick="setScenarioPreset('conservador')">Cenário Conservador</button>
           <button class="btn-preset" id="btnCen_otimista" onclick="setScenarioPreset('otimista')">Cenário Otimista</button>
         </div>
 
         <div class="kpi-grid">
           <div class="kpi-box">
-            <div class="kpi-box-label">Faturamento Projetado</div>
+            <div class="kpi-box-label">Faturamento Total Projetado</div>
             <div id="kpiPlanFaturamento" class="kpi-box-val">R$ 0,00</div>
           </div>
           <div class="kpi-box">
@@ -706,7 +1057,11 @@
             <div id="kpiPlanMCTotal" class="kpi-box-val green">R$ 0,00</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-box-label">Resultado Operacional Líquido</div>
+            <div class="kpi-box-label">Total Despesas Fixas</div>
+            <div id="kpiPlanDespesasFixas" class="kpi-box-val">R$ 0,00</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box-label">Resultado Líquido do Atelier</div>
             <div id="kpiPlanResultado" class="kpi-box-val green">R$ 0,00</div>
           </div>
         </div>
@@ -716,65 +1071,97 @@
             <thead>
               <tr>
                 <th>Produto</th>
-                <th>Preço Médio (R$)</th>
-                <th>Qtd Vendida / Mês</th>
-                <th>% Mix PIX</th>
-                <th>CAC Médio (R$)</th>
-                <th>Receita Total (R$)</th>
-                <th>Contribuição (R$)</th>
+                <th style="text-align: right;">Preço Médio Ponderado</th>
+                <th style="width: 90px; text-align: center;">Qtd Vendas</th>
+                <th style="width: 100px; text-align: center;">Mix PIX (%)</th>
+                <th style="width: 100px; text-align: center;">CAC Médio (R$)</th>
+                <th style="text-align: right;">Receita Projetada</th>
+                <th style="text-align: right;">Margem Unit. Real</th>
+                <th style="text-align: right;">Contribuição Total</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>Vela Aromática 160g</strong></td>
-                <td>R$ 72,40</td>
-                <td><input type="number" id="planQtd_vela" class="form-input" style="width: 80px;" value="25" oninput="calcularPlanejamento()"></td>
-                <td>50%</td>
-                <td><input type="number" id="planCAC_vela" class="form-input" style="width: 80px;" value="12" oninput="calcularPlanejamento()"></td>
-                <td id="planRec_vela">R$ 1.810,00</td>
-                <td id="planMC_vela" style="font-weight: 700; color: var(--color-success);">R$ 775,00</td>
+                <td style="text-align: right;" id="planPm_vela">R$ 0,00</td>
+                <td><input type="number" id="planQtd_vela" class="form-input" style="width: 80px; text-align: center;" value="25" min="0" oninput="recalcularTudo()"></td>
+                <td><input type="number" id="planPix_vela" class="form-input" style="width: 80px; text-align: center;" value="50" min="0" max="100" oninput="recalcularTudo()"></td>
+                <td><input type="number" id="planCAC_vela" class="form-input" style="width: 80px; text-align: center;" value="12" min="0" oninput="recalcularTudo()"></td>
+                <td style="text-align: right;" id="planRec_vela">R$ 0,00</td>
+                <td style="text-align: right; color: var(--color-success); font-weight: 600;" id="planMcUnit_vela">R$ 0,00</td>
+                <td style="text-align: right; color: var(--color-success); font-weight: 700;" id="planMC_vela">R$ 0,00</td>
               </tr>
               <tr>
                 <td><strong>Difusor 200ml</strong></td>
-                <td>R$ 82,40</td>
-                <td><input type="number" id="planQtd_difusor" class="form-input" style="width: 80px;" value="15" oninput="calcularPlanejamento()"></td>
-                <td>50%</td>
-                <td><input type="number" id="planCAC_difusor" class="form-input" style="width: 80px;" value="12" oninput="calcularPlanejamento()"></td>
-                <td id="planRec_difusor">R$ 1.236,00</td>
-                <td id="planMC_difusor" style="font-weight: 700; color: var(--color-success);">R$ 480,00</td>
+                <td style="text-align: right;" id="planPm_difusor">R$ 0,00</td>
+                <td><input type="number" id="planQtd_difusor" class="form-input" style="width: 80px; text-align: center;" value="15" min="0" oninput="recalcularTudo()"></td>
+                <td><input type="number" id="planPix_difusor" class="form-input" style="width: 80px; text-align: center;" value="50" min="0" max="100" oninput="recalcularTudo()"></td>
+                <td><input type="number" id="planCAC_difusor" class="form-input" style="width: 80px; text-align: center;" value="12" min="0" oninput="recalcularTudo()"></td>
+                <td style="text-align: right;" id="planRec_difusor">R$ 0,00</td>
+                <td style="text-align: right; color: var(--color-success); font-weight: 600;" id="planMcUnit_difusor">R$ 0,00</td>
+                <td style="text-align: right; color: var(--color-success); font-weight: 700;" id="planMC_difusor">R$ 0,00</td>
               </tr>
               <tr>
-                <td><strong>Kit Riviera (Sacola)</strong></td>
-                <td>R$ 174,00</td>
-                <td><input type="number" id="planQtd_riviera" class="form-input" style="width: 80px;" value="20" oninput="calcularPlanejamento()"></td>
-                <td>60%</td>
-                <td><input type="number" id="planCAC_riviera" class="form-input" style="width: 80px;" value="20" oninput="calcularPlanejamento()"></td>
-                <td id="planRec_riviera">R$ 3.480,00</td>
-                <td id="planMC_riviera" style="font-weight: 700; color: var(--color-success);">R$ 1.480,00</td>
+                <td><strong>Kit Riviera (Sacola Cristal)</strong></td>
+                <td style="text-align: right;" id="planPm_riviera">R$ 0,00</td>
+                <td><input type="number" id="planQtd_riviera" class="form-input" style="width: 80px; text-align: center;" value="20" min="0" oninput="recalcularTudo()"></td>
+                <td><input type="number" id="planPix_riviera" class="form-input" style="width: 80px; text-align: center;" value="60" min="0" max="100" oninput="recalcularTudo()"></td>
+                <td><input type="number" id="planCAC_riviera" class="form-input" style="width: 80px; text-align: center;" value="20" min="0" oninput="recalcularTudo()"></td>
+                <td style="text-align: right;" id="planRec_riviera">R$ 0,00</td>
+                <td style="text-align: right; color: var(--color-success); font-weight: 600;" id="planMcUnit_riviera">R$ 0,00</td>
+                <td style="text-align: right; color: var(--color-success); font-weight: 700;" id="planMC_riviera">R$ 0,00</td>
               </tr>
               <tr>
-                <td><strong>Kit Grand Luxo (Caixa)</strong></td>
-                <td>R$ 224,00</td>
-                <td><input type="number" id="planQtd_grandluxo" class="form-input" style="width: 80px;" value="15" oninput="calcularPlanejamento()"></td>
-                <td>60%</td>
-                <td><input type="number" id="planCAC_grandluxo" class="form-input" style="width: 80px;" value="25" oninput="calcularPlanejamento()"></td>
-                <td id="planRec_grandluxo">R$ 3.360,00</td>
-                <td id="planMC_grandluxo" style="font-weight: 700; color: var(--color-success);">R$ 1.350,00</td>
+                <td><strong>Kit Grand Luxo (Caixa Rígida)</strong></td>
+                <td style="text-align: right;" id="planPm_grandluxo">R$ 0,00</td>
+                <td><input type="number" id="planQtd_grandluxo" class="form-input" style="width: 80px; text-align: center;" value="15" min="0" oninput="recalcularTudo()"></td>
+                <td><input type="number" id="planPix_grandluxo" class="form-input" style="width: 80px; text-align: center;" value="60" min="0" max="100" oninput="recalcularTudo()"></td>
+                <td><input type="number" id="planCAC_grandluxo" class="form-input" style="width: 80px; text-align: center;" value="25" min="0" oninput="recalcularTudo()"></td>
+                <td style="text-align: right;" id="planRec_grandluxo">R$ 0,00</td>
+                <td style="text-align: right; color: var(--color-success); font-weight: 600;" id="planMcUnit_grandluxo">R$ 0,00</td>
+                <td style="text-align: right; color: var(--color-success); font-weight: 700;" id="planMC_grandluxo">R$ 0,00</td>
               </tr>
             </tbody>
           </table>
         </div>
 
+        <div style="background: var(--color-bg-sand); padding: 18px; border-radius: var(--radius-sm); font-size: 0.85rem; line-height: 1.6; margin-top: 16px;">
+          <strong>✦ Diagnóstico do Cenário Atual:</strong><br>
+          <span id="txtDiagnosticoCenario">Analisando viabilidade...</span>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- MODAL DE AUTENTICAÇÃO ADMINISTRATIVA -->
+  <div class="auth-overlay" id="authModal">
+    <div class="auth-modal">
+      <h3 style="font-family: var(--font-serif); font-size: 1.6rem; color: var(--color-primary-dark); margin-bottom: 8px;">
+        Acesso Administrativo
+      </h3>
+      <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 20px;">
+        Insira a chave de segurança para salvar e gerenciar simulações no banco de dados.
+      </p>
+
+      <div class="form-group">
+        <label class="form-label">Chave de Segurança:</label>
+        <input type="password" id="inputAuthKey" class="form-input" placeholder="Digite a chave administrativa">
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+        <button class="btn btn-outline" onclick="closeAuthModal()">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveAuthKey()">Confirmar Chave</button>
       </div>
     </div>
-
   </div>
 
   <script>
     // =========================================================================
-    // 1. DADOS MESTRES DOS INSUMOS (CADASTRO CENTRALIZADO)
+    // 1. DADOS MESTRES DOS INSUMOS (CADASTRO CENTRALIZADO E DINÂMICO)
     // =========================================================================
-    const masterInsumos = [
+    let masterInsumos = [
       { id: "copo", nome: "Copo Nadir Rocks + Tampa de Madeira", fornecedor: "Mercado Livre", qtd: 24, unidade: "un", precoCompra: 140.00, frete: 18.00, perda: 0, usoVela: 1, usoDifusor: 0 },
       { id: "cera", nome: "Cera Vegetal de Coco Pura", fornecedor: "Mercado Livre", qtd: 1000, unidade: "g", precoCompra: 65.00, frete: 0, perda: 2, usoVela: 144, usoDifusor: 0 },
       { id: "essencia_vela", nome: "Essência Premium Concentrada (Vela)", fornecedor: "Atelier Essências", qtd: 100, unidade: "g", precoCompra: 36.00, frete: 0, perda: 1, usoVela: 16, usoDifusor: 0 },
@@ -789,102 +1176,536 @@
       { id: "cartao_dedic", nome: "Cartão Especial e Dedicatória Manuscrita", fornecedor: "Atelier", qtd: 100, unidade: "un", precoCompra: 120.00, frete: 0, perda: 0, usoKitCaixa: 1, usoKitSacola: 1 }
     ];
 
-    // Preços Oficiais da Dom Duarte
+    // Preços Oficiais da Dom Duarte Atelier
     const officialPricing = {
-      vela: { pix: 69.90, card: 74.90, defaultCAC: 12.00, maoDeObra: 3.50, embalagem: 2.50 },
-      difusor: { pix: 79.90, card: 84.90, defaultCAC: 12.00, maoDeObra: 3.00, embalagem: 2.50 },
-      kit_sacola: { pix: 169.00, card: 179.00, defaultCAC: 20.00, maoDeObra: 6.00, embalagem: 3.00 },
-      kit_caixa: { pix: 219.00, card: 229.00, defaultCAC: 25.00, maoDeObra: 7.00, embalagem: 3.50 }
+      vela: { pix: 69.90, card: 74.90, defaultCAC: 12.00, embalagem: 2.50 },
+      difusor: { pix: 79.90, card: 84.90, defaultCAC: 12.00, embalagem: 2.50 },
+      kit_sacola: { pix: 169.00, card: 179.00, defaultCAC: 20.00, embalagem: 3.00 },
+      kit_caixa: { pix: 219.00, card: 229.00, defaultCAC: 25.00, embalagem: 3.50 }
     };
 
-    // Estado Atual do Simulador
+    // Estado da Aplicação
     let currentProduct = 'vela';
     let currentPayment = 'cartao';
     let currentScenario = 'base';
+    let adminToken = localStorage.getItem('domduarte_admin_key') || '';
 
-    // Memória de Parâmetros Editados por Produto (Evita perda ao alternar)
-    const stateParams = {
-      vela: { ...officialPricing.vela, customPrice: null },
-      difusor: { ...officialPricing.difusor, customPrice: null },
-      kit_sacola: { ...officialPricing.kit_sacola, customPrice: null },
-      kit_caixa: { ...officialPricing.kit_caixa, customPrice: null }
+    // Estado dos Parâmetros por Produto (Preserva customizações do usuário ao navegar)
+    const productParams = {
+      vela: {
+        customPricePix: null,
+        customPriceCard: null,
+        manualMaoDeObra: null,
+        embalagem: 2.50,
+        cac: 12.00,
+        perdaPerc: 2.0,
+        freteSubsidio: 0.00
+      },
+      difusor: {
+        customPricePix: null,
+        customPriceCard: null,
+        manualMaoDeObra: null,
+        embalagem: 2.50,
+        cac: 12.00,
+        perdaPerc: 2.0,
+        freteSubsidio: 0.00
+      },
+      kit_sacola: {
+        customPricePix: null,
+        customPriceCard: null,
+        manualMaoDeObra: null,
+        embalagem: 3.00,
+        cac: 20.00,
+        perdaPerc: 1.0,
+        freteSubsidio: 0.00
+      },
+      kit_caixa: {
+        customPricePix: null,
+        customPriceCard: null,
+        manualMaoDeObra: null,
+        embalagem: 3.50,
+        cac: 25.00,
+        perdaPerc: 1.0,
+        freteSubsidio: 0.00
+      }
     };
 
     // =========================================================================
-    // 2. FUNÇÕES DE CÁLCULO CENTRALIZADAS
+    // 2. MOTOR FINANCEIRO CENTRALIZADO (ÚNICA FONTE DA VERDADE)
     // =========================================================================
+
     function getUnitCost(item) {
-      const custoTotalLote = item.precoCompra + (item.frete || 0);
-      const custoUnitarioBase = custoTotalLote / (item.qtd || 1);
-      const fatorPerda = 1 + ((item.perda || 0) / 100);
-      return custoUnitarioBase * fatorPerda;
+      const preco = Math.max(0, parseFloat(item.precoCompra) || 0);
+      const frete = Math.max(0, parseFloat(item.frete) || 0);
+      const qtd = Math.max(1, parseFloat(item.qtd) || 1);
+      const perda = Math.max(0, parseFloat(item.perda) || 0);
+      const baseCost = (preco + frete) / qtd;
+      return baseCost * (1 + (perda / 100));
     }
 
-    function calculateFormulaCMV(prodKey) {
+    // Calcula CMV estrito das matérias-primas
+    function calculateProductCMV(prodKey) {
       if (prodKey === 'vela') {
         let cmv = 0;
         masterInsumos.forEach(item => {
-          if (item.usoVela) {
-            cmv += getUnitCost(item) * item.usoVela;
-          }
+          if (item.usoVela) cmv += getUnitCost(item) * item.usoVela;
         });
         return cmv;
       }
-
       if (prodKey === 'difusor') {
         let cmv = 0;
         masterInsumos.forEach(item => {
-          if (item.usoDifusor) {
-            cmv += getUnitCost(item) * item.usoDifusor;
-          }
+          if (item.usoDifusor) cmv += getUnitCost(item) * item.usoDifusor;
         });
         return cmv;
       }
-
-      // Os kits alimentam automaticamente os custos da Vela + Difusor + Embalagem específica
       if (prodKey === 'kit_sacola') {
-        const cmvVela = calculateFormulaCMV('vela');
-        const cmvDifusor = calculateFormulaCMV('difusor');
+        const cmvVela = calculateProductCMV('vela');
+        const cmvDif = calculateProductCMV('difusor');
         const sacola = masterInsumos.find(i => i.id === 'sacola_couro');
         const cartao = masterInsumos.find(i => i.id === 'cartao_dedic');
-        return cmvVela + cmvDifusor + getUnitCost(sacola) + getUnitCost(cartao);
+        return cmvVela + cmvDif + getUnitCost(sacola) + getUnitCost(cartao);
       }
-
       if (prodKey === 'kit_caixa') {
-        const cmvVela = calculateFormulaCMV('vela');
-        const cmvDifusor = calculateFormulaCMV('difusor');
+        const cmvVela = calculateProductCMV('vela');
+        const cmvDif = calculateProductCMV('difusor');
         const caixa = masterInsumos.find(i => i.id === 'caixa_magn');
         const cartao = masterInsumos.find(i => i.id === 'cartao_dedic');
-        return cmvVela + cmvDifusor + getUnitCost(caixa) + getUnitCost(cartao);
+        return cmvVela + cmvDif + getUnitCost(caixa) + getUnitCost(cartao);
       }
-
       return 0;
     }
 
+    // Motor de Mão de Obra e Remuneração
+    function calculateLaborEngine() {
+      const remuneracaoAlvo = Math.max(0, parseFloat(document.getElementById('remRemuneracaoAlvo').value) || 3000);
+      const diasMes = Math.max(1, parseFloat(document.getElementById('remDiasMes').value) || 22);
+      const horasDia = Math.max(1, parseFloat(document.getElementById('remHorasDia').value) || 8);
+      const percProdutivo = Math.max(10, Math.min(100, parseFloat(document.getElementById('remPercProdutivo').value) || 75));
+      const percAdm = 100 - percProdutivo;
+      document.getElementById('remPercAdm').value = `${percAdm}%`;
+
+      const totalHorasDisponiveis = diasMes * horasDia;
+      const horasProdutivasMes = totalHorasDisponiveis * (percProdutivo / 100);
+      const horasAdmMes = totalHorasDisponiveis * (percAdm / 100);
+
+      const valorHora = horasProdutivasMes > 0 ? (remuneracaoAlvo / horasProdutivasMes) : 0;
+      const valorMinuto = valorHora / 60;
+
+      // Tempos por unidade
+      const tempoLoteVela = Math.max(1, parseFloat(document.getElementById('remTempoLoteVela').value) || 90);
+      const qtdLoteVela = Math.max(1, parseFloat(document.getElementById('remQtdLoteVela').value) || 12);
+      const tempoUnitVelaMin = tempoLoteVela / qtdLoteVela;
+
+      const tempoLoteDif = Math.max(1, parseFloat(document.getElementById('remTempoLoteDif').value) || 60);
+      const qtdLoteDif = Math.max(1, parseFloat(document.getElementById('remQtdLoteDif').value) || 12);
+      const tempoUnitDifMin = tempoLoteDif / qtdLoteDif;
+
+      const tempoMontagemRivieraMin = Math.max(0, parseFloat(document.getElementById('remTempoKitRiviera').value) || 8);
+      const tempoMontagemLuxoMin = Math.max(0, parseFloat(document.getElementById('remTempoKitLuxo').value) || 12);
+
+      const modelo = document.getElementById('remModeloAlocacao').value;
+
+      // Cálculo de mão de obra direta por produto
+      let moVela = 0, moDif = 0, moRiviera = 0, moLuxo = 0;
+      let prolaboreFixoMensal = 0;
+
+      if (modelo === 'A') {
+        // Modelo A: Pró-labore integral como despesa fixa
+        moVela = 0;
+        moDif = 0;
+        moRiviera = 0;
+        moLuxo = 0;
+        prolaboreFixoMensal = remuneracaoAlvo;
+      } else {
+        // Modelo B: Mão de obra nos produtos + Horas não absorvidas no fixo
+        moVela = tempoUnitVelaMin * valorMinuto;
+        moDif = tempoUnitDifMin * valorMinuto;
+        moRiviera = moVela + moDif + (tempoMontagemRivieraMin * valorMinuto);
+        moLuxo = moVela + moDif + (tempoMontagemLuxoMin * valorMinuto);
+        // Despesa fixa absorve a remuneração das horas administrativas
+        prolaboreFixoMensal = remuneracaoAlvo * (percAdm / 100);
+      }
+
+      return {
+        remuneracaoAlvo,
+        valorHora,
+        horasProdutivasMes,
+        horasAdmMes,
+        modelo,
+        prolaboreFixoMensal,
+        tempoUnitVelaMin,
+        tempoUnitDifMin,
+        tempoRivieraTotalMin: tempoUnitVelaMin + tempoUnitDifMin + tempoMontagemRivieraMin,
+        tempoLuxoTotalMin: tempoUnitVelaMin + tempoUnitDifMin + tempoMontagemLuxoMin,
+        moVela,
+        moDif,
+        moRiviera,
+        moLuxo
+      };
+    }
+
+    // Calcula Despesas Fixas Operacionais Totais
+    function calculateFixedExpenses(labor) {
+      const regime = document.getElementById('selectRegimeTributario').value;
+      const hosp = Math.max(0, parseFloat(document.getElementById('fixoHospedagem').value) || 0);
+      const sist = Math.max(0, parseFloat(document.getElementById('fixoSistemas').value) || 0);
+      const energ = Math.max(0, parseFloat(document.getElementById('fixoEnergia').value) || 0);
+      const depr = Math.max(0, parseFloat(document.getElementById('fixoDepreciacao').value) || 0);
+      const outros = Math.max(0, parseFloat(document.getElementById('fixoOutros').value) || 0);
+      const reservaLucro = Math.max(0, parseFloat(document.getElementById('fixoReservaLucro').value) || 0);
+
+      // MEI cobra DAS fixo. Simples Nacional cobra imposto percentual no faturamento, então DAS = 0
+      let das = 0;
+      if (regime === 'mei') {
+        das = Math.max(0, parseFloat(document.getElementById('fixoDAS').value) || 0);
+      }
+
+      const fixoOperacionalPuro = hosp + sist + das + energ + depr + outros;
+      const fixoComProlabore = fixoOperacionalPuro + labor.prolaboreFixoMensal;
+      const metaComReserva = fixoComProlabore + reservaLucro;
+
+      return {
+        regime,
+        fixoOperacionalPuro,
+        fixoComProlabore,
+        metaComReserva,
+        reservaLucro,
+        prolaboreFixo: labor.prolaboreFixoMensal
+      };
+    }
+
+    // Calcula unitário de um produto sob uma condição
+    function calculateProductUnit(prodKey, paymentType, labor, fixedExp) {
+      const pParams = productParams[prodKey];
+      const official = officialPricing[prodKey];
+      
+      let precoVenda = paymentType === 'pix' 
+        ? (pParams.customPricePix !== null ? pParams.customPricePix : official.pix)
+        : (pParams.customPriceCard !== null ? pParams.customPriceCard : official.card);
+
+      const cmv = calculateProductCMV(prodKey);
+      
+      // Mão de Obra: se o usuário digitou manualmente na tela, usa-se a manual; se não, usa a calculada pelo laborEngine
+      let mo = 0;
+      if (pParams.manualMaoDeObra !== null) {
+        mo = pParams.manualMaoDeObra;
+      } else {
+        if (prodKey === 'vela') mo = labor.moVela;
+        else if (prodKey === 'difusor') mo = labor.moDif;
+        else if (prodKey === 'kit_sacola') mo = labor.moRiviera;
+        else if (prodKey === 'kit_caixa') mo = labor.moLuxo;
+      }
+
+      const percPerda = pParams.perdaPerc || 0;
+      const perdaValor = (cmv * percPerda) / 100;
+      const embalagem = pParams.embalagem || 0;
+      const frete = pParams.freteSubsidio || 0;
+      const cac = pParams.cac || 0;
+
+      // Taxas percentuais
+      const taxaCartaoPerc = paymentType === 'pix' ? 0.0 : 4.99;
+      // Imposto: MEI = 0% na venda (paga DAS fixo); Simples Nacional = 4.0%
+      const impostoPerc = fixedExp.regime === 'simples' ? 4.00 : 0.00;
+
+      const taxaCartaoValor = (precoVenda * taxaCartaoPerc) / 100;
+      const impostoValor = (precoVenda * impostoPerc) / 100;
+
+      const custoVariavelTotal = cmv + perdaValor + mo + embalagem + taxaCartaoValor + impostoValor + cac + frete;
+      const margemContribuicao = precoVenda - custoVariavelTotal;
+      const margemPerc = precoVenda > 0 ? (margemContribuicao / precoVenda) * 100 : 0;
+
+      // Preço Mínimo Viável (15% MC)
+      const custosNominais = cmv + perdaValor + mo + embalagem + cac + frete;
+      const divisor = 1 - ((taxaCartaoPerc + impostoPerc + 15) / 100);
+      const precoMinimo = divisor > 0 ? (custosNominais / divisor) : 0;
+
+      // CAC Máximo Teórico
+      const cacMaximo = Math.max(0, precoVenda - (custoVariavelTotal - cac));
+
+      return {
+        precoVenda,
+        cmv,
+        mo,
+        perdaValor,
+        embalagem,
+        frete,
+        cac,
+        taxaCartaoPerc,
+        taxaCartaoValor,
+        impostoPerc,
+        impostoValor,
+        custoVariavelTotal,
+        margemContribuicao,
+        margemPerc,
+        precoMinimo,
+        cacMaximo
+      };
+    }
+
     // =========================================================================
-    // 3. RENDERIZAÇÃO E NAVEGAÇÃO
+    // 3. RECÁLCULO GLOBAL E SINCRONIZAÇÃO DAS ABAS
     // =========================================================================
+
+    function recalcularTudo() {
+      const labor = calculateLaborEngine();
+      const fixedExp = calculateFixedExpenses(labor);
+
+      // 1. Atualizar KPIs da Aba Mão de Obra
+      document.getElementById('kpiValorHora').textContent = `R$ ${labor.valorHora.toFixed(2).replace('.', ',')}`;
+      document.getElementById('kpiHorasProdutivas').textContent = `${labor.horasProdutivasMes.toFixed(1).replace('.', ',')} h`;
+      document.getElementById('moTempoVela').textContent = `${labor.tempoUnitVelaMin.toFixed(1).replace('.', ',')} min`;
+      document.getElementById('moTempoDif').textContent = `${labor.tempoUnitDifMin.toFixed(1).replace('.', ',')} min`;
+      document.getElementById('moTempoRiviera').textContent = `${labor.tempoRivieraTotalMin.toFixed(1).replace('.', ',')} min`;
+      document.getElementById('moTempoLuxo').textContent = `${labor.tempoLuxoTotalMin.toFixed(1).replace('.', ',')} min`;
+
+      document.getElementById('moValorVela').textContent = `R$ ${labor.moVela.toFixed(2).replace('.', ',')}`;
+      document.getElementById('moValorDif').textContent = `R$ ${labor.moValorDif ? labor.moValorDif.toFixed(2).replace('.', ',') : labor.moDif.toFixed(2).replace('.', ',')}`;
+      document.getElementById('moValorRiviera').textContent = `R$ ${labor.moRiviera.toFixed(2).replace('.', ',')}`;
+      document.getElementById('moValorLuxo').textContent = `R$ ${labor.moLuxo.toFixed(2).replace('.', ',')}`;
+
+      // 2. Atualizar Aba Despesas Fixas
+      const badgeModo = document.getElementById('badgeModeloAtual');
+      if (labor.modelo === 'A') {
+        badgeModo.textContent = "Modelo A (Integral R$ 3.000 no Fixo)";
+        badgeModo.className = "badge-mode mode-a";
+      } else {
+        badgeModo.textContent = `Modelo B (R$ ${labor.prolaboreFixoMensal.toFixed(2).replace('.', ',')} Adm. no Fixo)`;
+        badgeModo.className = "badge-mode mode-b";
+      }
+      document.getElementById('fixoProlaboreExibicao').value = `R$ ${labor.prolaboreFixoMensal.toFixed(2).replace('.', ',')} / mês`;
+
+      // 3. Atualizar Visão 1: Simulador Unitário
+      const unitData = calculateProductUnit(currentProduct, currentPayment, labor, fixedExp);
+      
+      // Sincroniza inputs da Visão 1
+      document.getElementById('inputPrecoVenda').value = unitData.precoVenda.toFixed(2);
+      document.getElementById('kpiPrecoMinimo').value = `R$ ${unitData.precoMinimo.toFixed(2).replace('.', ',')}`;
+      document.getElementById('inputMaoDeObra').value = unitData.mo.toFixed(2);
+      document.getElementById('hintMaoDeObra').textContent = productParams[currentProduct].manualMaoDeObra !== null ? "(personalizado)" : "(motor automático)";
+      document.getElementById('inputEmbalagemProtecao').value = unitData.embalagem.toFixed(2);
+      document.getElementById('inputTaxaCartao').value = unitData.taxaCartaoPerc.toFixed(2);
+      document.getElementById('inputImposto').value = unitData.impostoPerc.toFixed(2);
+      document.getElementById('inputCAC').value = unitData.cac.toFixed(2);
+      document.getElementById('inputFreteSubsidio').value = unitData.frete.toFixed(2);
+
+      // KPIs Simulador
+      document.getElementById('kpiCMV').textContent = `R$ ${unitData.cmv.toFixed(2).replace('.', ',')}`;
+      document.getElementById('kpiMC').textContent = `R$ ${unitData.margemContribuicao.toFixed(2).replace('.', ',')}`;
+      document.getElementById('kpiMCPerc').textContent = `${unitData.margemPerc.toFixed(1).replace('.', ',')}%`;
+
+      const kpiMCEl = document.getElementById('kpiMC');
+      const kpiMCPercEl = document.getElementById('kpiMCPerc');
+      const alertMargem = document.getElementById('alertMargemNegativa');
+      if (unitData.margemContribuicao > 0) {
+        kpiMCEl.className = "kpi-box-val green";
+        kpiMCPercEl.className = "kpi-box-val green";
+        alertMargem.style.display = "none";
+      } else {
+        kpiMCEl.className = "kpi-box-val red";
+        kpiMCPercEl.className = "kpi-box-val red";
+        alertMargem.style.display = "block";
+      }
+
+      // DRE Unitário
+      document.getElementById('dreReceita').textContent = `R$ ${unitData.precoVenda.toFixed(2).replace('.', ',')}`;
+      document.getElementById('dreInsumos').textContent = `- R$ ${unitData.cmv.toFixed(2).replace('.', ',')}`;
+      document.getElementById('dreMaoDeObra').textContent = `- R$ ${(unitData.mo + unitData.perdaValor).toFixed(2).replace('.', ',')}`;
+      document.getElementById('dreEmbalagem').textContent = `- R$ ${unitData.embalagem.toFixed(2).replace('.', ',')}`;
+      document.getElementById('dreTaxaFin').textContent = `- R$ ${unitData.taxaCartaoValor.toFixed(2).replace('.', ',')}`;
+      document.getElementById('dreImposto').textContent = `- R$ ${unitData.impostoValor.toFixed(2).replace('.', ',')}`;
+      document.getElementById('dreCAC').textContent = `- R$ ${unitData.cac.toFixed(2).replace('.', ',')}`;
+      document.getElementById('dreFrete').textContent = `- R$ ${unitData.frete.toFixed(2).replace('.', ',')}`;
+      document.getElementById('dreMargemTotal').textContent = `R$ ${unitData.margemContribuicao.toFixed(2).replace('.', ',')}`;
+      document.getElementById('dreMargemTotal').className = unitData.margemContribuicao >= 0 ? "val pos" : "val neg";
+
+      if (unitData.precoVenda > 0) {
+        document.getElementById('drePercInsumos').textContent = `${((unitData.cmv / unitData.precoVenda) * 100).toFixed(1).replace('.', ',')}%`;
+        document.getElementById('drePercMaoDeObra').textContent = `${(((unitData.mo + unitData.perdaValor) / unitData.precoVenda) * 100).toFixed(1).replace('.', ',')}%`;
+        document.getElementById('drePercEmbalagem').textContent = `${((unitData.embalagem / unitData.precoVenda) * 100).toFixed(1).replace('.', ',')}%`;
+        document.getElementById('drePercTaxaFin').textContent = `${unitData.taxaCartaoPerc.toFixed(1).replace('.', ',')}%`;
+        document.getElementById('drePercImposto').textContent = `${unitData.impostoPerc.toFixed(1).replace('.', ',')}%`;
+        document.getElementById('drePercCAC').textContent = `${((unitData.cac / unitData.precoVenda) * 100).toFixed(1).replace('.', ',')}%`;
+        document.getElementById('drePercFrete').textContent = `${((unitData.frete / unitData.precoVenda) * 100).toFixed(1).replace('.', ',')}%`;
+        document.getElementById('drePercMargemTotal').textContent = `${unitData.margemPerc.toFixed(1).replace('.', ',')}%`;
+      } else {
+        document.querySelectorAll('.dre-table td:last-child').forEach(td => td.textContent = "0,0%");
+      }
+
+      // Indicadores Avançados
+      document.getElementById('indCACMax').textContent = `R$ ${unitData.cacMaximo.toFixed(2).replace('.', ',')}`;
+      const precoSugerido40 = (unitData.custoVariavelTotal - unitData.taxaCartaoValor - unitData.impostoValor) / (1 - ((unitData.taxaCartaoPerc + unitData.impostoPerc + 40) / 100));
+      document.getElementById('indPrecoSugerido').textContent = `R$ ${Math.max(0, precoSugerido40).toFixed(2).replace('.', ',')}`;
+      document.getElementById('indCustoVariavel').textContent = `R$ ${unitData.custoVariavelTotal.toFixed(2).replace('.', ',')}`;
+      document.getElementById('indProj50').textContent = `R$ ${(unitData.margemContribuicao * 50).toFixed(2).replace('.', ',')}`;
+
+      // 4. Atualizar Planejamento e Ponto de Equilíbrio Dinâmico
+      atualizarPlanejamentoEPontoEquilibrio(labor, fixedExp);
+    }
+
+    function atualizarPlanejamentoEPontoEquilibrio(labor, fixedExp) {
+      const qVela = Math.max(0, parseInt(document.getElementById('planQtd_vela').value) || 0);
+      const qDif = Math.max(0, parseInt(document.getElementById('planQtd_difusor').value) || 0);
+      const qRiv = Math.max(0, parseInt(document.getElementById('planQtd_riviera').value) || 0);
+      const qLux = Math.max(0, parseInt(document.getElementById('planQtd_grandluxo').value) || 0);
+      const totalQtd = qVela + qDif + qRiv + qLux;
+
+      const pixVela = Math.max(0, Math.min(100, parseFloat(document.getElementById('planPix_vela').value) || 50)) / 100;
+      const pixDif = Math.max(0, Math.min(100, parseFloat(document.getElementById('planPix_difusor').value) || 50)) / 100;
+      const pixRiv = Math.max(0, Math.min(100, parseFloat(document.getElementById('planPix_riviera').value) || 60)) / 100;
+      const pixLux = Math.max(0, Math.min(100, parseFloat(document.getElementById('planPix_grandluxo').value) || 60)) / 100;
+
+      // Cálculos por produto ponderando PIX e Cartão
+      function getProdPlan(key, pixWeight, cacInputId) {
+        const cac = Math.max(0, parseFloat(document.getElementById(cacInputId).value) || 0);
+        
+        // Salva temporariamente CAC para calcular
+        const originalCAC = productParams[key].cac;
+        productParams[key].cac = cac;
+
+        const resPix = calculateProductUnit(key, 'pix', labor, fixedExp);
+        const resCard = calculateProductUnit(key, 'cartao', labor, fixedExp);
+        
+        productParams[key].cac = originalCAC;
+
+        const pmPonderado = (resPix.precoVenda * pixWeight) + (resCard.precoVenda * (1 - pixWeight));
+        const mcPonderada = (resPix.margemContribuicao * pixWeight) + (resCard.margemContribuicao * (1 - pixWeight));
+
+        return { pmPonderado, mcPonderada };
+      }
+
+      const planVela = getProdPlan('vela', pixVela, 'planCAC_vela');
+      const planDif = getProdPlan('difusor', pixDif, 'planCAC_difusor');
+      const planRiv = getProdPlan('kit_sacola', pixRiv, 'planCAC_riviera');
+      const planLux = getProdPlan('kit_caixa', pixLux, 'planCAC_grandluxo');
+
+      // Receitas e MC Totais
+      const recVela = qVela * planVela.pmPonderado;
+      const recDif = qDif * planDif.pmPonderado;
+      const recRiv = qRiv * planRiv.pmPonderado;
+      const recLux = qLux * planLux.pmPonderado;
+      const faturamentoTotal = recVela + recDif + recRiv + recLux;
+
+      const mcTotalVela = qVela * planVela.mcPonderada;
+      const mcTotalDif = qDif * planDif.mcPonderada;
+      const mcTotalRiv = qRiv * planRiv.mcPonderada;
+      const mcTotalLux = qLux * planLux.mcPonderada;
+      const mcTotalGeral = mcTotalVela + mcTotalDif + mcTotalRiv + mcTotalLux;
+
+      // Exibição na tabela de planejamento
+      document.getElementById('planPm_vela').textContent = `R$ ${planVela.pmPonderado.toFixed(2).replace('.', ',')}`;
+      document.getElementById('planPm_difusor').textContent = `R$ ${planDif.pmPonderado.toFixed(2).replace('.', ',')}`;
+      document.getElementById('planPm_riviera').textContent = `R$ ${planRiv.pmPonderado.toFixed(2).replace('.', ',')}`;
+      document.getElementById('planPm_grandluxo').textContent = `R$ ${planLux.pmPonderado.toFixed(2).replace('.', ',')}`;
+
+      document.getElementById('planRec_vela').textContent = `R$ ${recVela.toFixed(2).replace('.', ',')}`;
+      document.getElementById('planRec_difusor').textContent = `R$ ${recDif.toFixed(2).replace('.', ',')}`;
+      document.getElementById('planRec_riviera').textContent = `R$ ${recRiv.toFixed(2).replace('.', ',')}`;
+      document.getElementById('planRec_grandluxo').textContent = `R$ ${recLux.toFixed(2).replace('.', ',')}`;
+
+      document.getElementById('planMcUnit_vela').textContent = `R$ ${planVela.mcPonderada.toFixed(2).replace('.', ',')}`;
+      document.getElementById('planMcUnit_difusor').textContent = `R$ ${planDif.mcPonderada.toFixed(2).replace('.', ',')}`;
+      document.getElementById('planMcUnit_riviera').textContent = `R$ ${planRiv.mcPonderada.toFixed(2).replace('.', ',')}`;
+      document.getElementById('planMcUnit_grandluxo').textContent = `R$ ${planLux.mcPonderada.toFixed(2).replace('.', ',')}`;
+
+      document.getElementById('planMC_vela').textContent = `R$ ${mcTotalVela.toFixed(2).replace('.', ',')}`;
+      document.getElementById('planMC_difusor').textContent = `R$ ${mcTotalDif.toFixed(2).replace('.', ',')}`;
+      document.getElementById('planMC_riviera').textContent = `R$ ${mcTotalRiv.toFixed(2).replace('.', ',')}`;
+      document.getElementById('planMC_grandluxo').textContent = `R$ ${mcTotalLux.toFixed(2).replace('.', ',')}`;
+
+      // Resultado Operacional da Empresa
+      const despesasFixasOperacionais = fixedExp.fixoComProlabore;
+      const resultadoLiquido = mcTotalGeral - despesasFixasOperacionais;
+
+      document.getElementById('kpiPlanFaturamento').textContent = `R$ ${faturamentoTotal.toFixed(2).replace('.', ',')}`;
+      document.getElementById('kpiPlanMCTotal').textContent = `R$ ${mcTotalGeral.toFixed(2).replace('.', ',')}`;
+      document.getElementById('kpiPlanDespesasFixas').textContent = `R$ ${despesasFixasOperacionais.toFixed(2).replace('.', ',')}`;
+      document.getElementById('kpiPlanResultado').textContent = `R$ ${resultadoLiquido.toFixed(2).replace('.', ',')}`;
+
+      const resEl = document.getElementById('kpiPlanResultado');
+      resEl.className = resultadoLiquido >= 0 ? "kpi-box-val green" : "kpi-box-val red";
+
+      // Diagnóstico textual do planejamento
+      const diagEl = document.getElementById('txtDiagnosticoCenario');
+      if (resultadoLiquido >= fixedExp.reservaLucro && fixedExp.reservaLucro > 0) {
+        diagEl.innerHTML = `<span style="color: var(--color-success); font-weight: 700;">✓ Cenário Altamente Viável:</span> A operação atinge o pró-labore de R$ 3.000 e ainda gera <strong>R$ ${resultadoLiquido.toFixed(2).replace('.', ',')}</strong> de lucro líquido empresarial (superando a meta de reserva de R$ ${fixedExp.reservaLucro.toFixed(2).replace('.', ',')}).`;
+      } else if (resultadoLiquido >= 0) {
+        diagEl.innerHTML = `<span style="color: var(--color-gold); font-weight: 700;">⚠ Ponto de Atenção:</span> A operação cobre os custos e o pró-labore de R$ 3.000, mas a reserva líquida retida para a empresa é de apenas <strong>R$ ${resultadoLiquido.toFixed(2).replace('.', ',')}</strong> (abaixo do teto de R$ ${fixedExp.reservaLucro.toFixed(2).replace('.', ',')}).`;
+      } else {
+        diagEl.innerHTML = `<span style="color: var(--color-danger); font-weight: 700;">✕ Déficit Operacional:</span> O volume atual gera um resultado negativo de <strong>- R$ ${Math.abs(resultadoLiquido).toFixed(2).replace('.', ',')}</strong> em relação às despesas e remuneração almejada. É necessário aumentar as vendas ou reduzir o CAC.`;
+      }
+
+      // =======================================================================
+      // CÁLCULO DINÂMICO DO PONTO DE EQUILÍBRIO (BREAK-EVEN)
+      // =======================================================================
+      // Margem de contribuição média ponderada do mix atual
+      let mcMediaMix = 0;
+      let ticketMedio = 0;
+
+      if (totalQtd > 0) {
+        mcMediaMix = mcTotalGeral / totalQtd;
+        ticketMedio = faturamentoTotal / totalQtd;
+      } else {
+        // Fallback matemático pelo mix padrão se usuário zerar quantidades
+        mcMediaMix = (planVela.mcPonderada + planDif.mcPonderada + planRiv.mcPonderada + planLux.mcPonderada) / 4;
+        ticketMedio = (planVela.pmPonderado + planDif.pmPonderado + planRiv.pmPonderado + planLux.pmPonderado) / 4;
+      }
+
+      document.getElementById('kpiMCMediaMix').textContent = `R$ ${mcMediaMix.toFixed(2).replace('.', ',')}`;
+      document.getElementById('kpiTicketMedio').textContent = `R$ ${ticketMedio.toFixed(2).replace('.', ',')}`;
+
+      // 1. Ponto de Equilíbrio Operacional (Sem Pró-labore)
+      const custoOperacionalSemProlabore = fixedExp.fixoOperacionalPuro;
+      let peOperacionalQtd = 0;
+      if (mcMediaMix > 0) {
+        peOperacionalQtd = Math.ceil(custoOperacionalSemProlabore / mcMediaMix);
+      }
+      document.getElementById('peOperacionalQtd').textContent = `${peOperacionalQtd} unidades`;
+      document.getElementById('peOperacionalCusto').textContent = `R$ ${custoOperacionalSemProlabore.toFixed(2).replace('.', ',')}`;
+
+      // 2. Ponto de Equilíbrio com Remuneração Alvo (R$ 3.000)
+      // Se Modelo A: fixoComProlabore já inclui os R$ 3.000.
+      // Se Modelo B: cada unidade vendida já paga sua cota de R$ 3.000 via MO direta, e as horas ociosas/adm estão no fixo.
+      let peComRemuneracaoQtd = 0;
+      if (labor.modelo === 'A') {
+        peComRemuneracaoQtd = mcMediaMix > 0 ? Math.ceil(fixedExp.fixoComProlabore / mcMediaMix) : 0;
+      } else {
+        peComRemuneracaoQtd = mcMediaMix > 0 ? Math.ceil(fixedExp.fixoComProlabore / mcMediaMix) : 0;
+      }
+      const peFatComRemuneracao = peComRemuneracaoQtd * ticketMedio;
+      document.getElementById('peComRemuneracaoQtd').textContent = `${peComRemuneracaoQtd} unidades`;
+      document.getElementById('peComRemuneracaoFat').textContent = `R$ ${peFatComRemuneracao.toFixed(2).replace('.', ',')}`;
+
+      // 3. Meta com Reserva Empresarial
+      let peComReservaQtd = 0;
+      if (mcMediaMix > 0) {
+        peComReservaQtd = Math.ceil(fixedExp.metaComReserva / mcMediaMix);
+      }
+      const peFatComReserva = peComReservaQtd * ticketMedio;
+      document.getElementById('peComReservaQtd').textContent = `${peComReservaQtd} unidades`;
+      document.getElementById('peValorReserva').textContent = `R$ ${fixedExp.reservaLucro.toFixed(2).replace('.', ',')}`;
+      document.getElementById('peComReservaFat').textContent = `R$ ${peFatComReserva.toFixed(2).replace('.', ',')}`;
+    }
+
+    // =========================================================================
+    // 4. MANIPULAÇÃO DE INTERFACE E EVENTOS
+    // =========================================================================
+
     function switchView(viewName) {
       document.querySelectorAll('.view-tab-btn').forEach(b => b.classList.remove('active'));
       event.currentTarget.classList.add('active');
 
       document.getElementById('viewSimulador').style.display = viewName === 'simulador' ? 'block' : 'none';
+      document.getElementById('viewRemuneracao').style.display = viewName === 'remuneracao' ? 'block' : 'none';
       document.getElementById('viewInsumos').style.display = viewName === 'insumos' ? 'block' : 'none';
       document.getElementById('viewDespesas').style.display = viewName === 'despesas' ? 'block' : 'none';
       document.getElementById('viewPlanejamento').style.display = viewName === 'planejamento' ? 'block' : 'none';
 
       if (viewName === 'insumos') renderMasterInsumosTable();
-      if (viewName === 'despesas') calcularPontoEquilibrio();
-      if (viewName === 'planejamento') calcularPlanejamento();
+      recalcularTudo();
     }
 
     function switchProduct(prodKey) {
-      // Salva valor customizado do produto anterior se houver
-      const inputP = document.getElementById('inputPrecoVenda');
-      if (inputP && stateParams[currentProduct]) {
-        stateParams[currentProduct].customPrice = Math.max(0, parseFloat(inputP.value) || 0);
-      }
-
       currentProduct = prodKey;
       document.querySelectorAll('.presets-row .btn-preset').forEach(b => {
         if (b.id && b.id.startsWith('tabProd_')) b.classList.remove('active');
@@ -896,43 +1717,50 @@
         vela: "Parâmetros da Vela Aromática 160g",
         difusor: "Parâmetros do Difusor de Ambientes 200ml",
         kit_sacola: "Parâmetros do Kit Riviera (Sacola Cristal)",
-        kit_caixa: "Parâmetros do Kit Grand Luxo (Caixa Magnética)"
+        kit_caixa: "Parâmetros do Kit Grand Luxo (Caixa Rígida)"
       };
       document.getElementById('titleParametros').textContent = titles[prodKey];
 
-      // Define preço com base no pagamento e parâmetros salvos
-      const pData = stateParams[prodKey];
-      const targetPrice = pData.customPrice !== null ? pData.customPrice : (currentPayment === 'pix' ? pData.pix : pData.card);
-      document.getElementById('inputPrecoVenda').value = targetPrice.toFixed(2);
-      document.getElementById('inputMaoDeObra').value = (pData.maoDeObra || 3.00).toFixed(2);
-      document.getElementById('inputEmbalagemProtecao').value = (pData.embalagem || 2.50).toFixed(2);
-      document.getElementById('inputCAC').value = (pData.defaultCAC || 15.00).toFixed(2);
-      document.getElementById('inputPercPerda').value = "2.0";
-      document.getElementById('inputFreteSubsidio').value = "0.00";
-
-      // Taxas financeiras
-      if (currentPayment === 'pix') {
-        document.getElementById('inputTaxaCartao').value = "0.00";
-      } else {
-        document.getElementById('inputTaxaCartao').value = "4.99";
-      }
-      document.getElementById('inputImposto').value = "4.00";
-
       renderDynamicInsumosList(prodKey);
-      runFinancialCalculation();
+      recalcularTudo();
     }
 
     function setPaymentPreset(type) {
       currentPayment = type;
       document.getElementById('btnPag_cartao').classList.toggle('active', type === 'cartao');
       document.getElementById('btnPag_pix').classList.toggle('active', type === 'pix');
+      recalcularTudo();
+    }
 
-      const pData = stateParams[currentProduct];
-      const price = type === 'pix' ? pData.pix : pData.card;
-      document.getElementById('inputPrecoVenda').value = price.toFixed(2);
-      document.getElementById('inputTaxaCartao').value = type === 'pix' ? "0.00" : "4.99";
+    function onCustomPriceChange() {
+      const val = Math.max(0, parseFloat(document.getElementById('inputPrecoVenda').value) || 0);
+      if (currentPayment === 'pix') {
+        productParams[currentProduct].customPricePix = val;
+      } else {
+        productParams[currentProduct].customPriceCard = val;
+      }
+      recalcularTudo();
+    }
 
-      runFinancialCalculation();
+    function onMaoDeObraManualChange() {
+      const val = Math.max(0, parseFloat(document.getElementById('inputMaoDeObra').value) || 0);
+      productParams[currentProduct].manualMaoDeObra = val;
+      recalcularTudo();
+    }
+
+    function onRegimeTributarioChange() {
+      const regime = document.getElementById('selectRegimeTributario').value;
+      const grpDAS = document.getElementById('grpFixoDAS');
+      const boxSimples = document.getElementById('boxAvisoSimples');
+
+      if (regime === 'simples') {
+        grpDAS.style.opacity = '0.4';
+        boxSimples.style.display = 'block';
+      } else {
+        grpDAS.style.opacity = '1.0';
+        boxSimples.style.display = 'none';
+      }
+      recalcularTudo();
     }
 
     function renderDynamicInsumosList(prodKey) {
@@ -940,195 +1768,141 @@
       container.innerHTML = "";
 
       if (prodKey === 'vela') {
+        const copo = masterInsumos.find(i => i.id === 'copo');
+        const cera = masterInsumos.find(i => i.id === 'cera');
+        const ess = masterInsumos.find(i => i.id === 'essencia_vela');
+        const pav = masterInsumos.find(i => i.id === 'pavio');
+        const rot = masterInsumos.find(i => i.id === 'rotulos');
+
         container.innerHTML = `
           <div class="form-group">
-            <label class="form-label">Copo Nadir Rocks + Tampa Madeira (R$):</label>
-            <input type="number" class="form-input insumo-dyn" id="in_copo" value="${(getUnitCost(masterInsumos[0])).toFixed(2)}" oninput="runFinancialCalculation()">
+            <label class="form-label">${copo.nome}:</label>
+            <input type="text" class="form-input" readonly value="R$ ${getUnitCost(copo).toFixed(2).replace('.', ',')}">
           </div>
           <div class="form-group">
-            <label class="form-label">Cera de Coco (144g) (R$):</label>
-            <input type="number" class="form-input insumo-dyn" id="in_cera" value="${(getUnitCost(masterInsumos[1]) * 144).toFixed(2)}" oninput="runFinancialCalculation()">
+            <label class="form-label">${cera.nome} (144g):</label>
+            <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(cera) * 144).toFixed(2).replace('.', ',')}">
           </div>
           <div class="form-group">
-            <label class="form-label">Essência Pura (16g) (R$):</label>
-            <input type="number" class="form-input insumo-dyn" id="in_essencia" value="${(getUnitCost(masterInsumos[2]) * 16).toFixed(2)}" oninput="runFinancialCalculation()">
+            <label class="form-label">${ess.nome} (16g):</label>
+            <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(ess) * 16).toFixed(2).replace('.', ',')}">
           </div>
           <div class="form-group">
-            <label class="form-label">Pavio de Madeira + Ilhós + Rótulos (R$):</label>
-            <input type="number" class="form-input insumo-dyn" id="in_pavio_rotulo" value="${(getUnitCost(masterInsumos[3]) + getUnitCost(masterInsumos[8])).toFixed(2)}" oninput="runFinancialCalculation()">
+            <label class="form-label">${pav.nome} + ${rot.nome}:</label>
+            <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(pav) + getUnitCost(rot)).toFixed(2).replace('.', ',')}">
           </div>
         `;
       } else if (prodKey === 'difusor') {
+        const frasco = masterInsumos.find(i => i.id === 'frasco_difusor');
+        const base = masterInsumos.find(i => i.id === 'base_difusor');
+        const ess = masterInsumos.find(i => i.id === 'essencia_difusor');
+        const varas = masterInsumos.find(i => i.id === 'varetas');
+        const rot = masterInsumos.find(i => i.id === 'rotulos');
+
         container.innerHTML = `
           <div class="form-group">
-            <label class="form-label">Frasco Vidro 250ml + Tampa (R$):</label>
-            <input type="number" class="form-input insumo-dyn" id="in_frasco" value="${(getUnitCost(masterInsumos[4])).toFixed(2)}" oninput="runFinancialCalculation()">
+            <label class="form-label">${frasco.nome}:</label>
+            <input type="text" class="form-input" readonly value="R$ ${getUnitCost(frasco).toFixed(2).replace('.', ',')}">
           </div>
           <div class="form-group">
-            <label class="form-label">Base Difusora (180ml) + Essência (20ml) (R$):</label>
-            <input type="number" class="form-input insumo-dyn" id="in_liquido" value="${(getUnitCost(masterInsumos[5]) * 180 + getUnitCost(masterInsumos[6]) * 20).toFixed(2)}" oninput="runFinancialCalculation()">
+            <label class="form-label">${base.nome} (180ml) + ${ess.nome} (20ml):</label>
+            <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(base) * 180 + getUnitCost(ess) * 20).toFixed(2).replace('.', ',')}">
           </div>
           <div class="form-group">
-            <label class="form-label">6 Varetas de Fibra + Rótulos (R$):</label>
-            <input type="number" class="form-input insumo-dyn" id="in_varetas_rotulo" value="${(getUnitCost(masterInsumos[7]) + getUnitCost(masterInsumos[8])).toFixed(2)}" oninput="runFinancialCalculation()">
+            <label class="form-label">${varas.nome} + ${rot.nome}:</label>
+            <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(varas) + getUnitCost(rot)).toFixed(2).replace('.', ',')}">
           </div>
         `;
       } else if (prodKey === 'kit_sacola') {
-        const cmvVela = calculateFormulaCMV('vela');
-        const cmvDif = calculateFormulaCMV('difusor');
-        const sacola = getUnitCost(masterInsumos[10]);
-        const cartao = getUnitCost(masterInsumos[11]);
+        const cmvVela = calculateProductCMV('vela');
+        const cmvDif = calculateProductCMV('difusor');
+        const sacola = masterInsumos.find(i => i.id === 'sacola_couro');
+        const cartao = masterInsumos.find(i => i.id === 'cartao_dedic');
+
         container.innerHTML = `
           <div class="form-group">
-            <label class="form-label">Vela 160g Pronta (Alimentação Automática) (R$):</label>
-            <input type="number" class="form-input insumo-dyn" id="in_kit_vela" value="${cmvVela.toFixed(2)}" oninput="runFinancialCalculation()">
+            <label class="form-label">Vela 160g Pronta (Alimentação Automática):</label>
+            <input type="text" class="form-input" readonly value="R$ ${cmvVela.toFixed(2).replace('.', ',')}">
           </div>
           <div class="form-group">
-            <label class="form-label">Difusor 200ml Pronto (Alimentação Automática) (R$):</label>
-            <input type="number" class="form-input insumo-dyn" id="in_kit_dif" value="${cmvDif.toFixed(2)}" oninput="runFinancialCalculation()">
+            <label class="form-label">Difusor 200ml Pronto (Alimentação Automática):</label>
+            <input type="text" class="form-input" readonly value="R$ ${cmvDif.toFixed(2).replace('.', ',')}">
           </div>
           <div class="form-group">
-            <label class="form-label">Sacola Riviera c/ Alça Couro + Laço + Cartão (R$):</label>
-            <input type="number" class="form-input insumo-dyn" id="in_kit_embalagem" value="${(sacola + cartao).toFixed(2)}" oninput="runFinancialCalculation()">
+            <label class="form-label">${sacola.nome} + ${cartao.nome}:</label>
+            <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(sacola) + getUnitCost(cartao)).toFixed(2).replace('.', ',')}">
           </div>
         `;
       } else if (prodKey === 'kit_caixa') {
-        const cmvVela = calculateFormulaCMV('vela');
-        const cmvDif = calculateFormulaCMV('difusor');
-        const caixa = getUnitCost(masterInsumos[9]);
-        const cartao = getUnitCost(masterInsumos[11]);
+        const cmvVela = calculateProductCMV('vela');
+        const cmvDif = calculateProductCMV('difusor');
+        const caixa = masterInsumos.find(i => i.id === 'caixa_magn');
+        const cartao = masterInsumos.find(i => i.id === 'cartao_dedic');
+
         container.innerHTML = `
           <div class="form-group">
-            <label class="form-label">Vela 160g Pronta (Alimentação Automática) (R$):</label>
-            <input type="number" class="form-input insumo-dyn" id="in_kit_vela" value="${cmvVela.toFixed(2)}" oninput="runFinancialCalculation()">
+            <label class="form-label">Vela 160g Pronta (Alimentação Automática):</label>
+            <input type="text" class="form-input" readonly value="R$ ${cmvVela.toFixed(2).replace('.', ',')}">
           </div>
           <div class="form-group">
-            <label class="form-label">Difusor 200ml Pronto (Alimentação Automática) (R$):</label>
-            <input type="number" class="form-input insumo-dyn" id="in_kit_dif" value="${cmvDif.toFixed(2)}" oninput="runFinancialCalculation()">
+            <label class="form-label">Difusor 200ml Pronto (Alimentação Automática):</label>
+            <input type="text" class="form-input" readonly value="R$ ${cmvDif.toFixed(2).replace('.', ',')}">
           </div>
           <div class="form-group">
-            <label class="form-label">Caixa Rígida Magnética Yushima + Laço + Cartão (R$):</label>
-            <input type="number" class="form-input insumo-dyn" id="in_kit_embalagem" value="${(caixa + cartao).toFixed(2)}" oninput="runFinancialCalculation()">
+            <label class="form-label">${caixa.nome} + ${cartao.nome}:</label>
+            <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(caixa) + getUnitCost(cartao)).toFixed(2).replace('.', ',')}">
           </div>
         `;
       }
     }
 
     // =========================================================================
-    // 4. MOTOR FINANCEIRO: CÁLCULO DRE, MC, PONTO DE EQUILÍBRIO & CAC
+    // 5. TABELA MESTRE DE INSUMOS COM EDIÇÃO EM TEMPO REAL
     // =========================================================================
-    function runFinancialCalculation() {
-      const precoVenda = Math.max(0, parseFloat(document.getElementById('inputPrecoVenda').value) || 0);
 
-      // Soma CMV dos insumos
-      let cmv = 0;
-      document.querySelectorAll('.insumo-dyn').forEach(inp => {
-        cmv += Math.max(0, parseFloat(inp.value) || 0);
-      });
+    function renderMasterInsumosTable() {
+      const tbody = document.getElementById('tbodyInsumos');
+      tbody.innerHTML = masterInsumos.map((item, idx) => {
+        const unitCost = getUnitCost(item);
+        let usoTxt = "-";
+        let custoFormula = unitCost;
+        if (item.usoVela) { usoTxt = `Vela (${item.usoVela} ${item.unidade})`; custoFormula = unitCost * item.usoVela; }
+        else if (item.usoDifusor) { usoTxt = `Difusor (${item.usoDifusor} ${item.unidade})`; custoFormula = unitCost * item.usoDifusor; }
+        else if (item.usoKitCaixa) { usoTxt = "Kit Grand Luxo"; }
+        else if (item.usoKitSacola) { usoTxt = "Kit Riviera"; }
 
-      const maoDeObra = Math.max(0, parseFloat(document.getElementById('inputMaoDeObra').value) || 0);
-      const percPerda = Math.max(0, parseFloat(document.getElementById('inputPercPerda').value) || 0);
-      const embalagemProtecao = Math.max(0, parseFloat(document.getElementById('inputEmbalagemProtecao').value) || 0);
-      const taxaCartaoPerc = Math.max(0, parseFloat(document.getElementById('inputTaxaCartao').value) || 0);
-      const impostoPerc = Math.max(0, parseFloat(document.getElementById('inputImposto').value) || 0);
-      const cac = Math.max(0, parseFloat(document.getElementById('inputCAC').value) || 0);
-      const freteSubsidio = Math.max(0, parseFloat(document.getElementById('inputFreteSubsidio').value) || 0);
+        return `
+          <tr>
+            <td><strong>${item.nome}</strong></td>
+            <td><span style="font-size: 0.78rem; color: var(--color-text-muted);">${item.fornecedor}</span></td>
+            <td>
+              <input type="number" class="form-input" style="padding: 4px 8px; font-size: 0.8rem; text-align: center;" value="${item.qtd}" min="1" oninput="updateInsumoField(${idx}, 'qtd', this.value)">
+            </td>
+            <td><span style="font-size: 0.78rem;">${item.unidade}</span></td>
+            <td>
+              <input type="number" class="form-input" style="padding: 4px 8px; font-size: 0.8rem; text-align: right;" value="${item.precoCompra.toFixed(2)}" min="0" step="0.50" oninput="updateInsumoField(${idx}, 'precoCompra', this.value)">
+            </td>
+            <td>
+              <input type="number" class="form-input" style="padding: 4px 8px; font-size: 0.8rem; text-align: right;" value="${(item.frete || 0).toFixed(2)}" min="0" step="0.50" oninput="updateInsumoField(${idx}, 'frete', this.value)">
+            </td>
+            <td style="text-align: right; font-weight: 600;">R$ ${unitCost.toFixed(4).replace('.', ',')}</td>
+            <td><span style="font-size: 0.8rem; color: var(--color-primary);">${usoTxt}</span></td>
+            <td style="text-align: right; font-weight: 700; color: var(--color-primary-dark);">R$ ${custoFormula.toFixed(2).replace('.', ',')}</td>
+          </tr>
+        `;
+      }).join('');
+    }
 
-      const perdaValor = (cmv * percPerda) / 100;
-      const custoDiretoProducao = cmv + perdaValor + maoDeObra;
-      const taxaCartaoValor = (precoVenda * taxaCartaoPerc) / 100;
-      const impostoValor = (precoVenda * impostoPerc) / 100;
-
-      const custoVariavelTotal = custoDiretoProducao + embalagemProtecao + taxaCartaoValor + impostoValor + cac + freteSubsidio;
-      const margemContribuicao = precoVenda - custoVariavelTotal;
-      const margemPerc = precoVenda > 0 ? (margemContribuicao / precoVenda) * 100 : 0;
-
-      // CAC Máximo Teórico (Ponto onde a margem zeraria)
-      const cacMaximoTeorico = Math.max(0, precoVenda - (custoVariavelTotal - cac));
-
-      // Preço Mínimo Viável (Cobre custos variáveis com 15% de margem)
-      const custosSemPercentuais = custoDiretoProducao + embalagemProtecao + cac + freteSubsidio;
-      const percPercentuaisVenda = (taxaCartaoPerc + impostoPerc) / 100;
-      const precoMinimo = percPercentuaisVenda < 1 ? custosSemPercentuais / (1 - percPercentuaisVenda) : 0;
-      const precoSugerido40 = percPercentuaisVenda + 0.40 < 1 ? custosSemPercentuais / (1 - (percPercentuaisVenda + 0.40)) : precoMinimo * 1.5;
-
-      // Atualização dos KPIs
-      document.getElementById('kpiCMV').textContent = `R$ ${cmv.toFixed(2).replace('.', ',')}`;
-      document.getElementById('kpiMC').textContent = `R$ ${margemContribuicao.toFixed(2).replace('.', ',')}`;
-      document.getElementById('kpiMCPerc').textContent = `${margemPerc.toFixed(1).replace('.', ',')}%`;
-
-      const kpiMCEl = document.getElementById('kpiMC');
-      const kpiMCPercEl = document.getElementById('kpiMCPerc');
-      if (margemContribuicao >= 0) {
-        kpiMCEl.className = "kpi-box-val green";
-        kpiMCPercEl.className = "kpi-box-val green";
-      } else {
-        kpiMCEl.className = "kpi-box-val red";
-        kpiMCPercEl.className = "kpi-box-val red";
-      }
-
-      document.getElementById('kpiPrecoMinimo').value = `R$ ${precoMinimo.toFixed(2).replace('.', ',')}`;
-
-      // Atualização Tabela DRE
-      document.getElementById('dreReceita').textContent = `R$ ${precoVenda.toFixed(2).replace('.', ',')}`;
-      document.getElementById('dreInsumos').textContent = `- R$ ${cmv.toFixed(2).replace('.', ',')}`;
-      document.getElementById('dreMaoDeObra').textContent = `- R$ ${(maoDeObra + perdaValor).toFixed(2).replace('.', ',')}`;
-      document.getElementById('dreEmbalagem').textContent = `- R$ ${embalagemProtecao.toFixed(2).replace('.', ',')}`;
-      document.getElementById('dreTaxaFin').textContent = `- R$ ${taxaCartaoValor.toFixed(2).replace('.', ',')}`;
-      document.getElementById('dreImposto').textContent = `- R$ ${impostoValor.toFixed(2).replace('.', ',')}`;
-      document.getElementById('dreCAC').textContent = `- R$ ${cac.toFixed(2).replace('.', ',')}`;
-      document.getElementById('dreFrete').textContent = `- R$ ${freteSubsidio.toFixed(2).replace('.', ',')}`;
-      document.getElementById('dreMargemTotal').textContent = `R$ ${margemContribuicao.toFixed(2).replace('.', ',')}`;
-
-      // Percentuais DRE
-      if (precoVenda > 0) {
-        document.getElementById('drePercInsumos').textContent = `${((cmv / precoVenda) * 100).toFixed(1).replace('.', ',')}%`;
-        document.getElementById('drePercMaoDeObra').textContent = `${(((maoDeObra + perdaValor) / precoVenda) * 100).toFixed(1).replace('.', ',')}%`;
-        document.getElementById('drePercEmbalagem').textContent = `${((embalagemProtecao / precoVenda) * 100).toFixed(1).replace('.', ',')}%`;
-        document.getElementById('drePercTaxaFin').textContent = `${taxaCartaoPerc.toFixed(1).replace('.', ',')}%`;
-        document.getElementById('drePercImposto').textContent = `${impostoPerc.toFixed(1).replace('.', ',')}%`;
-        document.getElementById('drePercCAC').textContent = `${((cac / precoVenda) * 100).toFixed(1).replace('.', ',')}%`;
-        document.getElementById('drePercFrete').textContent = `${((freteSubsidio / precoVenda) * 100).toFixed(1).replace('.', ',')}%`;
-        document.getElementById('drePercMargemTotal').textContent = `${margemPerc.toFixed(1).replace('.', ',')}%`;
-      } else {
-        document.querySelectorAll('.dre-table td:last-child').forEach(td => td.textContent = "0,0%");
-      }
-
-      // Indicadores Avançados
-      document.getElementById('indCACMax').textContent = `R$ ${cacMaximoTeorico.toFixed(2).replace('.', ',')}`;
-      document.getElementById('indPrecoSugerido').textContent = `R$ ${precoSugerido40.toFixed(2).replace('.', ',')}`;
-      document.getElementById('indCustoVariavel').textContent = `R$ ${custoVariavelTotal.toFixed(2).replace('.', ',')}`;
-      document.getElementById('indProj50').textContent = `R$ ${(margemContribuicao * 50).toFixed(2).replace('.', ',')}`;
+    function updateInsumoField(index, field, value) {
+      const val = parseFloat(value) || 0;
+      masterInsumos[index][field] = val;
+      recalcularTudo();
     }
 
     // =========================================================================
-    // 5. CÁLCULO DE DESPESAS FIXAS & PONTO DE EQUILÍBRIO
+    // 6. CENÁRIOS PRESET DE PLANEJAMENTO
     // =========================================================================
-    function calcularPontoEquilibrio() {
-      const hosp = Math.max(0, parseFloat(document.getElementById('fixoHospedagem').value) || 0);
-      const sist = Math.max(0, parseFloat(document.getElementById('fixoSistemas').value) || 0);
-      const das = Math.max(0, parseFloat(document.getElementById('fixoDAS').value) || 0);
-      const energ = Math.max(0, parseFloat(document.getElementById('fixoEnergia').value) || 0);
-      const prolabore = Math.max(0, parseFloat(document.getElementById('fixoProlabore').value) || 0);
-      const outros = Math.max(0, parseFloat(document.getElementById('fixoOutros').value) || 0);
 
-      const totalFixos = hosp + sist + das + energ + prolabore + outros;
-      document.getElementById('kpiTotalFixos').textContent = `R$ ${totalFixos.toFixed(2).replace('.', ',')}`;
-      document.getElementById('txtResumoFixos').textContent = `R$ ${totalFixos.toFixed(2).replace('.', ',')}`;
-
-      // Margem de contribuição média ponderada estimada (Mix médio ~R$ 55 de MC)
-      const mcMedia = 55.00;
-      const qtdBreakEven = Math.ceil(totalFixos / mcMedia);
-      const faturamentoMinimo = qtdBreakEven * 135.00; // Ticket médio ~R$ 135
-
-      document.getElementById('kpiPontoEquilibrioQtd').textContent = `${qtdBreakEven} unidades`;
-      document.getElementById('txtQtdBreakEven').textContent = `${qtdBreakEven} unidades`;
-      document.getElementById('kpiFaturamentoMinimo').textContent = `R$ ${faturamentoMinimo.toFixed(2).replace('.', ',')}`;
-    }
-
-    // =========================================================================
-    // 6. PLANEJAMENTO MENSAL & CENÁRIOS
-    // =========================================================================
     function setScenarioPreset(cen) {
       currentScenario = cen;
       document.getElementById('btnCen_base').classList.toggle('active', cen === 'base');
@@ -1164,88 +1938,32 @@
         document.getElementById('planCAC_grandluxo').value = 25;
       }
 
-      calcularPlanejamento();
-    }
-
-    function calcularPlanejamento() {
-      const qVela = Math.max(0, parseInt(document.getElementById('planQtd_vela').value) || 0);
-      const qDif = Math.max(0, parseInt(document.getElementById('planQtd_difusor').value) || 0);
-      const qRiv = Math.max(0, parseInt(document.getElementById('planQtd_riviera').value) || 0);
-      const qLux = Math.max(0, parseInt(document.getElementById('planQtd_grandluxo').value) || 0);
-
-      const rVela = qVela * 72.40;
-      const rDif = qDif * 82.40;
-      const rRiv = qRiv * 174.00;
-      const rLux = qLux * 224.00;
-
-      const totalFat = rVela + rDif + rRiv + rLux;
-
-      // Margem de contribuição unitária média após CAC
-      const mcVelaUnit = Math.max(0, 31.00 - (parseFloat(document.getElementById('planCAC_vela').value) || 12));
-      const mcDifUnit = Math.max(0, 32.00 - (parseFloat(document.getElementById('planCAC_difusor').value) || 12));
-      const mcRivUnit = Math.max(0, 74.00 - (parseFloat(document.getElementById('planCAC_riviera').value) || 20));
-      const mcLuxUnit = Math.max(0, 90.00 - (parseFloat(document.getElementById('planCAC_grandluxo').value) || 25));
-
-      const mcVela = qVela * mcVelaUnit;
-      const mcDif = qDif * mcDifUnit;
-      const mcRiv = qRiv * mcRivUnit;
-      const mcLux = qLux * mcLuxUnit;
-
-      const totalMC = mcVela + mcDif + mcRiv + mcLux;
-      const totalFixos = 2470.00; // Despesas fixas padrão com Pró-labore
-      const resultadoOperacional = totalMC - totalFixos;
-
-      document.getElementById('planRec_vela').textContent = `R$ ${rVela.toFixed(2).replace('.', ',')}`;
-      document.getElementById('planRec_difusor').textContent = `R$ ${rDif.toFixed(2).replace('.', ',')}`;
-      document.getElementById('planRec_riviera').textContent = `R$ ${rRiv.toFixed(2).replace('.', ',')}`;
-      document.getElementById('planRec_grandluxo').textContent = `R$ ${rLux.toFixed(2).replace('.', ',')}`;
-
-      document.getElementById('planMC_vela').textContent = `R$ ${mcVela.toFixed(2).replace('.', ',')}`;
-      document.getElementById('planMC_difusor').textContent = `R$ ${mcDif.toFixed(2).replace('.', ',')}`;
-      document.getElementById('planMC_riviera').textContent = `R$ ${mcRiv.toFixed(2).replace('.', ',')}`;
-      document.getElementById('planMC_grandluxo').textContent = `R$ ${mcLux.toFixed(2).replace('.', ',')}`;
-
-      document.getElementById('kpiPlanFaturamento').textContent = `R$ ${totalFat.toFixed(2).replace('.', ',')}`;
-      document.getElementById('kpiPlanMCTotal').textContent = `R$ ${totalMC.toFixed(2).replace('.', ',')}`;
-      document.getElementById('kpiPlanResultado').textContent = `R$ ${resultadoOperacional.toFixed(2).replace('.', ',')}`;
-
-      const resEl = document.getElementById('kpiPlanResultado');
-      resEl.className = resultadoOperacional >= 0 ? "kpi-box-val green" : "kpi-box-val red";
+      recalcularTudo();
     }
 
     // =========================================================================
-    // 7. TABELA MESTRE DE INSUMOS
+    // 7. INTEGRAÇÃO SEGURA COM BANCO DE DADOS (NEON POSTGRES)
     // =========================================================================
-    function renderMasterInsumosTable() {
-      const tbody = document.getElementById('tbodyInsumos');
-      tbody.innerHTML = masterInsumos.map(item => {
-        const unitCost = getUnitCost(item);
-        let usoTxt = "-";
-        let custoFormula = unitCost;
-        if (item.usoVela) { usoTxt = `Vela (${item.usoVela} ${item.unidade})`; custoFormula = unitCost * item.usoVela; }
-        else if (item.usoDifusor) { usoTxt = `Difusor (${item.usoDifusor} ${item.unidade})`; custoFormula = unitCost * item.usoDifusor; }
-        else if (item.usoKitCaixa) { usoTxt = "Kit Grand Luxo"; }
-        else if (item.usoKitSacola) { usoTxt = "Kit Riviera"; }
 
-        return `
-          <tr>
-            <td><strong>${item.nome}</strong></td>
-            <td>${item.fornecedor}</td>
-            <td>${item.qtd}</td>
-            <td>${item.unidade}</td>
-            <td>R$ ${item.precoCompra.toFixed(2).replace('.', ',')}</td>
-            <td>R$ ${(item.frete || 0).toFixed(2).replace('.', ',')}</td>
-            <td><strong>R$ ${unitCost.toFixed(4).replace('.', ',')}</strong></td>
-            <td>${usoTxt}</td>
-            <td><strong style="color: var(--color-primary-dark);">R$ ${custoFormula.toFixed(2).replace('.', ',')}</strong></td>
-          </tr>
-        `;
-      }).join('');
+    function openAuthModal() {
+      document.getElementById('authModal').style.display = 'flex';
+      document.getElementById('inputAuthKey').value = adminToken;
+      document.getElementById('inputAuthKey').focus();
     }
 
-    // =========================================================================
-    // 8. INTEGRAÇÃO SEGURA COM BANCO DE DADOS NEON
-    // =========================================================================
+    function closeAuthModal() {
+      document.getElementById('authModal').style.display = 'none';
+    }
+
+    function saveAuthKey() {
+      const key = document.getElementById('inputAuthKey').value.trim();
+      adminToken = key;
+      localStorage.setItem('domduarte_admin_key', key);
+      document.getElementById('lblAuthStatus').textContent = key ? "Chave Ativa" : "Chave de Acesso";
+      closeAuthModal();
+      carregarHistorico();
+    }
+
     async function salvarOrcamento() {
       const tituloInput = document.getElementById('inputTituloOrcamento');
       const titulo = tituloInput.value.trim();
@@ -1255,43 +1973,36 @@
         statusBox.style.display = 'block';
         statusBox.style.background = '#fee2e2';
         statusBox.style.color = '#991b1b';
-        statusBox.textContent = 'Por favor, informe um título para identificar este orçamento.';
+        statusBox.textContent = 'Por favor, informe um título descritivo para identificar este orçamento.';
         tituloInput.focus();
         return;
       }
 
-      const precoVenda = Math.max(0, parseFloat(document.getElementById('inputPrecoVenda').value) || 0);
-      let cmv = 0;
-      document.querySelectorAll('.insumo-dyn').forEach(i => cmv += parseFloat(i.value) || 0);
-
-      const maoDeObra = parseFloat(document.getElementById('inputMaoDeObra').value) || 0;
-      const embalagem = parseFloat(document.getElementById('inputEmbalagemProtecao').value) || 0;
-      const taxa = parseFloat(document.getElementById('inputTaxaCartao').value) || 0;
-      const imp = parseFloat(document.getElementById('inputImposto').value) || 0;
-      const cac = parseFloat(document.getElementById('inputCAC').value) || 0;
-      const frete = parseFloat(document.getElementById('inputFreteSubsidio').value) || 0;
-
-      const custosTotais = cmv + maoDeObra + embalagem + ((precoVenda * (taxa + imp)) / 100) + cac + frete;
-      const mc = precoVenda - custosTotais;
-      const mcPerc = precoVenda > 0 ? (mc / precoVenda) * 100 : 0;
+      const labor = calculateLaborEngine();
+      const fixedExp = calculateFixedExpenses(labor);
+      const unitData = calculateProductUnit(currentProduct, currentPayment, labor, fixedExp);
 
       const payload = {
         titulo,
         tipo_produto: currentProduct,
-        preco_venda: precoVenda,
-        cmv,
-        custos_totais: custosTotais,
-        margem_contribuicao: mc,
-        margem_perc: parseFloat(mcPerc.toFixed(2)),
+        preco_venda: unitData.precoVenda,
+        cmv: unitData.cmv,
+        custos_totais: unitData.custoVariavelTotal,
+        margem_contribuicao: unitData.margemContribuicao,
+        margem_perc: parseFloat(unitData.margemPerc.toFixed(2)),
+        ponto_equilibrio: 0,
+        cac_maximo: unitData.cacMaximo,
         cenario: currentScenario,
         dados_json: {
           pagamento: currentPayment,
-          maoDeObra,
-          embalagem,
-          taxa,
-          imp,
-          cac,
-          frete
+          mo: unitData.mo,
+          embalagem: unitData.embalagem,
+          taxaCartao: unitData.taxaCartaoPerc,
+          imposto: unitData.impostoPerc,
+          cac: unitData.cac,
+          frete: unitData.frete,
+          remuneracaoAlvo: labor.remuneracaoAlvo,
+          modeloLabor: labor.modelo
         }
       };
 
@@ -1299,92 +2010,135 @@
         statusBox.style.display = 'block';
         statusBox.style.background = '#fef3c7';
         statusBox.style.color = '#92400e';
-        statusBox.textContent = 'Salvando no banco de dados com recálculo seguro...';
+        statusBox.textContent = 'Salvando simulação no banco com validação de fórmulas...';
+
+        const headers = { 'Content-Type': 'application/json' };
+        if (adminToken) {
+          headers['Authorization'] = `Bearer ${adminToken}`;
+        }
 
         const res = await fetch('/api/orcamentos', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer domduarte2026'
-          },
+          headers,
           body: JSON.stringify(payload)
         });
 
-        if (!res.ok) throw new Error('Falha ao gravar no banco.');
+        const respData = await res.json();
+        if (!res.ok) throw new Error(respData.error || 'Falha ao gravar no banco.');
 
         statusBox.style.background = '#dcfce7';
         statusBox.style.color = '#166534';
-        statusBox.textContent = `✓ Simulação "${titulo}" gravada com sucesso!`;
+        statusBox.textContent = `✓ Simulação "${titulo}" gravada com sucesso no Neon!`;
         tituloInput.value = '';
         carregarHistorico();
       } catch (err) {
         statusBox.style.background = '#fee2e2';
         statusBox.style.color = '#991b1b';
-        statusBox.textContent = `Erro: ${err.message}`;
+        statusBox.textContent = `Erro ao salvar: ${err.message}`;
       }
     }
 
     async function carregarHistorico() {
       const container = document.getElementById('historicoContainer');
-      container.innerHTML = `<p style="font-size: 0.8rem; color: var(--color-text-muted);">Consultando banco Neon...</p>`;
+      container.innerHTML = `<p style="font-size: 0.8rem; color: var(--color-text-muted);">Consultando banco de dados...</p>`;
 
       try {
-        const res = await fetch('/api/orcamentos', {
-          headers: { 'Authorization': 'Bearer domduarte2026' }
-        });
-        if (!res.ok) throw new Error('Erro ao buscar dados.');
+        const headers = {};
+        if (adminToken) headers['Authorization'] = `Bearer ${adminToken}`;
+
+        const res = await fetch('/api/orcamentos', { headers });
+        if (!res.ok) throw new Error('Não foi possível carregar as simulações.');
         const data = await res.json();
         const lista = data.orcamentos || [];
 
+        container.innerHTML = "";
         if (lista.length === 0) {
-          container.innerHTML = `<p style="font-size: 0.8rem; color: var(--color-text-muted);">Nenhuma simulação salva ainda.</p>`;
+          const emptyMsg = document.createElement('p');
+          emptyMsg.style.cssText = "font-size: 0.8rem; color: var(--color-text-muted);";
+          emptyMsg.textContent = "Nenhuma simulação salva ainda.";
+          container.appendChild(emptyMsg);
           return;
         }
 
-        container.innerHTML = lista.map(item => {
-          const d = new Date(item.data_atualizacao || item.data_criacao).toLocaleDateString('pt-BR');
-          return `
-            <div style="background: var(--color-bg-ivory); border: 1px solid var(--color-border); border-radius: 6px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center;">
-              <div>
-                <strong style="font-size: 0.82rem; color: var(--color-primary-dark);">${item.titulo}</strong>
-                <div style="font-size: 0.72rem; color: var(--color-text-muted);">
-                  ${item.tipo_produto.toUpperCase()} • Venda: R$ ${parseFloat(item.preco_venda).toFixed(2).replace('.', ',')} • Margem Contribuição: <b style="color: #1EBE5D;">R$ ${parseFloat(item.margem_contribuicao || item.lucro_liquido || 0).toFixed(2).replace('.', ',')} (${item.margem_perc}%)</b> • ${d}
-                </div>
-              </div>
-              <button onclick="excluirOrcamento(${item.id})" style="background: none; border: none; color: #dc2626; cursor: pointer; padding: 4px;" title="Excluir">
-                <i class="fas fa-trash"></i>
-              </button>
-            </div>
-          `;
-        }).join('');
+        // Renderização com manipulação de DOM segura contra XSS
+        lista.forEach(item => {
+          const itemBox = document.createElement('div');
+          itemBox.style.cssText = "background: var(--color-bg-ivory); border: 1px solid var(--color-border); border-radius: 6px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center;";
+
+          const textContainer = document.createElement('div');
+          const titleEl = document.createElement('strong');
+          titleEl.style.cssText = "font-size: 0.82rem; color: var(--color-primary-dark); display: block;";
+          titleEl.textContent = item.titulo;
+
+          const descEl = document.createElement('div');
+          descEl.style.cssText = "font-size: 0.72rem; color: var(--color-text-muted);";
+          const dataFormatada = new Date(item.data_atualizacao || item.data_criacao).toLocaleDateString('pt-BR');
+          const pv = parseFloat(item.preco_venda || 0).toFixed(2).replace('.', ',');
+          const mc = parseFloat(item.margem_contribuicao || 0).toFixed(2).replace('.', ',');
+          descEl.textContent = `${String(item.tipo_produto).toUpperCase()} • Venda: R$ ${pv} • MC: R$ ${mc} (${item.margem_perc}%) • ${dataFormatada}`;
+
+          textContainer.appendChild(titleEl);
+          textContainer.appendChild(descEl);
+
+          const btnDel = document.createElement('button');
+          btnDel.style.cssText = "background: none; border: none; color: #dc2626; cursor: pointer; padding: 4px;";
+          btnDel.title = "Excluir Simulação";
+          btnDel.innerHTML = `<i class="fas fa-trash"></i>`;
+          btnDel.onclick = () => excluirOrcamento(item.id);
+
+          itemBox.appendChild(textContainer);
+          itemBox.appendChild(btnDel);
+          container.appendChild(itemBox);
+        });
       } catch (err) {
-        container.innerHTML = `<p style="font-size: 0.8rem; color: #dc2626;">Erro ao carregar: ${err.message}</p>`;
+        container.innerHTML = `<p style="font-size: 0.8rem; color: #dc2626;">Aviso: ${err.message}</p>`;
       }
     }
 
     async function excluirOrcamento(id) {
-      if (!confirm('Deseja excluir esta simulação?')) return;
+      if (!confirm('Deseja realmente excluir esta simulação?')) return;
       try {
-        await fetch(`/api/orcamentos?id=${id}`, {
+        const headers = {};
+        if (adminToken) headers['Authorization'] = `Bearer ${adminToken}`;
+
+        const res = await fetch(`/api/orcamentos?id=${id}`, {
           method: 'DELETE',
-          headers: { 'Authorization': 'Bearer domduarte2026' }
+          headers
         });
+        if (!res.ok) {
+          const errData = await res.json();
+          throw new Error(errData.error || 'Erro ao excluir.');
+        }
         carregarHistorico();
       } catch (e) {
-        alert('Erro ao excluir: ' + e.message);
+        alert(e.message);
       }
     }
 
+    // =========================================================================
+    // 8. EXPORTAÇÃO CSV TOTALMENTE DINÂMICA
+    // =========================================================================
+
     function exportarRelatorioCSV() {
-      let csv = "Produto,Preco_Venda,CMV,Mao_de_Obra,Embalagem,Taxa_Fin,Imposto,CAC,Frete,Margem_Contribuicao,Margem_Perc\n";
-      csv += `Vela 160g PIX,69.90,24.82,3.50,2.50,0.00,2.80,12.00,0.00,24.28,34.7%\n`;
-      csv += `Vela 160g Cartao,74.90,24.82,3.50,2.50,3.74,3.00,12.00,0.00,24.84,33.2%\n`;
-      csv += `Difusor 200ml PIX,79.90,29.98,3.00,2.50,0.00,3.20,12.00,0.00,29.22,36.6%\n`;
-      csv += `Difusor 200ml Cartao,84.90,29.98,3.00,2.50,4.24,3.40,12.00,0.00,29.78,35.1%\n`;
-      csv += `Kit Riviera PIX,169.00,67.09,6.00,3.00,0.00,6.76,20.00,0.00,66.15,39.1%\n`;
-      csv += `Kit Riviera Cartao,179.00,67.09,6.00,3.00,8.93,7.16,20.00,0.00,66.82,37.3%\n`;
-      csv += `Kit Grand Luxo PIX,219.00,89.00,7.00,3.50,0.00,8.76,25.00,0.00,85.74,39.1%\n`;
-      csv += `Kit Grand Luxo Cartao,229.00,89.00,7.00,3.50,11.43,9.16,25.00,0.00,83.91,36.6%\n`;
+      const labor = calculateLaborEngine();
+      const fixedExp = calculateFixedExpenses(labor);
+
+      let csv = "Produto,Condicao,Preco_Venda_R$,CMV_Insumos_R$,Mao_de_Obra_R$,Embalagem_R$,Taxa_Fin_R$,Imposto_R$,CAC_R$,Frete_R$,Margem_Contribuicao_R$,Margem_Perc\n";
+
+      const produtos = [
+        { key: 'vela', nome: 'Vela Aromatica 160g' },
+        { key: 'difusor', nome: 'Difusor de Ambientes 200ml' },
+        { key: 'kit_sacola', nome: 'Kit Riviera (Sacola Cristal)' },
+        { key: 'kit_caixa', nome: 'Kit Grand Luxo (Caixa Rigida)' }
+      ];
+
+      produtos.forEach(p => {
+        ['pix', 'cartao'].forEach(pay => {
+          const d = calculateProductUnit(p.key, pay, labor, fixedExp);
+          const payLabel = pay === 'pix' ? 'PIX' : 'Cartao';
+          csv += `"${p.nome}","${payLabel}",${d.precoVenda.toFixed(2)},${d.cmv.toFixed(2)},${d.mo.toFixed(2)},${d.embalagem.toFixed(2)},${d.taxaCartaoValor.toFixed(2)},${d.impostoValor.toFixed(2)},${d.cac.toFixed(2)},${d.frete.toFixed(2)},${d.margemContribuicao.toFixed(2)},"${d.margemPerc.toFixed(1)}%"\n`;
+        });
+      });
 
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
@@ -1396,9 +2150,13 @@
       document.body.removeChild(link);
     }
 
-    // Inicialização do Módulo
+    // Inicialização ao carregar o DOM
     document.addEventListener('DOMContentLoaded', () => {
-      switchProduct('vela');
+      if (adminToken) {
+        document.getElementById('lblAuthStatus').textContent = "Chave Ativa";
+      }
+      renderDynamicInsumosList('vela');
+      recalcularTudo();
       carregarHistorico();
     });
   </script>
