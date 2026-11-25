@@ -740,7 +740,9 @@ button {
 }
 
 .old-price span {
-  text-decoration: line-through;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--color-text-dark);
 }
 
 .current-price {
@@ -943,7 +945,9 @@ button {
 }
 
 .product-card-old span {
-  text-decoration: line-through;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--color-text-dark);
 }
 
 .product-card-price {
