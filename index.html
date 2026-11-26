@@ -294,8 +294,8 @@
         <span class="brand-subtitle">Atelier de Aromas</span>
       </a>
 
-      <!-- Links de Navegação -->
-      <nav>
+      <!-- Links de Navegação (Desktop) -->
+      <nav class="desktop-nav">
         <ul class="nav-links">
           <li><a href="#kit-luxo" class="nav-link">Kits de Presente</a></li>
           <li><a href="#experiencia" class="nav-link">Diferenciais</a></li>
@@ -308,7 +308,7 @@
 
       <!-- Ações do Header -->
       <div class="nav-actions">
-        <a href="https://www.instagram.com/domduarte.home/" target="_blank" class="cart-icon-btn" title="Seguir no Instagram @domduarte.home" style="font-size: 1.2rem; color: var(--color-primary);">
+        <a href="https://www.instagram.com/domduarte.home/" target="_blank" class="cart-icon-btn hide-on-mobile-sm" title="Seguir no Instagram @domduarte.home" style="font-size: 1.2rem; color: var(--color-primary);">
           <i class="fab fa-instagram"></i>
         </a>
 
@@ -322,10 +322,89 @@
           <i class="fas fa-shopping-bag"></i>
           <span id="cartCount" class="cart-count">0</span>
         </button>
+
+        <!-- Botão Menu Mobile (Hambúrguer) -->
+        <button id="mobileMenuBtn" class="mobile-menu-toggle" aria-label="Abrir menu de navegação">
+          <i class="fas fa-bars"></i>
+        </button>
       </div>
 
     </div>
   </header>
+
+  <!-- GAVETA DO MENU MOBILE -->
+  <div id="mobileMenuOverlay" class="mobile-menu-overlay" aria-hidden="true"></div>
+  <aside id="mobileMenuDrawer" class="mobile-menu-drawer" aria-label="Menu de Navegação Principal">
+    <div class="mobile-menu-header">
+      <div class="mobile-menu-brand">
+        <span class="brand-title" style="font-size: 1.35rem;">Dom Duarte</span>
+        <span class="brand-subtitle" style="font-size: 0.55rem;">Atelier de Aromas</span>
+      </div>
+      <button id="closeMobileMenuBtn" class="close-mobile-menu-btn" aria-label="Fechar menu">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="mobile-menu-body">
+      <ul class="mobile-nav-list">
+        <li>
+          <a href="#kit-luxo" class="mobile-nav-link">
+            <i class="fas fa-gift"></i>
+            <span>Kits de Presente</span>
+          </a>
+        </li>
+        <li>
+          <a href="#experiencia" class="mobile-nav-link">
+            <i class="fas fa-gem"></i>
+            <span>Diferenciais</span>
+          </a>
+        </li>
+        <li>
+          <a href="#ocasiao" class="mobile-nav-link">
+            <i class="fas fa-heart"></i>
+            <span>Ocasiões</span>
+          </a>
+        </li>
+        <li>
+          <a href="#catalogo" class="mobile-nav-link">
+            <i class="fas fa-spray-can"></i>
+            <span>Coleção Individual</span>
+          </a>
+        </li>
+        <li>
+          <a href="#menu-olfativo" class="mobile-nav-link">
+            <i class="fas fa-wind"></i>
+            <span>Guia de Fragrâncias</span>
+          </a>
+        </li>
+        <li>
+          <a href="#faq" class="mobile-nav-link">
+            <i class="fas fa-question-circle"></i>
+            <span>Dúvidas Frequentes</span>
+          </a>
+        </li>
+        <li>
+          <a href="termos-de-entrega.html" class="mobile-nav-link">
+            <i class="fas fa-shipping-fast"></i>
+            <span>Termos de Entrega</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="mobile-menu-footer">
+        <a href="https://wa.me/5581920047133?text=Ol%C3%A1%2C%20Dom%20Duarte!%20Gostaria%20de%20ajuda%20para%20escolher%20um%20presente%20especial." target="_blank" class="btn-mobile-concierge">
+          <i class="fab fa-whatsapp"></i>
+          <span>Falar com Atendimento</span>
+        </a>
+        <div class="mobile-menu-social">
+          <a href="https://www.instagram.com/domduarte.home/" target="_blank" class="mobile-social-link">
+            <i class="fab fa-instagram"></i>
+            <span>@domduarte.home</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
 
   <!-- 3. HERO SECTION (PRIMEIRA DOBRA) -->
   <section id="hero" class="hero">

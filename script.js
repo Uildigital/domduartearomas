@@ -105,6 +105,7 @@ const scentImagesMap = {
 document.addEventListener("DOMContentLoaded", () => {
   initConsentBanner();
   initDrawerCart();
+  initMobileMenu();
   initScentSelectors();
   initFragranceTabs();
   initFAQ();
@@ -623,6 +624,47 @@ function initFAQ() {
       const isActive = item.classList.contains("active");
       faqItems.forEach(i => i.classList.remove("active"));
       if (!isActive) item.classList.add("active");
+    });
+  });
+}
+
+/* ==========================================================================
+   MENU DE NAVEGAÇÃO MOBILE (DRAWER)
+   ========================================================================== */
+function initMobileMenu() {
+  const menuBtn = document.getElementById("mobileMenuBtn");
+  const closeBtn = document.getElementById("closeMobileMenuBtn");
+  const drawer = document.getElementById("mobileMenuDrawer");
+  const overlay = document.getElementById("mobileMenuOverlay");
+  const navLinks = document.querySelectorAll(".mobile-nav-link");
+
+  function openMenu() {
+    if (drawer && overlay) {
+      drawer.classList.add("active");
+      overlay.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+  }
+
+  function closeMenu() {
+    if (drawer && overlay) {
+      drawer.classList.remove("active");
+      overlay.classList.remove("active");
+      // Se o carrinho não estiver aberto, restaura rolagem
+      const cartDrawer = document.getElementById("cartDrawer");
+      if (!cartDrawer || !cartDrawer.classList.contains("active")) {
+        document.body.style.overflow = "";
+      }
+    }
+  }
+
+  if (menuBtn) menuBtn.addEventListener("click", openMenu);
+  if (closeBtn) closeBtn.addEventListener("click", closeMenu);
+  if (overlay) overlay.addEventListener("click", closeMenu);
+
+  navLinks.forEach(link => {
+    link.addEventListener("click", () => {
+      closeMenu();
     });
   });
 }
