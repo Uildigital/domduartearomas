@@ -1221,15 +1221,18 @@ button {
 .faq-answer {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.35s ease;
+  transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1), padding 0.3s ease, opacity 0.3s ease;
   padding: 0 24px;
   color: var(--color-text-muted);
-  font-size: 0.9rem;
-  line-height: 1.7;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  opacity: 0;
 }
 
 .faq-item.active .faq-answer {
-  padding-bottom: 22px;
+  max-height: 1000px; /* Garante que respostas extensas com parágrafos abram por completo */
+  padding-bottom: 24px;
+  opacity: 1;
 }
 
 /* ==========================================================================
