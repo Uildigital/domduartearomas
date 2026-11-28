@@ -13,7 +13,8 @@ const PRICING_TABLE = {
   "Difusor 200ml": { pix: 79.90, card: 84.90, diff: 5.00 },
   "Kit Riviera": { pix: 169.00, card: 179.00, diff: 10.00 },
   "Kit Grand Luxo": { pix: 219.00, card: 229.00, diff: 10.00 },
-  "Acendedor Elétrico de Plasma": { pix: 39.90, card: 44.90, diff: 5.00 }
+  "Acendedor Elétrico de Plasma": { pix: 39.90, card: 44.90, diff: 5.00 },
+  "Acendedor Elétrico (Combo Kit Presente)": { pix: 29.90, card: 34.90, diff: 5.00 }
 };
 
 // Estado Global do Carrinho (Persistência no localStorage)
@@ -222,7 +223,13 @@ function getItemPricing(title) {
   if (title.includes("Grand Luxo")) return PRICING_TABLE["Kit Grand Luxo"];
   if (title.includes("Vela")) return PRICING_TABLE["Vela Aromática 160g"];
   if (title.includes("Difusor")) return PRICING_TABLE["Difusor 200ml"];
-  if (title.includes("Acendedor")) return PRICING_TABLE["Acendedor Elétrico de Plasma"];
+  if (title.includes("Acendedor")) {
+    const hasKitInCart = cart.some(item => item.title.includes("Kit"));
+    if (hasKitInCart || title.includes("Combo")) {
+      return PRICING_TABLE["Acendedor Elétrico (Combo Kit Presente)"];
+    }
+    return PRICING_TABLE["Acendedor Elétrico de Plasma"];
+  }
   return { pix: 69.90, card: 74.90, diff: 5.00 };
 }
 
@@ -384,22 +391,31 @@ function updateCartUI() {
 
   // BLOCO DE UPSELL INTELIGENTE: Oferece o Acendedor Elétrico se ainda não estiver no carrinho
   const hasAcendedor = cart.some(item => item.title.includes("Acendedor"));
+  const hasKit = cart.some(item => item.title.includes("Kit"));
+
   if (!hasAcendedor) {
+    const upsellPrice = hasKit ? 29.90 : 39.90;
+    const upsellBadge = hasKit ? "✦ Condição Especial com seu Kit (Economize R$ 10)" : "✦ Complete seu Ritual de Presente";
+    const upsellPriceHtml = hasKit 
+      ? `<span class="cart-upsell-price"><del style="font-size: 0.75rem; color: #999; margin-right: 4px;">R$ 39,90</del> R$ 29,90 <small>no PIX</small></span>`
+      : `<span class="cart-upsell-price">R$ 39,90 <small>no PIX</small></span>`;
+    const upsellTitle = hasKit ? "Acendedor Elétrico (Combo com Kit)" : "Acendedor Elétrico de Plasma USB";
+
     const upsellEl = document.createElement("div");
     upsellEl.className = "cart-upsell-box";
     upsellEl.innerHTML = `
       <div class="cart-upsell-header">
-        <span class="cart-upsell-tag">✦ Complete seu Ritual de Presente</span>
+        <span class="cart-upsell-tag">${upsellBadge}</span>
       </div>
       <div class="cart-upsell-content">
         <img src="assets/produtos/acendedor-eletrico-dourado.jpg" alt="Acendedor Elétrico de Plasma" class="cart-upsell-img">
         <div class="cart-upsell-info">
-          <div class="cart-upsell-title">Acendedor Elétrico de Plasma USB</div>
-          <div class="cart-upsell-desc">Haste 360°, recarregável e à prova de vento.</div>
+          <div class="cart-upsell-title">${upsellTitle}</div>
+          <div class="cart-upsell-desc">${hasKit ? "Presente completo pronto para acender. Recarregável via USB." : "Haste 360°, recarregável e à prova de vento."}</div>
           <div class="cart-upsell-price-row">
-            <span class="cart-upsell-price">R$ 39,90 <small>no PIX</small></span>
-            <button class="btn-upsell-add" onclick="handleAddSingleProduct('Acendedor Elétrico de Plasma', 'Dourado / Preto', 39.90, 'assets/produtos/acendedor-eletrico-dourado.jpg')">
-              + Adicionar
+            ${upsellPriceHtml}
+            <button class="btn-upsell-add" onclick="handleAddSingleProduct('${upsellTitle}', 'Dourado / Preto', ${upsellPrice}, 'assets/produtos/acendedor-eletrico-dourado.jpg')">
+              ${hasKit ? "+ Adicionar com Desconto" : "+ Adicionar"}
             </button>
           </div>
         </div>
