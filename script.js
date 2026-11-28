@@ -89,7 +89,7 @@ const scentImagesMap = {
     "Chá Branco Real": "assets/produtos/colecao-cha-branco.png",
     "Bamboo": "assets/produtos/colecao-bamboo.png",
     "Lavanda Francesa": "assets/produtos/kit-caixa-lavanda.jpg",
-    "Vanilla Bourbon": "assets/produtos/kit-caixa-vanila.jpg",
+    "Vanilla Bourbon": "assets/produtos/kit-grand-luxo-vanilla-caixa-aberta.jpg",
     "Capim-Limão": "assets/produtos/kit-caixa-capim-limao.jpg"
   },
   sacola: {
