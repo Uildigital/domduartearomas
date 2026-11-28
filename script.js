@@ -12,7 +12,8 @@ const PRICING_TABLE = {
   "Vela Aromática 160g": { pix: 69.90, card: 74.90, diff: 5.00 },
   "Difusor 200ml": { pix: 79.90, card: 84.90, diff: 5.00 },
   "Kit Riviera": { pix: 169.00, card: 179.00, diff: 10.00 },
-  "Kit Grand Luxo": { pix: 219.00, card: 229.00, diff: 10.00 }
+  "Kit Grand Luxo": { pix: 219.00, card: 229.00, diff: 10.00 },
+  "Acendedor Elétrico de Plasma": { pix: 39.90, card: 44.90, diff: 5.00 }
 };
 
 // Estado Global do Carrinho (Persistência no localStorage)
@@ -221,6 +222,7 @@ function getItemPricing(title) {
   if (title.includes("Grand Luxo")) return PRICING_TABLE["Kit Grand Luxo"];
   if (title.includes("Vela")) return PRICING_TABLE["Vela Aromática 160g"];
   if (title.includes("Difusor")) return PRICING_TABLE["Difusor 200ml"];
+  if (title.includes("Acendedor")) return PRICING_TABLE["Acendedor Elétrico de Plasma"];
   return { pix: 69.90, card: 74.90, diff: 5.00 };
 }
 

@@ -812,9 +812,10 @@
 
       <!-- Filtros Rápidos de Categoria -->
       <div class="catalog-filters">
-        <button class="catalog-filter-btn active" data-filter="all" onclick="filterCatalog('all', this)">Coleção Completa (10)</button>
+        <button class="catalog-filter-btn active" data-filter="all" onclick="filterCatalog('all', this)">Coleção Completa</button>
         <button class="catalog-filter-btn" data-filter="velas" onclick="filterCatalog('velas', this)">Velas Artesanais 160g (5)</button>
         <button class="catalog-filter-btn" data-filter="difusores" onclick="filterCatalog('difusores', this)">Difusores Aromáticos 200ml (5)</button>
+        <button class="catalog-filter-btn" data-filter="acessorios" onclick="filterCatalog('acessorios', this)">Acessórios & Rituais (1)</button>
       </div>
 
       <div class="catalog-grid" id="mainCatalogGrid">
@@ -1243,6 +1244,46 @@
                 <span class="product-card-pix">no PIX (Economize R$ 5)</span>
               </div>
               <button onclick="handleAddSingleProduct('Difusor Lavanda Francesa 200ml', 'Lavanda Francesa', 79.90, 'assets/produtos/difusor-lavanda-1.jpg')" class="btn-card-add">
+                Adicionar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUTO 11: ACENDEDOR ELÉTRICO DE PLASMA USB -->
+        <div class="product-card" data-category="acessorios" data-product-box>
+          <div class="product-media-box">
+            <img src="assets/produtos/acendedor-eletrico-dourado.jpg" alt="Acendedor Elétrico de Plasma Dom Duarte" loading="lazy" width="400" height="400">
+            <span class="product-badge">Recarregável USB</span>
+            <div class="media-thumbs">
+              <button class="thumb-btn active" title="Dourado Nobre" onclick="handleThumbClick(this, 'assets/produtos/acendedor-eletrico-dourado.jpg')">
+                <img src="assets/produtos/acendedor-eletrico-dourado.jpg" alt="Acendedor Dourado" loading="lazy">
+              </button>
+              <button class="thumb-btn" title="Cores da Linha" onclick="handleThumbClick(this, 'assets/produtos/acendedor-eletrico-cores.jpg')">
+                <img src="assets/produtos/acendedor-eletrico-cores.jpg" alt="Acendedor Cores" loading="lazy">
+              </button>
+            </div>
+          </div>
+          
+          <div class="product-info">
+            <span class="product-category">Acessório de Luxo • Arco de Plasma</span>
+            <h3 class="product-title">Acendedor Elétrico de Plasma USB</h3>
+            <p class="product-excerpt">
+              Haste articulada 360°, à prova de vento e recarregável. O ritual de acender velas sem fósforos ou gás.
+            </p>
+
+            <div class="product-specs">
+              <span><i class="fas fa-bolt"></i> Arco Elétrico</span>
+              <span><i class="fas fa-battery-three-quarters"></i> USB Recarregável</span>
+            </div>
+
+            <div class="product-footer">
+              <div class="product-price-block">
+                <span class="product-card-old">Cartão: <span>R$ 44,90</span></span>
+                <span class="product-card-price">R$ 39,90</span>
+                <span class="product-card-pix">no PIX (Economize R$ 5)</span>
+              </div>
+              <button onclick="handleAddSingleProduct('Acendedor Elétrico de Plasma', 'Dourado / Preto', 39.90, 'assets/produtos/acendedor-eletrico-dourado.jpg')" class="btn-card-add">
                 Adicionar
               </button>
             </div>
