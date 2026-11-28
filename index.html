@@ -812,6 +812,7 @@
 
       <!-- Filtros Rápidos de Categoria -->
       <div class="catalog-filters">
+        <button class="catalog-filter-btn" data-filter="bestsellers" onclick="filterCatalog('bestsellers', this)">⭐ Mais Vendidos</button>
         <button class="catalog-filter-btn active" data-filter="all" onclick="filterCatalog('all', this)">Coleção Completa</button>
         <button class="catalog-filter-btn" data-filter="velas" onclick="filterCatalog('velas', this)">Velas Artesanais 160g (5)</button>
         <button class="catalog-filter-btn" data-filter="difusores" onclick="filterCatalog('difusores', this)">Difusores Aromáticos 200ml (5)</button>
@@ -821,7 +822,7 @@
       <div class="catalog-grid" id="mainCatalogGrid">
         
         <!-- PRODUTO 1: VELA LAVANDA FRANCESA -->
-        <div class="product-card" data-category="velas" data-product-box>
+        <div class="product-card" data-category="velas" data-bestseller="true" data-product-box>
           <div class="product-media-box">
             <img src="assets/produtos/vela-lavanda-2.jpg" alt="Vela Artesanal Lavanda Francesa" loading="lazy" width="400" height="400">
             <span class="product-badge">Pavio de Madeira</span>
@@ -864,7 +865,7 @@
         </div>
 
         <!-- PRODUTO 2: VELA VANILLA BOURBON -->
-        <div class="product-card" data-category="velas" data-product-box>
+        <div class="product-card" data-category="velas" data-bestseller="true" data-product-box>
           <div class="product-media-box">
             <img src="assets/produtos/vela-vanilla-2b.jpg" alt="Vela Artesanal Vanilla Bourbon" loading="lazy" width="400" height="400">
             <span class="product-badge">Pavio de Madeira</span>
@@ -1036,7 +1037,7 @@
         </div>
 
         <!-- PRODUTO 6: DIFUSOR CHÁ BRANCO REAL -->
-        <div class="product-card" data-category="difusores" data-product-box>
+        <div class="product-card" data-category="difusores" data-bestseller="true" data-product-box>
           <div class="product-media-box">
             <img src="assets/produtos/difusor-cha-branco-1.jpg" alt="Difusor Aromático Chá Branco Real" loading="lazy" width="400" height="400">
             <span class="product-badge">Difusão Contínua</span>
@@ -1251,7 +1252,7 @@
         </div>
 
         <!-- PRODUTO 11: ACENDEDOR ELÉTRICO DE PLASMA USB -->
-        <div class="product-card" data-category="acessorios" data-product-box>
+        <div class="product-card" data-category="acessorios" data-bestseller="true" data-product-box>
           <div class="product-media-box">
             <img src="assets/produtos/acendedor-eletrico-dourado.jpg" alt="Acendedor Elétrico de Plasma Dom Duarte" loading="lazy" width="400" height="400">
             <span class="product-badge">Recarregável USB</span>

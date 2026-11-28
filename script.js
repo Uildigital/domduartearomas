@@ -382,6 +382,32 @@ function updateCartUI() {
     cartBody.appendChild(itemEl);
   });
 
+  // BLOCO DE UPSELL INTELIGENTE: Oferece o Acendedor Elétrico se ainda não estiver no carrinho
+  const hasAcendedor = cart.some(item => item.title.includes("Acendedor"));
+  if (!hasAcendedor) {
+    const upsellEl = document.createElement("div");
+    upsellEl.className = "cart-upsell-box";
+    upsellEl.innerHTML = `
+      <div class="cart-upsell-header">
+        <span class="cart-upsell-tag">✦ Complete seu Ritual de Presente</span>
+      </div>
+      <div class="cart-upsell-content">
+        <img src="assets/produtos/acendedor-eletrico-dourado.jpg" alt="Acendedor Elétrico de Plasma" class="cart-upsell-img">
+        <div class="cart-upsell-info">
+          <div class="cart-upsell-title">Acendedor Elétrico de Plasma USB</div>
+          <div class="cart-upsell-desc">Haste 360°, recarregável e à prova de vento.</div>
+          <div class="cart-upsell-price-row">
+            <span class="cart-upsell-price">R$ 39,90 <small>no PIX</small></span>
+            <button class="btn-upsell-add" onclick="handleAddSingleProduct('Acendedor Elétrico de Plasma', 'Dourado / Preto', 39.90, 'assets/produtos/acendedor-eletrico-dourado.jpg')">
+              + Adicionar
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+    cartBody.appendChild(upsellEl);
+  }
+
   const formattedTotalPix = `R$ ${totalPix.toFixed(2).replace('.', ',')}`;
   const formattedTotalCard = `R$ ${totalCard.toFixed(2).replace('.', ',')}`;
   const formattedEconomy = `R$ ${totalEconomy.toFixed(2).replace('.', ',')}`;
@@ -570,7 +596,19 @@ function filterCatalog(category, btnElement) {
   const cards = document.querySelectorAll("#mainCatalogGrid .product-card");
   cards.forEach(card => {
     const cardCategory = card.getAttribute("data-category");
-    if (category === "all" || cardCategory === category) {
+    const isBestseller = card.getAttribute("data-bestseller") === "true";
+
+    if (category === "all") {
+      card.style.display = "flex";
+      card.classList.add("revealed");
+    } else if (category === "bestsellers") {
+      if (isBestseller) {
+        card.style.display = "flex";
+        card.classList.add("revealed");
+      } else {
+        card.style.display = "none";
+      }
+    } else if (cardCategory === category) {
       card.style.display = "flex";
       card.classList.add("revealed");
     } else {
