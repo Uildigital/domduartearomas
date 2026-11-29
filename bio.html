@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Dom Duarte Atelier | Perfumaria & Presentes</title>
+  <meta name="description" content="Perfumaria artesanal, velas com pavio de madeira, difusores e kits de presentes em Recife e região.">
+  <link rel="canonical" href="https://www.domduarteatelier.com.br/bio.html">
+  <link rel="icon" type="image/jpeg" href="assets/logo_oficial.jpg">
+
+  <!-- Fontes Editoriais Oficiais -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    
+    fbq('init', '1182655650987753');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none" 
+         src="https://www.facebook.com/tr?id=1182655650987753&ev=PageView&noscript=1"/>
+  </noscript>
+
+  <style>
+    :root {
+      --color-primary: #2D4030;      /* Verde Oliva Profundo */
+      --color-ivory: #F2EFE6;        /* Marfim Natural */
+      --color-gold: #C4A572;         /* Dourado Fosco */
+      --color-sand: #D9CBB8;         /* Bege Natural */
+      --color-dark: #1A241C;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #1E2B20;
+      background: radial-gradient(circle at 50% 20%, #2A3B2D 0%, #172219 100%);
+      color: var(--color-ivory);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 44px 20px 32px 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Linhas e texturas delicadas de fundo */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(circle at top, rgba(196, 165, 114, 0.08) 0%, transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(0,0,0,0.2) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bio-container {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header e Monograma Oficial */
+    .brand-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .logo-frame {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 16px auto;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--color-gold) 0%, rgba(196, 165, 114, 0.2) 50%, var(--color-gold) 100%);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #FAF8F2;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+
+    .brand-tagline {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .brand-bio {
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: rgba(242, 239, 230, 0.85);
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    /* Badge de Entrega Local */
+    .delivery-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(196, 165, 114, 0.12);
+      border: 1px solid rgba(196, 165, 114, 0.35);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--color-gold);
+      margin-top: 12px;
+    }
+
+    .delivery-pill span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #55B56D;
+      display: inline-block;
+      box-shadow: 0 0 6px #55B56D;
+    }
+
+    /* Lista de Botões de Ação */
+    .links-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .bio-button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-radius: 14px;
+      text-decoration: none;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .bio-button:active {
+      transform: scale(0.98);
+    }
+
+    /* Botão Principal: Site Oficial */
+    .btn-site {
+      background: linear-gradient(135deg, #F2EFE6 0%, #E8E2D5 100%);
+      color: var(--color-primary);
+      border: 1px solid #FFFFFF;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-site:hover {
+      box-shadow: 0 12px 30px rgba(196, 165, 114, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .btn-site .btn-icon-wrapper {
+      background: rgba(45, 64, 48, 0.08);
+      color: var(--color-primary);
+    }
+
+    .btn-site .btn-text h3 {
+      color: var(--color-primary);
+    }
+
+    .btn-site .btn-text p {
+      color: #4A5B4C;
+    }
+
+    .btn-site .arrow {
+      color: var(--color-primary);
+    }
+
+    /* Botão WhatsApp: Concierge e Pedidos Rápidos */
+    .btn-whatsapp {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(196, 165, 114, 0.4);
+      color: var(--color-ivory);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-whatsapp:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--color-gold);
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp .btn-icon-wrapper {
+      background: rgba(37, 211, 102, 0.15);
+      color: #25D366;
+      border: 1px solid rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-whatsapp .btn-text h3 {
+      color: #FFFFFF;
+    }
+
+    .btn-whatsapp .btn-text p {
+      color: rgba(242, 239, 230, 0.75);
+    }
+
+    .btn-whatsapp .arrow {
+      color: var(--color-gold);
+    }
+
+    /* Estrutura interna do botão */
+    .btn-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .btn-icon-wrapper {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-icon-wrapper svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .btn-text {
+      text-align: left;
+    }
+
+    .btn-text h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 3px;
+    }
+
+    .btn-text p {
+      font-size: 0.74rem;
+      letter-spacing: 0.01em;
+    }
+
+    .arrow {
+      font-size: 1.15rem;
+      transition: transform 0.2s ease;
+      font-family: var(--font-serif);
+      font-style: italic;
+    }
+
+    .bio-button:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    /* Tag de Destaque */
+    .badge-pop {
+      position: absolute;
+      top: -9px;
+      right: 18px;
+      background: var(--color-gold);
+      color: var(--color-dark);
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 2px 9px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    /* Mini Vitrine / Carrossel de Destaques Rápidos */
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--color-gold);
+      font-style: italic;
+      margin-top: 32px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .quick-products-row {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .product-pill {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--color-ivory);
+      transition: all 0.2s ease;
+    }
+
+    .product-pill:hover {
+      background: rgba(196, 165, 114, 0.1);
+      border-color: rgba(196, 165, 114, 0.4);
+    }
+
+    .product-pill img {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      margin: 0 auto 6px auto;
+      display: block;
+    }
+
+    .product-pill span {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .product-pill strong {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--color-gold);
+      margin-top: 2px;
+    }
+
+    /* Rodapé Institucional */
+    .brand-footer {
+      margin-top: 36px;
+      text-align: center;
+      font-size: 0.68rem;
+      color: rgba(242, 239, 230, 0.45);
+      line-height: 1.6;
+    }
+
+    .brand-footer span {
+      color: var(--color-gold);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="bio-container">
+    <!-- Identidade e Logo Oficial -->
+    <header class="brand-header">
+      <div class="logo-frame">
+        <img src="assets/logo_oficial.jpg" class="logo-img" alt="Emblema Dom Duarte Atelier">
+      </div>
+      <h1 class="brand-title">Dom Duarte</h1>
+      <div class="brand-tagline">Atelier de Aromas · Recife</div>
+      <p class="brand-bio">
+        Velas aromáticas em cera vegetal de coco, difusores e presentes sensoriais em embalagens de alta perfumaria.
+      </p>
+      
+      <div class="delivery-pill">
+        <span class="dot"></span>
+        <span>Entrega Expressa · Recife e Jaboatão</span>
+      </div>
+    </header>
+
+    <!-- Botões de Ação com Rastreamento Meta Pixel -->
+    <section class="links-list" aria-label="Links rápidos">
+      
+      <!-- BOTÃO 1: SITE OFICIAL E CATÁLOGO COMPLETO -->
+      <a href="index.html" class="bio-button btn-site" onclick="fbq('trackCustom', 'Bio_Click_Site');">
+        <span class="badge-pop">Catálogo Completo</span>
+        <div class="btn-left">
+          <div class="btn-icon-wrapper">
+            <!-- Ícone Sacola Elegante -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+          </div>
+          <div class="btn-text">
+            <h3>Visitar Site Oficial</h3>
+            <p>Monte seu carrinho, escolha as fragrâncias e parcele em até 3x</p>
+          </div>
+        </div>
+        <div class="arrow">&rarr;</div>
+      </a>
+
+      <!-- BOTÃO 2: CONCIERGE WHATSAPP -->
+      <a href="https://wa.me/5581920047133?text=Ol%C3%A1%2C%20Dom%20Duarte!%20Vim%20pelo%20Instagram%20e%20gostaria%20de%20ajuda%20para%20escolher%20meu%20presente%2Fperfume." 
+         class="bio-button btn-whatsapp" 
+         target="_blank" 
+         rel="noopener noreferrer"
+         onclick="fbq('track', 'Contact', {content_name: 'WhatsApp Bio Concierge'});">
+        <div class="btn-left">
+          <div class="btn-icon-wrapper">
+            <!-- Ícone WhatsApp -->
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19.01L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.34C9.36 7.34 9.09 7.4 8.87 7.65C8.65 7.89 8.02 8.48 8.02 9.7C8.02 10.92 8.91 12.1 9.03 12.26C9.16 12.42 10.74 14.99 13.23 15.96C15.31 16.76 15.73 16.6 16.18 16.56C16.62 16.52 17.62 15.96 17.82 15.37C18.03 14.79 18.03 14.3 17.97 14.19C17.91 14.08 17.75 14.02 17.5 13.9C17.25 13.77 16.03 13.17 15.8 13.09C15.58 13 15.41 12.96 15.25 13.2C15.08 13.45 14.61 14.02 14.47 14.19C14.33 14.35 14.19 14.37 13.94 14.25C13.69 14.12 12.9 13.86 11.95 13.02C11.22 12.36 10.72 11.55 10.58 11.3C10.44 11.06 10.56 10.92 10.69 10.8C10.8 10.68 10.94 10.5 11.07 10.35C11.19 10.2 11.23 10.09 11.31 9.93C11.39 9.76 11.35 9.62 11.29 9.5C11.23 9.38 10.74 8.16 10.53 7.67C10.33 7.18 10.13 7.25 9.97 7.24C9.83 7.24 9.67 7.34 9.53 7.34Z"/>
+            </svg>
+          </div>
+          <div class="btn-text">
+            <h3>Atendimento via WhatsApp</h3>
+            <p>Tire dúvidas sobre aromas e consulte entrega expressa hoje</p>
+          </div>
+        </div>
+        <div class="arrow">&rarr;</div>
+      </a>
+
+    </section>
+
+    <!-- Atalhos Visuais de Coleção -->
+    <div class="section-title">Coleções em Destaque</div>
+    <div class="quick-products-row">
+      <a href="index.html#velas" class="product-pill">
+        <img src="assets/produtos/vela-cha-branco-1.jpg" alt="Vela Artesanal">
+        <span>Velas 160g</span>
+        <strong>R$ 69,90</strong>
+      </a>
+      <a href="index.html#difusores" class="product-pill">
+        <img src="assets/produtos/difusor-cha-branco-1.jpg" alt="Difusor de Vidro">
+        <span>Difusores 200ml</span>
+        <strong>R$ 79,90</strong>
+      </a>
+      <a href="index.html#kits" class="product-pill">
+        <img src="assets/produtos/kit-riviera.jpg" alt="Kit Riviera Presente">
+        <span>Kit Riviera</span>
+        <strong>R$ 169,00</strong>
+      </a>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="brand-footer">
+      <p>Dom Duarte Atelier · CNPJ registrado</p>
+      <p>Entregas com hora marcada em <span>Recife, Jaboatão e Reserva do Paiva</span>.</p>
+    </footer>
+  </main>
+
+</body>
+</html>
