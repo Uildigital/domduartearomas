@@ -256,10 +256,18 @@
   <!-- Google Fonts: Cormorant Garamond & Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap">
+  </noscript>
   
-  <!-- Font Awesome para Ícones -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Font Awesome para Ícones (Carregamento não-bloqueante) -->
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </noscript>
   
   <!-- Estilos Customizados -->
   <link rel="stylesheet" href="styles.css">
@@ -406,6 +414,7 @@
     </div>
   </aside>
 
+  <main id="main-content">
   <!-- 3. HERO SECTION (PRIMEIRA DOBRA) -->
   <section id="hero" class="hero">
     <div class="container hero-grid">
@@ -457,7 +466,7 @@
       <!-- Mídia Principal da Hero -->
       <div class="hero-media-wrapper">
         <div class="hero-main-card">
-          <img src="assets/dom-duarte-capa.jpg" alt="Kits de Presente Dom Duarte Atelier de Aromas" fetchpriority="high" loading="eager" width="700" height="700">
+          <img src="assets/dom-duarte-capa.webp" alt="Kits de Presente Dom Duarte Atelier de Aromas" fetchpriority="high" loading="eager" width="700" height="700">
         </div>
         
         <div class="hero-floating-badge">
@@ -486,17 +495,17 @@
         
         <!-- Mídia do Kit Riviera -->
         <div class="featured-media">
-          <img src="assets/produtos/kit-sacola-lavanda.jpg" alt="Kit Riviera Sacola Cristal com Alça de Couro Dom Duarte" loading="lazy" width="600" height="600">
+          <img src="assets/produtos/kit-sacola-lavanda.webp" alt="Kit Riviera Sacola Cristal com Alça de Couro Dom Duarte" loading="lazy" width="600" height="600">
           <span class="featured-tag-badge" style="background-color: var(--color-primary-dark);">✦ Pronto para presentear • Cartão personalizado incluso</span>
           <div class="media-thumbs">
-            <button class="thumb-btn active" title="Sacola Lavanda" onclick="handleThumbClick(this, 'assets/produtos/kit-sacola-lavanda.jpg')">
-              <img src="assets/produtos/kit-sacola-lavanda.jpg" alt="Sacola Lavanda" loading="lazy">
+            <button class="thumb-btn active" title="Sacola Lavanda" onclick="handleThumbClick(this, 'assets/produtos/kit-sacola-lavanda.webp')">
+              <img src="assets/produtos/kit-sacola-lavanda.webp" alt="Sacola Lavanda" loading="lazy" width="60" height="60">
             </button>
-            <button class="thumb-btn" title="Sacola Capim-Limão" onclick="handleThumbClick(this, 'assets/produtos/kit-sacola-capim-limao.jpg')">
-              <img src="assets/produtos/kit-sacola-capim-limao.jpg" alt="Sacola Capim-Limão" loading="lazy">
+            <button class="thumb-btn" title="Sacola Capim-Limão" onclick="handleThumbClick(this, 'assets/produtos/kit-sacola-capim-limao.webp')">
+              <img src="assets/produtos/kit-sacola-capim-limao.webp" alt="Sacola Capim-Limão" loading="lazy" width="60" height="60">
             </button>
-            <button class="thumb-btn" title="Sacola Vanilla" onclick="handleThumbClick(this, 'assets/produtos/kit-sacola-vanilla.jpg')">
-              <img src="assets/produtos/kit-sacola-vanilla.jpg" alt="Sacola Vanilla" loading="lazy">
+            <button class="thumb-btn" title="Sacola Vanilla" onclick="handleThumbClick(this, 'assets/produtos/kit-sacola-vanilla.webp')">
+              <img src="assets/produtos/kit-sacola-vanilla.webp" alt="Sacola Vanilla" loading="lazy" width="60" height="60">
             </button>
           </div>
         </div>
@@ -581,20 +590,20 @@
         
         <!-- Mídia do Kit Grand Luxo -->
         <div class="featured-media">
-          <img src="assets/produtos/kit-grand-luxo-vanilla-caixa-aberta.jpg" alt="Kit Grand Luxo Caixa Magnética Dom Duarte" loading="lazy" width="600" height="600">
+          <img src="assets/produtos/kit-grand-luxo-vanilla-caixa-aberta.webp" alt="Kit Grand Luxo Caixa Magnética Dom Duarte" loading="lazy" width="600" height="600">
           <span class="featured-tag-badge">✦ Apresentação premium • Caixa magnética</span>
           <div class="media-thumbs">
-            <button class="thumb-btn active" title="Caixa Aberta Vanilla" onclick="handleThumbClick(this, 'assets/produtos/kit-grand-luxo-vanilla-caixa-aberta.jpg')">
-              <img src="assets/produtos/kit-grand-luxo-vanilla-caixa-aberta.jpg" alt="Kit Grand Luxo Caixa Aberta" loading="lazy">
+            <button class="thumb-btn active" title="Caixa Aberta Vanilla" onclick="handleThumbClick(this, 'assets/produtos/kit-grand-luxo-vanilla-caixa-aberta.webp')">
+              <img src="assets/produtos/kit-grand-luxo-vanilla-caixa-aberta.webp" alt="Kit Grand Luxo Caixa Aberta" loading="lazy" width="60" height="60">
             </button>
-            <button class="thumb-btn" title="Caixa Lavanda" onclick="handleThumbClick(this, 'assets/produtos/kit-caixa-lavanda.jpg')">
-              <img src="assets/produtos/kit-caixa-lavanda.jpg" alt="Kit Caixa Lavanda" loading="lazy">
+            <button class="thumb-btn" title="Caixa Lavanda" onclick="handleThumbClick(this, 'assets/produtos/kit-caixa-lavanda.webp')">
+              <img src="assets/produtos/kit-caixa-lavanda.webp" alt="Kit Caixa Lavanda" loading="lazy" width="60" height="60">
             </button>
-            <button class="thumb-btn" title="Caixa Fechada com Laço" onclick="handleThumbClick(this, 'assets/produtos/kit-caixa-vanila.jpg')">
-              <img src="assets/produtos/kit-caixa-vanila.jpg" alt="Kit Caixa Fechada com Laço" loading="lazy">
+            <button class="thumb-btn" title="Caixa Fechada com Laço" onclick="handleThumbClick(this, 'assets/produtos/kit-caixa-vanila.webp')">
+              <img src="assets/produtos/kit-caixa-vanila.webp" alt="Kit Caixa Fechada com Laço" loading="lazy" width="60" height="60">
             </button>
-            <button class="thumb-btn" title="Caixa Capim-Limão" onclick="handleThumbClick(this, 'assets/produtos/kit-caixa-capim-limao.jpg')">
-              <img src="assets/produtos/kit-caixa-capim-limao.jpg" alt="Kit Caixa Capim-Limão" loading="lazy">
+            <button class="thumb-btn" title="Caixa Capim-Limão" onclick="handleThumbClick(this, 'assets/produtos/kit-caixa-capim-limao.webp')">
+              <img src="assets/produtos/kit-caixa-capim-limao.webp" alt="Kit Caixa Capim-Limão" loading="lazy" width="60" height="60">
             </button>
           </div>
         </div>
@@ -824,17 +833,17 @@
         <!-- PRODUTO 1: VELA LAVANDA FRANCESA -->
         <div class="product-card" data-category="velas" data-bestseller="true" data-product-box>
           <div class="product-media-box">
-            <img src="assets/produtos/vela-lavanda-2.jpg" alt="Vela Artesanal Lavanda Francesa" loading="lazy" width="400" height="400">
+            <img src="assets/produtos/vela-lavanda-2.webp" alt="Vela Artesanal Lavanda Francesa" loading="lazy" width="400" height="400">
             <span class="product-badge">Pavio de Madeira</span>
             <div class="media-thumbs">
-              <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/vela-lavanda-2.jpg')">
-                <img src="assets/produtos/vela-lavanda-2.jpg" alt="Vela Lavanda 2" loading="lazy">
+              <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/vela-lavanda-2.webp')">
+                <img src="assets/produtos/vela-lavanda-2.webp" alt="Vela Lavanda 2" loading="lazy" width="60" height="60">
               </button>
-              <button class="thumb-btn" title="Cenário de Leitura" onclick="handleThumbClick(this, 'assets/produtos/vela-lavanda-3.jpg')">
-                <img src="assets/produtos/vela-lavanda-3.jpg" alt="Vela Lavanda 3" loading="lazy">
+              <button class="thumb-btn" title="Cenário de Leitura" onclick="handleThumbClick(this, 'assets/produtos/vela-lavanda-3.webp')">
+                <img src="assets/produtos/vela-lavanda-3.webp" alt="Vela Lavanda 3" loading="lazy" width="60" height="60">
               </button>
-              <button class="thumb-btn" title="Ambiente de Spa" onclick="handleThumbClick(this, 'assets/produtos/vela-lavanda-banheiro.jpg')">
-                <img src="assets/produtos/vela-lavanda-banheiro.jpg" alt="Vela Banheiro" loading="lazy">
+              <button class="thumb-btn" title="Ambiente de Spa" onclick="handleThumbClick(this, 'assets/produtos/vela-lavanda-banheiro.webp')">
+                <img src="assets/produtos/vela-lavanda-banheiro.webp" alt="Vela Banheiro" loading="lazy" width="60" height="60">
               </button>
             </div>
           </div>
@@ -857,7 +866,7 @@
                 <span class="product-card-price">R$ 69,90</span>
                 <span class="product-card-pix">no PIX (Economize R$ 5)</span>
               </div>
-              <button onclick="handleAddSingleProduct('Vela Lavanda Francesa 160g', 'Lavanda Francesa', 69.90, 'assets/produtos/vela-lavanda-2.jpg')" class="btn-card-add">
+              <button onclick="handleAddSingleProduct('Vela Lavanda Francesa 160g', 'Lavanda Francesa', 69.90, 'assets/produtos/vela-lavanda-2.webp')" class="btn-card-add">
                 Adicionar
               </button>
             </div>
@@ -867,17 +876,17 @@
         <!-- PRODUTO 2: VELA VANILLA BOURBON -->
         <div class="product-card" data-category="velas" data-bestseller="true" data-product-box>
           <div class="product-media-box">
-            <img src="assets/produtos/vela-vanilla-2b.jpg" alt="Vela Artesanal Vanilla Bourbon" loading="lazy" width="400" height="400">
+            <img src="assets/produtos/vela-vanilla-2b.webp" alt="Vela Artesanal Vanilla Bourbon" loading="lazy" width="400" height="400">
             <span class="product-badge">Pavio de Madeira</span>
             <div class="media-thumbs">
-              <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/vela-vanilla-2b.jpg')">
-                <img src="assets/produtos/vela-vanilla-2b.jpg" alt="Vela Vanilla" loading="lazy">
+              <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/vela-vanilla-2b.webp')">
+                <img src="assets/produtos/vela-vanilla-2b.webp" alt="Vela Vanilla" loading="lazy" width="60" height="60">
               </button>
-              <button class="thumb-btn" title="Cenário Nobre" onclick="handleThumbClick(this, 'assets/produtos/vela-vanilla-2a.jpg')">
-                <img src="assets/produtos/vela-vanilla-2a.jpg" alt="Vela Vanilla 2" loading="lazy">
+              <button class="thumb-btn" title="Cenário Nobre" onclick="handleThumbClick(this, 'assets/produtos/vela-vanilla-2a.webp')">
+                <img src="assets/produtos/vela-vanilla-2a.webp" alt="Vela Vanilla 2" loading="lazy" width="60" height="60">
               </button>
-              <button class="thumb-btn" title="Ambiente Íntimo" onclick="handleThumbClick(this, 'assets/produtos/vela-venilla-banheiro.jpg')">
-                <img src="assets/produtos/vela-venilla-banheiro.jpg" alt="Vela Vanilla Banheiro" loading="lazy">
+              <button class="thumb-btn" title="Ambiente Íntimo" onclick="handleThumbClick(this, 'assets/produtos/vela-venilla-banheiro.webp')">
+                <img src="assets/produtos/vela-venilla-banheiro.webp" alt="Vela Vanilla Banheiro" loading="lazy" width="60" height="60">
               </button>
             </div>
           </div>
@@ -900,7 +909,7 @@
                 <span class="product-card-price">R$ 69,90</span>
                 <span class="product-card-pix">no PIX (Economize R$ 5)</span>
               </div>
-              <button onclick="handleAddSingleProduct('Vela Vanilla Bourbon 160g', 'Vanilla Bourbon', 69.90, 'assets/produtos/vela-vanilla-2b.jpg')" class="btn-card-add">
+              <button onclick="handleAddSingleProduct('Vela Vanilla Bourbon 160g', 'Vanilla Bourbon', 69.90, 'assets/produtos/vela-vanilla-2b.webp')" class="btn-card-add">
                 Adicionar
               </button>
             </div>
@@ -910,17 +919,17 @@
         <!-- PRODUTO 3: VELA CAPIM-LIMÃO -->
         <div class="product-card" data-category="velas" data-product-box>
           <div class="product-media-box">
-            <img src="assets/produtos/vela-capim-limao-2.jpg" alt="Vela Artesanal Capim-Limão" loading="lazy" width="400" height="400">
+            <img src="assets/produtos/vela-capim-limao-2.webp" alt="Vela Artesanal Capim-Limão" loading="lazy" width="400" height="400">
             <span class="product-badge">Pavio de Madeira</span>
             <div class="media-thumbs">
-              <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/vela-capim-limao-2.jpg')">
-                <img src="assets/produtos/vela-capim-limao-2.jpg" alt="Vela Capim-Limão 2" loading="lazy">
+              <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/vela-capim-limao-2.webp')">
+                <img src="assets/produtos/vela-capim-limao-2.webp" alt="Vela Capim-Limão 2" loading="lazy" width="60" height="60">
               </button>
-              <button class="thumb-btn" title="Cenário Fresco" onclick="handleThumbClick(this, 'assets/produtos/vela-capim-limao-3.jpg')">
-                <img src="assets/produtos/vela-capim-limao-3.jpg" alt="Vela Capim-Limão 3" loading="lazy">
+              <button class="thumb-btn" title="Cenário Fresco" onclick="handleThumbClick(this, 'assets/produtos/vela-capim-limao-3.webp')">
+                <img src="assets/produtos/vela-capim-limao-3.webp" alt="Vela Capim-Limão 3" loading="lazy" width="60" height="60">
               </button>
-              <button class="thumb-btn" title="Cenário Spa" onclick="handleThumbClick(this, 'assets/produtos/vela-capim-limao-banheiro-spa.jpg')">
-                <img src="assets/produtos/vela-capim-limao-banheiro-spa.jpg" alt="Vela Capim-Limão Spa" loading="lazy">
+              <button class="thumb-btn" title="Cenário Spa" onclick="handleThumbClick(this, 'assets/produtos/vela-capim-limao-banheiro-spa.webp')">
+                <img src="assets/produtos/vela-capim-limao-banheiro-spa.webp" alt="Vela Capim-Limão Spa" loading="lazy" width="60" height="60">
               </button>
             </div>
           </div>
@@ -943,7 +952,7 @@
                 <span class="product-card-price">R$ 69,90</span>
                 <span class="product-card-pix">no PIX (Economize R$ 5)</span>
               </div>
-              <button onclick="handleAddSingleProduct('Vela Capim-Limão 160g', 'Capim-Limão', 69.90, 'assets/produtos/vela-capim-limao-2.jpg')" class="btn-card-add">
+              <button onclick="handleAddSingleProduct('Vela Capim-Limão 160g', 'Capim-Limão', 69.90, 'assets/produtos/vela-capim-limao-2.webp')" class="btn-card-add">
                 Adicionar
               </button>
             </div>
@@ -953,17 +962,17 @@
         <!-- PRODUTO 4: VELA BAMBOO -->
         <div class="product-card" data-category="velas" data-product-box>
           <div class="product-media-box">
-            <img src="assets/produtos/vela-bamboo-1.jpg" alt="Vela Artesanal Bamboo" loading="lazy" width="400" height="400">
+            <img src="assets/produtos/vela-bamboo-1.webp" alt="Vela Artesanal Bamboo" loading="lazy" width="400" height="400">
             <span class="product-badge">Pavio de Madeira</span>
             <div class="media-thumbs">
-              <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/vela-bamboo-1.jpg')">
-                <img src="assets/produtos/vela-bamboo-1.jpg" alt="Vela Bamboo 1" loading="lazy">
+              <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/vela-bamboo-1.webp')">
+                <img src="assets/produtos/vela-bamboo-1.webp" alt="Vela Bamboo 1" loading="lazy" width="60" height="60">
               </button>
-              <button class="thumb-btn" title="Cenário Zen" onclick="handleThumbClick(this, 'assets/produtos/vela-bamboo-2.jpg')">
-                <img src="assets/produtos/vela-bamboo-2.jpg" alt="Vela Bamboo 2" loading="lazy">
+              <button class="thumb-btn" title="Cenário Zen" onclick="handleThumbClick(this, 'assets/produtos/vela-bamboo-2.webp')">
+                <img src="assets/produtos/vela-bamboo-2.webp" alt="Vela Bamboo 2" loading="lazy" width="60" height="60">
               </button>
-              <button class="thumb-btn" title="Ambiente Quarto" onclick="handleThumbClick(this, 'assets/produtos/vela-bamboo-3.jpg')">
-                <img src="assets/produtos/vela-bamboo-3.jpg" alt="Vela Bamboo 3" loading="lazy">
+              <button class="thumb-btn" title="Ambiente Quarto" onclick="handleThumbClick(this, 'assets/produtos/vela-bamboo-3.webp')">
+                <img src="assets/produtos/vela-bamboo-3.webp" alt="Vela Bamboo 3" loading="lazy" width="60" height="60">
               </button>
             </div>
           </div>
@@ -986,7 +995,7 @@
                 <span class="product-card-price">R$ 69,90</span>
                 <span class="product-card-pix">no PIX (Economize R$ 5)</span>
               </div>
-              <button onclick="handleAddSingleProduct('Vela Bamboo 160g', 'Bamboo', 69.90, 'assets/produtos/vela-bamboo-1.jpg')" class="btn-card-add">
+              <button onclick="handleAddSingleProduct('Vela Bamboo 160g', 'Bamboo', 69.90, 'assets/produtos/vela-bamboo-1.webp')" class="btn-card-add">
                 Adicionar
               </button>
             </div>
@@ -996,17 +1005,17 @@
         <!-- PRODUTO 5: VELA CHÁ BRANCO REAL -->
         <div class="product-card" data-category="velas" data-product-box>
           <div class="product-media-box">
-            <img src="assets/produtos/vela-cha-branco-1.jpg" alt="Vela Artesanal Chá Branco Real" loading="lazy" width="400" height="400">
+            <img src="assets/produtos/vela-cha-branco-1.webp" alt="Vela Artesanal Chá Branco Real" loading="lazy" width="400" height="400">
             <span class="product-badge">Pavio de Madeira</span>
             <div class="media-thumbs">
-              <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/vela-cha-branco-1.jpg')">
-                <img src="assets/produtos/vela-cha-branco-1.jpg" alt="Vela Chá Branco 1" loading="lazy">
+              <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/vela-cha-branco-1.webp')">
+                <img src="assets/produtos/vela-cha-branco-1.webp" alt="Vela Chá Branco 1" loading="lazy" width="60" height="60">
               </button>
-              <button class="thumb-btn" title="Cenário Nobre" onclick="handleThumbClick(this, 'assets/produtos/vela-cha-branco-2.jpg')">
-                <img src="assets/produtos/vela-cha-branco-2.jpg" alt="Vela Chá Branco 2" loading="lazy">
+              <button class="thumb-btn" title="Cenário Nobre" onclick="handleThumbClick(this, 'assets/produtos/vela-cha-branco-2.webp')">
+                <img src="assets/produtos/vela-cha-branco-2.webp" alt="Vela Chá Branco 2" loading="lazy" width="60" height="60">
               </button>
-              <button class="thumb-btn" title="Close do Rótulo" onclick="handleThumbClick(this, 'assets/produtos/vela-cha-branco-3.jpg')">
-                <img src="assets/produtos/vela-cha-branco-3.jpg" alt="Vela Chá Branco 3" loading="lazy">
+              <button class="thumb-btn" title="Close do Rótulo" onclick="handleThumbClick(this, 'assets/produtos/vela-cha-branco-3.webp')">
+                <img src="assets/produtos/vela-cha-branco-3.webp" alt="Vela Chá Branco 3" loading="lazy" width="60" height="60">
               </button>
             </div>
           </div>
@@ -1029,7 +1038,7 @@
                 <span class="product-card-price">R$ 69,90</span>
                 <span class="product-card-pix">no PIX (Economize R$ 5)</span>
               </div>
-              <button onclick="handleAddSingleProduct('Vela Chá Branco Real 160g', 'Chá Branco Real', 69.90, 'assets/produtos/vela-cha-branco-1.jpg')" class="btn-card-add">
+              <button onclick="handleAddSingleProduct('Vela Chá Branco Real 160g', 'Chá Branco Real', 69.90, 'assets/produtos/vela-cha-branco-1.webp')" class="btn-card-add">
                 Adicionar
               </button>
             </div>
@@ -1039,17 +1048,17 @@
         <!-- PRODUTO 6: DIFUSOR CHÁ BRANCO REAL -->
         <div class="product-card" data-category="difusores" data-bestseller="true" data-product-box>
           <div class="product-media-box">
-            <img src="assets/produtos/difusor-cha-branco-1.jpg" alt="Difusor Aromático Chá Branco Real" loading="lazy" width="400" height="400">
+            <img src="assets/produtos/difusor-cha-branco-1.webp" alt="Difusor Aromático Chá Branco Real" loading="lazy" width="400" height="400">
             <span class="product-badge">Difusão Contínua</span>
             <div class="media-thumbs">
-              <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/difusor-cha-branco-1.jpg')">
-                <img src="assets/produtos/difusor-cha-branco-1.jpg" alt="Difusor Chá Branco 1" loading="lazy">
+              <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/difusor-cha-branco-1.webp')">
+                <img src="assets/produtos/difusor-cha-branco-1.webp" alt="Difusor Chá Branco 1" loading="lazy" width="60" height="60">
               </button>
-              <button class="thumb-btn" title="Cenário Nobre" onclick="handleThumbClick(this, 'assets/produtos/difusor-cha-branco-2.jpg')">
-                <img src="assets/produtos/difusor-cha-branco-2.jpg" alt="Difusor Chá Branco 2" loading="lazy">
+              <button class="thumb-btn" title="Cenário Nobre" onclick="handleThumbClick(this, 'assets/produtos/difusor-cha-branco-2.webp')">
+                <img src="assets/produtos/difusor-cha-branco-2.webp" alt="Difusor Chá Branco 2" loading="lazy" width="60" height="60">
               </button>
-              <button class="thumb-btn" title="Sala Fim de Tarde" onclick="handleThumbClick(this, 'assets/produtos/difusor-cha-branco-sala-fim-de-tarde.jpg')">
-                <img src="assets/produtos/difusor-cha-branco-sala-fim-de-tarde.jpg" alt="Difusor Sala" loading="lazy">
+              <button class="thumb-btn" title="Sala Fim de Tarde" onclick="handleThumbClick(this, 'assets/produtos/difusor-cha-branco-sala-fim-de-tarde.webp')">
+                <img src="assets/produtos/difusor-cha-branco-sala-fim-de-tarde.webp" alt="Difusor Sala" loading="lazy" width="60" height="60">
               </button>
             </div>
           </div>
@@ -1072,7 +1081,7 @@
                 <span class="product-card-price">R$ 79,90</span>
                 <span class="product-card-pix">no PIX (Economize R$ 5)</span>
               </div>
-              <button onclick="handleAddSingleProduct('Difusor Chá Branco Real 200ml', 'Chá Branco Real', 79.90, 'assets/produtos/difusor-cha-branco-1.jpg')" class="btn-card-add">
+              <button onclick="handleAddSingleProduct('Difusor Chá Branco Real 200ml', 'Chá Branco Real', 79.90, 'assets/produtos/difusor-cha-branco-1.webp')" class="btn-card-add">
                 Adicionar
               </button>
             </div>
@@ -1082,17 +1091,17 @@
         <!-- PRODUTO 7: DIFUSOR BAMBOO -->
         <div class="product-card" data-category="difusores" data-product-box>
           <div class="product-media-box">
-            <img src="assets/produtos/difusor-bamboo-main.jpg" alt="Difusor Aromático Bamboo" loading="lazy" width="400" height="400">
+            <img src="assets/produtos/difusor-bamboo-main.webp" alt="Difusor Aromático Bamboo" loading="lazy" width="400" height="400">
             <span class="product-badge">Difusão Contínua</span>
             <div class="media-thumbs">
-              <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/difusor-bamboo-main.jpg')">
-                <img src="assets/produtos/difusor-bamboo-main.jpg" alt="Difusor Bamboo" loading="lazy">
+              <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/difusor-bamboo-main.webp')">
+                <img src="assets/produtos/difusor-bamboo-main.webp" alt="Difusor Bamboo" loading="lazy" width="60" height="60">
               </button>
-              <button class="thumb-btn" title="Cenário Zen 1" onclick="handleThumbClick(this, 'assets/produtos/difusor-bamboo-1.jpg')">
-                <img src="assets/produtos/difusor-bamboo-1.jpg" alt="Difusor Bamboo 1" loading="lazy">
+              <button class="thumb-btn" title="Cenário Zen 1" onclick="handleThumbClick(this, 'assets/produtos/difusor-bamboo-1.webp')">
+                <img src="assets/produtos/difusor-bamboo-1.webp" alt="Difusor Bamboo 1" loading="lazy" width="60" height="60">
               </button>
-              <button class="thumb-btn" title="Cenário Zen 2" onclick="handleThumbClick(this, 'assets/produtos/difusor-bamboo-2.jpg')">
-                <img src="assets/produtos/difusor-bamboo-2.jpg" alt="Difusor Bamboo 2" loading="lazy">
+              <button class="thumb-btn" title="Cenário Zen 2" onclick="handleThumbClick(this, 'assets/produtos/difusor-bamboo-2.webp')">
+                <img src="assets/produtos/difusor-bamboo-2.webp" alt="Difusor Bamboo 2" loading="lazy" width="60" height="60">
               </button>
             </div>
           </div>
@@ -1115,7 +1124,7 @@
                 <span class="product-card-price">R$ 79,90</span>
                 <span class="product-card-pix">no PIX (Economize R$ 5)</span>
               </div>
-              <button onclick="handleAddSingleProduct('Difusor Bamboo 200ml', 'Bamboo', 79.90, 'assets/produtos/difusor-bamboo-main.jpg')" class="btn-card-add">
+              <button onclick="handleAddSingleProduct('Difusor Bamboo 200ml', 'Bamboo', 79.90, 'assets/produtos/difusor-bamboo-main.webp')" class="btn-card-add">
                 Adicionar
               </button>
             </div>
@@ -1125,17 +1134,17 @@
         <!-- PRODUTO 8: DIFUSOR CAPIM-LIMÃO -->
         <div class="product-card" data-category="difusores" data-product-box>
           <div class="product-media-box">
-            <img src="assets/produtos/difusor-capim-limao-1.jpg" alt="Difusor Aromático Capim-Limão" loading="lazy" width="400" height="400">
+            <img src="assets/produtos/difusor-capim-limao-1.webp" alt="Difusor Aromático Capim-Limão" loading="lazy" width="400" height="400">
             <span class="product-badge">Difusão Contínua</span>
             <div class="media-thumbs">
-              <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/difusor-capim-limao-1.jpg')">
-                <img src="assets/produtos/difusor-capim-limao-1.jpg" alt="Difusor Capim-Limão 1" loading="lazy">
+              <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/difusor-capim-limao-1.webp')">
+                <img src="assets/produtos/difusor-capim-limao-1.webp" alt="Difusor Capim-Limão 1" loading="lazy" width="60" height="60">
               </button>
-              <button class="thumb-btn" title="Cenário Cítrico" onclick="handleThumbClick(this, 'assets/produtos/difusor-capim-limao-2.jpg')">
-                <img src="assets/produtos/difusor-capim-limao-2.jpg" alt="Difusor Capim-Limão 2" loading="lazy">
+              <button class="thumb-btn" title="Cenário Cítrico" onclick="handleThumbClick(this, 'assets/produtos/difusor-capim-limao-2.webp')">
+                <img src="assets/produtos/difusor-capim-limao-2.webp" alt="Difusor Capim-Limão 2" loading="lazy" width="60" height="60">
               </button>
-              <button class="thumb-btn" title="Ambiente Solar" onclick="handleThumbClick(this, 'assets/produtos/difusor-capim-limao-5.jpg')">
-                <img src="assets/produtos/difusor-capim-limao-5.jpg" alt="Difusor Capim-Limão 3" loading="lazy">
+              <button class="thumb-btn" title="Ambiente Solar" onclick="handleThumbClick(this, 'assets/produtos/difusor-capim-limao-5.webp')">
+                <img src="assets/produtos/difusor-capim-limao-5.webp" alt="Difusor Capim-Limão 3" loading="lazy" width="60" height="60">
               </button>
             </div>
           </div>
@@ -1158,7 +1167,7 @@
                 <span class="product-card-price">R$ 79,90</span>
                 <span class="product-card-pix">no PIX (Economize R$ 5)</span>
               </div>
-              <button onclick="handleAddSingleProduct('Difusor Capim-Limão 200ml', 'Capim-Limão', 79.90, 'assets/produtos/difusor-capim-limao-1.jpg')" class="btn-card-add">
+              <button onclick="handleAddSingleProduct('Difusor Capim-Limão 200ml', 'Capim-Limão', 79.90, 'assets/produtos/difusor-capim-limao-1.webp')" class="btn-card-add">
                 Adicionar
               </button>
             </div>
@@ -1168,17 +1177,17 @@
         <!-- PRODUTO 9: DIFUSOR VANILLA BOURBON -->
         <div class="product-card" data-category="difusores" data-product-box>
           <div class="product-media-box">
-            <img src="assets/produtos/difusor-vanilla-1.jpg" alt="Difusor Aromático Vanilla Bourbon" loading="lazy" width="400" height="400">
+            <img src="assets/produtos/difusor-vanilla-1.webp" alt="Difusor Aromático Vanilla Bourbon" loading="lazy" width="400" height="400">
             <span class="product-badge">Difusão Contínua</span>
             <div class="media-thumbs">
-              <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/difusor-vanilla-1.jpg')">
-                <img src="assets/produtos/difusor-vanilla-1.jpg" alt="Difusor Vanilla 1" loading="lazy">
+              <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/difusor-vanilla-1.webp')">
+                <img src="assets/produtos/difusor-vanilla-1.webp" alt="Difusor Vanilla 1" loading="lazy" width="60" height="60">
               </button>
-              <button class="thumb-btn" title="Cenário Quente" onclick="handleThumbClick(this, 'assets/produtos/difusor-vanilla-2.jpg')">
-                <img src="assets/produtos/difusor-vanilla-2.jpg" alt="Difusor Vanilla 2" loading="lazy">
+              <button class="thumb-btn" title="Cenário Quente" onclick="handleThumbClick(this, 'assets/produtos/difusor-vanilla-2.webp')">
+                <img src="assets/produtos/difusor-vanilla-2.webp" alt="Difusor Vanilla 2" loading="lazy" width="60" height="60">
               </button>
-              <button class="thumb-btn" title="Ambiente Nobre" onclick="handleThumbClick(this, 'assets/produtos/difusor-vanilla-3.jpg')">
-                <img src="assets/produtos/difusor-vanilla-3.jpg" alt="Difusor Vanilla 3" loading="lazy">
+              <button class="thumb-btn" title="Ambiente Nobre" onclick="handleThumbClick(this, 'assets/produtos/difusor-vanilla-3.webp')">
+                <img src="assets/produtos/difusor-vanilla-3.webp" alt="Difusor Vanilla 3" loading="lazy" width="60" height="60">
               </button>
             </div>
           </div>
@@ -1201,7 +1210,7 @@
                 <span class="product-card-price">R$ 79,90</span>
                 <span class="product-card-pix">no PIX (Economize R$ 5)</span>
               </div>
-              <button onclick="handleAddSingleProduct('Difusor Vanilla Bourbon 200ml', 'Vanilla Bourbon', 79.90, 'assets/produtos/difusor-vanilla-1.jpg')" class="btn-card-add">
+              <button onclick="handleAddSingleProduct('Difusor Vanilla Bourbon 200ml', 'Vanilla Bourbon', 79.90, 'assets/produtos/difusor-vanilla-1.webp')" class="btn-card-add">
                 Adicionar
               </button>
             </div>
@@ -1211,17 +1220,17 @@
         <!-- PRODUTO 10: DIFUSOR LAVANDA PROVENÇAL -->
         <div class="product-card" data-category="difusores" data-product-box>
           <div class="product-media-box">
-            <img src="assets/produtos/difusor-lavanda-1.jpg" alt="Difusor Aromático Lavanda Francesa" loading="lazy" width="400" height="400">
+            <img src="assets/produtos/difusor-lavanda-1.webp" alt="Difusor Aromático Lavanda Francesa" loading="lazy" width="400" height="400">
             <span class="product-badge">Difusão Contínua</span>
             <div class="media-thumbs">
-              <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/difusor-lavanda-1.jpg')">
-                <img src="assets/produtos/difusor-lavanda-1.jpg" alt="Difusor Lavanda 1" loading="lazy">
+              <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/difusor-lavanda-1.webp')">
+                <img src="assets/produtos/difusor-lavanda-1.webp" alt="Difusor Lavanda 1" loading="lazy" width="60" height="60">
               </button>
-              <button class="thumb-btn" title="Cenário Calmo" onclick="handleThumbClick(this, 'assets/produtos/difusor-lavanda-2.jpg')">
-                <img src="assets/produtos/difusor-lavanda-2.jpg" alt="Difusor Lavanda 2" loading="lazy">
+              <button class="thumb-btn" title="Cenário Calmo" onclick="handleThumbClick(this, 'assets/produtos/difusor-lavanda-2.webp')">
+                <img src="assets/produtos/difusor-lavanda-2.webp" alt="Difusor Lavanda 2" loading="lazy" width="60" height="60">
               </button>
-              <button class="thumb-btn" title="Ambiente de Leitura" onclick="handleThumbClick(this, 'assets/produtos/difusor-lavanda-3.jpg')">
-                <img src="assets/produtos/difusor-lavanda-3.jpg" alt="Difusor Lavanda 3" loading="lazy">
+              <button class="thumb-btn" title="Ambiente de Leitura" onclick="handleThumbClick(this, 'assets/produtos/difusor-lavanda-3.webp')">
+                <img src="assets/produtos/difusor-lavanda-3.webp" alt="Difusor Lavanda 3" loading="lazy" width="60" height="60">
               </button>
             </div>
           </div>
@@ -1244,7 +1253,7 @@
                 <span class="product-card-price">R$ 79,90</span>
                 <span class="product-card-pix">no PIX (Economize R$ 5)</span>
               </div>
-              <button onclick="handleAddSingleProduct('Difusor Lavanda Francesa 200ml', 'Lavanda Francesa', 79.90, 'assets/produtos/difusor-lavanda-1.jpg')" class="btn-card-add">
+              <button onclick="handleAddSingleProduct('Difusor Lavanda Francesa 200ml', 'Lavanda Francesa', 79.90, 'assets/produtos/difusor-lavanda-1.webp')" class="btn-card-add">
                 Adicionar
               </button>
             </div>
@@ -1254,14 +1263,14 @@
         <!-- PRODUTO 11: ACENDEDOR ELÉTRICO DE PLASMA USB -->
         <div class="product-card" data-category="acessorios" data-bestseller="true" data-product-box>
           <div class="product-media-box">
-            <img src="assets/produtos/acendedor-eletrico-dourado.jpg" alt="Acendedor Elétrico de Plasma Dom Duarte" loading="lazy" width="400" height="400">
+            <img src="assets/produtos/acendedor-eletrico-dourado.webp" alt="Acendedor Elétrico de Plasma Dom Duarte" loading="lazy" width="400" height="400">
             <span class="product-badge">Recarregável USB</span>
             <div class="media-thumbs">
-              <button class="thumb-btn active" title="Dourado Nobre" onclick="handleThumbClick(this, 'assets/produtos/acendedor-eletrico-dourado.jpg')">
-                <img src="assets/produtos/acendedor-eletrico-dourado.jpg" alt="Acendedor Dourado" loading="lazy">
+              <button class="thumb-btn active" title="Dourado Nobre" onclick="handleThumbClick(this, 'assets/produtos/acendedor-eletrico-dourado.webp')">
+                <img src="assets/produtos/acendedor-eletrico-dourado.webp" alt="Acendedor Dourado" loading="lazy" width="60" height="60">
               </button>
-              <button class="thumb-btn" title="Cores da Linha" onclick="handleThumbClick(this, 'assets/produtos/acendedor-eletrico-cores.jpg')">
-                <img src="assets/produtos/acendedor-eletrico-cores.jpg" alt="Acendedor Cores" loading="lazy">
+              <button class="thumb-btn" title="Cores da Linha" onclick="handleThumbClick(this, 'assets/produtos/acendedor-eletrico-cores.webp')">
+                <img src="assets/produtos/acendedor-eletrico-cores.webp" alt="Acendedor Cores" loading="lazy" width="60" height="60">
               </button>
             </div>
           </div>
@@ -1284,7 +1293,7 @@
                 <span class="product-card-price">R$ 39,90</span>
                 <span class="product-card-pix">no PIX (Economize R$ 5)</span>
               </div>
-              <button onclick="handleAddSingleProduct('Acendedor Elétrico de Plasma', 'Dourado / Preto', 39.90, 'assets/produtos/acendedor-eletrico-dourado.jpg')" class="btn-card-add">
+              <button onclick="handleAddSingleProduct('Acendedor Elétrico de Plasma', 'Dourado / Preto', 39.90, 'assets/produtos/acendedor-eletrico-dourado.webp')" class="btn-card-add">
                 Adicionar
               </button>
             </div>
@@ -1370,33 +1379,33 @@
 
       <div class="unboxing-gallery-grid">
         <div class="unboxing-card">
-          <img src="assets/produtos/kit-caixa-lavanda.jpg" alt="Abertura da Caixa Rígida Magnética" loading="lazy" width="400" height="300">
+          <img src="assets/produtos/kit-caixa-lavanda.webp" alt="Abertura da Caixa Rígida Magnética" loading="lazy" width="400" height="300">
           <div class="unboxing-info">
-            <h4 class="unboxing-title">Caixa Magnética Reutilizável</h4>
+            <h3 class="unboxing-title">Caixa Magnética Reutilizável</h3>
             <p class="unboxing-desc">Estrutura rígida de alta durabilidade com fechamento magnético e laço de cetim preto.</p>
           </div>
         </div>
 
         <div class="unboxing-card">
-          <img src="assets/produtos/kit-sacola-vanilla.jpg" alt="Sacola Cristal com Alça em Couro" loading="lazy" width="400" height="300">
+          <img src="assets/produtos/kit-sacola-vanilla.webp" alt="Sacola Cristal com Alça em Couro" loading="lazy" width="400" height="300">
           <div class="unboxing-info">
-            <h4 class="unboxing-title">Sacola Riviera com Alça de Couro</h4>
+            <h3 class="unboxing-title">Sacola Riviera com Alça de Couro</h3>
             <p class="unboxing-desc">Design contemporâneo em PVC cristal com alça de couro costurada para presentear com estilo.</p>
           </div>
         </div>
 
         <div class="unboxing-card">
-          <img src="assets/produtos/vela-cha-branco-2.jpg" alt="Vela com Pavio de Madeira e Tampa Nobre" loading="lazy" width="400" height="300">
+          <img src="assets/produtos/vela-cha-branco-2.webp" alt="Vela com Pavio de Madeira e Tampa Nobre" loading="lazy" width="400" height="300">
           <div class="unboxing-info">
-            <h4 class="unboxing-title">Cera de Coco & Pavio de Madeira</h4>
+            <h3 class="unboxing-title">Cera de Coco & Pavio de Madeira</h3>
             <p class="unboxing-desc">Copo de vidro pesado, tampa em madeira e o suave som crepitante característico do pavio natural.</p>
           </div>
         </div>
 
         <div class="unboxing-card">
-          <img src="assets/produtos/difusor-cha-branco-2.jpg" alt="Difusor com Varetas de Fibra Condutoras" loading="lazy" width="400" height="300">
+          <img src="assets/produtos/difusor-cha-branco-2.webp" alt="Difusor com Varetas de Fibra Condutoras" loading="lazy" width="400" height="300">
           <div class="unboxing-info">
-            <h4 class="unboxing-title">Difusor em Frasco de Vidro</h4>
+            <h3 class="unboxing-title">Difusor em Frasco de Vidro</h3>
             <p class="unboxing-desc">Frasco quadrado de 200ml com 6 varetas condutoras de alta performance para aromatização constante.</p>
           </div>
         </div>
@@ -1431,7 +1440,7 @@
 
         <div style="text-align: center; background: rgba(0,0,0,0.2); padding: 36px 24px; border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.15);">
           <i class="fas fa-motorcycle" style="font-size: 3rem; color: var(--color-gold); margin-bottom: 16px;"></i>
-          <h4 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 8px;">Entrega Expressa Local</h4>
+          <h3 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 8px;">Entrega Expressa Local</h3>
           <p style="font-size: 0.85rem; color: rgba(255,255,255,0.85); margin-bottom: 20px;">
             Consulte a disponibilidade de entrega para o mesmo dia e o valor do frete para o seu bairro pelo WhatsApp.
           </p>
@@ -1586,6 +1595,7 @@
       </div>
     </div>
   </section>
+  </main>
 
   <!-- 14. RODAPÉ INSTITUCIONAL COM LINKS DE POLÍTICAS E CONFORMIDADE -->
   <footer class="footer">
@@ -1602,7 +1612,7 @@
         </div>
 
         <div>
-          <h4 class="footer-heading">Navegação</h4>
+          <h3 class="footer-heading">Navegação</h3>
           <ul class="footer-links">
             <li><a href="#hero" class="footer-link">Início</a></li>
             <li><a href="#kit-luxo" class="footer-link">Kits de Presente</a></li>
@@ -1614,7 +1624,7 @@
         </div>
 
         <div>
-          <h4 class="footer-heading">Políticas & Transparência</h4>
+          <h3 class="footer-heading">Políticas & Transparência</h3>
           <ul class="footer-links">
             <li><a href="politica-de-privacidade.html" class="footer-link">Política de Privacidade</a></li>
             <li><a href="trocas-e-devolucoes.html" class="footer-link">Trocas e Devoluções</a></li>
@@ -1624,7 +1634,7 @@
         </div>
 
         <div>
-          <h4 class="footer-heading">Atendimento & Localização</h4>
+          <h3 class="footer-heading">Atendimento & Localização</h3>
           <p class="footer-desc" style="margin-bottom: 10px;">
             <i class="fas fa-map-marker-alt" style="color: var(--color-gold); margin-right: 6px;"></i>
             Piedade, Jaboatão dos Guararapes • PE

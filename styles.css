@@ -14,8 +14,8 @@
   --color-text-dark: #1A1A1A;     /* Preto Carbono */
   --color-text-muted: #5A5A5A;    /* Cinza Neutro Nobre */
   --color-text-light: #7E7E7E;    /* Cinza Claro */
-  --color-gold: #C5A880;          /* Ouro Champanhe / Dourado Nobre */
-  --color-gold-hover: #B09267;    /* Dourado Aquecido */
+  --color-gold: #855F2A;          /* Dourado Ocre Refinado (WCAG AA compliant > 4.5:1 em fundos claros) */
+  --color-gold-hover: #6D4C1D;    /* Dourado Aquecido */
   --color-white: #FFFFFF;
   --color-border: rgba(45, 64, 48, 0.12);
   --color-border-light: rgba(45, 64, 48, 0.06);
@@ -1465,7 +1465,7 @@ button {
   align-items: center;
   justify-content: space-between;
   font-size: 0.75rem;
-  color: rgba(235, 229, 216, 0.5);
+  color: rgba(235, 229, 216, 0.85);
 }
 
 /* ==========================================================================

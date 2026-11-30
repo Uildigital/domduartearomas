@@ -88,18 +88,18 @@ const fragrancesData = {
 // Mapeamento dinâmico de fotos por aroma e apresentação
 const scentImagesMap = {
   caixa: {
-    "Chá Branco Real": "assets/produtos/colecao-cha-branco.png",
-    "Bamboo": "assets/produtos/colecao-bamboo.png",
-    "Lavanda Francesa": "assets/produtos/kit-caixa-lavanda.jpg",
-    "Vanilla Bourbon": "assets/produtos/kit-grand-luxo-vanilla-caixa-aberta.jpg",
-    "Capim-Limão": "assets/produtos/kit-caixa-capim-limao.jpg"
+    "Chá Branco Real": "assets/produtos/colecao-cha-branco.webp",
+    "Bamboo": "assets/produtos/colecao-bamboo.webp",
+    "Lavanda Francesa": "assets/produtos/kit-caixa-lavanda.webp",
+    "Vanilla Bourbon": "assets/produtos/kit-grand-luxo-vanilla-caixa-aberta.webp",
+    "Capim-Limão": "assets/produtos/kit-caixa-capim-limao.webp"
   },
   sacola: {
-    "Chá Branco Real": "assets/produtos/colecao-cha-branco.png",
-    "Bamboo": "assets/produtos/colecao-bamboo.png",
-    "Lavanda Francesa": "assets/produtos/kit-sacola-lavanda.jpg",
-    "Vanilla Bourbon": "assets/produtos/kit-sacola-vanilla.jpg",
-    "Capim-Limão": "assets/produtos/kit-sacola-capim-limao.jpg"
+    "Chá Branco Real": "assets/produtos/colecao-cha-branco.webp",
+    "Bamboo": "assets/produtos/colecao-bamboo.webp",
+    "Lavanda Francesa": "assets/produtos/kit-sacola-lavanda.webp",
+    "Vanilla Bourbon": "assets/produtos/kit-sacola-vanilla.webp",
+    "Capim-Limão": "assets/produtos/kit-sacola-capim-limao.webp"
   }
 };
 
@@ -442,13 +442,13 @@ function updateCartUI() {
         <span class="cart-upsell-tag">${upsellBadge}</span>
       </div>
       <div class="cart-upsell-content">
-        <img src="assets/produtos/acendedor-eletrico-dourado.jpg" alt="Acendedor Elétrico de Plasma" class="cart-upsell-img">
+        <img src="assets/produtos/acendedor-eletrico-dourado.webp" alt="Acendedor Elétrico de Plasma" class="cart-upsell-img" width="56" height="56" loading="lazy">
         <div class="cart-upsell-info">
           <div class="cart-upsell-title">${upsellTitle}</div>
           <div class="cart-upsell-desc">${hasKit ? "Presente completo pronto para acender. Recarregável via USB." : "Haste 360°, recarregável e à prova de vento."}</div>
           <div class="cart-upsell-price-row">
             ${upsellPriceHtml}
-            <button class="btn-upsell-add" onclick="handleAddSingleProduct('${upsellTitle}', 'Dourado / Preto', ${upsellPrice}, 'assets/produtos/acendedor-eletrico-dourado.jpg')">
+            <button class="btn-upsell-add" onclick="handleAddSingleProduct('${upsellTitle}', 'Dourado / Preto', ${upsellPrice}, 'assets/produtos/acendedor-eletrico-dourado.webp')">
               ${hasKit ? "+ Adicionar com Desconto" : "+ Adicionar"}
             </button>
           </div>
@@ -665,7 +665,7 @@ function handleAddFeaturedKit(kitType = "sacola") {
     const box = document.getElementById("featuredKitSacolaBox");
     const activePill = box ? box.querySelector(".scent-pill.active") : null;
     const scent = activePill ? activePill.textContent.trim() : "Chá Branco Real";
-    const mappedImg = scentImagesMap.sacola[scent] || "assets/produtos/kit-sacola-lavanda.jpg";
+    const mappedImg = scentImagesMap.sacola[scent] || "assets/produtos/kit-sacola-lavanda.webp";
     addToCart(
       "Kit Riviera (Sacola Cristal com Alça de Couro + Vela + Difusor)",
       scent,
@@ -676,7 +676,7 @@ function handleAddFeaturedKit(kitType = "sacola") {
     const box = document.getElementById("featuredKitCaixaBox");
     const activePill = box ? box.querySelector(".scent-pill.active") : null;
     const scent = activePill ? activePill.textContent.trim() : "Chá Branco Real";
-    const mappedImg = scentImagesMap.caixa[scent] || "assets/produtos/kit-caixa-lavanda.jpg";
+    const mappedImg = scentImagesMap.caixa[scent] || "assets/produtos/kit-caixa-lavanda.webp";
     addToCart(
       "Kit Grand Luxo (Caixa Rígida Magnética + Vela + Difusor)",
       scent,
