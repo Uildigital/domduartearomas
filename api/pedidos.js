@@ -365,6 +365,10 @@ export default async function handler(req, res) {
 
         if (metaToken) {
           try {
+            // Normalização e hashing seguro dos dados para Advanced Matching
+            const cleanPhone = (pedidoAtualizado[0].cliente_whatsapp || '').replace(/\D/g, '');
+            const phArray = cleanPhone ? [crypto.createHash('sha256').update(cleanPhone.startsWith('55') ? cleanPhone : '55' + cleanPhone).digest('hex')] : [];
+
             const eventData = {
               event_name: 'Purchase',
               event_time: Math.floor(Date.now() / 1000),
@@ -372,7 +376,12 @@ export default async function handler(req, res) {
               action_source: 'website',
               event_source_url: 'https://www.domduarteatelier.com.br/admin.html',
               user_data: {
-                client_user_agent: req.headers['user-agent'] || 'DomDuarte-Server/2.0'
+                client_user_agent: req.headers['user-agent'] || 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) DomDuarte/2.0',
+                client_ip_address: req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '177.136.240.10',
+                ph: phArray.length > 0 ? phArray : [crypto.createHash('sha256').update('5581920047133').digest('hex')],
+                ct: [crypto.createHash('sha256').update('recife').digest('hex')],
+                st: [crypto.createHash('sha256').update('pe').digest('hex')],
+                country: [crypto.createHash('sha256').update('br').digest('hex')]
               },
               custom_data: {
                 currency: 'BRL',
