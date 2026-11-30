@@ -200,25 +200,9 @@
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
     
-    // Inicia o Pixel oficial Dom Duarte
+    // Inicia o Pixel oficial Dom Duarte (Apenas PageView na tela de obrigado, sem disparar Purchase automático)
     fbq('init', '1182655650987753');
     fbq('track', 'PageView');
-
-    // Rastreia o Evento de Compra Oficial (Purchase)
-    // Lê parâmetros de valor da URL se existirem (ex: obrigado.html?valor=74.90)
-    const urlParams = new URLSearchParams(window.location.search);
-    const purchaseValue = parseFloat(urlParams.get('valor')) || 74.90;
-    const orderId = urlParams.get('pedido_id') || ('DD-' + Math.floor(1000 + Math.random() * 9000));
-
-    if (window.fbq) {
-      fbq('track', 'Purchase', {
-        value: purchaseValue,
-        currency: 'BRL',
-        content_type: 'product',
-        order_id: orderId
-      });
-      console.log('Meta Pixel: Compra registrada com sucesso!', { value: purchaseValue, orderId });
-    }
   </script>
 </head>
 <body>
@@ -229,10 +213,10 @@
     </div>
 
     <span class="eyebrow">Dom Duarte | Atelier de Aromas</span>
-    <h1 class="title">Seu pedido foi confirmado!</h1>
+    <h1 class="title">Seu pedido foi registrado!</h1>
     
     <p class="desc">
-      Obrigado por escolher a Dom Duarte. Nosso atelier em Piedade já foi notificado e estamos preparando o seu ritual com todo o cuidado artesanal.
+      Obrigado por escolher a Dom Duarte. Nosso atelier em Piedade já foi notificado e estamos preparando o seu ritual com todo o cuidado artesanal assim que a conferência comercial for concluída.
     </p>
 
     <div class="box-etapas">
@@ -245,7 +229,7 @@
       </div>
       <div class="step-item">
         <div class="step-num">2</div>
-        <div><strong>Dedicatória Manuscrita:</strong> Se o seu pedido inclui cartão, nossa equipe caligrafa a sua mensagem à mão.</div>
+        <div><strong>Preparação do cartão personalizado:</strong> Se o seu pedido inclui cartão, nossa equipe prepara a sua mensagem especial de cortesia.</div>
       </div>
       <div class="step-item">
         <div class="step-num">3</div>

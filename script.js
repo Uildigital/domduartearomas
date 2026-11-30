@@ -471,79 +471,131 @@ function updateCartUI() {
 }
 
 /* ==========================================================================
-   FINALIZAÇÃO PELO WHATSAPP (ORGANIZADA & COMPLETA)
+   FINALIZAÇÃO PELO WHATSAPP (SISTEMA DE GESTÃO V2.0 COM REGISTRO EM BANCO)
    ========================================================================== */
-function proceedToWhatsApp() {
+let isSubmittingOrder = false;
+
+async function proceedToWhatsApp() {
   if (cart.length === 0) {
     alert("Adicione um produto à sua sacola antes de finalizar o pedido.");
     return;
   }
 
-  let totalPix = 0;
-  let totalCard = 0;
-  let totalEconomy = 0;
+  if (isSubmittingOrder) return;
 
-  cart.forEach(item => {
-    const itemPricing = getItemPricing(item.title);
-    totalPix += itemPricing.pix * item.quantity;
-    totalCard += itemPricing.card * item.quantity;
-    totalEconomy += itemPricing.diff * item.quantity;
-  });
+  const checkoutBtn = document.getElementById("checkoutWhatsappBtn");
+  const originalBtnHtml = checkoutBtn ? checkoutBtn.innerHTML : "";
 
-  const formattedTotalPix = `R$ ${totalPix.toFixed(2).replace('.', ',')}`;
-  const formattedTotalCard = `R$ ${totalCard.toFixed(2).replace('.', ',')}`;
-  const formattedEconomy = `R$ ${totalEconomy.toFixed(2).replace('.', ',')}`;
-  const installmentVal = `R$ ${(totalCard / 3).toFixed(2).replace('.', ',')}`;
+  try {
+    isSubmittingOrder = true;
+    if (checkoutBtn) {
+      checkoutBtn.disabled = true;
+      checkoutBtn.innerHTML = `<i class="fas fa-spinner fa-spin" style="font-size: 1.25rem;"></i> <span>Gerando pedido no sistema...</span>`;
+    }
 
-  const noteEl = document.getElementById("giftCardNote");
-  const giftNote = noteEl ? noteEl.value.trim() : "";
+    let totalPix = 0;
+    let totalCard = 0;
+    let totalEconomy = 0;
 
-  // Dispara eventos Meta Pixel (InitiateCheckout e Contact) sem dados pessoais
-  if (window.fbq && localStorage.getItem("domduarte_cookie_consent") !== "rejected") {
+    cart.forEach(item => {
+      const itemPricing = getItemPricing(item.title);
+      totalPix += itemPricing.pix * item.quantity;
+      totalCard += itemPricing.card * item.quantity;
+      totalEconomy += itemPricing.diff * item.quantity;
+    });
+
+    const noteEl = document.getElementById("giftCardNote");
+    const giftNote = noteEl ? noteEl.value.trim() : "";
+
+    // 1. Criação e Validação do Pedido no Banco Neon Postgres
+    let codigoPedido = "";
     try {
-      window.fbq('track', 'InitiateCheckout', {
-        value: totalPix,
-        currency: 'BRL',
-        num_items: cart.reduce((acc, item) => acc + item.quantity, 0),
-        content_name: 'Sacola WhatsApp'
+      const response = await fetch("/api/pedidos", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          itens: cart,
+          forma_pagamento: "pix",
+          dedicatoria_cartao: giftNote,
+          origem: "site"
+        })
       });
-      window.fbq('track', 'Contact');
-    } catch (e) {}
+
+      if (response.ok) {
+        const data = await response.json();
+        if (data && data.pedido && data.pedido.codigo) {
+          codigoPedido = data.pedido.codigo;
+        }
+      } else {
+        console.warn("Aviso: Falha temporária na API de pedidos, prosseguindo com contingência.");
+      }
+    } catch (apiErr) {
+      console.warn("Aviso: Conexão offline ou indisponível para registro de pedidos:", apiErr);
+    }
+
+    // 2. Dispara eventos Meta Pixel (InitiateCheckout e Contact) sem dados pessoais
+    if (window.fbq && localStorage.getItem("domduarte_cookie_consent") !== "rejected") {
+      try {
+        window.fbq('track', 'InitiateCheckout', {
+          value: totalPix,
+          currency: 'BRL',
+          num_items: cart.reduce((acc, item) => acc + item.quantity, 0),
+          content_name: 'Sacola WhatsApp',
+          order_id: codigoPedido || undefined
+        });
+        window.fbq('track', 'Contact', {
+          content_name: 'Finalizacao Sacola WhatsApp'
+        });
+      } catch (e) {}
+    }
+
+    // 3. Montagem da Mensagem do WhatsApp com o Código Comercial Único
+    const formattedTotalPix = `R$ ${totalPix.toFixed(2).replace('.', ',')}`;
+    const formattedTotalCard = `R$ ${totalCard.toFixed(2).replace('.', ',')}`;
+    const formattedEconomy = `R$ ${totalEconomy.toFixed(2).replace('.', ',')}`;
+    const installmentVal = `R$ ${(totalCard / 3).toFixed(2).replace('.', ',')}`;
+
+    let msg = `Olá, Dom Duarte! Gostaria de finalizar meu pedido.\n\n`;
+    if (codigoPedido) {
+      msg += `*Pedido:* ${codigoPedido}\n\n`;
+    }
+    msg += `*Meu pedido:*\n`;
+
+    cart.forEach(item => {
+      const itemPricing = getItemPricing(item.title);
+      const itemSubtotal = (itemPricing.pix * item.quantity).toFixed(2).replace('.', ',');
+      msg += `• Produto: ${item.title}\n`;
+      msg += `  Fragrância: ${item.scent}\n`;
+      msg += `  Quantidade: ${item.quantity}\n`;
+      msg += `  Subtotal no PIX: R$ ${itemSubtotal}\n\n`;
+    });
+
+    msg += `*Totais do pedido:*\n`;
+    msg += `• Total no PIX: ${formattedTotalPix} (Economia de ${formattedEconomy})\n`;
+    msg += `• Total no cartão: ${formattedTotalCard} (em até 3x sem juros de ${installmentVal})\n\n`;
+
+    msg += `*Informações para entrega:*\n`;
+    msg += `• Bairro:\n`;
+    msg += `• Data desejada:\n`;
+    msg += `• Forma de pagamento (Pix / Cartão):\n`;
+    msg += `• Cartão personalizado de presente: ${giftNote ? "Sim" : "Sim/Não"}\n`;
+    if (giftNote) {
+      msg += `• Mensagem do cartão: "${giftNote}"\n`;
+    }
+
+    msg += `\nAguardo a confirmação da disponibilidade e do valor da entrega.`;
+
+    const encodedMsg = encodeURIComponent(msg);
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMsg}`;
+    window.open(whatsappUrl, "_blank");
+
+  } finally {
+    isSubmittingOrder = false;
+    if (checkoutBtn) {
+      checkoutBtn.disabled = false;
+      checkoutBtn.innerHTML = originalBtnHtml;
+    }
   }
-
-  // Modelo de mensagem oficial estruturado conforme briefing v2.0
-  let msg = `Olá, Dom Duarte! Gostaria de finalizar meu pedido.\n\n`;
-  msg += `*Meu pedido:*\n`;
-
-  cart.forEach(item => {
-    const itemPricing = getItemPricing(item.title);
-    const itemSubtotal = (itemPricing.pix * item.quantity).toFixed(2).replace('.', ',');
-    msg += `• Produto: ${item.title}\n`;
-    msg += `  Fragrância: ${item.scent}\n`;
-    msg += `  Quantidade: ${item.quantity}\n`;
-    msg += `  Subtotal no PIX: R$ ${itemSubtotal}\n\n`;
-  });
-
-  msg += `*Totais do pedido:*\n`;
-  msg += `• Total no PIX: ${formattedTotalPix} (Economia de ${formattedEconomy})\n`;
-  msg += `• Total no cartão: ${formattedTotalCard} (em até 3x sem juros de ${installmentVal})\n\n`;
-
-  msg += `*Informações para entrega:*\n`;
-  msg += `• Bairro:\n`;
-  msg += `• Data desejada:\n`;
-  msg += `• Forma de pagamento:\n`;
-  msg += `• Gostaria de personalizar o cartão: ${giftNote ? "Sim" : "Sim/Não"}\n`;
-  if (giftNote) {
-    msg += `• Mensagem do cartão: "${giftNote}"\n`;
-  } else {
-    msg += `• Mensagem do cartão:\n`;
-  }
-
-  msg += `\nAguardo a confirmação da disponibilidade e do valor da entrega.`;
-
-  const encodedMsg = encodeURIComponent(msg);
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMsg}`;
-  window.open(whatsappUrl, "_blank");
 }
 
 /* ==========================================================================

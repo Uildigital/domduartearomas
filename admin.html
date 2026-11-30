@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Painel Restrito | Dom Duarte Atelier</title>
+  <title>Gestão de Pedidos & Concierge | Dom Duarte Atelier</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,43 +15,47 @@
       --primary: #2D4030;
       --primary-dark: #1E2D22;
       --gold: #C5A880;
+      --gold-dark: #A68759;
       --bg: #F4EFE6;
       --card-bg: #FFFFFF;
       --text: #2C2C2C;
       --text-muted: #666666;
       --border: #E5DEC9;
       --success: #1EBE5D;
+      --warning: #E67E22;
+      --danger: #D32F2F;
+      --info: #2980B9;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Montserrat', sans-serif; background-color: var(--bg); color: var(--text); padding-bottom: 60px; }
 
-    /* TELA DE LOGIN / PROTEÇÃO POR SENHA */
+    /* TELA DE LOGIN COM SESSÃO SEGURA */
     #authOverlay {
       position: fixed;
       top: 0; left: 0; width: 100vw; height: 100vh;
-      background: rgba(30, 45, 34, 0.98);
+      background: radial-gradient(circle at 50% 30%, #2A3B2D 0%, #172219 100%);
       display: flex; align-items: center; justify-content: center;
       z-index: 9999;
     }
     .auth-card {
-      background: #FFFFFF; border-radius: 12px; padding: 36px 30px;
+      background: #FFFFFF; border-radius: 14px; padding: 40px 32px;
       max-width: 400px; width: 90%; text-align: center;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.3); border: 1px solid var(--border);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4); border: 1px solid var(--border);
     }
-    .auth-brand { font-family: 'Cormorant Garamond', serif; font-size: 2.1rem; color: var(--primary); font-weight: 700; }
-    .auth-sub { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; font-weight: 600; }
+    .auth-brand { font-family: 'Cormorant Garamond', serif; font-size: 2.3rem; color: var(--primary); font-weight: 700; }
+    .auth-sub { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; font-weight: 600; }
     .auth-input {
-      width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: 6px;
-      font-size: 1rem; text-align: center; letter-spacing: 0.2em; margin-bottom: 16px; font-family: inherit;
+      width: 100%; padding: 14px 16px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 1.1rem; text-align: center; letter-spacing: 0.25em; margin-bottom: 16px; font-family: inherit;
     }
     .auth-input:focus { outline: none; border-color: var(--primary); }
     .auth-btn {
-      width: 100%; padding: 12px; background: var(--primary); color: #FFF; border: none;
-      border-radius: 6px; font-weight: 700; cursor: pointer; transition: 0.2s;
+      width: 100%; padding: 14px; background: var(--primary); color: #FFF; border: none;
+      border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.2s; font-size: 0.95rem;
     }
     .auth-btn:hover { background: var(--primary-dark); }
-    .auth-error { color: #D32F2F; font-size: 0.8rem; margin-top: 10px; display: none; }
+    .auth-error { color: #D32F2F; font-size: 0.85rem; margin-top: 10px; display: none; font-weight: 500; }
 
     /* CONTEÚDO DO PAINEL */
     #adminContent { display: none; }
@@ -59,92 +63,111 @@
     header {
       background-color: var(--primary);
       color: #FFF;
-      padding: 16px 24px;
+      padding: 16px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
-    .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; color: var(--gold); }
-    .brand-sub { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: #FFF; }
+    .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 700; color: var(--gold); }
+    .brand-sub { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: #FFF; }
 
-    .container { max-width: 1240px; margin: 25px auto; padding: 0 20px; }
+    .container { max-width: 1300px; margin: 25px auto; padding: 0 20px; }
 
+    /* STATS GRID 2.0 (INDICADORES OFICIAIS) */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .stat-card { background: #FFF; padding: 16px 14px; border-radius: 10px; border: 1px solid var(--border); text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+    .stat-num { font-size: 1.7rem; font-family: 'Cormorant Garamond', serif; font-weight: 700; color: var(--primary); }
+    .stat-label { font-size: 0.68rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; letter-spacing: 0.05em; margin-top: 4px; }
+
+    /* TABS */
     .tabs { display: flex; gap: 10px; margin-bottom: 24px; border-bottom: 2px solid var(--border); padding-bottom: 8px; flex-wrap: wrap; }
     .tab-btn {
-      background: none; border: none; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 600;
-      color: var(--text-muted); padding: 10px 18px; cursor: pointer; border-radius: 6px; transition: all 0.2s;
+      background: none; border: none; font-family: 'Montserrat', sans-serif; font-size: 0.88rem; font-weight: 600;
+      color: var(--text-muted); padding: 10px 18px; cursor: pointer; border-radius: 8px; transition: all 0.2s;
     }
     .tab-btn.active { background-color: var(--primary); color: #FFF; }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1.6fr; gap: 24px; }
-    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card { background: #FFF; border-radius: 12px; padding: 24px; border: 1px solid var(--border); box-shadow: 0 4px 15px rgba(0,0,0,0.03); margin-bottom: 24px; }
+    .card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; color: var(--primary); margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; }
 
-    .card { background: var(--card-bg); border-radius: 10px; border: 1px solid var(--border); padding: 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.04); }
-    .card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--primary); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+    /* CONTROLES E FILTROS DA TABELA */
+    .table-controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .filter-group { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .form-control { padding: 9px 12px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; font-size: 0.85rem; }
+    .btn-action { padding: 9px 14px; border: none; border-radius: 6px; font-weight: 600; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.2s; }
+    .btn-primary { background: var(--primary); color: #FFF; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-gold { background: var(--gold); color: #FFF; }
+    .btn-gold:hover { background: var(--gold-dark); }
+    .btn-success { background: var(--success); color: #FFF; }
+    .btn-success:hover { background: #179b4b; }
+    .btn-outline { background: #FFF; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: #F8F5EE; }
 
-    .form-group { margin-bottom: 14px; }
-    .form-group label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px; }
-    .form-control {
-      width: 100%; padding: 10px 14px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; font-size: 0.9rem;
-    }
-    .form-control:focus { outline: none; border-color: var(--primary); }
-
-    .btn {
-      background-color: var(--primary); color: #FFF; border: none; padding: 12px 20px; border-radius: 6px; font-weight: 600;
-      cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
-    }
-    .btn:hover { background-color: var(--primary-dark); }
-    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
-    .btn-outline:hover { background: var(--primary); color: #FFF; }
-
-    .search-box { display: flex; gap: 10px; margin-bottom: 16px; }
+    /* TABELA DE PEDIDOS */
     .table-responsive { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { background-color: rgba(45, 64, 48, 0.05); color: var(--primary); font-weight: 600; text-transform: uppercase; font-size: 0.75rem; }
-    tr:hover { background-color: rgba(197, 168, 128, 0.08); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background-color: rgba(45, 64, 48, 0.05); color: var(--primary); font-weight: 600; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.05em; }
+    tr:hover { background-color: rgba(197, 168, 128, 0.06); }
 
-    .badge { display: inline-block; padding: 4px 8px; border-radius: 12px; font-size: 0.72rem; font-weight: 600; }
-    .badge-success { background: #E6F9EE; color: var(--success); }
-    .badge-gold { background: #FAF5EB; color: #9A7B4F; border: 1px solid var(--border); }
+    /* BADGES DE STATUS */
+    .badge { display: inline-block; padding: 4px 8px; border-radius: 12px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .badge-pago { background: #E6F9EE; color: var(--success); border: 1px solid rgba(30,190,93,0.3); }
+    .badge-aguardando { background: #FFF6E5; color: var(--warning); border: 1px solid rgba(230,126,34,0.3); }
+    .badge-conferencia { background: #EBF5FB; color: var(--info); border: 1px solid rgba(41,128,185,0.3); }
+    .badge-cancelado { background: #FDEDEC; color: var(--danger); border: 1px solid rgba(211,47,47,0.3); }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
-    .stat-card { background: #FFF; padding: 18px; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
-    .stat-num { font-size: 1.8rem; font-family: 'Cormorant Garamond', serif; font-weight: 700; color: var(--primary); }
-    .stat-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }
-
-    .iframe-orcamento {
-      width: 100%; height: 850px; border: 1px solid var(--border); border-radius: 8px; background: #FFF;
+    /* MODAL */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; z-index: 10000;
+      padding: 16px;
     }
+    .modal-box {
+      background: #FFF; border-radius: 12px; max-width: 540px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 28px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3); border: 1px solid var(--border);
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--primary); }
+    .modal-close { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-muted); }
+    .form-group { margin-bottom: 14px; text-align: left; }
+    .form-group label { display: block; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; margin-bottom: 5px; color: var(--primary); }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; font-size: 0.85rem;
+    }
+
+    .alert-box { padding: 12px 14px; border-radius: 6px; font-size: 0.82rem; margin-bottom: 16px; line-height: 1.5; }
+    .alert-warning { background: #FEF9E7; border: 1px solid #F9E79F; color: #7D6608; }
+    .alert-success { background: #E8F8F5; border: 1px solid #A3E4D7; color: #117A65; }
   </style>
 </head>
 <body>
 
-  <!-- 1. BLOQUEIO POR SENHA (PRIVACIDADE TOTAL) -->
+  <!-- BLOQUEIO POR SENHA COM SESSÃO CRIPTOGRÁFICA -->
   <div id="authOverlay">
     <div class="auth-card">
       <div class="auth-brand">Dom Duarte</div>
-      <div class="auth-sub">Acesso Administrativo Restrito</div>
-      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 18px;">
-        Digite a senha de administrador para acessar o CRM e os orçamentos internos.
+      <div class="auth-sub">Gestão de Pedidos 2.0 • Acesso Restrito</div>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">
+        Digite sua credencial administrativa para acessar a conferência de pagamentos e a operação.
       </p>
       <form onsubmit="handleAuth(event)">
         <input type="password" id="adminPassInput" class="auth-input" placeholder="••••••••" autofocus required>
-        <button type="submit" class="auth-btn"><i class="fas fa-lock"></i> Entrar no Painel</button>
+        <button type="submit" class="auth-btn"><i class="fas fa-lock"></i> Autenticar no Painel</button>
         <div id="authErrorMsg" class="auth-error">Senha incorreta. Tente novamente.</div>
       </form>
     </div>
   </div>
 
-  <!-- 2. PAINEL ADMINISTRATIVO RESTRITO -->
+  <!-- PAINEL ADMINISTRATIVO -->
   <div id="adminContent">
     <header>
       <div>
-        <div class="brand-title">Dom Duarte</div>
-        <div class="brand-sub">Atelier de Aromas • Painel Concierge & Orçamentos</div>
+        <div class="brand-title">Dom Duarte Atelier</div>
+        <div class="brand-sub">Sistema de Gestão de Pedidos & Conversões • v2.0</div>
       </div>
-      <div style="display: flex; gap: 18px; align-items: center;">
+      <div style="display: flex; gap: 14px; align-items: center;">
         <a href="index.html" target="_blank" style="color: var(--gold); text-decoration: none; font-size: 0.85rem; font-weight: 600;">
           <i class="fas fa-external-link-alt"></i> Ver Loja
         </a>
@@ -156,308 +179,644 @@
 
     <div class="container">
 
-      <!-- Indicadores Rápidos -->
+      <!-- Indicadores Oficiais do Briefing 2.0 -->
       <div class="stats-grid">
         <div class="stat-card">
-          <div id="statTotalPedidos" class="stat-num">-</div>
-          <div class="stat-label">Pedidos Registrados</div>
+          <div id="statTotalPedidos" class="stat-num">0</div>
+          <div class="stat-label">Total de Pedidos</div>
         </div>
         <div class="stat-card">
-          <div id="statTotalClientes" class="stat-num">-</div>
-          <div class="stat-label">Clientes Cadastrados</div>
+          <div id="statAguardandoPagamento" class="stat-num" style="color: var(--warning);">0</div>
+          <div class="stat-label">Aguardando Pagamento</div>
         </div>
         <div class="stat-card">
-          <div id="statTotalFaturamento" class="stat-num">-</div>
-          <div class="stat-label">Volume de Vendas (R$)</div>
+          <div id="statAguardandoConferencia" class="stat-num" style="color: var(--info);">0</div>
+          <div class="stat-label">Aguardando Conferência</div>
+        </div>
+        <div class="stat-card">
+          <div id="statPedidosPagos" class="stat-num" style="color: var(--success);">0</div>
+          <div class="stat-label">Pedidos Pagos</div>
+        </div>
+        <div class="stat-card">
+          <div id="statFaturamentoConfirmado" class="stat-num" style="color: var(--primary);">R$ 0,00</div>
+          <div class="stat-label">Faturamento Confirmado</div>
+        </div>
+        <div class="stat-card">
+          <div id="statTicketMedio" class="stat-num">R$ 0,00</div>
+          <div class="stat-label">Ticket Médio</div>
         </div>
       </div>
 
       <!-- Abas de Navegação -->
       <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('clientes')"><i class="fas fa-users"></i> Clientes & CRM</button>
-        <button class="tab-btn" onclick="switchTab('pedidos')"><i class="fas fa-receipt"></i> Histórico de Pedidos</button>
-        <button class="tab-btn" onclick="switchTab('orcamento')"><i class="fas fa-calculator"></i> Simulador & Orçamento DRE</button>
+        <button class="tab-btn active" onclick="switchTab('pedidos')"><i class="fas fa-receipt"></i> Gestão de Pedidos (WhatsApp)</button>
+        <button class="tab-btn" onclick="switchTab('clientes')"><i class="fas fa-users"></i> Clientes & CRM</button>
+        <button class="tab-btn" onclick="switchTab('orcamento')"><i class="fas fa-calculator"></i> Orçamento & DRE</button>
       </div>
 
-      <!-- CONTEÚDO 1: CLIENTES & CADASTRO -->
-      <div id="tabContentClientes" class="grid-2">
-        <div class="card">
-          <h3 class="card-title"><i class="fas fa-user-plus"></i> Novo / Editar Cliente</h3>
-          <form id="clienteForm" onsubmit="handleSalvarCliente(event)">
-            <div class="form-group">
-              <label>Nome Completo *</label>
-              <input type="text" id="cliNome" class="form-control" required placeholder="Ex: Mariana Cavalcanti">
-            </div>
-            <div class="form-group">
-              <label>WhatsApp / Telefone *</label>
-              <input type="text" id="cliWhatsapp" class="form-control" required placeholder="Ex: 81999998888">
-            </div>
-            <div class="form-group">
-              <label>Bairro & Cidade</label>
-              <input type="text" id="cliBairro" class="form-control" placeholder="Ex: Piedade / Jaboatão">
-            </div>
-            <div class="form-group">
-              <label>Aromas Favoritos</label>
-              <input type="text" id="cliAromas" class="form-control" placeholder="Ex: Lavanda Francesa, Bamboo">
-            </div>
-            <div class="form-group">
-              <label>Observações / Preferências</label>
-              <textarea id="cliObs" class="form-control" rows="2" placeholder="Ex: Gosta de fita preta nos presentes, cliente médica"></textarea>
-            </div>
-            <button type="submit" class="btn"><i class="fas fa-save"></i> Salvar Cliente no Neon</button>
-          </form>
-        </div>
-
-        <div class="card">
-          <h3 class="card-title"><i class="fas fa-address-book"></i> Base de Clientes (CRM)</h3>
-          <div class="search-box">
-            <input type="text" id="searchClienteInput" class="form-control" placeholder="Buscar por nome, WhatsApp ou bairro..." oninput="carregarClientes(this.value)">
-          </div>
-          <div class="table-responsive">
-            <table>
-              <thead>
-                <tr>
-                  <th>Cliente</th>
-                  <th>WhatsApp</th>
-                  <th>Bairro</th>
-                  <th>Aromas</th>
-                  <th>Ações</th>
-                </tr>
-              </thead>
-              <tbody id="clientesTableBody">
-                <tr><td colspan="5" style="text-align: center; color: var(--text-muted);">Carregando clientes...</td></tr>
-              </tbody>
-            </table>
+      <!-- ABA 1: GESTÃO DE PEDIDOS -->
+      <div id="tabContentPedidos" class="card">
+        <div class="card-title">
+          <span><i class="fas fa-boxes"></i> Fila de Pedidos & Confirmação Manual</span>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn-action btn-gold" onclick="abrirModalPedidoManual()"><i class="fas fa-plus-circle"></i> Novo Pedido Manual</button>
+            <button class="btn-action btn-outline" onclick="exportarCSV()"><i class="fas fa-file-csv"></i> Exportar CSV</button>
+            <button class="btn-action btn-outline" onclick="carregarPedidos()"><i class="fas fa-sync-alt"></i> Atualizar</button>
           </div>
         </div>
-      </div>
 
-      <!-- CONTEÚDO 2: HISTÓRICO DE PEDIDOS DO SITE -->
-      <div id="tabContentPedidos" class="card" style="display: none;">
-        <h3 class="card-title"><i class="fas fa-shopping-bag"></i> Histórico de Pedidos Registrados pelo Site</h3>
+        <!-- Filtros Rápidos -->
+        <div class="table-controls">
+          <div class="filter-group">
+            <input type="text" id="filtroBusca" class="form-control" placeholder="Buscar por código (ex: DD-000001)..." onkeyup="if(event.key==='Enter') carregarPedidos()">
+            <select id="filtroStatus" class="form-control" onchange="carregarPedidos()">
+              <option value="todos">Todos os Status Financeiros</option>
+              <option value="aguardando_pagamento">Aguardando Pagamento</option>
+              <option value="aguardando_conferencia">Aguardando Conferência (MP)</option>
+              <option value="pago">Pago</option>
+              <option value="cancelado">Cancelado</option>
+              <option value="reembolsado">Reembolsado</option>
+            </select>
+            <button class="btn-action btn-primary" onclick="carregarPedidos()"><i class="fas fa-search"></i> Filtrar</button>
+          </div>
+        </div>
+
         <div class="table-responsive">
           <table>
             <thead>
               <tr>
-                <th>ID</th>
-                <th>Data/Hora</th>
-                <th>Itens do Pedido</th>
-                <th>Subtotal (PIX)</th>
-                <th>Dedicatória Caligrafada</th>
-                <th>Status</th>
+                <th>Código</th>
+                <th>Data</th>
+                <th>Itens / Fragrâncias</th>
+                <th>Valor Total</th>
+                <th>Pagamento</th>
+                <th>Status Financeiro</th>
+                <th>Status Operacional</th>
+                <th>Ações</th>
               </tr>
             </thead>
             <tbody id="pedidosTableBody">
-              <tr><td colspan="6" style="text-align: center; color: var(--text-muted);">Carregando pedidos...</td></tr>
+              <tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 30px;">Carregando pedidos do Neon Postgres...</td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- CONTEÚDO 3: SIMULADOR FINANCEIRO E ORÇAMENTO PROTEGIDO -->
+      <!-- ABA 2: CLIENTES & CRM -->
+      <div id="tabContentClientes" class="card" style="display: none;">
+        <h3 class="card-title"><i class="fas fa-address-book"></i> Clientes Cadastrados</h3>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>WhatsApp</th>
+                <th>Bairro</th>
+                <th>Aromas Favoritos</th>
+                <th>Observações</th>
+              </tr>
+            </thead>
+            <tbody id="clientesTableBody">
+              <tr><td colspan="5" style="text-align: center; color: var(--text-muted);">Carregando clientes...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ABA 3: ORÇAMENTOS E DRE -->
       <div id="tabContentOrcamento" style="display: none;">
-        <div class="card" style="margin-bottom: 20px;">
-          <h3 class="card-title"><i class="fas fa-calculator"></i> Calculadora de Orçamento & Margens (DRE)</h3>
-          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">
-            Este simulador de custos de insumos (Mercado Livre), taxas de cartão, impostos e frete é de uso estritamente interno da Dom Duarte.
-          </p>
-          <iframe id="orcamentoFrame" class="iframe-orcamento" src="about:blank"></iframe>
+        <div class="card">
+          <h3 class="card-title"><i class="fas fa-calculator"></i> Calculadora DRE e Insumos</h3>
+          <iframe id="orcamentoFrame" style="width: 100%; height: 800px; border: 1px solid var(--border); border-radius: 8px;" src="about:blank"></iframe>
         </div>
       </div>
 
     </div>
   </div>
 
-  <script>
-    // SENHA DE ACESSO DO ADMINISTRADOR (Pode ser alterada aqui a qualquer momento)
-    const ADMIN_PASSWORD_HASH = "domduarte2026";
+  <!-- MODAL: CONFIRMAÇÃO MANUAL DE PAGAMENTO (Coração do 80/20) -->
+  <div id="modalConfirmarPagamento" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Confirmar Pagamento</h3>
+        <button class="modal-close" onclick="fecharModal('modalConfirmarPagamento')">&times;</button>
+      </div>
 
-    function checkAuth() {
-      const isAuth = sessionStorage.getItem("domduarte_admin_auth");
-      if (isAuth === "true") {
-        document.getElementById("authOverlay").style.display = "none";
-        document.getElementById("adminContent").style.display = "block";
-        carregarClientes();
-        carregarPedidos();
-      } else {
+      <div class="alert-box alert-warning">
+        <i class="fas fa-shield-alt"></i> <strong>Atenção:</strong> Confirme o pagamento apenas após conferir o extrato bancário do Pix ou o saldo aprovado no Mercado Pago. Esta ação registra a venda definitiva e libera o pedido para preparação.
+      </div>
+
+      <form id="formConfirmarPagamento" onsubmit="executarConfirmacaoPagamento(event)">
+        <input type="hidden" id="confId">
+        
+        <div class="form-group">
+          <label>Código do Pedido:</label>
+          <input type="text" id="confCodigo" readonly style="background: #F4EFE6; font-weight: 700;">
+        </div>
+
+        <div class="form-group">
+          <label>Valor Esperado (R$):</label>
+          <input type="text" id="confValorEsperado" readonly style="background: #F4EFE6;">
+        </div>
+
+        <div class="form-group">
+          <label>Valor Efetivamente Pago pelo Cliente (R$): *</label>
+          <input type="number" step="0.01" id="confValorPago" required class="form-control" style="font-size: 1.1rem; font-weight: 700; color: var(--success);">
+        </div>
+
+        <div class="form-group">
+          <label>Taxa Financeira (se houver ex: Cartão MP) (R$):</label>
+          <input type="number" step="0.01" id="confTaxa" value="0.00" class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label>Referência da Transação / Comprovante (Opcional):</label>
+          <input type="text" id="confReferencia" placeholder="Ex: E2E Pix ou ID MP 89283182" class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label>Observações / Responsável:</label>
+          <input type="text" id="confResponsavel" value="Administrador" required class="form-control">
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+          <button type="submit" class="btn-action btn-success" style="flex: 1; justify-content: center; padding: 12px;">
+            <i class="fas fa-check-circle"></i> Confirmar Recebimento e Salvar Venda
+          </button>
+          <button type="button" class="btn-action btn-outline" onclick="fecharModal('modalConfirmarPagamento')">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: NOVO PEDIDO MANUAL (Direto do WhatsApp) -->
+  <div id="modalPedidoManual" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Novo Pedido Manual</h3>
+        <button class="modal-close" onclick="fecharModal('modalPedidoManual')">&times;</button>
+      </div>
+
+      <form id="formPedidoManual" onsubmit="criarPedidoManual(event)">
+        <div class="form-group">
+          <label>Produto Principal: *</label>
+          <select id="manProduto" class="form-control" required onchange="atualizarPrecoManual()">
+            <option value="Kit Riviera">Kit Riviera (Vela 160g + Difusor 200ml + Sacola Cristal)</option>
+            <option value="Kit Grand Luxo">Kit Grand Luxo (Vela 160g + Difusor 200ml + Caixa Rígida)</option>
+            <option value="Vela Aromática 160g">Vela Aromática 160g (Pavio de Madeira)</option>
+            <option value="Difusor 200ml">Difusor Aromático 200ml (Vidro + Varetas)</option>
+            <option value="Acendedor Elétrico de Plasma">Acendedor Elétrico de Plasma USB</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Fragrância Selecionada: *</label>
+          <select id="manFragrancia" class="form-control" required>
+            <option value="Chá Branco Real">Chá Branco Real</option>
+            <option value="Bamboo">Bamboo</option>
+            <option value="Lavanda Francesa">Lavanda Francesa</option>
+            <option value="Vanilla Bourbon">Vanilla Bourbon</option>
+            <option value="Capim-Limão">Capim-Limão</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Quantidade: *</label>
+          <input type="number" id="manQuantidade" value="1" min="1" required class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label>Forma de Pagamento: *</label>
+          <select id="manPagamento" class="form-control" required>
+            <option value="pix">Pix Direto</option>
+            <option value="card">Cartão de Crédito (Mercado Pago)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Valor do Frete (R$):</label>
+          <input type="number" step="0.01" id="manFrete" value="0.00" class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label>Desconto Autorizado (R$):</label>
+          <input type="number" step="0.01" id="manDesconto" value="0.00" class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label>Mensagem do Cartão Personalizado (Cortesia):</label>
+          <textarea id="manDedicatoria" class="form-control" rows="2" placeholder="Deixe em branco se não houver"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Nome do Cliente / Telefone WhatsApp:</label>
+          <input type="text" id="manCliente" class="form-control" placeholder="Ex: Maria Clara - (81) 98888-7777">
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+          <button type="submit" class="btn-action btn-gold" style="flex: 1; justify-content: center; padding: 12px;">
+            <i class="fas fa-save"></i> Criar Pedido no Sistema
+          </button>
+          <button type="button" class="btn-action btn-outline" onclick="fecharModal('modalPedidoManual')">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let pedidosCache = [];
+
+    // 1. AUTENTICAÇÃO COM API SERVERLESS
+    async function checkAuth() {
+      const token = sessionStorage.getItem("domduarte_session_token");
+      if (!token) {
         document.getElementById("authOverlay").style.display = "flex";
         document.getElementById("adminContent").style.display = "none";
+        return;
+      }
+
+      try {
+        const res = await fetch("/api/auth", {
+          headers: { "X-Session-Token": token }
+        });
+        const data = await res.json();
+        if (data.authenticated) {
+          document.getElementById("authOverlay").style.display = "none";
+          document.getElementById("adminContent").style.display = "block";
+          carregarPedidos();
+          carregarClientes();
+        } else {
+          sessionStorage.removeItem("domduarte_session_token");
+          document.getElementById("authOverlay").style.display = "flex";
+          document.getElementById("adminContent").style.display = "none";
+        }
+      } catch (e) {
+        document.getElementById("authOverlay").style.display = "flex";
       }
     }
 
-    function handleAuth(e) {
+    async function handleAuth(e) {
       e.preventDefault();
       const pass = document.getElementById("adminPassInput").value.trim();
       const errEl = document.getElementById("authErrorMsg");
 
-      if (pass === ADMIN_PASSWORD_HASH) {
-        sessionStorage.setItem("domduarte_admin_auth", "true");
-        errEl.style.display = "none";
-        checkAuth();
-      } else {
+      try {
+        const res = await fetch("/api/auth", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password: pass })
+        });
+        const data = await res.json();
+        if (data.success && data.token) {
+          sessionStorage.setItem("domduarte_session_token", data.token);
+          errEl.style.display = "none";
+          checkAuth();
+        } else {
+          errEl.style.display = "block";
+        }
+      } catch (err) {
+        errEl.textContent = "Erro de conexão ao servidor.";
         errEl.style.display = "block";
-        document.getElementById("adminPassInput").value = "";
-        document.getElementById("adminPassInput").focus();
       }
     }
 
     function handleLogout() {
-      sessionStorage.removeItem("domduarte_admin_auth");
-      location.reload();
+      sessionStorage.removeItem("domduarte_session_token");
+      window.location.reload();
     }
 
     function switchTab(tab) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      const buttons = document.querySelectorAll('.tab-btn');
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      event.target.closest(".tab-btn").classList.add("active");
 
-      document.getElementById('tabContentClientes').style.display = 'none';
-      document.getElementById('tabContentPedidos').style.display = 'none';
-      document.getElementById('tabContentOrcamento').style.display = 'none';
+      document.getElementById("tabContentPedidos").style.display = tab === "pedidos" ? "block" : "none";
+      document.getElementById("tabContentClientes").style.display = tab === "clientes" ? "block" : "none";
+      document.getElementById("tabContentOrcamento").style.display = tab === "orcamento" ? "block" : "none";
 
-      if (tab === 'clientes') {
-        buttons[0].classList.add('active');
-        document.getElementById('tabContentClientes').style.display = 'grid';
-      } else if (tab === 'pedidos') {
-        buttons[1].classList.add('active');
-        document.getElementById('tabContentPedidos').style.display = 'block';
-        carregarPedidos();
-      } else if (tab === 'orcamento') {
-        buttons[2].classList.add('active');
-        document.getElementById('tabContentOrcamento').style.display = 'block';
-        const frame = document.getElementById('orcamentoFrame');
-        if (frame.src === "about:blank") {
-          frame.src = "orcamento.html";
-        }
+      if (tab === "orcamento") {
+        const iframe = document.getElementById("orcamentoFrame");
+        if (iframe.src === "about:blank") iframe.src = "orcamento.html";
       }
     }
 
-    async function carregarClientes(search = '') {
+    // 2. CARREGAR PEDIDOS & MÉTRICAS
+    async function carregarPedidos() {
+      const token = sessionStorage.getItem("domduarte_session_token");
+      const statusFiltro = document.getElementById("filtroStatus").value;
+      const busca = document.getElementById("filtroBusca").value.trim();
+
+      const tbody = document.getElementById("pedidosTableBody");
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 20px;"><i class="fas fa-spinner fa-spin"></i> Atualizando...</td></tr>`;
+
       try {
-        const url = search ? `/api/clientes?search=${encodeURIComponent(search)}` : '/api/clientes';
-        const res = await fetch(url);
+        let url = `/api/pedidos?limite=100`;
+        if (statusFiltro !== "todos") url += `&status_financeiro=${encodeURIComponent(statusFiltro)}`;
+        if (busca) url += `&busca=${encodeURIComponent(busca)}`;
+
+        const res = await fetch(url, { headers: { "X-Session-Token": token } });
         const data = await res.json();
-        const tbody = document.getElementById('clientesTableBody');
 
-        if (!data.success || !data.clientes || data.clientes.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">Nenhum cliente cadastrado ainda.</td></tr>';
-          document.getElementById('statTotalClientes').textContent = '0';
-          return;
+        if (data.success) {
+          pedidosCache = data.pedidos || [];
+          renderMetricas(data.metricas);
+          renderTabelaPedidos(pedidosCache);
+        } else {
+          tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#D32F2F;">${data.error || 'Erro ao carregar'}</td></tr>`;
         }
-
-        document.getElementById('statTotalClientes').textContent = data.clientes.length;
-        tbody.innerHTML = '';
-
-        data.clientes.forEach(c => {
-          const tr = document.createElement('tr');
-          const zapClean = (c.whatsapp || '').replace(/\\D/g, '');
-          tr.innerHTML = `
-            <td><strong>${c.nome}</strong></td>
-            <td>
-              <a href="https://wa.me/${zapClean}" target="_blank" style="color: #1EBE5D; text-decoration: none; font-weight: 600;">
-                <i class="fab fa-whatsapp"></i> ${c.whatsapp}
-              </a>
-            </td>
-            <td>${c.bairro || '-'}</td>
-            <td><span class="badge badge-gold">${c.aromas_favoritos || 'Não informado'}</span></td>
-            <td>
-              <button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.75rem;" onclick="preencherForm('${c.nome}', '${c.whatsapp}', '${c.bairro || ''}', '${c.aromas_favoritos || ''}', '${c.observacoes || ''}')">
-                Editar
-              </button>
-            </td>
-          `;
-          tbody.appendChild(tr);
-        });
       } catch (e) {
-        console.error('Erro ao carregar clientes:', e);
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#D32F2F;">Falha na conexão com a API de pedidos.</td></tr>`;
       }
     }
 
-    function preencherForm(nome, zap, bairro, aromas, obs) {
-      document.getElementById('cliNome').value = nome;
-      document.getElementById('cliWhatsapp').value = zap;
-      document.getElementById('cliBairro').value = bairro;
-      document.getElementById('cliAromas').value = aromas;
-      document.getElementById('cliObs').value = obs;
-      window.scrollTo({ top: 100, behavior: 'smooth' });
+    function renderMetricas(m = {}) {
+      document.getElementById("statTotalPedidos").textContent = m.total_pedidos || 0;
+      document.getElementById("statAguardandoPagamento").textContent = m.aguardando_pagamento || 0;
+      document.getElementById("statAguardandoConferencia").textContent = m.aguardando_conferencia || 0;
+      document.getElementById("statPedidosPagos").textContent = m.pagos || 0;
+
+      const faturamento = parseFloat(m.faturamento_confirmado || 0);
+      document.getElementById("statFaturamentoConfirmado").textContent = `R$ ${faturamento.toFixed(2).replace('.', ',')}`;
+
+      const ticket = parseFloat(m.ticket_medio || 0);
+      document.getElementById("statTicketMedio").textContent = `R$ ${ticket.toFixed(2).replace('.', ',')}`;
     }
 
-    async function handleSalvarCliente(e) {
+    function renderTabelaPedidos(lista) {
+      const tbody = document.getElementById("pedidosTableBody");
+      if (!lista || lista.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 30px;">Nenhum pedido encontrado para este filtro.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = lista.map(p => {
+        const dataFormatada = p.created_at ? new Date(p.created_at).toLocaleString('pt-BR') : '-';
+        const valorFormatado = `R$ ${(parseFloat(p.valor_total) || 0).toFixed(2).replace('.', ',')}`;
+
+        // Resumo de Itens
+        let itensTexto = "-";
+        if (Array.isArray(p.itens)) {
+          itensTexto = p.itens.map(i => `<strong>${i.quantity || i.quantidade}x</strong> ${i.title || i.nome} (${i.scent || i.fragrancia})`).join("<br>");
+        }
+
+        // Badges
+        let badgeClass = "badge-aguardando";
+        let statusLabel = p.status_financeiro || 'Aguardando Pagamento';
+        if (p.status_financeiro === 'pago') {
+          badgeClass = "badge-pago";
+          statusLabel = "Pago";
+        } else if (p.status_financeiro === 'aguardando_conferencia') {
+          badgeClass = "badge-conferencia";
+          statusLabel = "Aguardando Conferência";
+        } else if (p.status_financeiro === 'cancelado' || p.status_financeiro === 'reembolsado') {
+          badgeClass = "badge-cancelado";
+        }
+
+        const isPago = p.status_financeiro === 'pago';
+
+        return `
+          <tr>
+            <td><strong style="color: var(--primary);">${p.codigo || 'DD-' + p.id}</strong></td>
+            <td style="font-size: 0.78rem; color: var(--text-muted);">${dataFormatada}</td>
+            <td>${itensTexto}</td>
+            <td><strong>${valorFormatado}</strong></td>
+            <td><span style="text-transform: uppercase; font-size: 0.72rem; font-weight: 600;">${p.forma_pagamento || 'PIX'}</span></td>
+            <td><span class="badge ${badgeClass}">${statusLabel}</span></td>
+            <td>
+              <select onchange="alterarStatusOperacional(${p.id}, this.value)" class="form-control" style="font-size: 0.76rem; padding: 4px 6px;">
+                <option value="aguardando_atendimento" ${p.status_operacional==='aguardando_atendimento'?'selected':''}>Aguardando Atendimento</option>
+                <option value="em_preparacao" ${p.status_operacional==='em_preparacao'?'selected':''}>Em Preparação</option>
+                <option value="pronto_para_entrega" ${p.status_operacional==='pronto_para_entrega'?'selected':''}>Pronto para Entrega</option>
+                <option value="saiu_para_entrega" ${p.status_operacional==='saiu_para_entrega'?'selected':''}>Saiu para Entrega</option>
+                <option value="entregue" ${p.status_operacional==='entregue'?'selected':''}>Entregue</option>
+                <option value="cancelado" ${p.status_operacional==='cancelado'?'selected':''}>Cancelado</option>
+              </select>
+            </td>
+            <td>
+              <div style="display: flex; gap: 6px;">
+                ${!isPago ? `
+                  <button class="btn-action btn-success" style="padding: 6px 10px;" onclick="abrirModalConfirmacao(${p.id})">
+                    <i class="fas fa-check"></i> Confirmar
+                  </button>
+                  <button class="btn-action btn-outline" style="padding: 6px 8px; color: #D32F2F;" onclick="cancelarPedido(${p.id})">
+                    <i class="fas fa-ban"></i>
+                  </button>
+                ` : `
+                  <span style="font-size: 0.72rem; color: var(--success); font-weight: 600;"><i class="fas fa-lock"></i> Confirmado</span>
+                `}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // 3. CONFIRMAÇÃO MANUAL DE PAGAMENTO
+    function abrirModalConfirmacao(id) {
+      const pedido = pedidosCache.find(p => p.id === id);
+      if (!pedido) return;
+
+      document.getElementById("confId").value = pedido.id;
+      document.getElementById("confCodigo").value = pedido.codigo || ('DD-' + pedido.id);
+      document.getElementById("confValorEsperado").value = `R$ ${(parseFloat(pedido.valor_total) || 0).toFixed(2).replace('.', ',')}`;
+      document.getElementById("confValorPago").value = parseFloat(pedido.valor_total || 0).toFixed(2);
+      document.getElementById("confTaxa").value = pedido.forma_pagamento === 'card' ? "8.50" : "0.00";
+      document.getElementById("confReferencia").value = "";
+
+      document.getElementById("modalConfirmarPagamento").style.display = "flex";
+    }
+
+    async function executarConfirmacaoPagamento(e) {
       e.preventDefault();
-      const payload = {
-        nome: document.getElementById('cliNome').value.trim(),
-        whatsapp: document.getElementById('cliWhatsapp').value.trim(),
-        bairro: document.getElementById('cliBairro').value.trim(),
-        aromas_favoritos: document.getElementById('cliAromas').value.trim(),
-        observacoes: document.getElementById('cliObs').value.trim()
-      };
+      const token = sessionStorage.getItem("domduarte_session_token");
+      const id = document.getElementById("confId").value;
+      const valor_pago = parseFloat(document.getElementById("confValorPago").value);
+      const taxa_financeira = parseFloat(document.getElementById("confTaxa").value) || 0;
+      const transacao_referencia = document.getElementById("confReferencia").value.trim();
+      const confirmado_por = document.getElementById("confResponsavel").value.trim();
+
+      if (!confirm("Confirma que o recebimento deste valor foi efetivamente verificado no extrato bancário ou conta Mercado Pago?")) {
+        return;
+      }
 
       try {
-        const res = await fetch('/api/clientes', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+        const res = await fetch("/api/pedidos", {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Session-Token": token
+          },
+          body: JSON.stringify({
+            action: "confirmar_pagamento",
+            id,
+            valor_pago,
+            taxa_financeira,
+            transacao_referencia,
+            confirmado_por
+          })
         });
+
         const data = await res.json();
         if (data.success) {
-          alert('Cliente salvo com sucesso no banco Neon!');
-          document.getElementById('clienteForm').reset();
-          carregarClientes();
+          alert(data.message);
+          fecharModal("modalConfirmarPagamento");
+          carregarPedidos();
         } else {
-          alert('Erro ao salvar: ' + (data.error || 'Verifique os dados.'));
+          alert("Aviso: " + (data.error || "Não foi possível confirmar o pagamento."));
         }
       } catch (err) {
-        alert('Erro ao conectar com a API: ' + err.message);
+        alert("Erro de comunicação com o servidor.");
       }
     }
 
-    async function carregarPedidos() {
+    async function alterarStatusOperacional(id, novoStatus) {
+      const token = sessionStorage.getItem("domduarte_session_token");
       try {
-        const res = await fetch('/api/pedidos');
+        await fetch("/api/pedidos", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json", "X-Session-Token": token },
+          body: JSON.stringify({ action: "atualizar_operacional", id, status_operacional: novoStatus })
+        });
+      } catch (e) {
+        alert("Erro ao atualizar status operacional.");
+      }
+    }
+
+    async function cancelarPedido(id) {
+      if (!confirm("Deseja realmente cancelar este pedido pendente?")) return;
+      const token = sessionStorage.getItem("domduarte_session_token");
+      try {
+        const res = await fetch("/api/pedidos", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json", "X-Session-Token": token },
+          body: JSON.stringify({ action: "cancelar", id, observacoes: "Cancelado pela administração" })
+        });
         const data = await res.json();
-        const tbody = document.getElementById('pedidosTableBody');
+        if (data.success) carregarPedidos();
+      } catch (e) {
+        alert("Erro ao cancelar pedido.");
+      }
+    }
 
-        if (!data.success || !data.pedidos || data.pedidos.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">Nenhum pedido registrado ainda.</td></tr>';
-          document.getElementById('statTotalPedidos').textContent = '0';
-          document.getElementById('statTotalFaturamento').textContent = 'R$ 0,00';
-          return;
-        }
+    // 4. CRIAÇÃO MANUAL DE PEDIDO
+    function abrirModalPedidoManual() {
+      document.getElementById("modalPedidoManual").style.display = "flex";
+    }
 
-        document.getElementById('statTotalPedidos').textContent = data.pedidos.length;
-        
-        let somaFaturamento = 0;
-        tbody.innerHTML = '';
+    async function criarPedidoManual(e) {
+      e.preventDefault();
+      const token = sessionStorage.getItem("domduarte_session_token");
 
-        data.pedidos.forEach(p => {
-          const valor = parseFloat(p.subtotal) || 0;
-          somaFaturamento += valor;
-          const dataFormatada = new Date(p.created_at).toLocaleString('pt-BR');
-          
-          let itensHtml = '';
-          if (Array.isArray(p.itens)) {
-            itensHtml = p.itens.map(i => `• ${i.quantidade || 1}x ${i.titulo || i.title} (${i.aroma || i.scent})`).join('<br>');
-          }
+      const produto = document.getElementById("manProduto").value;
+      const fragrancia = document.getElementById("manFragrancia").value;
+      const quantidade = parseInt(document.getElementById("manQuantidade").value, 10);
+      const pagamento = document.getElementById("manPagamento").value;
+      const frete = parseFloat(document.getElementById("manFrete").value) || 0;
+      const desconto = parseFloat(document.getElementById("manDesconto").value) || 0;
+      const dedicatoria = document.getElementById("manDedicatoria").value.trim();
+      const clienteInfo = document.getElementById("manCliente").value.trim();
 
-          const tr = document.createElement('tr');
-          tr.innerHTML = `
-            <td>#${p.id}</td>
-            <td>${dataFormatada}</td>
-            <td style="font-size: 0.8rem;">${itensHtml}</td>
-            <td><strong>R$ ${valor.toFixed(2).replace('.', ',')}</strong></td>
-            <td style="font-size: 0.8rem; font-style: italic;">${p.dedicatoria_cartao ? `"${p.dedicatoria_cartao}"` : '-'}</td>
-            <td><span class="badge badge-success">${p.status || 'iniciado'}</span></td>
-          `;
-          tbody.appendChild(tr);
+      try {
+        const res = await fetch("/api/pedidos", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Session-Token": token },
+          body: JSON.stringify({
+            origem: "manual_whatsapp",
+            cliente_nome: clienteInfo,
+            forma_pagamento: pagamento,
+            valor_frete: frete,
+            valor_desconto: desconto,
+            dedicatoria_cartao: dedicatoria,
+            itens: [{ title: produto, scent: fragrancia, quantity: quantidade }]
+          })
         });
 
-        document.getElementById('statTotalFaturamento').textContent = `R$ ${somaFaturamento.toFixed(2).replace('.', ',')}`;
-      } catch (e) {
-        console.error('Erro ao carregar pedidos:', e);
+        const data = await res.json();
+        if (data.success) {
+          alert(`Pedido manual ${data.pedido.codigo} criado com sucesso!`);
+          fecharModal("modalPedidoManual");
+          carregarPedidos();
+        } else {
+          alert("Erro: " + data.error);
+        }
+      } catch (err) {
+        alert("Falha ao salvar pedido manual.");
       }
     }
 
-    // Inicialização protegida
-    checkAuth();
+    // 5. EXPORTAÇÃO CSV SEGURA CONTRA FÓRMULAS MALICIOSAS
+    function exportarCSV() {
+      if (!pedidosCache || pedidosCache.length === 0) {
+        alert("Não há pedidos para exportar.");
+        return;
+      }
+
+      const headers = ["Codigo", "Data", "Itens", "Valor_Total", "Forma_Pagamento", "Status_Financeiro", "Status_Operacional", "Valor_Pago", "Valor_Liquido", "Transacao_Ref"];
+      
+      const rows = pedidosCache.map(p => {
+        const sanitize = val => {
+          if (val === null || val === undefined) return '""';
+          let str = String(val).replace(/"/g, '""');
+          // Proteção contra CSV Injection (se começar com =, +, -, @ adiciona aspa simples)
+          if (/^[=+\-@]/.test(str)) str = "'" + str;
+          return `"${str}"`;
+        };
+
+        const itensStr = Array.isArray(p.itens) ? p.itens.map(i => `${i.quantity}x ${i.title} (${i.scent})`).join("; ") : "";
+
+        return [
+          sanitize(p.codigo),
+          sanitize(p.created_at),
+          sanitize(itensStr),
+          sanitize(p.valor_total),
+          sanitize(p.forma_pagamento),
+          sanitize(p.status_financeiro),
+          sanitize(p.status_operacional),
+          sanitize(p.valor_pago),
+          sanitize(p.valor_liquido),
+          sanitize(p.transacao_referencia)
+        ].join(",");
+      });
+
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\r\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.setAttribute("href", url);
+      link.setAttribute("download", `pedidos_dom_duarte_${new Date().toISOString().slice(0,10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function fecharModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    // CLIENTES
+    async function carregarClientes() {
+      const token = sessionStorage.getItem("domduarte_session_token");
+      try {
+        const res = await fetch("/api/clientes", { headers: { "X-Session-Token": token } });
+        const data = await res.json();
+        const tbody = document.getElementById("clientesTableBody");
+        if (data.clientes && data.clientes.length > 0) {
+          tbody.innerHTML = data.clientes.map(c => `
+            <tr>
+              <td><strong>${c.nome || '-'}</strong></td>
+              <td>${c.whatsapp || '-'}</td>
+              <td>${c.bairro || '-'}</td>
+              <td>${c.aromas_favoritos || '-'}</td>
+              <td>${c.observacoes || '-'}</td>
+            </tr>
+          `).join("");
+        } else {
+          tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 20px;">Nenhum cliente cadastrado ainda.</td></tr>`;
+        }
+      } catch (e) {}
+    }
+
+    // Inicialização
+    document.addEventListener("DOMContentLoaded", checkAuth);
   </script>
 </body>
 </html>
