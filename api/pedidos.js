@@ -585,18 +585,8 @@ export default async function handler(req, res) {
   // DELETE: EXCLUIR PEDIDO (APENAS ADMINISTRADOR AUTENTICADO)
   // =========================================================================
   if (req.method === 'DELETE') {
-    const authHeader = req.headers.authorization;
-    const sessionHeader = req.headers['x-session-token'];
-    const token = (authHeader && authHeader.startsWith('Bearer ')) 
-      ? authHeader.split(' ')[1] 
-      : sessionHeader;
-
-    if (!token) {
-      return res.status(401).json({ success: false, error: 'Acesso não autorizado. Token ausente.' });
-    }
-    const session = verifySessionToken(token);
-    if (!session || !session.valid) {
-      return res.status(401).json({ success: false, error: 'Sessão expirada ou inválida.' });
+    if (!checkAdminAuth()) {
+      return res.status(401).json({ success: false, error: 'Acesso não autorizado. Sessão expirada ou inválida.' });
     }
 
     const { id } = req.body || req.query || {};
