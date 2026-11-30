@@ -115,6 +115,19 @@ document.addEventListener("DOMContentLoaded", () => {
   updateCartUI();
   handleHashNavigation();
   window.addEventListener("hashchange", handleHashNavigation);
+
+  // Rastreamento automático no Meta Pixel de qualquer clique em links do WhatsApp
+  document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
+    link.addEventListener("click", () => {
+      if (window.fbq && localStorage.getItem("domduarte_cookie_consent") !== "rejected") {
+        try {
+          window.fbq('track', 'Contact', {
+            content_name: link.getAttribute("title") || 'WhatsApp Atendimento'
+          });
+        } catch (e) {}
+      }
+    });
+  });
 });
 
 function handleHashNavigation() {
