@@ -601,11 +601,21 @@ export default async function handler(req, res) {
     }
 
     try {
-      const removido = await sql`
-        DELETE FROM pedidos
-        WHERE id = ${id} OR codigo = ${String(id)}
-        RETURNING id, codigo;
-      `;
+      const numericId = parseInt(id, 10);
+      let removido;
+      if (!isNaN(numericId) && String(numericId) === String(id).trim()) {
+        removido = await sql`
+          DELETE FROM pedidos
+          WHERE id = ${numericId}
+          RETURNING id, codigo;
+        `;
+      } else {
+        removido = await sql`
+          DELETE FROM pedidos
+          WHERE codigo = ${String(id).trim()}
+          RETURNING id, codigo;
+        `;
+      }
 
       if (removido.length === 0) {
         return res.status(404).json({ success: false, error: 'Pedido não encontrado para exclusão.' });
@@ -617,6 +627,7 @@ export default async function handler(req, res) {
         pedido: removido[0]
       });
     } catch (err) {
+      console.error('Erro ao deletar pedido:', err);
       return res.status(500).json({ success: false, error: err.message });
     }
   }
