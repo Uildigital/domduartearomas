@@ -592,17 +592,20 @@
               </select>
             </td>
             <td>
-              <div style="display: flex; gap: 6px;">
+              <div style="display: flex; gap: 6px; align-items: center;">
                 ${!isPago ? `
                   <button class="btn-action btn-success" style="padding: 6px 10px;" onclick="abrirModalConfirmacao(${p.id})">
                     <i class="fas fa-check"></i> Confirmar
                   </button>
-                  <button class="btn-action btn-outline" style="padding: 6px 8px; color: #D32F2F;" onclick="cancelarPedido(${p.id})">
+                  <button class="btn-action btn-outline" style="padding: 6px 8px; color: #D32F2F;" title="Cancelar pedido" onclick="cancelarPedido(${p.id})">
                     <i class="fas fa-ban"></i>
                   </button>
                 ` : `
                   <span style="font-size: 0.72rem; color: var(--success); font-weight: 600;"><i class="fas fa-lock"></i> Confirmado</span>
                 `}
+                <button class="btn-action btn-outline" style="padding: 6px 8px; color: #888;" title="Excluir pedido do banco" onclick="excluirPedido(${p.id}, '${p.codigo}')">
+                  <i class="fas fa-trash-alt"></i>
+                </button>
               </div>
             </td>
           </tr>
@@ -687,13 +690,34 @@
       try {
         const res = await fetch("/api/pedidos", {
           method: "PATCH",
-          headers: { "Content-Type": "application/json", "X-Session-Token": token },
+          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}`, "X-Session-Token": token },
           body: JSON.stringify({ action: "cancelar", id, observacoes: "Cancelado pela administração" })
         });
         const data = await res.json();
         if (data.success) carregarPedidos();
       } catch (e) {
         alert("Erro ao cancelar pedido.");
+      }
+    }
+
+    async function excluirPedido(id, codigo) {
+      if (!confirm(`Tem certeza que deseja EXCLUIR DEFINITIVAMENTE o pedido ${codigo}? Essa ação removerá o registro do banco de dados.`)) return;
+      const token = sessionStorage.getItem("domduarte_session_token");
+      try {
+        const res = await fetch("/api/pedidos", {
+          method: "DELETE",
+          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}`, "X-Session-Token": token },
+          body: JSON.stringify({ id })
+        });
+        const data = await res.json();
+        if (data.success) {
+          alert(data.message || `Pedido ${codigo} excluído com sucesso!`);
+          carregarPedidos();
+        } else {
+          alert("Erro ao excluir: " + (data.error || "Ação não autorizada."));
+        }
+      } catch (e) {
+        alert("Erro de comunicação ao excluir pedido.");
       }
     }
 

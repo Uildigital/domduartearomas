@@ -581,5 +581,45 @@ export default async function handler(req, res) {
     }
   }
 
+  // =========================================================================
+  // DELETE: EXCLUIR PEDIDO (APENAS ADMINISTRADOR AUTENTICADO)
+  // =========================================================================
+  if (req.method === 'DELETE') {
+    const authHeader = req.headers.authorization;
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      return res.status(401).json({ success: false, error: 'Acesso não autorizado. Token ausente.' });
+    }
+    const token = authHeader.split(' ')[1];
+    const user = verifyToken(token);
+    if (!user) {
+      return res.status(401).json({ success: false, error: 'Sessão expirada ou inválida.' });
+    }
+
+    const { id } = req.body || req.query || {};
+    if (!id) {
+      return res.status(400).json({ success: false, error: 'ID do pedido obrigatório para exclusão.' });
+    }
+
+    try {
+      const removido = await sql`
+        DELETE FROM pedidos
+        WHERE id = ${id} OR codigo = ${String(id)}
+        RETURNING id, codigo;
+      `;
+
+      if (removido.length === 0) {
+        return res.status(404).json({ success: false, error: 'Pedido não encontrado para exclusão.' });
+      }
+
+      return res.status(200).json({
+        success: true,
+        message: `Pedido ${removido[0].codigo} excluído com sucesso do banco de dados.`,
+        pedido: removido[0]
+      });
+    } catch (err) {
+      return res.status(500).json({ success: false, error: err.message });
+    }
+  }
+
   return res.status(405).json({ success: false, error: 'Método não permitido.' });
 }
