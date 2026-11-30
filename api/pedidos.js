@@ -586,12 +586,16 @@ export default async function handler(req, res) {
   // =========================================================================
   if (req.method === 'DELETE') {
     const authHeader = req.headers.authorization;
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    const sessionHeader = req.headers['x-session-token'];
+    const token = (authHeader && authHeader.startsWith('Bearer ')) 
+      ? authHeader.split(' ')[1] 
+      : sessionHeader;
+
+    if (!token) {
       return res.status(401).json({ success: false, error: 'Acesso não autorizado. Token ausente.' });
     }
-    const token = authHeader.split(' ')[1];
-    const user = verifyToken(token);
-    if (!user) {
+    const session = verifySessionToken(token);
+    if (!session || !session.valid) {
       return res.status(401).json({ success: false, error: 'Sessão expirada ou inválida.' });
     }
 
