@@ -28,22 +28,35 @@
   <meta name="twitter:description" content="Surpreenda com velas, difusores e kits de presentes sofisticados. Embalagem elegante, cartão personalizado e entrega expressa local.">
   <meta name="twitter:image" content="https://www.domduarteatelier.com.br/assets/produtos/kit-caixa-lavanda.jpg">
 
-  <!-- META PIXEL CODE (FACEBOOK & INSTAGRAM ADS) -->
+  <!-- META PIXEL CODE (FACEBOOK & INSTAGRAM ADS - Carregamento otimizado pós-interação/onload) -->
   <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    
-    fbq('init', '1182655650987753');
-    // Verifica consentimento antes do disparo automático
-    if (localStorage.getItem("domduarte_cookie_consent") !== "rejected") {
-      fbq('track', 'PageView');
+    window._fbqInit = function() {
+      if (window._fbqLoaded) return;
+      window._fbqLoaded = true;
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      
+      fbq('init', '1182655650987753');
+      if (localStorage.getItem("domduarte_cookie_consent") !== "rejected") {
+        fbq('track', 'PageView');
+      }
+    };
+
+    // Carrega após o carregamento inicial da página ou na primeira interação do usuário
+    if (document.readyState === 'complete') {
+      setTimeout(window._fbqInit, 1200);
+    } else {
+      window.addEventListener('load', function() { setTimeout(window._fbqInit, 1200); });
     }
+    ['scroll', 'touchstart', 'mousemove', 'click'].forEach(function(evt) {
+      window.addEventListener(evt, window._fbqInit, { once: true, passive: true });
+    });
   </script>
   <noscript>
     <img height="1" width="1" style="display:none" 
@@ -466,7 +479,7 @@
       <!-- Mídia Principal da Hero -->
       <div class="hero-media-wrapper">
         <div class="hero-main-card">
-          <img src="assets/dom-duarte-capa.webp" alt="Kits de Presente Dom Duarte Atelier de Aromas" fetchpriority="high" loading="eager" width="700" height="700">
+          <img src="assets/dom-duarte-capa-mobile.webp" alt="Kits de Presente Dom Duarte Atelier de Aromas" fetchpriority="high" loading="eager" width="700" height="700">
         </div>
         
         <div class="hero-floating-badge">
@@ -499,13 +512,13 @@
           <span class="featured-tag-badge" style="background-color: var(--color-primary-dark);">✦ Pronto para presentear • Cartão personalizado incluso</span>
           <div class="media-thumbs">
             <button class="thumb-btn active" title="Sacola Lavanda" onclick="handleThumbClick(this, 'assets/produtos/kit-sacola-lavanda.webp')">
-              <img src="assets/produtos/kit-sacola-lavanda.webp" alt="Sacola Lavanda" loading="lazy" width="60" height="60">
+              <img src="assets/produtos/thumbs/kit-sacola-lavanda.webp" alt="Sacola Lavanda" loading="lazy" width="60" height="60">
             </button>
             <button class="thumb-btn" title="Sacola Capim-Limão" onclick="handleThumbClick(this, 'assets/produtos/kit-sacola-capim-limao.webp')">
-              <img src="assets/produtos/kit-sacola-capim-limao.webp" alt="Sacola Capim-Limão" loading="lazy" width="60" height="60">
+              <img src="assets/produtos/thumbs/kit-sacola-capim-limao.webp" alt="Sacola Capim-Limão" loading="lazy" width="60" height="60">
             </button>
             <button class="thumb-btn" title="Sacola Vanilla" onclick="handleThumbClick(this, 'assets/produtos/kit-sacola-vanilla.webp')">
-              <img src="assets/produtos/kit-sacola-vanilla.webp" alt="Sacola Vanilla" loading="lazy" width="60" height="60">
+              <img src="assets/produtos/thumbs/kit-sacola-vanilla.webp" alt="Sacola Vanilla" loading="lazy" width="60" height="60">
             </button>
           </div>
         </div>
@@ -553,7 +566,7 @@
             </div>
             <div class="scent-desc-hint">Floral, fresco e elegante.</div>
             <div style="font-size: 0.8rem; color: var(--color-text-muted); margin-top: 6px;">
-              Não sabe qual fragrância escolher? <a href="#menu-olfativo" style="text-decoration: underline; color: inherit;">Conheça nosso guia olfativo</a> ou <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Gostaria%20de%20ajuda%20para%20escolher%20a%20fragr%C3%A2ncia%20do%20meu%20Kit%20Riviera." target="_blank" style="text-decoration: underline; color: inherit;">fale com nosso atendimento</a>.
+              Não sabe qual fragrância escolher? <a href="#menu-olfativo" style="text-decoration: underline; color: inherit;">Conheça nosso guia olfativo</a> ou <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Gostaria%20de%20ajuda%20para%20escolher%20a%20fragr%C3%A2ncia%20do%20meu%20Kit%20Riviera." target="_blank" aria-label="Falar com atendimento pelo WhatsApp sobre o Kit Riviera" style="text-decoration: underline; color: inherit;">fale com nosso atendimento</a>.
             </div>
           </div>
 
@@ -594,16 +607,16 @@
           <span class="featured-tag-badge">✦ Apresentação premium • Caixa magnética</span>
           <div class="media-thumbs">
             <button class="thumb-btn active" title="Caixa Aberta Vanilla" onclick="handleThumbClick(this, 'assets/produtos/kit-grand-luxo-vanilla-caixa-aberta.webp')">
-              <img src="assets/produtos/kit-grand-luxo-vanilla-caixa-aberta.webp" alt="Kit Grand Luxo Caixa Aberta" loading="lazy" width="60" height="60">
+              <img src="assets/produtos/thumbs/kit-grand-luxo-vanilla-caixa-aberta.webp" alt="Kit Grand Luxo Caixa Aberta" loading="lazy" width="60" height="60">
             </button>
             <button class="thumb-btn" title="Caixa Lavanda" onclick="handleThumbClick(this, 'assets/produtos/kit-caixa-lavanda.webp')">
-              <img src="assets/produtos/kit-caixa-lavanda.webp" alt="Kit Caixa Lavanda" loading="lazy" width="60" height="60">
+              <img src="assets/produtos/thumbs/kit-caixa-lavanda.webp" alt="Kit Caixa Lavanda" loading="lazy" width="60" height="60">
             </button>
             <button class="thumb-btn" title="Caixa Fechada com Laço" onclick="handleThumbClick(this, 'assets/produtos/kit-caixa-vanila.webp')">
-              <img src="assets/produtos/kit-caixa-vanila.webp" alt="Kit Caixa Fechada com Laço" loading="lazy" width="60" height="60">
+              <img src="assets/produtos/thumbs/kit-caixa-vanila.webp" alt="Kit Caixa Fechada com Laço" loading="lazy" width="60" height="60">
             </button>
             <button class="thumb-btn" title="Caixa Capim-Limão" onclick="handleThumbClick(this, 'assets/produtos/kit-caixa-capim-limao.webp')">
-              <img src="assets/produtos/kit-caixa-capim-limao.webp" alt="Kit Caixa Capim-Limão" loading="lazy" width="60" height="60">
+              <img src="assets/produtos/thumbs/kit-caixa-capim-limao.webp" alt="Kit Caixa Capim-Limão" loading="lazy" width="60" height="60">
             </button>
           </div>
         </div>
@@ -651,7 +664,7 @@
             </div>
             <div class="scent-desc-hint">Floral, fresco e elegante.</div>
             <div style="font-size: 0.8rem; color: var(--color-text-muted); margin-top: 6px;">
-              Não sabe qual fragrância escolher? <a href="#menu-olfativo" style="text-decoration: underline; color: inherit;">Conheça nosso guia olfativo</a> ou <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Gostaria%20de%20ajuda%20para%20escolher%20a%20fragr%C3%A2ncia%20do%20meu%20Kit%20Grand%20Luxo." target="_blank" style="text-decoration: underline; color: inherit;">fale com nosso atendimento</a>.
+              Não sabe qual fragrância escolher? <a href="#menu-olfativo" style="text-decoration: underline; color: inherit;">Conheça nosso guia olfativo</a> ou <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Gostaria%20de%20ajuda%20para%20escolher%20a%20fragr%C3%A2ncia%20do%20meu%20Kit%20Grand%20Luxo." target="_blank" aria-label="Falar com atendimento pelo WhatsApp sobre o Kit Grand Luxo" style="text-decoration: underline; color: inherit;">fale com nosso atendimento</a>.
             </div>
           </div>
 
@@ -837,13 +850,13 @@
             <span class="product-badge">Pavio de Madeira</span>
             <div class="media-thumbs">
               <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/vela-lavanda-2.webp')">
-                <img src="assets/produtos/vela-lavanda-2.webp" alt="Vela Lavanda 2" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/vela-lavanda-2.webp" alt="Vela Lavanda 2" loading="lazy" width="60" height="60">
               </button>
               <button class="thumb-btn" title="Cenário de Leitura" onclick="handleThumbClick(this, 'assets/produtos/vela-lavanda-3.webp')">
-                <img src="assets/produtos/vela-lavanda-3.webp" alt="Vela Lavanda 3" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/vela-lavanda-3.webp" alt="Vela Lavanda 3" loading="lazy" width="60" height="60">
               </button>
               <button class="thumb-btn" title="Ambiente de Spa" onclick="handleThumbClick(this, 'assets/produtos/vela-lavanda-banheiro.webp')">
-                <img src="assets/produtos/vela-lavanda-banheiro.webp" alt="Vela Banheiro" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/vela-lavanda-banheiro.webp" alt="Vela Banheiro" loading="lazy" width="60" height="60">
               </button>
             </div>
           </div>
@@ -880,13 +893,13 @@
             <span class="product-badge">Pavio de Madeira</span>
             <div class="media-thumbs">
               <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/vela-vanilla-2b.webp')">
-                <img src="assets/produtos/vela-vanilla-2b.webp" alt="Vela Vanilla" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/vela-vanilla-2b.webp" alt="Vela Vanilla" loading="lazy" width="60" height="60">
               </button>
               <button class="thumb-btn" title="Cenário Nobre" onclick="handleThumbClick(this, 'assets/produtos/vela-vanilla-2a.webp')">
-                <img src="assets/produtos/vela-vanilla-2a.webp" alt="Vela Vanilla 2" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/vela-vanilla-2a.webp" alt="Vela Vanilla 2" loading="lazy" width="60" height="60">
               </button>
               <button class="thumb-btn" title="Ambiente Íntimo" onclick="handleThumbClick(this, 'assets/produtos/vela-venilla-banheiro.webp')">
-                <img src="assets/produtos/vela-venilla-banheiro.webp" alt="Vela Vanilla Banheiro" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/vela-venilla-banheiro.webp" alt="Vela Vanilla Banheiro" loading="lazy" width="60" height="60">
               </button>
             </div>
           </div>
@@ -923,13 +936,13 @@
             <span class="product-badge">Pavio de Madeira</span>
             <div class="media-thumbs">
               <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/vela-capim-limao-2.webp')">
-                <img src="assets/produtos/vela-capim-limao-2.webp" alt="Vela Capim-Limão 2" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/vela-capim-limao-2.webp" alt="Vela Capim-Limão 2" loading="lazy" width="60" height="60">
               </button>
               <button class="thumb-btn" title="Cenário Fresco" onclick="handleThumbClick(this, 'assets/produtos/vela-capim-limao-3.webp')">
-                <img src="assets/produtos/vela-capim-limao-3.webp" alt="Vela Capim-Limão 3" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/vela-capim-limao-3.webp" alt="Vela Capim-Limão 3" loading="lazy" width="60" height="60">
               </button>
               <button class="thumb-btn" title="Cenário Spa" onclick="handleThumbClick(this, 'assets/produtos/vela-capim-limao-banheiro-spa.webp')">
-                <img src="assets/produtos/vela-capim-limao-banheiro-spa.webp" alt="Vela Capim-Limão Spa" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/vela-capim-limao-banheiro-spa.webp" alt="Vela Capim-Limão Spa" loading="lazy" width="60" height="60">
               </button>
             </div>
           </div>
@@ -966,13 +979,13 @@
             <span class="product-badge">Pavio de Madeira</span>
             <div class="media-thumbs">
               <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/vela-bamboo-1.webp')">
-                <img src="assets/produtos/vela-bamboo-1.webp" alt="Vela Bamboo 1" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/vela-bamboo-1.webp" alt="Vela Bamboo 1" loading="lazy" width="60" height="60">
               </button>
               <button class="thumb-btn" title="Cenário Zen" onclick="handleThumbClick(this, 'assets/produtos/vela-bamboo-2.webp')">
-                <img src="assets/produtos/vela-bamboo-2.webp" alt="Vela Bamboo 2" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/vela-bamboo-2.webp" alt="Vela Bamboo 2" loading="lazy" width="60" height="60">
               </button>
               <button class="thumb-btn" title="Ambiente Quarto" onclick="handleThumbClick(this, 'assets/produtos/vela-bamboo-3.webp')">
-                <img src="assets/produtos/vela-bamboo-3.webp" alt="Vela Bamboo 3" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/vela-bamboo-3.webp" alt="Vela Bamboo 3" loading="lazy" width="60" height="60">
               </button>
             </div>
           </div>
@@ -1009,13 +1022,13 @@
             <span class="product-badge">Pavio de Madeira</span>
             <div class="media-thumbs">
               <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/vela-cha-branco-1.webp')">
-                <img src="assets/produtos/vela-cha-branco-1.webp" alt="Vela Chá Branco 1" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/vela-cha-branco-1.webp" alt="Vela Chá Branco 1" loading="lazy" width="60" height="60">
               </button>
               <button class="thumb-btn" title="Cenário Nobre" onclick="handleThumbClick(this, 'assets/produtos/vela-cha-branco-2.webp')">
-                <img src="assets/produtos/vela-cha-branco-2.webp" alt="Vela Chá Branco 2" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/vela-cha-branco-2.webp" alt="Vela Chá Branco 2" loading="lazy" width="60" height="60">
               </button>
               <button class="thumb-btn" title="Close do Rótulo" onclick="handleThumbClick(this, 'assets/produtos/vela-cha-branco-3.webp')">
-                <img src="assets/produtos/vela-cha-branco-3.webp" alt="Vela Chá Branco 3" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/vela-cha-branco-3.webp" alt="Vela Chá Branco 3" loading="lazy" width="60" height="60">
               </button>
             </div>
           </div>
@@ -1052,13 +1065,13 @@
             <span class="product-badge">Difusão Contínua</span>
             <div class="media-thumbs">
               <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/difusor-cha-branco-1.webp')">
-                <img src="assets/produtos/difusor-cha-branco-1.webp" alt="Difusor Chá Branco 1" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/difusor-cha-branco-1.webp" alt="Difusor Chá Branco 1" loading="lazy" width="60" height="60">
               </button>
               <button class="thumb-btn" title="Cenário Nobre" onclick="handleThumbClick(this, 'assets/produtos/difusor-cha-branco-2.webp')">
-                <img src="assets/produtos/difusor-cha-branco-2.webp" alt="Difusor Chá Branco 2" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/difusor-cha-branco-2.webp" alt="Difusor Chá Branco 2" loading="lazy" width="60" height="60">
               </button>
               <button class="thumb-btn" title="Sala Fim de Tarde" onclick="handleThumbClick(this, 'assets/produtos/difusor-cha-branco-sala-fim-de-tarde.webp')">
-                <img src="assets/produtos/difusor-cha-branco-sala-fim-de-tarde.webp" alt="Difusor Sala" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/difusor-cha-branco-sala-fim-de-tarde.webp" alt="Difusor Sala" loading="lazy" width="60" height="60">
               </button>
             </div>
           </div>
@@ -1095,13 +1108,13 @@
             <span class="product-badge">Difusão Contínua</span>
             <div class="media-thumbs">
               <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/difusor-bamboo-main.webp')">
-                <img src="assets/produtos/difusor-bamboo-main.webp" alt="Difusor Bamboo" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/difusor-bamboo-main.webp" alt="Difusor Bamboo" loading="lazy" width="60" height="60">
               </button>
               <button class="thumb-btn" title="Cenário Zen 1" onclick="handleThumbClick(this, 'assets/produtos/difusor-bamboo-1.webp')">
-                <img src="assets/produtos/difusor-bamboo-1.webp" alt="Difusor Bamboo 1" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/difusor-bamboo-1.webp" alt="Difusor Bamboo 1" loading="lazy" width="60" height="60">
               </button>
               <button class="thumb-btn" title="Cenário Zen 2" onclick="handleThumbClick(this, 'assets/produtos/difusor-bamboo-2.webp')">
-                <img src="assets/produtos/difusor-bamboo-2.webp" alt="Difusor Bamboo 2" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/difusor-bamboo-2.webp" alt="Difusor Bamboo 2" loading="lazy" width="60" height="60">
               </button>
             </div>
           </div>
@@ -1138,13 +1151,13 @@
             <span class="product-badge">Difusão Contínua</span>
             <div class="media-thumbs">
               <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/difusor-capim-limao-1.webp')">
-                <img src="assets/produtos/difusor-capim-limao-1.webp" alt="Difusor Capim-Limão 1" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/difusor-capim-limao-1.webp" alt="Difusor Capim-Limão 1" loading="lazy" width="60" height="60">
               </button>
               <button class="thumb-btn" title="Cenário Cítrico" onclick="handleThumbClick(this, 'assets/produtos/difusor-capim-limao-2.webp')">
-                <img src="assets/produtos/difusor-capim-limao-2.webp" alt="Difusor Capim-Limão 2" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/difusor-capim-limao-2.webp" alt="Difusor Capim-Limão 2" loading="lazy" width="60" height="60">
               </button>
               <button class="thumb-btn" title="Ambiente Solar" onclick="handleThumbClick(this, 'assets/produtos/difusor-capim-limao-5.webp')">
-                <img src="assets/produtos/difusor-capim-limao-5.webp" alt="Difusor Capim-Limão 3" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/difusor-capim-limao-5.webp" alt="Difusor Capim-Limão 3" loading="lazy" width="60" height="60">
               </button>
             </div>
           </div>
@@ -1181,13 +1194,13 @@
             <span class="product-badge">Difusão Contínua</span>
             <div class="media-thumbs">
               <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/difusor-vanilla-1.webp')">
-                <img src="assets/produtos/difusor-vanilla-1.webp" alt="Difusor Vanilla 1" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/difusor-vanilla-1.webp" alt="Difusor Vanilla 1" loading="lazy" width="60" height="60">
               </button>
               <button class="thumb-btn" title="Cenário Quente" onclick="handleThumbClick(this, 'assets/produtos/difusor-vanilla-2.webp')">
-                <img src="assets/produtos/difusor-vanilla-2.webp" alt="Difusor Vanilla 2" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/difusor-vanilla-2.webp" alt="Difusor Vanilla 2" loading="lazy" width="60" height="60">
               </button>
               <button class="thumb-btn" title="Ambiente Nobre" onclick="handleThumbClick(this, 'assets/produtos/difusor-vanilla-3.webp')">
-                <img src="assets/produtos/difusor-vanilla-3.webp" alt="Difusor Vanilla 3" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/difusor-vanilla-3.webp" alt="Difusor Vanilla 3" loading="lazy" width="60" height="60">
               </button>
             </div>
           </div>
@@ -1224,13 +1237,13 @@
             <span class="product-badge">Difusão Contínua</span>
             <div class="media-thumbs">
               <button class="thumb-btn active" title="Frasco Oficial" onclick="handleThumbClick(this, 'assets/produtos/difusor-lavanda-1.webp')">
-                <img src="assets/produtos/difusor-lavanda-1.webp" alt="Difusor Lavanda 1" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/difusor-lavanda-1.webp" alt="Difusor Lavanda 1" loading="lazy" width="60" height="60">
               </button>
               <button class="thumb-btn" title="Cenário Calmo" onclick="handleThumbClick(this, 'assets/produtos/difusor-lavanda-2.webp')">
-                <img src="assets/produtos/difusor-lavanda-2.webp" alt="Difusor Lavanda 2" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/difusor-lavanda-2.webp" alt="Difusor Lavanda 2" loading="lazy" width="60" height="60">
               </button>
               <button class="thumb-btn" title="Ambiente de Leitura" onclick="handleThumbClick(this, 'assets/produtos/difusor-lavanda-3.webp')">
-                <img src="assets/produtos/difusor-lavanda-3.webp" alt="Difusor Lavanda 3" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/difusor-lavanda-3.webp" alt="Difusor Lavanda 3" loading="lazy" width="60" height="60">
               </button>
             </div>
           </div>
@@ -1267,10 +1280,10 @@
             <span class="product-badge">Recarregável USB</span>
             <div class="media-thumbs">
               <button class="thumb-btn active" title="Dourado Nobre" onclick="handleThumbClick(this, 'assets/produtos/acendedor-eletrico-dourado.webp')">
-                <img src="assets/produtos/acendedor-eletrico-dourado.webp" alt="Acendedor Dourado" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/acendedor-eletrico-dourado.webp" alt="Acendedor Dourado" loading="lazy" width="60" height="60">
               </button>
               <button class="thumb-btn" title="Cores da Linha" onclick="handleThumbClick(this, 'assets/produtos/acendedor-eletrico-cores.webp')">
-                <img src="assets/produtos/acendedor-eletrico-cores.webp" alt="Acendedor Cores" loading="lazy" width="60" height="60">
+                <img src="assets/produtos/thumbs/acendedor-eletrico-cores.webp" alt="Acendedor Cores" loading="lazy" width="60" height="60">
               </button>
             </div>
           </div>
