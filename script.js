@@ -113,7 +113,28 @@ document.addEventListener("DOMContentLoaded", () => {
   initFAQ();
   initScrollReveal();
   updateCartUI();
+  handleHashNavigation();
+  window.addEventListener("hashchange", handleHashNavigation);
 });
+
+function handleHashNavigation() {
+  const hash = window.location.hash;
+  if (hash === "#velas") {
+    const velasBtn = document.getElementById("velas");
+    if (velasBtn) {
+      filterCatalog("velas", velasBtn);
+      document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" });
+    }
+  } else if (hash === "#difusores") {
+    const difusoresBtn = document.getElementById("difusores");
+    if (difusoresBtn) {
+      filterCatalog("difusores", difusoresBtn);
+      document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" });
+    }
+  } else if (hash === "#kits") {
+    document.getElementById("kit-luxo")?.scrollIntoView({ behavior: "smooth" });
+  }
+}
 
 /* ==========================================================================
    GESTAO DE CONSENTIMENTO LGPD & META PIXEL
