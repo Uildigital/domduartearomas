@@ -356,6 +356,78 @@ export default async function handler(req, res) {
           return res.status(409).json({ success: false, error: 'Conflito de concorrência: o pedido já estava confirmado.' });
         }
 
+        // =========================================================================
+        // DISPARO SEGURO DA META CONVERSIONS API (CAPI) VIA SERVIDOR
+        // =========================================================================
+        const metaToken = process.env.META_CONVERSIONS_TOKEN || process.env.FB_ACCESS_TOKEN;
+        const pixelId = process.env.META_PIXEL_ID || '1182655650987753';
+        const testEventCode = process.env.META_TEST_EVENT_CODE; // Código da aba 'Testar Eventos' do Gerenciador de Eventos
+
+        if (metaToken) {
+          try {
+            const eventData = {
+              event_name: 'Purchase',
+              event_time: Math.floor(Date.now() / 1000),
+              event_id: pedidoAtualizado[0].conversao_event_id || `conv_${pedidoAtualizado[0].codigo}`,
+              action_source: 'website',
+              event_source_url: 'https://www.domduarteatelier.com.br/admin.html',
+              user_data: {
+                client_user_agent: req.headers['user-agent'] || 'DomDuarte-Server/2.0'
+              },
+              custom_data: {
+                currency: 'BRL',
+                value: valorPagoNum,
+                order_id: pedidoAtualizado[0].codigo
+              }
+            };
+
+            const payload = {
+              data: [eventData]
+            };
+
+            if (testEventCode) {
+              payload.test_event_code = testEventCode;
+            }
+
+            const metaUrl = `https://graph.facebook.com/v19.0/${pixelId}/events?access_token=${metaToken}`;
+            const metaRes = await fetch(metaUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+
+            const metaJson = await metaRes.json();
+            const agoraIso = new Date().toISOString();
+
+            if (metaRes.ok && metaJson.events_received > 0) {
+              await sql`
+                UPDATE pedidos SET
+                  conversao_status = 'aceito',
+                  conversao_processado_em = ${agoraIso},
+                  conversao_resposta = ${JSON.stringify(metaJson)}
+                WHERE id = ${id};
+              `;
+            } else {
+              await sql`
+                UPDATE pedidos SET
+                  conversao_status = 'falha',
+                  conversao_processado_em = ${agoraIso},
+                  conversao_resposta = ${JSON.stringify(metaJson)}
+                WHERE id = ${id};
+              `;
+            }
+          } catch (metaErr) {
+            console.error('Aviso: Falha de conexão com a Meta Conversions API:', metaErr);
+            await sql`
+              UPDATE pedidos SET
+                conversao_status = 'falha',
+                conversao_processado_em = NOW(),
+                conversao_resposta = ${metaErr.message}
+              WHERE id = ${id};
+            `;
+          }
+        }
+
         return res.status(200).json({
           success: true,
           message: `Pagamento do pedido ${pedidoAtualizado[0].codigo} confirmado com sucesso!`,
