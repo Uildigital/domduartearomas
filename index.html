@@ -299,7 +299,7 @@
   </noscript>
 
   <!-- Estilos Customizados (minificado e versionado para invalidação imediata de cache) -->
-  <link rel="stylesheet" href="styles.min.css?v=20261201b">
+  <link rel="stylesheet" href="styles.min.css?v=20261201c">
 </head>
 
 <body>
@@ -528,12 +528,12 @@
             <span>Kits Presente</span>
             <small>R$ 169–219</small>
           </a>
-          <a href="#velas" class="quick-nav-pill" onclick="jumpToCatalogCategory('velas', event)">
+          <a href="#grupo-velas" class="quick-nav-pill" onclick="jumpToCatalogGroup('grupo-velas', event)">
             <i class="fas fa-fire-alt" style="color: var(--color-gold);"></i>
             <span>Velas 160g</span>
             <small>R$ 69,90</small>
           </a>
-          <a href="#difusores" class="quick-nav-pill" onclick="jumpToCatalogCategory('difusores', event)">
+          <a href="#grupo-difusores" class="quick-nav-pill" onclick="jumpToCatalogGroup('grupo-difusores', event)">
             <i class="fas fa-tint" style="color: var(--color-gold);"></i>
             <span>Difusores 200ml</span>
             <small>R$ 79,90</small>
@@ -816,21 +816,41 @@
           </p>
         </div>
 
-        <!-- Filtros Rápidos de Categoria -->
-        <div class="catalog-filters">
-          <button class="catalog-filter-btn" data-filter="bestsellers" onclick="filterCatalog('bestsellers', this)">⭐
-            Mais Vendidos</button>
-          <button class="catalog-filter-btn active" data-filter="all" onclick="filterCatalog('all', this)">Coleção
-            Completa</button>
-          <button class="catalog-filter-btn" id="velas" data-filter="velas" onclick="filterCatalog('velas', this)">Velas
-            Artesanais 160g (5)</button>
-          <button class="catalog-filter-btn" id="difusores" data-filter="difusores"
-            onclick="filterCatalog('difusores', this)">Difusores Aromáticos 200ml (5)</button>
-          <button class="catalog-filter-btn" data-filter="acessorios"
-            onclick="filterCatalog('acessorios', this)">Acessórios & Rituais (1)</button>
+        <!-- Filtros Rápidos de Categoria (Todos sempre visível por padrão) -->
+        <div class="catalog-filters" role="tablist" aria-label="Filtrar produtos por categoria">
+          <button type="button" class="catalog-filter-btn active" data-filter="all"
+            onclick="filterCatalog('all', this)">Todos (11)</button>
+          <button type="button" class="catalog-filter-btn" id="velas" data-filter="velas"
+            onclick="filterCatalog('velas', this)">Velas 160g (5)</button>
+          <button type="button" class="catalog-filter-btn" id="difusores" data-filter="difusores"
+            onclick="filterCatalog('difusores', this)">Difusores 200ml (5)</button>
+          <button type="button" class="catalog-filter-btn" data-filter="acessorios"
+            onclick="filterCatalog('acessorios', this)">Acessórios (1)</button>
+          <button type="button" class="catalog-filter-btn" data-filter="bestsellers"
+            onclick="filterCatalog('bestsellers', this)">⭐ Mais Vendidos</button>
         </div>
 
-        <div class="catalog-grid" id="mainCatalogGrid">
+        <!-- Aviso discreto quando um filtro específico estiver ativo -->
+        <div id="catalogFilterNotice" class="catalog-filter-notice" style="display: none;">
+          <span id="catalogFilterNoticeText"></span>
+          <button type="button" class="catalog-filter-reset-btn" onclick="resetCatalogFilter()">
+            Ver todos (Velas + Difusores)
+          </button>
+        </div>
+
+        <div id="mainCatalogGrid" class="catalog-groups-wrapper">
+
+          <!-- SUBSEÇÃO 1: VELAS AROMÁTICAS 160G -->
+          <div id="grupo-velas" class="catalog-group" data-group="velas">
+            <div class="catalog-group-header">
+              <div class="catalog-group-heading">
+                <h3 class="catalog-group-title"><i class="fas fa-fire-alt"></i> Velas Aromáticas 160g</h3>
+                <p class="catalog-group-subtitle">Cera vegetal de coco, copo de vidro pesado e pavio de madeira crepitante.</p>
+              </div>
+              <span class="catalog-group-price-pill">R$ 69,90 no PIX</span>
+            </div>
+
+            <div class="catalog-grid">
 
           <!-- PRODUTO 1: VELA LAVANDA FRANCESA -->
           <div class="product-card" data-category="velas" data-bestseller="true" data-product-box>
@@ -1092,6 +1112,21 @@
             </div>
           </div>
 
+            </div>
+          </div>
+
+          <!-- SUBSEÇÃO 2: DIFUSORES DE AMBIENTES 200ML -->
+          <div id="grupo-difusores" class="catalog-group" data-group="difusores">
+            <div class="catalog-group-header">
+              <div class="catalog-group-heading">
+                <h3 class="catalog-group-title"><i class="fas fa-tint"></i> Difusores de Ambientes 200ml</h3>
+                <p class="catalog-group-subtitle">Frasco de vidro nobre com varetas de fibra condutora para aromatização contínua.</p>
+              </div>
+              <span class="catalog-group-price-pill">R$ 79,90 no PIX</span>
+            </div>
+
+            <div class="catalog-grid">
+
           <!-- PRODUTO 6: DIFUSOR CHÁ BRANCO REAL -->
           <div class="product-card" data-category="difusores" data-bestseller="true" data-product-box>
             <div class="product-media-box">
@@ -1352,6 +1387,21 @@
             </div>
           </div>
 
+            </div>
+          </div>
+
+          <!-- SUBSEÇÃO 3: ACESSÓRIOS & RITUAIS -->
+          <div id="grupo-acessorios" class="catalog-group" data-group="acessorios">
+            <div class="catalog-group-header">
+              <div class="catalog-group-heading">
+                <h3 class="catalog-group-title"><i class="fas fa-bolt"></i> Acessórios & Rituais</h3>
+                <p class="catalog-group-subtitle">O complemento prático e elegante para acender suas velas sem fósforos ou gás.</p>
+              </div>
+              <span class="catalog-group-price-pill">R$ 39,90 no PIX</span>
+            </div>
+
+            <div class="catalog-grid">
+
           <!-- PRODUTO 11: ACENDEDOR ELÉTRICO DE PLASMA USB -->
           <div class="product-card" data-category="acessorios" data-bestseller="true" data-product-box>
             <div class="product-media-box">
@@ -1396,6 +1446,9 @@
                   <i class="fas fa-shopping-bag"></i> <span>Adicionar</span>
                 </button>
               </div>
+            </div>
+          </div>
+
             </div>
           </div>
 
@@ -2010,7 +2063,7 @@
   </a>
 
   <!-- Script JS Interativo (Diferido e versionado para invalidação imediata de cache) -->
-  <script src="script.min.js?v=20261201" defer></script>
+  <script src="script.min.js?v=20261201c" defer></script>
 </body>
 
 </html>

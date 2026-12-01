@@ -68,9 +68,19 @@
 }
 
 html, body {
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
   position: relative;
+}
+
+main, section, .container,
+.featured-box, .featured-media, .featured-content, .scent-selector-group,
+.product-card, .product-info, .pillar-card, .occasion-card, .unboxing-card,
+.fragrance-details-card, .local-banner, .local-banner > *, .faq-item {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
 }
 
 html {
@@ -990,6 +1000,98 @@ button {
   box-shadow: 0 4px 12px rgba(45, 64, 48, 0.2);
 }
 
+/* Aviso de filtro ativo e grupos de categoria sempre claros */
+.catalog-filter-notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background-color: var(--color-bg-sand);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 10px 16px;
+  margin-bottom: 24px;
+  font-size: 0.84rem;
+  color: var(--color-primary-dark);
+  text-align: center;
+}
+
+.catalog-filter-reset-btn {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.catalog-filter-reset-btn:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.catalog-groups-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.catalog-group {
+  scroll-margin-top: 90px;
+}
+
+.catalog-group-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.catalog-group-heading {
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.catalog-group-title {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  color: var(--color-primary-dark);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.catalog-group-title i {
+  color: var(--color-gold);
+  font-size: 1.15rem;
+}
+
+.catalog-group-subtitle {
+  font-size: 0.86rem;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+}
+
+.catalog-group-price-pill {
+  background-color: var(--color-bg-sand);
+  color: var(--color-primary-dark);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .catalog-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1875,16 +1977,11 @@ button {
   text-align: center;
 }
 
-/* Revelação Suave ao Rolar a Página (Scroll Reveal) */
-.reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
+/* Revelação Suave (sempre visível para nunca ocultar produtos no mobile) */
+.reveal-on-scroll,
 .reveal-on-scroll.revealed {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 /* ==========================================================================
@@ -1977,14 +2074,20 @@ button {
     line-height: 1.5;
   }
 
-  /* Top bar em linha única limpa */
+  .btn-primary,
+  .btn-secondary {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* Top bar legível sem cortar texto */
   .top-bar {
-    font-size: 0.62rem;
-    padding: 6px 12px;
+    font-size: 0.66rem;
+    padding: 7px 12px;
     letter-spacing: 0.04em;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.35;
+    white-space: normal;
   }
 
   .nav-links,
@@ -2122,19 +2225,21 @@ button {
 
   .hero-perks {
     order: 3;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 6px;
     padding-top: 8px;
   }
   .perk-item {
-    padding: 8px 6px;
-    background: rgba(255, 255, 255, 0.82);
-    border-radius: var(--radius-sm);
+    padding: 6px 10px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
     border: 1px solid var(--color-border);
     text-align: center;
   }
   .perk-title {
-    font-size: 0.66rem;
+    font-size: 0.68rem;
     line-height: 1.25;
   }
   .perk-sub {
@@ -2160,148 +2265,173 @@ button {
     margin-bottom: 4px;
   }
   .pillar-desc {
-    font-size: 0.75rem;
-    line-height: 1.4;
+    font-size: 0.78rem;
+    line-height: 1.45;
   }
 
-  /* Catálogo Mobile — Padrão 2 Colunas de Lojas Premium (Granado / L'Occitane) */
+  /* Catálogo Mobile — 1 coluna limpa com foto, descrição completa e botão sempre visível */
   .catalog-filters {
-    overflow-x: auto;
-    white-space: nowrap;
-    padding-bottom: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding-bottom: 0;
     margin-bottom: 20px;
-    justify-content: flex-start;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-  .catalog-filters::-webkit-scrollbar {
-    display: none;
+    overflow-x: visible;
+    white-space: normal;
   }
   .catalog-filter-btn {
-    padding: 8px 14px;
-    font-size: 0.75rem;
+    padding: 8px 13px;
+    font-size: 0.76rem;
+  }
+  .catalog-groups-wrapper {
+    gap: 34px;
+  }
+  .catalog-group-header {
+    align-items: flex-start;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+  }
+  .catalog-group-title {
+    font-size: 1.45rem;
+  }
+  .catalog-group-subtitle {
+    font-size: 0.82rem;
   }
   .catalog-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
   .product-media-box {
     height: auto;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 4 / 3;
+    max-height: 250px;
   }
   .product-badge {
-    top: 8px;
-    left: 8px;
-    font-size: 0.58rem;
-    padding: 3px 7px;
+    top: 10px;
+    left: 10px;
+    font-size: 0.64rem;
+    padding: 4px 10px;
   }
   .product-card .media-thumbs {
-    bottom: 6px;
-    right: 6px;
-    gap: 4px;
-    padding: 3px 4px;
+    bottom: 8px;
+    right: 8px;
+    gap: 6px;
+    padding: 4px 6px;
   }
   .product-card .thumb-btn {
-    width: 26px;
-    height: 26px;
+    width: 32px;
+    height: 32px;
   }
   .product-info {
-    padding: 12px 10px;
+    padding: 16px 14px;
   }
   .product-category {
-    font-size: 0.62rem;
-    letter-spacing: 0.06em;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
     margin-bottom: 4px;
   }
   .product-title {
-    font-size: 1.02rem;
-    line-height: 1.2;
-    margin-bottom: 6px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    font-size: 1.32rem;
+    line-height: 1.22;
+    margin-bottom: 8px;
+    display: block;
+    overflow: visible;
   }
-  .product-excerpt,
+  .product-excerpt {
+    display: block;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
   .product-specs {
-    display: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    font-size: 0.76rem;
   }
   .product-card-old {
-    font-size: 0.66rem;
+    font-size: 0.76rem;
   }
   .product-card-price {
-    font-size: 1.25rem;
+    font-size: 1.5rem;
   }
   .product-card-pix {
-    font-size: 0.6rem;
+    font-size: 0.7rem;
   }
   .btn-card-add {
-    padding: 9px 8px;
-    min-height: 40px;
-    font-size: 0.7rem;
-    gap: 5px;
-    letter-spacing: 0.04em;
+    padding: 11px 14px;
+    min-height: 44px;
+    font-size: 0.8rem;
+    gap: 8px;
+    letter-spacing: 0.05em;
   }
 
-  /* Kits de Presente Mobile — Foto proporcional, aroma em carrossel horizontal e CTA imediato */
+  /* Kits de Presente Mobile — Foto proporcional, fragrâncias em wrap limpo (zero estouro lateral) */
   #featuredKitSacolaBox {
     margin-bottom: 24px !important;
   }
   .featured-box {
+    display: flex;
+    flex-direction: column;
     border-radius: var(--radius-md);
+    width: 100%;
+    max-width: 100%;
   }
   .featured-media {
+    width: 100%;
     min-height: auto;
     aspect-ratio: 4 / 3;
   }
   .featured-tag-badge {
     top: 10px;
     left: 10px;
-    font-size: 0.6rem;
+    font-size: 0.62rem;
     padding: 4px 10px;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     max-width: calc(100% - 20px);
+    white-space: normal;
   }
   .featured-content {
+    width: 100%;
     padding: 18px 14px;
   }
   .featured-eyebrow {
     font-size: 0.68rem;
-    letter-spacing: 0.1em;
-    margin-bottom: 4px;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
   }
   .featured-title {
-    font-size: 1.42rem;
-    line-height: 1.18;
+    font-size: 1.45rem;
+    line-height: 1.2;
     margin-bottom: 8px;
   }
   .featured-desc {
-    font-size: 0.84rem;
+    font-size: 0.86rem;
     margin-bottom: 14px;
-    line-height: 1.5;
+    line-height: 1.55;
   }
   .scent-selector-group {
     margin-bottom: 16px;
+    width: 100%;
   }
   .scent-label {
-    font-size: 0.74rem;
+    font-size: 0.75rem;
     margin-bottom: 8px;
   }
   .scent-options {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-wrap: wrap;
+    overflow-x: visible;
     gap: 6px;
-    padding-bottom: 4px;
-    scrollbar-width: none;
-  }
-  .scent-options::-webkit-scrollbar {
-    display: none;
+    padding-bottom: 0;
   }
   .scent-pill {
-    flex-shrink: 0;
+    flex-shrink: 1;
     padding: 7px 12px;
-    font-size: 0.74rem;
+    font-size: 0.75rem;
   }
   .price-row {
     margin-bottom: 14px;
@@ -2315,25 +2445,22 @@ button {
     padding: 12px 14px;
     font-size: 0.82rem;
     justify-content: center;
+    white-space: normal;
+    text-align: center;
   }
 
-  /* Guia Olfativo Mobile (Corrige pirâmide espremida em 3 colunas) */
+  /* Guia Olfativo Mobile (abertos em wrap sem estouro lateral + pirâmide em 1 coluna) */
   .fragrances-nav {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    justify-content: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    justify-content: center;
     gap: 8px;
     margin-bottom: 18px;
-    padding-bottom: 4px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-  .fragrances-nav::-webkit-scrollbar {
-    display: none;
+    padding-bottom: 0;
   }
   .fragrance-tab-btn {
-    flex-shrink: 0;
-    padding: 8px 14px;
+    padding: 8px 13px;
     font-size: 0.76rem;
   }
   .fragrance-details-card {
@@ -2641,12 +2768,16 @@ button {
 
 @media (max-width: 768px) {
   .quick-nav-list {
-    justify-content: flex-start;
-    padding: 0 2px;
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow-x: visible;
+    gap: 6px;
+    padding: 0;
   }
   .quick-nav-pill {
-    padding: 8px 13px;
-    font-size: 0.75rem;
+    padding: 7px 11px;
+    font-size: 0.73rem;
+    white-space: normal;
   }
 }
 

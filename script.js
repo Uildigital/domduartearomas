@@ -133,21 +133,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function handleHashNavigation() {
   const hash = window.location.hash;
-  if (hash === "#velas") {
-    const velasBtn = document.getElementById("velas");
-    if (velasBtn) {
-      filterCatalog("velas", velasBtn);
-      document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" });
-    }
-  } else if (hash === "#difusores") {
-    const difusoresBtn = document.getElementById("difusores");
-    if (difusoresBtn) {
-      filterCatalog("difusores", difusoresBtn);
-      document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" });
-    }
+  if (hash === "#velas" || hash === "#grupo-velas") {
+    jumpToCatalogGroup("grupo-velas");
+  } else if (hash === "#difusores" || hash === "#grupo-difusores") {
+    jumpToCatalogGroup("grupo-difusores");
   } else if (hash === "#kits") {
     document.getElementById("kit-luxo")?.scrollIntoView({ behavior: "smooth" });
   }
+}
+
+function jumpToCatalogGroup(groupId, e) {
+  if (e && e.preventDefault) e.preventDefault();
+  resetCatalogFilter();
+  const targetGroup = document.getElementById(groupId) || document.getElementById("catalogo");
+  targetGroup?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function jumpToCatalogCategory(category, e) {
@@ -155,6 +154,11 @@ function jumpToCatalogCategory(category, e) {
   const targetBtn = document.querySelector(`.catalog-filter-btn[data-filter="${category}"]`);
   filterCatalog(category, targetBtn);
   document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" });
+}
+
+function resetCatalogFilter() {
+  const allBtn = document.querySelector('.catalog-filter-btn[data-filter="all"]');
+  filterCatalog("all", allBtn);
 }
 
 /* ==========================================================================
@@ -361,26 +365,11 @@ function rejectCookies() {
 }
 
 /* ==========================================================================
-   SCROLL REVEAL SUAVE
+   VISIBILIDADE IMEDIATA DOS PRODUTOS (Sem ocultar cards no carregamento)
    ========================================================================== */
 function initScrollReveal() {
-  const targets = document.querySelectorAll(".pillar-card, .featured-box, .product-card, .local-banner, .comparison-card, .occasion-card");
-  targets.forEach(el => el.classList.add("reveal-on-scroll"));
-
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("revealed");
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-
-    targets.forEach(el => observer.observe(el));
-  } else {
-    targets.forEach(el => el.classList.add("revealed"));
-  }
+  const targets = document.querySelectorAll(".reveal-on-scroll");
+  targets.forEach(el => el.classList.add("revealed"));
 }
 
 /* ==========================================================================
@@ -894,23 +883,45 @@ function filterCatalog(category, btnElement) {
     const cardCategory = card.getAttribute("data-category");
     const isBestseller = card.getAttribute("data-bestseller") === "true";
 
+    let shouldShow = false;
     if (category === "all") {
-      card.style.display = "flex";
-      card.classList.add("revealed");
+      shouldShow = true;
     } else if (category === "bestsellers") {
-      if (isBestseller) {
-        card.style.display = "flex";
-        card.classList.add("revealed");
-      } else {
-        card.style.display = "none";
-      }
+      shouldShow = isBestseller;
     } else if (cardCategory === category) {
-      card.style.display = "flex";
-      card.classList.add("revealed");
-    } else {
-      card.style.display = "none";
+      shouldShow = true;
     }
+
+    card.style.display = shouldShow ? "flex" : "none";
+    if (shouldShow) card.classList.add("revealed");
   });
+
+  // Exibe ou oculta os cabeçalhos de cada subseção conforme haja produtos visíveis dentro dela
+  const groups = document.querySelectorAll("#mainCatalogGrid .catalog-group");
+  groups.forEach(group => {
+    const visibleCards = Array.from(group.querySelectorAll(".product-card")).filter(
+      c => c.style.display !== "none"
+    );
+    group.style.display = visibleCards.length > 0 ? "block" : "none";
+  });
+
+  // Aviso claro quando um filtro estiver escondendo outras categorias
+  const noticeEl = document.getElementById("catalogFilterNotice");
+  const noticeTextEl = document.getElementById("catalogFilterNoticeText");
+  if (noticeEl && noticeTextEl) {
+    const labels = {
+      velas: "Exibindo apenas Velas Aromáticas 160g.",
+      difusores: "Exibindo apenas Difusores de Ambientes 200ml.",
+      acessorios: "Exibindo apenas Acessórios & Rituais.",
+      bestsellers: "Exibindo apenas os Mais Vendidos da coleção."
+    };
+    if (category === "all" || !labels[category]) {
+      noticeEl.style.display = "none";
+    } else {
+      noticeTextEl.textContent = labels[category];
+      noticeEl.style.display = "flex";
+    }
+  }
 }
 
 function handleThumbClick(btnElement, targetSrc) {
