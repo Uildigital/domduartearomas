@@ -150,6 +150,13 @@ function handleHashNavigation() {
   }
 }
 
+function jumpToCatalogCategory(category, e) {
+  if (e && e.preventDefault) e.preventDefault();
+  const targetBtn = document.querySelector(`.catalog-filter-btn[data-filter="${category}"]`);
+  filterCatalog(category, targetBtn);
+  document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" });
+}
+
 /* ==========================================================================
    GESTAO DE CONSENTIMENTO LGPD, ATRIBUICAO DE ORIGEM & META PIXEL
    ========================================================================== */
@@ -517,6 +524,10 @@ function updateCartUI() {
   const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
   if (cartCountEl) cartCountEl.textContent = totalItems;
 
+  const stickyBar = document.getElementById("mobileStickyCartBar");
+  const stickyCountEl = document.getElementById("stickyCartCount");
+  const stickyTotalEl = document.getElementById("stickyCartTotal");
+
   if (cart.length === 0) {
     cartBody.innerHTML = `
       <div class="cart-empty-message">
@@ -530,6 +541,8 @@ function updateCartUI() {
     if (totalCardEl) totalCardEl.textContent = "R$ 0,00";
     if (economyPixEl) economyPixEl.textContent = "R$ 0,00";
     if (cardInstallmentEl) cardInstallmentEl.textContent = "R$ 0,00";
+    if (stickyBar) stickyBar.style.display = "none";
+    document.body.classList.remove("has-sticky-cart");
     return;
   }
 
@@ -634,6 +647,17 @@ function updateCartUI() {
   if (totalCardEl) totalCardEl.textContent = formattedTotalCard;
   if (economyPixEl) economyPixEl.textContent = formattedEconomy;
   if (cardInstallmentEl) cardInstallmentEl.textContent = installmentVal;
+
+  if (stickyBar) {
+    stickyBar.style.display = "";
+    document.body.classList.add("has-sticky-cart");
+  }
+  if (stickyCountEl) {
+    stickyCountEl.textContent = totalItems === 1 ? "1 item na sacola" : `${totalItems} itens na sacola`;
+  }
+  if (stickyTotalEl) {
+    stickyTotalEl.textContent = `${formattedTotalPix} no PIX`;
+  }
 }
 
 /* ==========================================================================
@@ -834,7 +858,7 @@ function handleAddFeaturedKit(kitType = "sacola") {
   if (kitType === "sacola") {
     const box = document.getElementById("featuredKitSacolaBox");
     const activePill = box ? box.querySelector(".scent-pill.active") : null;
-    const scent = activePill ? activePill.textContent.trim() : "Chá Branco Real";
+    const scent = activePill ? activePill.textContent.trim() : "Lavanda Francesa";
     const mappedImg = scentImagesMap.sacola[scent] || "assets/produtos/kit-sacola-lavanda.webp";
     addToCart(
       "Kit Riviera (Sacola Cristal com Alça de Couro + Vela + Difusor)",
@@ -845,8 +869,8 @@ function handleAddFeaturedKit(kitType = "sacola") {
   } else {
     const box = document.getElementById("featuredKitCaixaBox");
     const activePill = box ? box.querySelector(".scent-pill.active") : null;
-    const scent = activePill ? activePill.textContent.trim() : "Chá Branco Real";
-    const mappedImg = scentImagesMap.caixa[scent] || "assets/produtos/kit-caixa-lavanda.webp";
+    const scent = activePill ? activePill.textContent.trim() : "Vanilla Bourbon";
+    const mappedImg = scentImagesMap.caixa[scent] || "assets/produtos/kit-grand-luxo-vanilla-caixa-aberta.webp";
     addToCart(
       "Kit Grand Luxo (Caixa Rígida Magnética + Vela + Difusor)",
       scent,

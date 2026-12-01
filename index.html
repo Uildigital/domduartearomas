@@ -519,6 +519,33 @@
       </div>
     </section>
 
+    <!-- ATALHOS RÁPIDOS DE NAVEGAÇÃO POR CATEGORIA E ORÇAMENTO -->
+    <nav class="quick-nav-strip" aria-label="Atalhos de categorias">
+      <div class="container">
+        <div class="quick-nav-list">
+          <a href="#kit-luxo" class="quick-nav-pill">
+            <i class="fas fa-gift" style="color: var(--color-gold);"></i>
+            <span>Kits Presente</span>
+            <small>R$ 169–219</small>
+          </a>
+          <a href="#velas" class="quick-nav-pill" onclick="jumpToCatalogCategory('velas', event)">
+            <i class="fas fa-fire-alt" style="color: var(--color-gold);"></i>
+            <span>Velas 160g</span>
+            <small>R$ 69,90</small>
+          </a>
+          <a href="#difusores" class="quick-nav-pill" onclick="jumpToCatalogCategory('difusores', event)">
+            <i class="fas fa-tint" style="color: var(--color-gold);"></i>
+            <span>Difusores 200ml</span>
+            <small>R$ 79,90</small>
+          </a>
+          <a href="#catalogo" class="quick-nav-pill" onclick="jumpToCatalogCategory('bestsellers', event)">
+            <i class="fas fa-star" style="color: var(--color-gold);"></i>
+            <span>Mais Vendidos</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
     <!-- 4. KITS DE PRESENTES (OFERTA PRINCIPAL & PREMIUM) -->
     <section id="kit-luxo" class="section">
       <div class="container">
@@ -540,8 +567,7 @@
           <div class="featured-media">
             <img src="assets/produtos/kit-sacola-lavanda.webp"
               alt="Kit Riviera Sacola Cristal com Alça de Couro Dom Duarte" loading="lazy" width="600" height="600">
-            <span class="featured-tag-badge" style="background-color: var(--color-primary-dark);">✦ Pronto para
-              presentear • Cartão personalizado incluso</span>
+            <span class="featured-tag-badge" style="background-color: var(--color-primary-dark);">✦ Mais vendido • Cartão personalizado incluso</span>
             <div class="media-thumbs">
               <button class="thumb-btn active" title="Sacola Lavanda"
                 onclick="handleThumbClick(this, 'assets/produtos/kit-sacola-lavanda.webp')">
@@ -566,48 +592,21 @@
             <span class="featured-eyebrow">Apresentação Contemporânea • Sacola Cristal & Couro</span>
             <h2 class="featured-title">Kit Riviera — Elegância para surpreender</h2>
             <p class="featured-desc">
-              Uma combinação de vela aromática e difusor de ambientes, apresentada em uma elegante sacola cristal com
-              alça de couro. Uma escolha especial para aniversários, agradecimentos e momentos que merecem ser
-              lembrados.
+              Vela aromática 160g + difusor de ambientes 200ml em sacola cristal com alça de couro, laço acetinado e
+              cartão personalizado escrito à mão.
             </p>
 
-            <ul class="kit-items-list">
-              <li class="kit-item">
-                <i class="fas fa-check-circle"></i>
-                <span><strong>1x Vela Aromática 160g</strong> — Cera vegetal de coco, copo pesado Nadir e pavio de
-                  madeira crepitante.</span>
-              </li>
-              <li class="kit-item">
-                <i class="fas fa-check-circle"></i>
-                <span><strong>1x Difusor de Ambientes 200ml</strong> — Frasco de vidro nobre com varetas de fibra
-                  condutora de alta performance.</span>
-              </li>
-              <li class="kit-item">
-                <i class="fas fa-check-circle"></i>
-                <span><strong>1x Sacola Riviera Transparente</strong> — PVC cristal estruturado com alça de couro
-                  legítimo pespontada.</span>
-              </li>
-              <li class="kit-item">
-                <i class="fas fa-check-circle"></i>
-                <span><strong>Laço Decorativo Acetinado</strong> montado à mão no atelier.</span>
-              </li>
-              <li class="kit-item">
-                <i class="fas fa-check-circle"></i>
-                <span><strong>Cartão com Dedicatória Personalizada</strong> caligrafada à mão de cortesia.</span>
-              </li>
-            </ul>
-
-            <!-- Seletor de Aroma com microcopy sensorial -->
+            <!-- Seletor de Aroma sincronizado com a foto inicial (Lavanda Francesa) -->
             <div class="scent-selector-group">
               <label class="scent-label">Escolha a Fragrância do seu Kit:</label>
               <div class="scent-options">
-                <button class="scent-pill active" data-scent="cha_branco">Chá Branco Real</button>
+                <button class="scent-pill active" data-scent="lavanda">Lavanda Francesa</button>
+                <button class="scent-pill" data-scent="cha_branco">Chá Branco Real</button>
                 <button class="scent-pill" data-scent="bamboo">Bamboo</button>
-                <button class="scent-pill" data-scent="lavanda">Lavanda Francesa</button>
                 <button class="scent-pill" data-scent="vanilla">Vanilla Bourbon</button>
                 <button class="scent-pill" data-scent="capim_limao">Capim-Limão</button>
               </div>
-              <div class="scent-desc-hint">Floral, fresco e elegante.</div>
+              <div class="scent-desc-hint">Floral, suave e acolhedor.</div>
               <div style="font-size: 0.8rem; color: var(--color-text-muted); margin-top: 6px;">
                 Não sabe qual fragrância escolher? <a href="#menu-olfativo"
                   style="text-decoration: underline; color: inherit;">Conheça nosso guia olfativo</a> ou <a
@@ -622,14 +621,14 @@
               <div class="price-card-line">
                 <span class="old-price">Cartão: <span>R$ 179,00</span> em até 3x sem juros</span>
               </div>
-              <div style="display: flex; align-items: baseline; gap: 8px;">
+              <div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;">
                 <span class="current-price">R$ 169,00</span>
                 <span class="pix-highlight-tag">no PIX (Economize R$ 10)</span>
               </div>
             </div>
 
             <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-              <button onclick="handleAddFeaturedKit('sacola')" class="btn-primary" style="flex: 1;">
+              <button onclick="handleAddFeaturedKit('sacola')" class="btn-primary" style="flex: 1; min-height: 50px;">
                 <i class="fas fa-shopping-bag"></i>
                 <span>Adicionar Kit Riviera à sacola</span>
               </button>
@@ -641,6 +640,39 @@
               <span><strong>Entrega Expressa Local:</strong> Pedidos confirmados até as 14h em dias úteis com opção de
                 entrega no mesmo dia via motoboy para Recife, Jaboatão e Reserva do Paiva.</span>
             </div>
+
+            <!-- Acordeão Limpo de Itens (Preserva toda a especificação sem empurrar o botão de compra) -->
+            <details class="kit-details-accordion">
+              <summary class="kit-details-summary">
+                <span>Ver o que acompanha este kit (5 itens)</span>
+                <i class="fas fa-chevron-down"></i>
+              </summary>
+              <ul class="kit-items-list">
+                <li class="kit-item">
+                  <i class="fas fa-check-circle"></i>
+                  <span><strong>1x Vela Aromática 160g</strong> — Cera vegetal de coco, copo pesado Nadir e pavio de
+                    madeira crepitante.</span>
+                </li>
+                <li class="kit-item">
+                  <i class="fas fa-check-circle"></i>
+                  <span><strong>1x Difusor de Ambientes 200ml</strong> — Frasco de vidro nobre com varetas de fibra
+                    condutora de alta performance.</span>
+                </li>
+                <li class="kit-item">
+                  <i class="fas fa-check-circle"></i>
+                  <span><strong>1x Sacola Riviera Transparente</strong> — PVC cristal estruturado com alça de couro
+                    legítimo pespontada.</span>
+                </li>
+                <li class="kit-item">
+                  <i class="fas fa-check-circle"></i>
+                  <span><strong>Laço Decorativo Acetinado</strong> montado à mão no atelier.</span>
+                </li>
+                <li class="kit-item">
+                  <i class="fas fa-check-circle"></i>
+                  <span><strong>Cartão com Dedicatória Personalizada</strong> caligrafada à mão de cortesia.</span>
+                </li>
+              </ul>
+            </details>
 
           </div>
 
@@ -683,47 +715,21 @@
             <span class="featured-eyebrow">Apresentação Premium • Fecho Magnético & Laço de Cetim</span>
             <h2 class="featured-title">Kit Grand Luxo — Uma apresentação à altura dos momentos especiais</h2>
             <p class="featured-desc">
-              Uma composição de vela aromática e difusor apresentada em uma caixa rígida preta com fechamento magnético,
-              laço de cetim e cartão personalizado. Um presente pensado para impressionar desde o primeiro detalhe.
+              Vela aromática 160g + difusor 200ml em caixa rígida preta reutilizável com fechamento magnético, laço de
+              cetim e cartão personalizado.
             </p>
 
-            <ul class="kit-items-list">
-              <li class="kit-item">
-                <i class="fas fa-check-circle"></i>
-                <span><strong>1x Vela Aromática 160g</strong> — Cera vegetal de coco, copo Nadir Rocks e pavio de
-                  madeira crepitante.</span>
-              </li>
-              <li class="kit-item">
-                <i class="fas fa-check-circle"></i>
-                <span><strong>1x Difusor de Ambientes 200ml</strong> — Vidro espesso quadrado com varetas de fibra
-                  condutora de alta performance.</span>
-              </li>
-              <li class="kit-item">
-                <i class="fas fa-check-circle"></i>
-                <span><strong>1x Caixa Rígida Cartonada Preta Yushima</strong> — Fechamento magnético invisível
-                  (22x17x9cm), reutilizável.</span>
-              </li>
-              <li class="kit-item">
-                <i class="fas fa-check-circle"></i>
-                <span><strong>Laço de Cetim Nobre</strong> feito à mão.</span>
-              </li>
-              <li class="kit-item">
-                <i class="fas fa-check-circle"></i>
-                <span><strong>Cartão com Dedicatória Personalizada</strong> caligrafada à mão de cortesia.</span>
-              </li>
-            </ul>
-
-            <!-- Seletor de Aroma com microcopy sensorial -->
+            <!-- Seletor de Aroma sincronizado com a foto inicial (Vanilla Bourbon) -->
             <div class="scent-selector-group">
               <label class="scent-label">Escolha a Fragrância do seu Kit:</label>
               <div class="scent-options">
-                <button class="scent-pill active" data-scent="cha_branco">Chá Branco Real</button>
+                <button class="scent-pill active" data-scent="vanilla">Vanilla Bourbon</button>
+                <button class="scent-pill" data-scent="cha_branco">Chá Branco Real</button>
                 <button class="scent-pill" data-scent="bamboo">Bamboo</button>
                 <button class="scent-pill" data-scent="lavanda">Lavanda Francesa</button>
-                <button class="scent-pill" data-scent="vanilla">Vanilla Bourbon</button>
                 <button class="scent-pill" data-scent="capim_limao">Capim-Limão</button>
               </div>
-              <div class="scent-desc-hint">Floral, fresco e elegante.</div>
+              <div class="scent-desc-hint">Adocicado, quente e envolvente.</div>
               <div style="font-size: 0.8rem; color: var(--color-text-muted); margin-top: 6px;">
                 Não sabe qual fragrância escolher? <a href="#menu-olfativo"
                   style="text-decoration: underline; color: inherit;">Conheça nosso guia olfativo</a> ou <a
@@ -738,14 +744,14 @@
               <div class="price-card-line">
                 <span class="old-price">Cartão: <span>R$ 229,00</span> em até 3x sem juros</span>
               </div>
-              <div style="display: flex; align-items: baseline; gap: 8px;">
+              <div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;">
                 <span class="current-price">R$ 219,00</span>
                 <span class="pix-highlight-tag">no PIX (Economize R$ 10)</span>
               </div>
             </div>
 
             <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-              <button onclick="handleAddFeaturedKit('caixa')" class="btn-primary" style="flex: 1;">
+              <button onclick="handleAddFeaturedKit('caixa')" class="btn-primary" style="flex: 1; min-height: 50px;">
                 <i class="fas fa-shopping-bag"></i>
                 <span>Adicionar Kit Grand Luxo à sacola</span>
               </button>
@@ -758,6 +764,639 @@
                 entrega no mesmo dia via motoboy para Recife, Jaboatão e Reserva do Paiva.</span>
             </div>
 
+            <!-- Acordeão Limpo de Itens -->
+            <details class="kit-details-accordion">
+              <summary class="kit-details-summary">
+                <span>Ver o que acompanha este kit (5 itens)</span>
+                <i class="fas fa-chevron-down"></i>
+              </summary>
+              <ul class="kit-items-list">
+                <li class="kit-item">
+                  <i class="fas fa-check-circle"></i>
+                  <span><strong>1x Vela Aromática 160g</strong> — Cera vegetal de coco, copo Nadir Rocks e pavio de
+                    madeira crepitante.</span>
+                </li>
+                <li class="kit-item">
+                  <i class="fas fa-check-circle"></i>
+                  <span><strong>1x Difusor de Ambientes 200ml</strong> — Vidro espesso quadrado com varetas de fibra
+                    condutora de alta performance.</span>
+                </li>
+                <li class="kit-item">
+                  <i class="fas fa-check-circle"></i>
+                  <span><strong>1x Caixa Rígida Cartonada Preta Yushima</strong> — Fechamento magnético invisível
+                    (22x17x9cm), reutilizável.</span>
+                </li>
+                <li class="kit-item">
+                  <i class="fas fa-check-circle"></i>
+                  <span><strong>Laço de Cetim Nobre</strong> feito à mão.</span>
+                </li>
+                <li class="kit-item">
+                  <i class="fas fa-check-circle"></i>
+                  <span><strong>Cartão com Dedicatória Personalizada</strong> caligrafada à mão de cortesia.</span>
+                </li>
+              </ul>
+            </details>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 8. CATÁLOGO INDIVIDUAL: VELAS E DIFUSORES -->
+    <section id="catalogo" class="section">
+      <div class="container">
+
+        <div class="section-header">
+          <span class="section-tag">Nossa Coleção</span>
+          <h2 class="section-title">Velas e Difusores Artesanais</h2>
+          <p class="section-desc">
+            Escolha suas fragrâncias favoritas em velas em cera de coco ou difusores aromáticos com varetas de fibra.
+          </p>
+        </div>
+
+        <!-- Filtros Rápidos de Categoria -->
+        <div class="catalog-filters">
+          <button class="catalog-filter-btn" data-filter="bestsellers" onclick="filterCatalog('bestsellers', this)">⭐
+            Mais Vendidos</button>
+          <button class="catalog-filter-btn active" data-filter="all" onclick="filterCatalog('all', this)">Coleção
+            Completa</button>
+          <button class="catalog-filter-btn" id="velas" data-filter="velas" onclick="filterCatalog('velas', this)">Velas
+            Artesanais 160g (5)</button>
+          <button class="catalog-filter-btn" id="difusores" data-filter="difusores"
+            onclick="filterCatalog('difusores', this)">Difusores Aromáticos 200ml (5)</button>
+          <button class="catalog-filter-btn" data-filter="acessorios"
+            onclick="filterCatalog('acessorios', this)">Acessórios & Rituais (1)</button>
+        </div>
+
+        <div class="catalog-grid" id="mainCatalogGrid">
+
+          <!-- PRODUTO 1: VELA LAVANDA FRANCESA -->
+          <div class="product-card" data-category="velas" data-bestseller="true" data-product-box>
+            <div class="product-media-box">
+              <img src="assets/produtos/vela-lavanda-2.webp" alt="Vela Artesanal Lavanda Francesa" loading="lazy"
+                width="400" height="400">
+              <span class="product-badge">Pavio de Madeira</span>
+              <div class="media-thumbs">
+                <button class="thumb-btn active" title="Frasco Oficial"
+                  onclick="handleThumbClick(this, 'assets/produtos/vela-lavanda-2.webp')">
+                  <img src="assets/produtos/thumbs/vela-lavanda-2.webp" alt="Vela Lavanda 2" loading="lazy" width="60"
+                    height="60">
+                </button>
+                <button class="thumb-btn" title="Cenário de Leitura"
+                  onclick="handleThumbClick(this, 'assets/produtos/vela-lavanda-3.webp')">
+                  <img src="assets/produtos/thumbs/vela-lavanda-3.webp" alt="Vela Lavanda 3" loading="lazy" width="60"
+                    height="60">
+                </button>
+                <button class="thumb-btn" title="Ambiente de Spa"
+                  onclick="handleThumbClick(this, 'assets/produtos/vela-lavanda-banheiro.webp')">
+                  <img src="assets/produtos/thumbs/vela-lavanda-banheiro.webp" alt="Vela Banheiro" loading="lazy"
+                    width="60" height="60">
+                </button>
+              </div>
+            </div>
+
+            <div class="product-info">
+              <span class="product-category">Vela em Cera de Coco • Floral Suave</span>
+              <h3 class="product-title">Vela Lavanda Francesa 160g</h3>
+              <p class="product-excerpt">
+                Atmosfera suave e acolhedora com notas de lavanda provençal e fava tonka.
+              </p>
+
+              <div class="product-specs">
+                <span><i class="far fa-clock"></i> ~32h queima</span>
+                <span><i class="fas fa-seedling"></i> Cera de Coco</span>
+              </div>
+
+              <div class="product-footer">
+                <div class="product-price-block">
+                  <span class="product-card-old">Cartão: <span>R$ 74,90</span></span>
+                  <span class="product-card-price">R$ 69,90</span>
+                  <span class="product-card-pix">no PIX (Economize R$ 5)</span>
+                </div>
+                <button
+                  onclick="handleAddSingleProduct('Vela Lavanda Francesa 160g', 'Lavanda Francesa', 69.90, 'assets/produtos/vela-lavanda-2.webp')"
+                  class="btn-card-add">
+                  <i class="fas fa-shopping-bag"></i> <span>Adicionar</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRODUTO 2: VELA VANILLA BOURBON -->
+          <div class="product-card" data-category="velas" data-bestseller="true" data-product-box>
+            <div class="product-media-box">
+              <img src="assets/produtos/vela-vanilla-2b.webp" alt="Vela Artesanal Vanilla Bourbon" loading="lazy"
+                width="400" height="400">
+              <span class="product-badge">Pavio de Madeira</span>
+              <div class="media-thumbs">
+                <button class="thumb-btn active" title="Frasco Oficial"
+                  onclick="handleThumbClick(this, 'assets/produtos/vela-vanilla-2b.webp')">
+                  <img src="assets/produtos/thumbs/vela-vanilla-2b.webp" alt="Vela Vanilla" loading="lazy" width="60"
+                    height="60">
+                </button>
+                <button class="thumb-btn" title="Cenário Nobre"
+                  onclick="handleThumbClick(this, 'assets/produtos/vela-vanilla-2a.webp')">
+                  <img src="assets/produtos/thumbs/vela-vanilla-2a.webp" alt="Vela Vanilla 2" loading="lazy" width="60"
+                    height="60">
+                </button>
+                <button class="thumb-btn" title="Ambiente Íntimo"
+                  onclick="handleThumbClick(this, 'assets/produtos/vela-venilla-banheiro.webp')">
+                  <img src="assets/produtos/thumbs/vela-venilla-banheiro.webp" alt="Vela Vanilla Banheiro"
+                    loading="lazy" width="60" height="60">
+                </button>
+              </div>
+            </div>
+
+            <div class="product-info">
+              <span class="product-category">Vela em Cera de Coco • Oriental Amadeirado</span>
+              <h3 class="product-title">Vela Vanilla Bourbon 160g</h3>
+              <p class="product-excerpt">
+                Baunilha quente com notas de especiarias e fundo amadeirado acolhedor.
+              </p>
+
+              <div class="product-specs">
+                <span><i class="far fa-clock"></i> ~32h queima</span>
+                <span><i class="fas fa-seedling"></i> Cera de Coco</span>
+              </div>
+
+              <div class="product-footer">
+                <div class="product-price-block">
+                  <span class="product-card-old">Cartão: <span>R$ 74,90</span></span>
+                  <span class="product-card-price">R$ 69,90</span>
+                  <span class="product-card-pix">no PIX (Economize R$ 5)</span>
+                </div>
+                <button
+                  onclick="handleAddSingleProduct('Vela Vanilla Bourbon 160g', 'Vanilla Bourbon', 69.90, 'assets/produtos/vela-vanilla-2b.webp')"
+                  class="btn-card-add">
+                  <i class="fas fa-shopping-bag"></i> <span>Adicionar</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRODUTO 3: VELA CAPIM-LIMÃO -->
+          <div class="product-card" data-category="velas" data-product-box>
+            <div class="product-media-box">
+              <img src="assets/produtos/vela-capim-limao-2.webp" alt="Vela Artesanal Capim-Limão" loading="lazy"
+                width="400" height="400">
+              <span class="product-badge">Pavio de Madeira</span>
+              <div class="media-thumbs">
+                <button class="thumb-btn active" title="Frasco Oficial"
+                  onclick="handleThumbClick(this, 'assets/produtos/vela-capim-limao-2.webp')">
+                  <img src="assets/produtos/thumbs/vela-capim-limao-2.webp" alt="Vela Capim-Limão 2" loading="lazy"
+                    width="60" height="60">
+                </button>
+                <button class="thumb-btn" title="Cenário Fresco"
+                  onclick="handleThumbClick(this, 'assets/produtos/vela-capim-limao-3.webp')">
+                  <img src="assets/produtos/thumbs/vela-capim-limao-3.webp" alt="Vela Capim-Limão 3" loading="lazy"
+                    width="60" height="60">
+                </button>
+                <button class="thumb-btn" title="Cenário Spa"
+                  onclick="handleThumbClick(this, 'assets/produtos/vela-capim-limao-banheiro-spa.webp')">
+                  <img src="assets/produtos/thumbs/vela-capim-limao-banheiro-spa.webp" alt="Vela Capim-Limão Spa"
+                    loading="lazy" width="60" height="60">
+                </button>
+              </div>
+            </div>
+
+            <div class="product-info">
+              <span class="product-category">Vela em Cera de Coco • Cítrico Fresco</span>
+              <h3 class="product-title">Vela Capim-Limão 160g</h3>
+              <p class="product-excerpt">
+                Sensação olfativa de frescor com capim-santo e raspas de limão siciliano.
+              </p>
+
+              <div class="product-specs">
+                <span><i class="far fa-clock"></i> ~32h queima</span>
+                <span><i class="fas fa-seedling"></i> Cera de Coco</span>
+              </div>
+
+              <div class="product-footer">
+                <div class="product-price-block">
+                  <span class="product-card-old">Cartão: <span>R$ 74,90</span></span>
+                  <span class="product-card-price">R$ 69,90</span>
+                  <span class="product-card-pix">no PIX (Economize R$ 5)</span>
+                </div>
+                <button
+                  onclick="handleAddSingleProduct('Vela Capim-Limão 160g', 'Capim-Limão', 69.90, 'assets/produtos/vela-capim-limao-2.webp')"
+                  class="btn-card-add">
+                  <i class="fas fa-shopping-bag"></i> <span>Adicionar</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRODUTO 4: VELA BAMBOO -->
+          <div class="product-card" data-category="velas" data-product-box>
+            <div class="product-media-box">
+              <img src="assets/produtos/vela-bamboo-1.webp" alt="Vela Artesanal Bamboo" loading="lazy" width="400"
+                height="400">
+              <span class="product-badge">Pavio de Madeira</span>
+              <div class="media-thumbs">
+                <button class="thumb-btn active" title="Frasco Oficial"
+                  onclick="handleThumbClick(this, 'assets/produtos/vela-bamboo-1.webp')">
+                  <img src="assets/produtos/thumbs/vela-bamboo-1.webp" alt="Vela Bamboo 1" loading="lazy" width="60"
+                    height="60">
+                </button>
+                <button class="thumb-btn" title="Cenário Zen"
+                  onclick="handleThumbClick(this, 'assets/produtos/vela-bamboo-2.webp')">
+                  <img src="assets/produtos/thumbs/vela-bamboo-2.webp" alt="Vela Bamboo 2" loading="lazy" width="60"
+                    height="60">
+                </button>
+                <button class="thumb-btn" title="Ambiente Quarto"
+                  onclick="handleThumbClick(this, 'assets/produtos/vela-bamboo-3.webp')">
+                  <img src="assets/produtos/thumbs/vela-bamboo-3.webp" alt="Vela Bamboo 3" loading="lazy" width="60"
+                    height="60">
+                </button>
+              </div>
+            </div>
+
+            <div class="product-info">
+              <span class="product-category">Vela em Cera de Coco • Frescor Verde</span>
+              <h3 class="product-title">Vela Bamboo 160g</h3>
+              <p class="product-excerpt">
+                Frescor verde e natural de folhas de bambu, lírio do vale e cedro branco.
+              </p>
+
+              <div class="product-specs">
+                <span><i class="far fa-clock"></i> ~32h queima</span>
+                <span><i class="fas fa-seedling"></i> Cera de Coco</span>
+              </div>
+
+              <div class="product-footer">
+                <div class="product-price-block">
+                  <span class="product-card-old">Cartão: <span>R$ 74,90</span></span>
+                  <span class="product-card-price">R$ 69,90</span>
+                  <span class="product-card-pix">no PIX (Economize R$ 5)</span>
+                </div>
+                <button
+                  onclick="handleAddSingleProduct('Vela Bamboo 160g', 'Bamboo', 69.90, 'assets/produtos/vela-bamboo-1.webp')"
+                  class="btn-card-add">
+                  <i class="fas fa-shopping-bag"></i> <span>Adicionar</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRODUTO 5: VELA CHÁ BRANCO REAL -->
+          <div class="product-card" data-category="velas" data-product-box>
+            <div class="product-media-box">
+              <img src="assets/produtos/vela-cha-branco-1.webp" alt="Vela Artesanal Chá Branco Real" loading="lazy"
+                width="400" height="400">
+              <span class="product-badge">Pavio de Madeira</span>
+              <div class="media-thumbs">
+                <button class="thumb-btn active" title="Frasco Oficial"
+                  onclick="handleThumbClick(this, 'assets/produtos/vela-cha-branco-1.webp')">
+                  <img src="assets/produtos/thumbs/vela-cha-branco-1.webp" alt="Vela Chá Branco 1" loading="lazy"
+                    width="60" height="60">
+                </button>
+                <button class="thumb-btn" title="Cenário Nobre"
+                  onclick="handleThumbClick(this, 'assets/produtos/vela-cha-branco-2.webp')">
+                  <img src="assets/produtos/thumbs/vela-cha-branco-2.webp" alt="Vela Chá Branco 2" loading="lazy"
+                    width="60" height="60">
+                </button>
+                <button class="thumb-btn" title="Close do Rótulo"
+                  onclick="handleThumbClick(this, 'assets/produtos/vela-cha-branco-3.webp')">
+                  <img src="assets/produtos/thumbs/vela-cha-branco-3.webp" alt="Vela Chá Branco 3" loading="lazy"
+                    width="60" height="60">
+                </button>
+              </div>
+            </div>
+
+            <div class="product-info">
+              <span class="product-category">Vela em Cera de Coco • Floral Cítrico Elegante</span>
+              <h3 class="product-title">Vela Chá Branco Real 160g</h3>
+              <p class="product-excerpt">
+                Atmosfera fresca e elegante com jasmim, lima da pérsia e notas de sândalo.
+              </p>
+
+              <div class="product-specs">
+                <span><i class="far fa-clock"></i> ~32h queima</span>
+                <span><i class="fas fa-seedling"></i> Cera de Coco</span>
+              </div>
+
+              <div class="product-footer">
+                <div class="product-price-block">
+                  <span class="product-card-old">Cartão: <span>R$ 74,90</span></span>
+                  <span class="product-card-price">R$ 69,90</span>
+                  <span class="product-card-pix">no PIX (Economize R$ 5)</span>
+                </div>
+                <button
+                  onclick="handleAddSingleProduct('Vela Chá Branco Real 160g', 'Chá Branco Real', 69.90, 'assets/produtos/vela-cha-branco-1.webp')"
+                  class="btn-card-add">
+                  <i class="fas fa-shopping-bag"></i> <span>Adicionar</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRODUTO 6: DIFUSOR CHÁ BRANCO REAL -->
+          <div class="product-card" data-category="difusores" data-bestseller="true" data-product-box>
+            <div class="product-media-box">
+              <img src="assets/produtos/difusor-cha-branco-1.webp" alt="Difusor Aromático Chá Branco Real"
+                loading="lazy" width="400" height="400">
+              <span class="product-badge">Difusão Contínua</span>
+              <div class="media-thumbs">
+                <button class="thumb-btn active" title="Frasco Oficial"
+                  onclick="handleThumbClick(this, 'assets/produtos/difusor-cha-branco-1.webp')">
+                  <img src="assets/produtos/thumbs/difusor-cha-branco-1.webp" alt="Difusor Chá Branco 1" loading="lazy"
+                    width="60" height="60">
+                </button>
+                <button class="thumb-btn" title="Cenário Nobre"
+                  onclick="handleThumbClick(this, 'assets/produtos/difusor-cha-branco-2.webp')">
+                  <img src="assets/produtos/thumbs/difusor-cha-branco-2.webp" alt="Difusor Chá Branco 2" loading="lazy"
+                    width="60" height="60">
+                </button>
+                <button class="thumb-btn" title="Sala Fim de Tarde"
+                  onclick="handleThumbClick(this, 'assets/produtos/difusor-cha-branco-sala-fim-de-tarde.webp')">
+                  <img src="assets/produtos/thumbs/difusor-cha-branco-sala-fim-de-tarde.webp" alt="Difusor Sala"
+                    loading="lazy" width="60" height="60">
+                </button>
+              </div>
+            </div>
+
+            <div class="product-info">
+              <span class="product-category">Difusor 200ml • Floral Cítrico Elegante</span>
+              <h3 class="product-title">Difusor Chá Branco Real 200ml</h3>
+              <p class="product-excerpt">
+                Frasco de vidro com varetas condutoras de fibra para aromatização contínua e equilibrada.
+              </p>
+
+              <div class="product-specs">
+                <span><i class="far fa-calendar-alt"></i> ~60 dias</span>
+                <span><i class="fas fa-tint"></i> 200ml líquido</span>
+              </div>
+
+              <div class="product-footer">
+                <div class="product-price-block">
+                  <span class="product-card-old">Cartão: <span>R$ 84,90</span></span>
+                  <span class="product-card-price">R$ 79,90</span>
+                  <span class="product-card-pix">no PIX (Economize R$ 5)</span>
+                </div>
+                <button
+                  onclick="handleAddSingleProduct('Difusor Chá Branco Real 200ml', 'Chá Branco Real', 79.90, 'assets/produtos/difusor-cha-branco-1.webp')"
+                  class="btn-card-add">
+                  <i class="fas fa-shopping-bag"></i> <span>Adicionar</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRODUTO 7: DIFUSOR BAMBOO -->
+          <div class="product-card" data-category="difusores" data-product-box>
+            <div class="product-media-box">
+              <img src="assets/produtos/difusor-bamboo-main.webp" alt="Difusor Aromático Bamboo" loading="lazy"
+                width="400" height="400">
+              <span class="product-badge">Difusão Contínua</span>
+              <div class="media-thumbs">
+                <button class="thumb-btn active" title="Frasco Oficial"
+                  onclick="handleThumbClick(this, 'assets/produtos/difusor-bamboo-main.webp')">
+                  <img src="assets/produtos/thumbs/difusor-bamboo-main.webp" alt="Difusor Bamboo" loading="lazy"
+                    width="60" height="60">
+                </button>
+                <button class="thumb-btn" title="Cenário Zen 1"
+                  onclick="handleThumbClick(this, 'assets/produtos/difusor-bamboo-1.webp')">
+                  <img src="assets/produtos/thumbs/difusor-bamboo-1.webp" alt="Difusor Bamboo 1" loading="lazy"
+                    width="60" height="60">
+                </button>
+                <button class="thumb-btn" title="Cenário Zen 2"
+                  onclick="handleThumbClick(this, 'assets/produtos/difusor-bamboo-2.webp')">
+                  <img src="assets/produtos/thumbs/difusor-bamboo-2.webp" alt="Difusor Bamboo 2" loading="lazy"
+                    width="60" height="60">
+                </button>
+              </div>
+            </div>
+
+            <div class="product-info">
+              <span class="product-category">Difusor 200ml • Frescor Verde</span>
+              <h3 class="product-title">Difusor Bamboo 200ml</h3>
+              <p class="product-excerpt">
+                Fragrância leve e refrescante de bambu verde com notas suaves amadeiradas.
+              </p>
+
+              <div class="product-specs">
+                <span><i class="far fa-calendar-alt"></i> ~60 dias</span>
+                <span><i class="fas fa-tint"></i> 200ml líquido</span>
+              </div>
+
+              <div class="product-footer">
+                <div class="product-price-block">
+                  <span class="product-card-old">Cartão: <span>R$ 84,90</span></span>
+                  <span class="product-card-price">R$ 79,90</span>
+                  <span class="product-card-pix">no PIX (Economize R$ 5)</span>
+                </div>
+                <button
+                  onclick="handleAddSingleProduct('Difusor Bamboo 200ml', 'Bamboo', 79.90, 'assets/produtos/difusor-bamboo-main.webp')"
+                  class="btn-card-add">
+                  <i class="fas fa-shopping-bag"></i> <span>Adicionar</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRODUTO 8: DIFUSOR CAPIM-LIMÃO -->
+          <div class="product-card" data-category="difusores" data-product-box>
+            <div class="product-media-box">
+              <img src="assets/produtos/difusor-capim-limao-1.webp" alt="Difusor Aromático Capim-Limão" loading="lazy"
+                width="400" height="400">
+              <span class="product-badge">Difusão Contínua</span>
+              <div class="media-thumbs">
+                <button class="thumb-btn active" title="Frasco Oficial"
+                  onclick="handleThumbClick(this, 'assets/produtos/difusor-capim-limao-1.webp')">
+                  <img src="assets/produtos/thumbs/difusor-capim-limao-1.webp" alt="Difusor Capim-Limão 1"
+                    loading="lazy" width="60" height="60">
+                </button>
+                <button class="thumb-btn" title="Cenário Cítrico"
+                  onclick="handleThumbClick(this, 'assets/produtos/difusor-capim-limao-2.webp')">
+                  <img src="assets/produtos/thumbs/difusor-capim-limao-2.webp" alt="Difusor Capim-Limão 2"
+                    loading="lazy" width="60" height="60">
+                </button>
+                <button class="thumb-btn" title="Ambiente Solar"
+                  onclick="handleThumbClick(this, 'assets/produtos/difusor-capim-limao-5.webp')">
+                  <img src="assets/produtos/thumbs/difusor-capim-limao-5.webp" alt="Difusor Capim-Limão 3"
+                    loading="lazy" width="60" height="60">
+                </button>
+              </div>
+            </div>
+
+            <div class="product-info">
+              <span class="product-category">Difusor 200ml • Cítrico Solar</span>
+              <h3 class="product-title">Difusor Capim-Limão 200ml</h3>
+              <p class="product-excerpt">
+                Perfuma o ambiente com notas cítricas revigorantes e agradáveis de capim-santo.
+              </p>
+
+              <div class="product-specs">
+                <span><i class="far fa-calendar-alt"></i> ~60 dias</span>
+                <span><i class="fas fa-tint"></i> 200ml líquido</span>
+              </div>
+
+              <div class="product-footer">
+                <div class="product-price-block">
+                  <span class="product-card-old">Cartão: <span>R$ 84,90</span></span>
+                  <span class="product-card-price">R$ 79,90</span>
+                  <span class="product-card-pix">no PIX (Economize R$ 5)</span>
+                </div>
+                <button
+                  onclick="handleAddSingleProduct('Difusor Capim-Limão 200ml', 'Capim-Limão', 79.90, 'assets/produtos/difusor-capim-limao-1.webp')"
+                  class="btn-card-add">
+                  <i class="fas fa-shopping-bag"></i> <span>Adicionar</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRODUTO 9: DIFUSOR VANILLA BOURBON -->
+          <div class="product-card" data-category="difusores" data-product-box>
+            <div class="product-media-box">
+              <img src="assets/produtos/difusor-vanilla-1.webp" alt="Difusor Aromático Vanilla Bourbon" loading="lazy"
+                width="400" height="400">
+              <span class="product-badge">Difusão Contínua</span>
+              <div class="media-thumbs">
+                <button class="thumb-btn active" title="Frasco Oficial"
+                  onclick="handleThumbClick(this, 'assets/produtos/difusor-vanilla-1.webp')">
+                  <img src="assets/produtos/thumbs/difusor-vanilla-1.webp" alt="Difusor Vanilla 1" loading="lazy"
+                    width="60" height="60">
+                </button>
+                <button class="thumb-btn" title="Cenário Quente"
+                  onclick="handleThumbClick(this, 'assets/produtos/difusor-vanilla-2.webp')">
+                  <img src="assets/produtos/thumbs/difusor-vanilla-2.webp" alt="Difusor Vanilla 2" loading="lazy"
+                    width="60" height="60">
+                </button>
+                <button class="thumb-btn" title="Ambiente Nobre"
+                  onclick="handleThumbClick(this, 'assets/produtos/difusor-vanilla-3.webp')">
+                  <img src="assets/produtos/thumbs/difusor-vanilla-3.webp" alt="Difusor Vanilla 3" loading="lazy"
+                    width="60" height="60">
+                </button>
+              </div>
+            </div>
+
+            <div class="product-info">
+              <span class="product-category">Difusor 200ml • Oriental Amadeirado</span>
+              <h3 class="product-title">Difusor Vanilla Bourbon 200ml</h3>
+              <p class="product-excerpt">
+                Fragrância envolvente de baunilha madura e madeiras para ambientes acolhedores.
+              </p>
+
+              <div class="product-specs">
+                <span><i class="far fa-calendar-alt"></i> ~60 dias</span>
+                <span><i class="fas fa-tint"></i> 200ml líquido</span>
+              </div>
+
+              <div class="product-footer">
+                <div class="product-price-block">
+                  <span class="product-card-old">Cartão: <span>R$ 84,90</span></span>
+                  <span class="product-card-price">R$ 79,90</span>
+                  <span class="product-card-pix">no PIX (Economize R$ 5)</span>
+                </div>
+                <button
+                  onclick="handleAddSingleProduct('Difusor Vanilla Bourbon 200ml', 'Vanilla Bourbon', 79.90, 'assets/produtos/difusor-vanilla-1.webp')"
+                  class="btn-card-add">
+                  <i class="fas fa-shopping-bag"></i> <span>Adicionar</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRODUTO 10: DIFUSOR LAVANDA PROVENÇAL -->
+          <div class="product-card" data-category="difusores" data-product-box>
+            <div class="product-media-box">
+              <img src="assets/produtos/difusor-lavanda-1.webp" alt="Difusor Aromático Lavanda Francesa" loading="lazy"
+                width="400" height="400">
+              <span class="product-badge">Difusão Contínua</span>
+              <div class="media-thumbs">
+                <button class="thumb-btn active" title="Frasco Oficial"
+                  onclick="handleThumbClick(this, 'assets/produtos/difusor-lavanda-1.webp')">
+                  <img src="assets/produtos/thumbs/difusor-lavanda-1.webp" alt="Difusor Lavanda 1" loading="lazy"
+                    width="60" height="60">
+                </button>
+                <button class="thumb-btn" title="Cenário Calmo"
+                  onclick="handleThumbClick(this, 'assets/produtos/difusor-lavanda-2.webp')">
+                  <img src="assets/produtos/thumbs/difusor-lavanda-2.webp" alt="Difusor Lavanda 2" loading="lazy"
+                    width="60" height="60">
+                </button>
+                <button class="thumb-btn" title="Ambiente de Leitura"
+                  onclick="handleThumbClick(this, 'assets/produtos/difusor-lavanda-3.webp')">
+                  <img src="assets/produtos/thumbs/difusor-lavanda-3.webp" alt="Difusor Lavanda 3" loading="lazy"
+                    width="60" height="60">
+                </button>
+              </div>
+            </div>
+
+            <div class="product-info">
+              <span class="product-category">Difusor 200ml • Floral Suave</span>
+              <h3 class="product-title">Difusor Lavanda Francesa 200ml</h3>
+              <p class="product-excerpt">
+                Difusão suave de lavanda com toque delicado. Ideal para cabeceiras e lavabos.
+              </p>
+
+              <div class="product-specs">
+                <span><i class="far fa-calendar-alt"></i> ~60 dias</span>
+                <span><i class="fas fa-tint"></i> 200ml líquido</span>
+              </div>
+
+              <div class="product-footer">
+                <div class="product-price-block">
+                  <span class="product-card-old">Cartão: <span>R$ 84,90</span></span>
+                  <span class="product-card-price">R$ 79,90</span>
+                  <span class="product-card-pix">no PIX (Economize R$ 5)</span>
+                </div>
+                <button
+                  onclick="handleAddSingleProduct('Difusor Lavanda Francesa 200ml', 'Lavanda Francesa', 79.90, 'assets/produtos/difusor-lavanda-1.webp')"
+                  class="btn-card-add">
+                  <i class="fas fa-shopping-bag"></i> <span>Adicionar</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRODUTO 11: ACENDEDOR ELÉTRICO DE PLASMA USB -->
+          <div class="product-card" data-category="acessorios" data-bestseller="true" data-product-box>
+            <div class="product-media-box">
+              <img src="assets/produtos/acendedor-eletrico-dourado.webp" alt="Acendedor Elétrico de Plasma Dom Duarte"
+                loading="lazy" width="400" height="400">
+              <span class="product-badge">Recarregável USB</span>
+              <div class="media-thumbs">
+                <button class="thumb-btn active" title="Dourado Nobre"
+                  onclick="handleThumbClick(this, 'assets/produtos/acendedor-eletrico-dourado.webp')">
+                  <img src="assets/produtos/thumbs/acendedor-eletrico-dourado.webp" alt="Acendedor Dourado"
+                    loading="lazy" width="60" height="60">
+                </button>
+                <button class="thumb-btn" title="Cores da Linha"
+                  onclick="handleThumbClick(this, 'assets/produtos/acendedor-eletrico-cores.webp')">
+                  <img src="assets/produtos/thumbs/acendedor-eletrico-cores.webp" alt="Acendedor Cores" loading="lazy"
+                    width="60" height="60">
+                </button>
+              </div>
+            </div>
+
+            <div class="product-info">
+              <span class="product-category">Acessório de Luxo • Arco de Plasma</span>
+              <h3 class="product-title">Acendedor Elétrico de Plasma USB</h3>
+              <p class="product-excerpt">
+                Haste articulada 360°, à prova de vento e recarregável. O ritual de acender velas sem fósforos ou gás.
+              </p>
+
+              <div class="product-specs">
+                <span><i class="fas fa-bolt"></i> Arco Elétrico</span>
+                <span><i class="fas fa-battery-three-quarters"></i> USB Recarregável</span>
+              </div>
+
+              <div class="product-footer">
+                <div class="product-price-block">
+                  <span class="product-card-old">Cartão: <span>R$ 44,90</span></span>
+                  <span class="product-card-price">R$ 39,90</span>
+                  <span class="product-card-pix">no PIX (Economize R$ 5)</span>
+                </div>
+                <button
+                  onclick="handleAddSingleProduct('Acendedor Elétrico de Plasma', 'Dourado / Preto', 39.90, 'assets/produtos/acendedor-eletrico-dourado.webp')"
+                  class="btn-card-add">
+                  <i class="fas fa-shopping-bag"></i> <span>Adicionar</span>
+                </button>
+              </div>
+            </div>
           </div>
 
         </div>
@@ -883,606 +1522,6 @@
             <span>Encontrar meu presente</span>
             <i class="fas fa-arrow-right"></i>
           </a>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- 8. CATÁLOGO INDIVIDUAL: VELAS E DIFUSORES -->
-    <section id="catalogo" class="section">
-      <div class="container">
-
-        <div class="section-header">
-          <span class="section-tag">Nossa Coleção</span>
-          <h2 class="section-title">Velas e Difusores Artesanais</h2>
-          <p class="section-desc">
-            Escolha suas fragrâncias favoritas em velas em cera de coco ou difusores aromáticos com varetas de fibra.
-          </p>
-        </div>
-
-        <!-- Filtros Rápidos de Categoria -->
-        <div class="catalog-filters">
-          <button class="catalog-filter-btn" data-filter="bestsellers" onclick="filterCatalog('bestsellers', this)">⭐
-            Mais Vendidos</button>
-          <button class="catalog-filter-btn active" data-filter="all" onclick="filterCatalog('all', this)">Coleção
-            Completa</button>
-          <button class="catalog-filter-btn" id="velas" data-filter="velas" onclick="filterCatalog('velas', this)">Velas
-            Artesanais 160g (5)</button>
-          <button class="catalog-filter-btn" id="difusores" data-filter="difusores"
-            onclick="filterCatalog('difusores', this)">Difusores Aromáticos 200ml (5)</button>
-          <button class="catalog-filter-btn" data-filter="acessorios"
-            onclick="filterCatalog('acessorios', this)">Acessórios & Rituais (1)</button>
-        </div>
-
-        <div class="catalog-grid" id="mainCatalogGrid">
-
-          <!-- PRODUTO 1: VELA LAVANDA FRANCESA -->
-          <div class="product-card" data-category="velas" data-bestseller="true" data-product-box>
-            <div class="product-media-box">
-              <img src="assets/produtos/vela-lavanda-2.webp" alt="Vela Artesanal Lavanda Francesa" loading="lazy"
-                width="400" height="400">
-              <span class="product-badge">Pavio de Madeira</span>
-              <div class="media-thumbs">
-                <button class="thumb-btn active" title="Frasco Oficial"
-                  onclick="handleThumbClick(this, 'assets/produtos/vela-lavanda-2.webp')">
-                  <img src="assets/produtos/thumbs/vela-lavanda-2.webp" alt="Vela Lavanda 2" loading="lazy" width="60"
-                    height="60">
-                </button>
-                <button class="thumb-btn" title="Cenário de Leitura"
-                  onclick="handleThumbClick(this, 'assets/produtos/vela-lavanda-3.webp')">
-                  <img src="assets/produtos/thumbs/vela-lavanda-3.webp" alt="Vela Lavanda 3" loading="lazy" width="60"
-                    height="60">
-                </button>
-                <button class="thumb-btn" title="Ambiente de Spa"
-                  onclick="handleThumbClick(this, 'assets/produtos/vela-lavanda-banheiro.webp')">
-                  <img src="assets/produtos/thumbs/vela-lavanda-banheiro.webp" alt="Vela Banheiro" loading="lazy"
-                    width="60" height="60">
-                </button>
-              </div>
-            </div>
-
-            <div class="product-info">
-              <span class="product-category">Vela em Cera de Coco • Floral Suave</span>
-              <h3 class="product-title">Vela Lavanda Francesa 160g</h3>
-              <p class="product-excerpt">
-                Atmosfera suave e acolhedora com notas de lavanda provençal e fava tonka.
-              </p>
-
-              <div class="product-specs">
-                <span><i class="far fa-clock"></i> ~32h queima</span>
-                <span><i class="fas fa-seedling"></i> Cera de Coco</span>
-              </div>
-
-              <div class="product-footer">
-                <div class="product-price-block">
-                  <span class="product-card-old">Cartão: <span>R$ 74,90</span></span>
-                  <span class="product-card-price">R$ 69,90</span>
-                  <span class="product-card-pix">no PIX (Economize R$ 5)</span>
-                </div>
-                <button
-                  onclick="handleAddSingleProduct('Vela Lavanda Francesa 160g', 'Lavanda Francesa', 69.90, 'assets/produtos/vela-lavanda-2.webp')"
-                  class="btn-card-add">
-                  Adicionar
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- PRODUTO 2: VELA VANILLA BOURBON -->
-          <div class="product-card" data-category="velas" data-bestseller="true" data-product-box>
-            <div class="product-media-box">
-              <img src="assets/produtos/vela-vanilla-2b.webp" alt="Vela Artesanal Vanilla Bourbon" loading="lazy"
-                width="400" height="400">
-              <span class="product-badge">Pavio de Madeira</span>
-              <div class="media-thumbs">
-                <button class="thumb-btn active" title="Frasco Oficial"
-                  onclick="handleThumbClick(this, 'assets/produtos/vela-vanilla-2b.webp')">
-                  <img src="assets/produtos/thumbs/vela-vanilla-2b.webp" alt="Vela Vanilla" loading="lazy" width="60"
-                    height="60">
-                </button>
-                <button class="thumb-btn" title="Cenário Nobre"
-                  onclick="handleThumbClick(this, 'assets/produtos/vela-vanilla-2a.webp')">
-                  <img src="assets/produtos/thumbs/vela-vanilla-2a.webp" alt="Vela Vanilla 2" loading="lazy" width="60"
-                    height="60">
-                </button>
-                <button class="thumb-btn" title="Ambiente Íntimo"
-                  onclick="handleThumbClick(this, 'assets/produtos/vela-venilla-banheiro.webp')">
-                  <img src="assets/produtos/thumbs/vela-venilla-banheiro.webp" alt="Vela Vanilla Banheiro"
-                    loading="lazy" width="60" height="60">
-                </button>
-              </div>
-            </div>
-
-            <div class="product-info">
-              <span class="product-category">Vela em Cera de Coco • Oriental Amadeirado</span>
-              <h3 class="product-title">Vela Vanilla Bourbon 160g</h3>
-              <p class="product-excerpt">
-                Baunilha quente com notas de especiarias e fundo amadeirado acolhedor.
-              </p>
-
-              <div class="product-specs">
-                <span><i class="far fa-clock"></i> ~32h queima</span>
-                <span><i class="fas fa-seedling"></i> Cera de Coco</span>
-              </div>
-
-              <div class="product-footer">
-                <div class="product-price-block">
-                  <span class="product-card-old">Cartão: <span>R$ 74,90</span></span>
-                  <span class="product-card-price">R$ 69,90</span>
-                  <span class="product-card-pix">no PIX (Economize R$ 5)</span>
-                </div>
-                <button
-                  onclick="handleAddSingleProduct('Vela Vanilla Bourbon 160g', 'Vanilla Bourbon', 69.90, 'assets/produtos/vela-vanilla-2b.webp')"
-                  class="btn-card-add">
-                  Adicionar
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- PRODUTO 3: VELA CAPIM-LIMÃO -->
-          <div class="product-card" data-category="velas" data-product-box>
-            <div class="product-media-box">
-              <img src="assets/produtos/vela-capim-limao-2.webp" alt="Vela Artesanal Capim-Limão" loading="lazy"
-                width="400" height="400">
-              <span class="product-badge">Pavio de Madeira</span>
-              <div class="media-thumbs">
-                <button class="thumb-btn active" title="Frasco Oficial"
-                  onclick="handleThumbClick(this, 'assets/produtos/vela-capim-limao-2.webp')">
-                  <img src="assets/produtos/thumbs/vela-capim-limao-2.webp" alt="Vela Capim-Limão 2" loading="lazy"
-                    width="60" height="60">
-                </button>
-                <button class="thumb-btn" title="Cenário Fresco"
-                  onclick="handleThumbClick(this, 'assets/produtos/vela-capim-limao-3.webp')">
-                  <img src="assets/produtos/thumbs/vela-capim-limao-3.webp" alt="Vela Capim-Limão 3" loading="lazy"
-                    width="60" height="60">
-                </button>
-                <button class="thumb-btn" title="Cenário Spa"
-                  onclick="handleThumbClick(this, 'assets/produtos/vela-capim-limao-banheiro-spa.webp')">
-                  <img src="assets/produtos/thumbs/vela-capim-limao-banheiro-spa.webp" alt="Vela Capim-Limão Spa"
-                    loading="lazy" width="60" height="60">
-                </button>
-              </div>
-            </div>
-
-            <div class="product-info">
-              <span class="product-category">Vela em Cera de Coco • Cítrico Fresco</span>
-              <h3 class="product-title">Vela Capim-Limão 160g</h3>
-              <p class="product-excerpt">
-                Sensação olfativa de frescor com capim-santo e raspas de limão siciliano.
-              </p>
-
-              <div class="product-specs">
-                <span><i class="far fa-clock"></i> ~32h queima</span>
-                <span><i class="fas fa-seedling"></i> Cera de Coco</span>
-              </div>
-
-              <div class="product-footer">
-                <div class="product-price-block">
-                  <span class="product-card-old">Cartão: <span>R$ 74,90</span></span>
-                  <span class="product-card-price">R$ 69,90</span>
-                  <span class="product-card-pix">no PIX (Economize R$ 5)</span>
-                </div>
-                <button
-                  onclick="handleAddSingleProduct('Vela Capim-Limão 160g', 'Capim-Limão', 69.90, 'assets/produtos/vela-capim-limao-2.webp')"
-                  class="btn-card-add">
-                  Adicionar
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- PRODUTO 4: VELA BAMBOO -->
-          <div class="product-card" data-category="velas" data-product-box>
-            <div class="product-media-box">
-              <img src="assets/produtos/vela-bamboo-1.webp" alt="Vela Artesanal Bamboo" loading="lazy" width="400"
-                height="400">
-              <span class="product-badge">Pavio de Madeira</span>
-              <div class="media-thumbs">
-                <button class="thumb-btn active" title="Frasco Oficial"
-                  onclick="handleThumbClick(this, 'assets/produtos/vela-bamboo-1.webp')">
-                  <img src="assets/produtos/thumbs/vela-bamboo-1.webp" alt="Vela Bamboo 1" loading="lazy" width="60"
-                    height="60">
-                </button>
-                <button class="thumb-btn" title="Cenário Zen"
-                  onclick="handleThumbClick(this, 'assets/produtos/vela-bamboo-2.webp')">
-                  <img src="assets/produtos/thumbs/vela-bamboo-2.webp" alt="Vela Bamboo 2" loading="lazy" width="60"
-                    height="60">
-                </button>
-                <button class="thumb-btn" title="Ambiente Quarto"
-                  onclick="handleThumbClick(this, 'assets/produtos/vela-bamboo-3.webp')">
-                  <img src="assets/produtos/thumbs/vela-bamboo-3.webp" alt="Vela Bamboo 3" loading="lazy" width="60"
-                    height="60">
-                </button>
-              </div>
-            </div>
-
-            <div class="product-info">
-              <span class="product-category">Vela em Cera de Coco • Frescor Verde</span>
-              <h3 class="product-title">Vela Bamboo 160g</h3>
-              <p class="product-excerpt">
-                Frescor verde e natural de folhas de bambu, lírio do vale e cedro branco.
-              </p>
-
-              <div class="product-specs">
-                <span><i class="far fa-clock"></i> ~32h queima</span>
-                <span><i class="fas fa-seedling"></i> Cera de Coco</span>
-              </div>
-
-              <div class="product-footer">
-                <div class="product-price-block">
-                  <span class="product-card-old">Cartão: <span>R$ 74,90</span></span>
-                  <span class="product-card-price">R$ 69,90</span>
-                  <span class="product-card-pix">no PIX (Economize R$ 5)</span>
-                </div>
-                <button
-                  onclick="handleAddSingleProduct('Vela Bamboo 160g', 'Bamboo', 69.90, 'assets/produtos/vela-bamboo-1.webp')"
-                  class="btn-card-add">
-                  Adicionar
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- PRODUTO 5: VELA CHÁ BRANCO REAL -->
-          <div class="product-card" data-category="velas" data-product-box>
-            <div class="product-media-box">
-              <img src="assets/produtos/vela-cha-branco-1.webp" alt="Vela Artesanal Chá Branco Real" loading="lazy"
-                width="400" height="400">
-              <span class="product-badge">Pavio de Madeira</span>
-              <div class="media-thumbs">
-                <button class="thumb-btn active" title="Frasco Oficial"
-                  onclick="handleThumbClick(this, 'assets/produtos/vela-cha-branco-1.webp')">
-                  <img src="assets/produtos/thumbs/vela-cha-branco-1.webp" alt="Vela Chá Branco 1" loading="lazy"
-                    width="60" height="60">
-                </button>
-                <button class="thumb-btn" title="Cenário Nobre"
-                  onclick="handleThumbClick(this, 'assets/produtos/vela-cha-branco-2.webp')">
-                  <img src="assets/produtos/thumbs/vela-cha-branco-2.webp" alt="Vela Chá Branco 2" loading="lazy"
-                    width="60" height="60">
-                </button>
-                <button class="thumb-btn" title="Close do Rótulo"
-                  onclick="handleThumbClick(this, 'assets/produtos/vela-cha-branco-3.webp')">
-                  <img src="assets/produtos/thumbs/vela-cha-branco-3.webp" alt="Vela Chá Branco 3" loading="lazy"
-                    width="60" height="60">
-                </button>
-              </div>
-            </div>
-
-            <div class="product-info">
-              <span class="product-category">Vela em Cera de Coco • Floral Cítrico Elegante</span>
-              <h3 class="product-title">Vela Chá Branco Real 160g</h3>
-              <p class="product-excerpt">
-                Atmosfera fresca e elegante com jasmim, lima da pérsia e notas de sândalo.
-              </p>
-
-              <div class="product-specs">
-                <span><i class="far fa-clock"></i> ~32h queima</span>
-                <span><i class="fas fa-seedling"></i> Cera de Coco</span>
-              </div>
-
-              <div class="product-footer">
-                <div class="product-price-block">
-                  <span class="product-card-old">Cartão: <span>R$ 74,90</span></span>
-                  <span class="product-card-price">R$ 69,90</span>
-                  <span class="product-card-pix">no PIX (Economize R$ 5)</span>
-                </div>
-                <button
-                  onclick="handleAddSingleProduct('Vela Chá Branco Real 160g', 'Chá Branco Real', 69.90, 'assets/produtos/vela-cha-branco-1.webp')"
-                  class="btn-card-add">
-                  Adicionar
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- PRODUTO 6: DIFUSOR CHÁ BRANCO REAL -->
-          <div class="product-card" data-category="difusores" data-bestseller="true" data-product-box>
-            <div class="product-media-box">
-              <img src="assets/produtos/difusor-cha-branco-1.webp" alt="Difusor Aromático Chá Branco Real"
-                loading="lazy" width="400" height="400">
-              <span class="product-badge">Difusão Contínua</span>
-              <div class="media-thumbs">
-                <button class="thumb-btn active" title="Frasco Oficial"
-                  onclick="handleThumbClick(this, 'assets/produtos/difusor-cha-branco-1.webp')">
-                  <img src="assets/produtos/thumbs/difusor-cha-branco-1.webp" alt="Difusor Chá Branco 1" loading="lazy"
-                    width="60" height="60">
-                </button>
-                <button class="thumb-btn" title="Cenário Nobre"
-                  onclick="handleThumbClick(this, 'assets/produtos/difusor-cha-branco-2.webp')">
-                  <img src="assets/produtos/thumbs/difusor-cha-branco-2.webp" alt="Difusor Chá Branco 2" loading="lazy"
-                    width="60" height="60">
-                </button>
-                <button class="thumb-btn" title="Sala Fim de Tarde"
-                  onclick="handleThumbClick(this, 'assets/produtos/difusor-cha-branco-sala-fim-de-tarde.webp')">
-                  <img src="assets/produtos/thumbs/difusor-cha-branco-sala-fim-de-tarde.webp" alt="Difusor Sala"
-                    loading="lazy" width="60" height="60">
-                </button>
-              </div>
-            </div>
-
-            <div class="product-info">
-              <span class="product-category">Difusor 200ml • Floral Cítrico Elegante</span>
-              <h3 class="product-title">Difusor Chá Branco Real 200ml</h3>
-              <p class="product-excerpt">
-                Frasco de vidro com varetas condutoras de fibra para aromatização contínua e equilibrada.
-              </p>
-
-              <div class="product-specs">
-                <span><i class="far fa-calendar-alt"></i> ~60 dias</span>
-                <span><i class="fas fa-tint"></i> 200ml líquido</span>
-              </div>
-
-              <div class="product-footer">
-                <div class="product-price-block">
-                  <span class="product-card-old">Cartão: <span>R$ 84,90</span></span>
-                  <span class="product-card-price">R$ 79,90</span>
-                  <span class="product-card-pix">no PIX (Economize R$ 5)</span>
-                </div>
-                <button
-                  onclick="handleAddSingleProduct('Difusor Chá Branco Real 200ml', 'Chá Branco Real', 79.90, 'assets/produtos/difusor-cha-branco-1.webp')"
-                  class="btn-card-add">
-                  Adicionar
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- PRODUTO 7: DIFUSOR BAMBOO -->
-          <div class="product-card" data-category="difusores" data-product-box>
-            <div class="product-media-box">
-              <img src="assets/produtos/difusor-bamboo-main.webp" alt="Difusor Aromático Bamboo" loading="lazy"
-                width="400" height="400">
-              <span class="product-badge">Difusão Contínua</span>
-              <div class="media-thumbs">
-                <button class="thumb-btn active" title="Frasco Oficial"
-                  onclick="handleThumbClick(this, 'assets/produtos/difusor-bamboo-main.webp')">
-                  <img src="assets/produtos/thumbs/difusor-bamboo-main.webp" alt="Difusor Bamboo" loading="lazy"
-                    width="60" height="60">
-                </button>
-                <button class="thumb-btn" title="Cenário Zen 1"
-                  onclick="handleThumbClick(this, 'assets/produtos/difusor-bamboo-1.webp')">
-                  <img src="assets/produtos/thumbs/difusor-bamboo-1.webp" alt="Difusor Bamboo 1" loading="lazy"
-                    width="60" height="60">
-                </button>
-                <button class="thumb-btn" title="Cenário Zen 2"
-                  onclick="handleThumbClick(this, 'assets/produtos/difusor-bamboo-2.webp')">
-                  <img src="assets/produtos/thumbs/difusor-bamboo-2.webp" alt="Difusor Bamboo 2" loading="lazy"
-                    width="60" height="60">
-                </button>
-              </div>
-            </div>
-
-            <div class="product-info">
-              <span class="product-category">Difusor 200ml • Frescor Verde</span>
-              <h3 class="product-title">Difusor Bamboo 200ml</h3>
-              <p class="product-excerpt">
-                Fragrância leve e refrescante de bambu verde com notas suaves amadeiradas.
-              </p>
-
-              <div class="product-specs">
-                <span><i class="far fa-calendar-alt"></i> ~60 dias</span>
-                <span><i class="fas fa-tint"></i> 200ml líquido</span>
-              </div>
-
-              <div class="product-footer">
-                <div class="product-price-block">
-                  <span class="product-card-old">Cartão: <span>R$ 84,90</span></span>
-                  <span class="product-card-price">R$ 79,90</span>
-                  <span class="product-card-pix">no PIX (Economize R$ 5)</span>
-                </div>
-                <button
-                  onclick="handleAddSingleProduct('Difusor Bamboo 200ml', 'Bamboo', 79.90, 'assets/produtos/difusor-bamboo-main.webp')"
-                  class="btn-card-add">
-                  Adicionar
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- PRODUTO 8: DIFUSOR CAPIM-LIMÃO -->
-          <div class="product-card" data-category="difusores" data-product-box>
-            <div class="product-media-box">
-              <img src="assets/produtos/difusor-capim-limao-1.webp" alt="Difusor Aromático Capim-Limão" loading="lazy"
-                width="400" height="400">
-              <span class="product-badge">Difusão Contínua</span>
-              <div class="media-thumbs">
-                <button class="thumb-btn active" title="Frasco Oficial"
-                  onclick="handleThumbClick(this, 'assets/produtos/difusor-capim-limao-1.webp')">
-                  <img src="assets/produtos/thumbs/difusor-capim-limao-1.webp" alt="Difusor Capim-Limão 1"
-                    loading="lazy" width="60" height="60">
-                </button>
-                <button class="thumb-btn" title="Cenário Cítrico"
-                  onclick="handleThumbClick(this, 'assets/produtos/difusor-capim-limao-2.webp')">
-                  <img src="assets/produtos/thumbs/difusor-capim-limao-2.webp" alt="Difusor Capim-Limão 2"
-                    loading="lazy" width="60" height="60">
-                </button>
-                <button class="thumb-btn" title="Ambiente Solar"
-                  onclick="handleThumbClick(this, 'assets/produtos/difusor-capim-limao-5.webp')">
-                  <img src="assets/produtos/thumbs/difusor-capim-limao-5.webp" alt="Difusor Capim-Limão 3"
-                    loading="lazy" width="60" height="60">
-                </button>
-              </div>
-            </div>
-
-            <div class="product-info">
-              <span class="product-category">Difusor 200ml • Cítrico Solar</span>
-              <h3 class="product-title">Difusor Capim-Limão 200ml</h3>
-              <p class="product-excerpt">
-                Perfuma o ambiente com notas cítricas revigorantes e agradáveis de capim-santo.
-              </p>
-
-              <div class="product-specs">
-                <span><i class="far fa-calendar-alt"></i> ~60 dias</span>
-                <span><i class="fas fa-tint"></i> 200ml líquido</span>
-              </div>
-
-              <div class="product-footer">
-                <div class="product-price-block">
-                  <span class="product-card-old">Cartão: <span>R$ 84,90</span></span>
-                  <span class="product-card-price">R$ 79,90</span>
-                  <span class="product-card-pix">no PIX (Economize R$ 5)</span>
-                </div>
-                <button
-                  onclick="handleAddSingleProduct('Difusor Capim-Limão 200ml', 'Capim-Limão', 79.90, 'assets/produtos/difusor-capim-limao-1.webp')"
-                  class="btn-card-add">
-                  Adicionar
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- PRODUTO 9: DIFUSOR VANILLA BOURBON -->
-          <div class="product-card" data-category="difusores" data-product-box>
-            <div class="product-media-box">
-              <img src="assets/produtos/difusor-vanilla-1.webp" alt="Difusor Aromático Vanilla Bourbon" loading="lazy"
-                width="400" height="400">
-              <span class="product-badge">Difusão Contínua</span>
-              <div class="media-thumbs">
-                <button class="thumb-btn active" title="Frasco Oficial"
-                  onclick="handleThumbClick(this, 'assets/produtos/difusor-vanilla-1.webp')">
-                  <img src="assets/produtos/thumbs/difusor-vanilla-1.webp" alt="Difusor Vanilla 1" loading="lazy"
-                    width="60" height="60">
-                </button>
-                <button class="thumb-btn" title="Cenário Quente"
-                  onclick="handleThumbClick(this, 'assets/produtos/difusor-vanilla-2.webp')">
-                  <img src="assets/produtos/thumbs/difusor-vanilla-2.webp" alt="Difusor Vanilla 2" loading="lazy"
-                    width="60" height="60">
-                </button>
-                <button class="thumb-btn" title="Ambiente Nobre"
-                  onclick="handleThumbClick(this, 'assets/produtos/difusor-vanilla-3.webp')">
-                  <img src="assets/produtos/thumbs/difusor-vanilla-3.webp" alt="Difusor Vanilla 3" loading="lazy"
-                    width="60" height="60">
-                </button>
-              </div>
-            </div>
-
-            <div class="product-info">
-              <span class="product-category">Difusor 200ml • Oriental Amadeirado</span>
-              <h3 class="product-title">Difusor Vanilla Bourbon 200ml</h3>
-              <p class="product-excerpt">
-                Fragrância envolvente de baunilha madura e madeiras para ambientes acolhedores.
-              </p>
-
-              <div class="product-specs">
-                <span><i class="far fa-calendar-alt"></i> ~60 dias</span>
-                <span><i class="fas fa-tint"></i> 200ml líquido</span>
-              </div>
-
-              <div class="product-footer">
-                <div class="product-price-block">
-                  <span class="product-card-old">Cartão: <span>R$ 84,90</span></span>
-                  <span class="product-card-price">R$ 79,90</span>
-                  <span class="product-card-pix">no PIX (Economize R$ 5)</span>
-                </div>
-                <button
-                  onclick="handleAddSingleProduct('Difusor Vanilla Bourbon 200ml', 'Vanilla Bourbon', 79.90, 'assets/produtos/difusor-vanilla-1.webp')"
-                  class="btn-card-add">
-                  Adicionar
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- PRODUTO 10: DIFUSOR LAVANDA PROVENÇAL -->
-          <div class="product-card" data-category="difusores" data-product-box>
-            <div class="product-media-box">
-              <img src="assets/produtos/difusor-lavanda-1.webp" alt="Difusor Aromático Lavanda Francesa" loading="lazy"
-                width="400" height="400">
-              <span class="product-badge">Difusão Contínua</span>
-              <div class="media-thumbs">
-                <button class="thumb-btn active" title="Frasco Oficial"
-                  onclick="handleThumbClick(this, 'assets/produtos/difusor-lavanda-1.webp')">
-                  <img src="assets/produtos/thumbs/difusor-lavanda-1.webp" alt="Difusor Lavanda 1" loading="lazy"
-                    width="60" height="60">
-                </button>
-                <button class="thumb-btn" title="Cenário Calmo"
-                  onclick="handleThumbClick(this, 'assets/produtos/difusor-lavanda-2.webp')">
-                  <img src="assets/produtos/thumbs/difusor-lavanda-2.webp" alt="Difusor Lavanda 2" loading="lazy"
-                    width="60" height="60">
-                </button>
-                <button class="thumb-btn" title="Ambiente de Leitura"
-                  onclick="handleThumbClick(this, 'assets/produtos/difusor-lavanda-3.webp')">
-                  <img src="assets/produtos/thumbs/difusor-lavanda-3.webp" alt="Difusor Lavanda 3" loading="lazy"
-                    width="60" height="60">
-                </button>
-              </div>
-            </div>
-
-            <div class="product-info">
-              <span class="product-category">Difusor 200ml • Floral Suave</span>
-              <h3 class="product-title">Difusor Lavanda Francesa 200ml</h3>
-              <p class="product-excerpt">
-                Difusão suave de lavanda com toque delicado. Ideal para cabeceiras e lavabos.
-              </p>
-
-              <div class="product-specs">
-                <span><i class="far fa-calendar-alt"></i> ~60 dias</span>
-                <span><i class="fas fa-tint"></i> 200ml líquido</span>
-              </div>
-
-              <div class="product-footer">
-                <div class="product-price-block">
-                  <span class="product-card-old">Cartão: <span>R$ 84,90</span></span>
-                  <span class="product-card-price">R$ 79,90</span>
-                  <span class="product-card-pix">no PIX (Economize R$ 5)</span>
-                </div>
-                <button
-                  onclick="handleAddSingleProduct('Difusor Lavanda Francesa 200ml', 'Lavanda Francesa', 79.90, 'assets/produtos/difusor-lavanda-1.webp')"
-                  class="btn-card-add">
-                  Adicionar
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- PRODUTO 11: ACENDEDOR ELÉTRICO DE PLASMA USB -->
-          <div class="product-card" data-category="acessorios" data-bestseller="true" data-product-box>
-            <div class="product-media-box">
-              <img src="assets/produtos/acendedor-eletrico-dourado.webp" alt="Acendedor Elétrico de Plasma Dom Duarte"
-                loading="lazy" width="400" height="400">
-              <span class="product-badge">Recarregável USB</span>
-              <div class="media-thumbs">
-                <button class="thumb-btn active" title="Dourado Nobre"
-                  onclick="handleThumbClick(this, 'assets/produtos/acendedor-eletrico-dourado.webp')">
-                  <img src="assets/produtos/thumbs/acendedor-eletrico-dourado.webp" alt="Acendedor Dourado"
-                    loading="lazy" width="60" height="60">
-                </button>
-                <button class="thumb-btn" title="Cores da Linha"
-                  onclick="handleThumbClick(this, 'assets/produtos/acendedor-eletrico-cores.webp')">
-                  <img src="assets/produtos/thumbs/acendedor-eletrico-cores.webp" alt="Acendedor Cores" loading="lazy"
-                    width="60" height="60">
-                </button>
-              </div>
-            </div>
-
-            <div class="product-info">
-              <span class="product-category">Acessório de Luxo • Arco de Plasma</span>
-              <h3 class="product-title">Acendedor Elétrico de Plasma USB</h3>
-              <p class="product-excerpt">
-                Haste articulada 360°, à prova de vento e recarregável. O ritual de acender velas sem fósforos ou gás.
-              </p>
-
-              <div class="product-specs">
-                <span><i class="fas fa-bolt"></i> Arco Elétrico</span>
-                <span><i class="fas fa-battery-three-quarters"></i> USB Recarregável</span>
-              </div>
-
-              <div class="product-footer">
-                <div class="product-price-block">
-                  <span class="product-card-old">Cartão: <span>R$ 44,90</span></span>
-                  <span class="product-card-price">R$ 39,90</span>
-                  <span class="product-card-pix">no PIX (Economize R$ 5)</span>
-                </div>
-                <button
-                  onclick="handleAddSingleProduct('Acendedor Elétrico de Plasma', 'Dourado / Preto', 39.90, 'assets/produtos/acendedor-eletrico-dourado.webp')"
-                  class="btn-card-add">
-                  Adicionar
-                </button>
-              </div>
-            </div>
-          </div>
-
         </div>
 
       </div>
@@ -1950,6 +1989,18 @@
       </div>
 
     </div>
+  </div>
+
+  <!-- BARRA FIXA INTELIGENTE DA SACOLA NO MOBILE (Aparece automaticamente quando há itens) -->
+  <div id="mobileStickyCartBar" class="mobile-sticky-cart-bar" style="display: none;" role="region" aria-label="Resumo da sacola de compras">
+    <div class="sticky-cart-info">
+      <span id="stickyCartCount" class="sticky-cart-count">0 itens na sacola</span>
+      <span id="stickyCartTotal" class="sticky-cart-total">R$ 0,00 no PIX</span>
+    </div>
+    <button type="button" class="sticky-cart-btn" onclick="openCart()">
+      <i class="fas fa-shopping-bag"></i>
+      <span>Ver Sacola</span>
+    </button>
   </div>
 
   <!-- 16. BOTÃO FLUTUANTE DO WHATSAPP -->
