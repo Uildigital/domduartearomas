@@ -106,6 +106,7 @@ const scentImagesMap = {
 // 3. Inicialização DOM
 document.addEventListener("DOMContentLoaded", () => {
   initConsentBanner();
+  initAttributionCapture();
   initDrawerCart();
   initMobileMenu();
   initScentSelectors();
@@ -116,7 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
   handleHashNavigation();
   window.addEventListener("hashchange", handleHashNavigation);
 
-  // Rastreamento automático no Meta Pixel de qualquer clique em links do WhatsApp
+  // Rastreamento automático no Meta Pixel de qualquer clique em links do WhatsApp (microconversão auxiliar — nunca Purchase)
   document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
     link.addEventListener("click", () => {
       if (window.fbq && localStorage.getItem("domduarte_cookie_consent") !== "rejected") {
@@ -150,8 +151,167 @@ function handleHashNavigation() {
 }
 
 /* ==========================================================================
-   GESTAO DE CONSENTIMENTO LGPD & META PIXEL
+   GESTAO DE CONSENTIMENTO LGPD, ATRIBUICAO DE ORIGEM & META PIXEL
    ========================================================================== */
+const ATTRIBUTION_STORAGE_KEY = "domduarte_attribution";
+const ATTRIBUTION_TTL_MS = 90 * 24 * 60 * 60 * 1000; // Retenção máxima de 90 dias (janela Google Ads)
+let pendingAttributionBuffer = null;
+
+function sanitizeAttributionToken(val, maxLen = 180) {
+  if (!val || typeof val !== "string") return null;
+  const cleaned = val.trim().slice(0, maxLen);
+  return cleaned.length > 0 ? cleaned : null;
+}
+
+function readCurrentLandingAttribution() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    let referrerHost = null;
+    if (document.referrer) {
+      try {
+        const refUrl = new URL(document.referrer);
+        if (refUrl.hostname && refUrl.hostname !== window.location.hostname) {
+          referrerHost = refUrl.hostname.toLowerCase().slice(0, 180);
+        }
+      } catch (e) {}
+    }
+
+    return {
+      gclid: sanitizeAttributionToken(params.get("gclid"), 255),
+      gbraid: sanitizeAttributionToken(params.get("gbraid"), 255),
+      wbraid: sanitizeAttributionToken(params.get("wbraid"), 255),
+      fbclid: sanitizeAttributionToken(params.get("fbclid"), 255),
+      utm_source: sanitizeAttributionToken(params.get("utm_source"), 120),
+      utm_medium: sanitizeAttributionToken(params.get("utm_medium"), 120),
+      utm_campaign: sanitizeAttributionToken(params.get("utm_campaign"), 180),
+      utm_term: sanitizeAttributionToken(params.get("utm_term"), 180),
+      utm_content: sanitizeAttributionToken(params.get("utm_content"), 180),
+      referrer_host: referrerHost,
+      landing_path: (window.location.pathname || "/").slice(0, 180),
+      captured_at: Date.now(),
+      expires_at: Date.now() + ATTRIBUTION_TTL_MS
+    };
+  } catch (e) {
+    return null;
+  }
+}
+
+function clearAttributionStorage() {
+  pendingAttributionBuffer = null;
+  try {
+    localStorage.removeItem(ATTRIBUTION_STORAGE_KEY);
+    sessionStorage.removeItem(ATTRIBUTION_STORAGE_KEY);
+  } catch (e) {}
+}
+
+function persistAttributionIfConsented(candidate) {
+  if (localStorage.getItem("domduarte_cookie_consent") !== "accepted") {
+    return;
+  }
+  if (!candidate) return;
+
+  try {
+    const existingRaw = localStorage.getItem(ATTRIBUTION_STORAGE_KEY);
+    let existing = null;
+    if (existingRaw) {
+      const parsed = JSON.parse(existingRaw);
+      if (parsed && parsed.expires_at && parsed.expires_at > Date.now()) {
+        existing = parsed;
+      } else {
+        localStorage.removeItem(ATTRIBUTION_STORAGE_KEY);
+      }
+    }
+
+    const hasNewPaidOrCampaign = Boolean(
+      candidate.gclid || candidate.gbraid || candidate.wbraid ||
+      candidate.fbclid || candidate.utm_source || candidate.utm_medium || candidate.utm_campaign
+    );
+
+    if (hasNewPaidOrCampaign) {
+      // Preserva click IDs de outra plataforma se o visitante interagiu com ambos dentro da janela (atribuição transparente)
+      const merged = {
+        ...candidate,
+        gclid: candidate.gclid || (existing ? existing.gclid : null),
+        gbraid: candidate.gbraid || (existing ? existing.gbraid : null),
+        wbraid: candidate.wbraid || (existing ? existing.wbraid : null),
+        fbclid: candidate.fbclid || (existing ? existing.fbclid : null)
+      };
+      localStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(merged));
+    } else if (!existing) {
+      localStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(candidate));
+    }
+  } catch (e) {}
+}
+
+function initAttributionCapture() {
+  const consent = localStorage.getItem("domduarte_cookie_consent");
+  if (consent === "rejected") {
+    clearAttributionStorage();
+    return;
+  }
+
+  const current = readCurrentLandingAttribution();
+  if (consent === "accepted") {
+    persistAttributionIfConsented(current);
+  } else {
+    // Sem consentimento explícito: mantém apenas em memória volátil da aba, sem gravar storage nem enviar dados
+    pendingAttributionBuffer = current;
+  }
+}
+
+function getOrderAttributionPayload() {
+  const consent = localStorage.getItem("domduarte_cookie_consent");
+  if (consent === "rejected") {
+    clearAttributionStorage();
+    return {
+      atribuicao_consentida: false,
+      consentimento_status: "rejected",
+      atribuicao: null
+    };
+  }
+
+  if (consent !== "accepted") {
+    return {
+      atribuicao_consentida: false,
+      consentimento_status: "pendente",
+      atribuicao: null
+    };
+  }
+
+  try {
+    const raw = localStorage.getItem(ATTRIBUTION_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.expires_at && parsed.expires_at > Date.now()) {
+        return {
+          atribuicao_consentida: true,
+          consentimento_status: "accepted",
+          atribuicao: {
+            gclid: parsed.gclid || null,
+            gbraid: parsed.gbraid || null,
+            wbraid: parsed.wbraid || null,
+            fbclid: parsed.fbclid || null,
+            utm_source: parsed.utm_source || null,
+            utm_medium: parsed.utm_medium || null,
+            utm_campaign: parsed.utm_campaign || null,
+            utm_term: parsed.utm_term || null,
+            utm_content: parsed.utm_content || null,
+            referrer_host: parsed.referrer_host || null,
+            landing_path: parsed.landing_path || "/"
+          }
+        };
+      }
+      localStorage.removeItem(ATTRIBUTION_STORAGE_KEY);
+    }
+  } catch (e) {}
+
+  return {
+    atribuicao_consentida: true,
+    consentimento_status: "accepted",
+    atribuicao: readCurrentLandingAttribution()
+  };
+}
+
 function initConsentBanner() {
   const consent = localStorage.getItem("domduarte_cookie_consent");
   const banner = document.getElementById("cookieConsentBanner");
@@ -160,9 +320,12 @@ function initConsentBanner() {
     banner.style.display = "block";
   }
 
-  // Se já recusou, revoga rastreamento Meta Pixel se disponível
-  if (consent === "rejected" && window.fbq) {
-    try { window.fbq('consent', 'revoke'); } catch (e) {}
+  // Se já recusou, revoga rastreamento Meta Pixel e limpa atribuição local
+  if (consent === "rejected") {
+    clearAttributionStorage();
+    if (window.fbq) {
+      try { window.fbq('consent', 'revoke'); } catch (e) {}
+    }
   }
 }
 
@@ -170,6 +333,8 @@ function acceptCookies() {
   localStorage.setItem("domduarte_cookie_consent", "accepted");
   const banner = document.getElementById("cookieConsentBanner");
   if (banner) banner.style.display = "none";
+  persistAttributionIfConsented(pendingAttributionBuffer || readCurrentLandingAttribution());
+  pendingAttributionBuffer = null;
   if (window.fbq) {
     try {
       window.fbq('consent', 'grant');
@@ -180,6 +345,7 @@ function acceptCookies() {
 
 function rejectCookies() {
   localStorage.setItem("domduarte_cookie_consent", "rejected");
+  clearAttributionStorage();
   const banner = document.getElementById("cookieConsentBanner");
   if (banner) banner.style.display = "none";
   if (window.fbq) {
@@ -507,8 +673,9 @@ async function proceedToWhatsApp() {
     const noteEl = document.getElementById("giftCardNote");
     const giftNote = noteEl ? noteEl.value.trim() : "";
 
-    // 1. Criação e Validação do Pedido no Banco Neon Postgres
+    // 1. Criação e Validação do Pedido no Banco Neon Postgres (com atribuição consentida LGPD)
     let codigoPedido = "";
+    const attributionPayload = getOrderAttributionPayload();
     try {
       const response = await fetch("/api/pedidos", {
         method: "POST",
@@ -517,7 +684,10 @@ async function proceedToWhatsApp() {
           itens: cart,
           forma_pagamento: "pix",
           dedicatoria_cartao: giftNote,
-          origem: "site"
+          origem: "site",
+          atribuicao_consentida: attributionPayload.atribuicao_consentida,
+          consentimento_status: attributionPayload.consentimento_status,
+          atribuicao: attributionPayload.atribuicao
         })
       });
 

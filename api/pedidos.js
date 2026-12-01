@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import { neon } from '@neondatabase/serverless';
 import { verifySessionToken } from './auth.js';
 
@@ -31,6 +32,159 @@ function getOfficialPrice(title, formaPagamento = 'pix', hasKit = false) {
   return formaPagamento === 'card' ? item.card : item.pix;
 }
 
+// =========================================================================
+// HELPERS DE SANITIZAÇÃO, ORIGEM COMERCIAL E FORMATAÇÃO GOOGLE ADS
+// =========================================================================
+function sanitizeClickId(val) {
+  if (!val || typeof val !== 'string') return null;
+  const trimmed = val.trim();
+  if (!/^[A-Za-z0-9_\-.]{5,255}$/.test(trimmed)) return null;
+  return trimmed;
+}
+
+function sanitizeTextParam(val, maxLen = 180) {
+  if (!val || typeof val !== 'string') return null;
+  const cleaned = val.replace(/[\r\n\t\0]/g, ' ').trim().slice(0, maxLen);
+  return cleaned.length > 0 ? cleaned : null;
+}
+
+/**
+ * Classifica a origem comercial sem jamais inventar atribuição.
+ * Se atribuicao_consentida !== true, descarta obrigatoriamente todos os click IDs e UTMs.
+ */
+function classifyOrigin({
+  origem = 'site',
+  origem_declarada = null,
+  atribuicao_consentida = false,
+  consentimento_status = null,
+  atribuicao = null
+}) {
+  const declarada = sanitizeTextParam(origem_declarada, 80);
+
+  if (atribuicao_consentida !== true) {
+    const isManual = origem === 'manual_whatsapp';
+    let identificada = 'desconhecida';
+    if (isManual) {
+      identificada = declarada || 'manual_whatsapp';
+    } else if (consentimento_status === 'rejected') {
+      identificada = 'consentimento_recusado';
+    }
+
+    return {
+      atribuicao_consentida: false,
+      origem_tipo: isManual ? 'manual_whatsapp' : 'desconhecida',
+      origem_declarada: declarada,
+      origem_identificada: identificada,
+      gclid: null,
+      gbraid: null,
+      wbraid: null,
+      fbclid: null,
+      utm_source: null,
+      utm_medium: null,
+      utm_campaign: null,
+      utm_term: null,
+      utm_content: null,
+      referrer_host: null,
+      landing_path: null
+    };
+  }
+
+  const attr = (atribuicao && typeof atribuicao === 'object') ? atribuicao : {};
+  const gclid = sanitizeClickId(attr.gclid);
+  const gbraid = sanitizeClickId(attr.gbraid);
+  const wbraid = sanitizeClickId(attr.wbraid);
+  const fbclid = sanitizeClickId(attr.fbclid);
+  const utm_source = sanitizeTextParam(attr.utm_source, 120);
+  const utm_medium = sanitizeTextParam(attr.utm_medium, 120);
+  const utm_campaign = sanitizeTextParam(attr.utm_campaign, 180);
+  const utm_term = sanitizeTextParam(attr.utm_term, 180);
+  const utm_content = sanitizeTextParam(attr.utm_content, 180);
+  const referrer_host = sanitizeTextParam(attr.referrer_host, 180);
+  const landing_path = sanitizeTextParam(attr.landing_path, 180);
+
+  const src = (utm_source || '').toLowerCase();
+  const med = (utm_medium || '').toLowerCase();
+  const ref = (referrer_host || '').toLowerCase();
+  const paidMedia = ['cpc', 'ppc', 'paid', 'paidsearch', 'paidsocial', 'pmax', 'shopping', 'display', 'ads'];
+  const isPaidMedium = paidMedia.includes(med);
+  const searchEngines = ['google.', 'bing.com', 'yahoo.com', 'duckduckgo.com', 'ecosia.org'];
+  const isSearchEngineRef = searchEngines.some(se => ref.includes(se));
+
+  let origem_tipo = 'desconhecida';
+  let origem_identificada = 'desconhecida';
+
+  // Regra estrita: nunca classificar como Google Ads apenas por referrer google.com sem gclid/braid ou mídia paga explícita
+  if (gclid || gbraid || wbraid || (src.includes('google') && isPaidMedium)) {
+    origem_tipo = 'publicitario_google';
+    origem_identificada = gclid ? 'google_ads_gclid' : (gbraid || wbraid) ? 'google_ads_braid' : 'google_ads_utm';
+  } else if (fbclid || ((src.includes('facebook') || src.includes('instagram') || src === 'fb' || src === 'ig' || src === 'meta') && isPaidMedium)) {
+    origem_tipo = 'publicitario_meta';
+    origem_identificada = fbclid ? 'meta_ads_fbclid' : 'meta_ads_utm';
+  } else if (isPaidMedium) {
+    origem_tipo = 'publicitario_outro';
+    origem_identificada = src || 'anuncio_externo';
+  } else if (med === 'organic' || isSearchEngineRef) {
+    origem_tipo = 'organico';
+    origem_identificada = ref.includes('google.') ? 'google_organico' : (ref || 'organico');
+  } else if (ref) {
+    origem_tipo = 'referencia';
+    origem_identificada = ref;
+  } else if (origem === 'manual_whatsapp') {
+    origem_tipo = 'manual_whatsapp';
+    origem_identificada = declarada || 'manual_whatsapp';
+  } else if (origem === 'site') {
+    origem_tipo = 'direto';
+    origem_identificada = 'direto';
+  }
+
+  return {
+    atribuicao_consentida: true,
+    origem_tipo,
+    origem_declarada: declarada,
+    origem_identificada,
+    gclid,
+    gbraid,
+    wbraid,
+    fbclid,
+    utm_source,
+    utm_medium,
+    utm_campaign,
+    utm_term,
+    utm_content,
+    referrer_host,
+    landing_path
+  };
+}
+
+/**
+ * Formata timestamp no fuso fixo America/Recife (UTC-03:00, sem horário de verão)
+ * compatível com Parameters:TimeZone=-0300 do Google Ads Offline Conversions.
+ */
+function formatGoogleAdsTime(dateInput, includeOffset = false) {
+  const d = dateInput ? new Date(dateInput) : new Date();
+  if (isNaN(d.getTime())) return '';
+  const utcMinus3 = new Date(d.getTime() - 3 * 60 * 60 * 1000);
+  const pad = n => String(n).padStart(2, '0');
+  const yyyy = utcMinus3.getUTCFullYear();
+  const mm = pad(utcMinus3.getUTCMonth() + 1);
+  const dd = pad(utcMinus3.getUTCDate());
+  const hh = pad(utcMinus3.getUTCHours());
+  const mi = pad(utcMinus3.getUTCMinutes());
+  const ss = pad(utcMinus3.getUTCSeconds());
+  return includeOffset ? `${yyyy}-${mm}-${dd} ${hh}:${mi}:${ss}-03:00` : `${yyyy}-${mm}-${dd} ${hh}:${mi}:${ss}`;
+}
+
+function csvSafeCell(val) {
+  if (val === null || val === undefined || val === '') return '';
+  let str = String(val).replace(/[\r\n]+/g, ' ').trim();
+  // Proteção contra formula injection em planilhas
+  if (/^[=+\-@]/.test(str)) str = "'" + str;
+  if (/[",]/.test(str)) {
+    return `"${str.replace(/"/g, '""')}"`;
+  }
+  return str;
+}
+
 export default async function handler(req, res) {
   // CORS seguro
   res.setHeader('Access-Control-Allow-Credentials', 'true');
@@ -40,20 +194,21 @@ export default async function handler(req, res) {
     'Access-Control-Allow-Headers',
     'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization, X-Session-Token'
   );
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
   }
 
-  const databaseUrl = process.env.DATABASE_URL || 
-                      process.env.POSTGRES_URL || 
-                      process.env.STORAGE_URL || 
+  const databaseUrl = process.env.DATABASE_URL ||
+                      process.env.POSTGRES_URL ||
+                      process.env.STORAGE_URL ||
                       process.env.NEON_DATABASE_URL;
 
   if (!databaseUrl) {
-    return res.status(500).json({ 
-      success: false, 
-      error: 'Variável DATABASE_URL não encontrada no ambiente.' 
+    return res.status(500).json({
+      success: false,
+      error: 'Variável DATABASE_URL não encontrada no ambiente.'
     });
   }
 
@@ -61,18 +216,18 @@ export default async function handler(req, res) {
 
   // Helper para verificar autenticação em rotas administrativas
   function checkAdminAuth() {
-    const sessionToken = req.headers['x-session-token'] || 
+    const sessionToken = req.headers['x-session-token'] ||
                          (req.headers['authorization'] ? req.headers['authorization'].replace('Bearer ', '') : null);
     return verifySessionToken(sessionToken);
   }
 
   // =========================================================================
-  // 1. POST: CRIAÇÃO AUTOMÁTICA DE PEDIDO (Pelo site ou manual)
+  // 1. POST: CRIAÇÃO DE PEDIDO, LOOKUP OU EXPORTAÇÃO GOOGLE ADS
   // =========================================================================
   if (req.method === 'POST') {
     const action = req.query.action || (req.body && req.body.action);
 
-    // Endpoint de Busca de Pedido por Código (acessível pelo cliente se necessário de forma restrita)
+    // 1A. Busca restrita de pedido por código (não expõe dados sensíveis nem click IDs)
     if (action === 'lookup') {
       const codigo = (req.body?.codigo || '').trim().toUpperCase();
       if (!codigo) {
@@ -94,6 +249,201 @@ export default async function handler(req, res) {
       }
     }
 
+    // 1B. EXPORTAÇÃO OFICIAL DE CONVERSÕES OFFLINE GOOGLE ADS (CSV GCLID + ORDER ID)
+    if (action === 'exportar_google_ads') {
+      if (!checkAdminAuth()) {
+        return res.status(401).json({ success: false, error: 'Acesso não autorizado.' });
+      }
+
+      const conversionName = sanitizeTextParam(req.body?.conversion_name, 100) || 'Compra Confirmada Dom Duarte';
+      const incluirJaExportadas = req.body?.incluir_ja_exportadas === true;
+      const modo = req.body?.modo === 'preview' ? 'preview' : 'exportar';
+
+      try {
+        let elegiveis;
+        if (incluirJaExportadas) {
+          elegiveis = await sql`
+            SELECT id, codigo, gclid, valor_pago, valor_reembolsado, moeda, pago_em,
+                   google_conversion_id, google_conversion_status, google_conversion_exportacoes, historico_alteracoes
+            FROM pedidos
+            WHERE status_financeiro = 'pago'
+              AND is_teste = FALSE
+              AND atribuicao_consentida = TRUE
+              AND gclid IS NOT NULL AND gclid != ''
+              AND google_conversion_status IN ('elegivel', 'exportada', 'importacao_pendente')
+            ORDER BY pago_em ASC;
+          `;
+        } else {
+          elegiveis = await sql`
+            SELECT id, codigo, gclid, valor_pago, valor_reembolsado, moeda, pago_em,
+                   google_conversion_id, google_conversion_status, google_conversion_exportacoes, historico_alteracoes
+            FROM pedidos
+            WHERE status_financeiro = 'pago'
+              AND is_teste = FALSE
+              AND atribuicao_consentida = TRUE
+              AND gclid IS NOT NULL AND gclid != ''
+              AND google_conversion_status = 'elegivel'
+            ORDER BY pago_em ASC;
+          `;
+        }
+
+        const headerLines = [
+          'Parameters:TimeZone=-0300',
+          'Google Click ID,Conversion Name,Conversion Time,Conversion Value,Conversion Currency,Order ID'
+        ];
+
+        const dataLines = elegiveis.map(p => {
+          const valorConfirmado = Math.max(0, parseFloat(p.valor_pago || 0)).toFixed(2);
+          const convTime = formatGoogleAdsTime(p.pago_em, false);
+          return [
+            csvSafeCell(p.gclid),
+            csvSafeCell(conversionName),
+            csvSafeCell(convTime),
+            csvSafeCell(valorConfirmado),
+            csvSafeCell(p.moeda || 'BRL'),
+            csvSafeCell(p.codigo)
+          ].join(',');
+        });
+
+        const csv = [...headerLines, ...dataLines].join('\r\n');
+        const agoraIso = new Date().toISOString();
+        const loteId = `LOTE-GADS-${agoraIso.slice(0, 19).replace(/[-:T]/g, '')}`;
+
+        if (modo === 'exportar' && elegiveis.length > 0) {
+          for (const p of elegiveis) {
+            const novoStatus = p.google_conversion_status === 'elegivel' ? 'exportada' : p.google_conversion_status;
+            const novoHistorico = [
+              ...(p.historico_alteracoes || []),
+              {
+                data: agoraIso,
+                acao: 'exportacao_google_ads',
+                lote_id: loteId,
+                conversion_name: conversionName,
+                order_id: p.codigo,
+                valor_exportado: parseFloat(p.valor_pago || 0),
+                reexportacao: p.google_conversion_status !== 'elegivel'
+              }
+            ];
+
+            await sql`
+              UPDATE pedidos SET
+                google_conversion_status = ${novoStatus},
+                google_conversion_exportado_em = NOW(),
+                google_conversion_exportacoes = COALESCE(google_conversion_exportacoes, 0) + 1,
+                google_conversion_lote_id = ${loteId},
+                updated_at = NOW(),
+                historico_alteracoes = ${JSON.stringify(novoHistorico)}::jsonb
+              WHERE id = ${p.id};
+            `;
+          }
+        }
+
+        return res.status(200).json({
+          success: true,
+          modo,
+          lote_id: elegiveis.length > 0 ? loteId : null,
+          conversion_name: conversionName,
+          total_exportados: elegiveis.length,
+          csv,
+          pedidos_exportados: elegiveis.map(p => ({
+            id: p.id,
+            codigo: p.codigo,
+            valor_pago: parseFloat(p.valor_pago || 0),
+            pago_em: p.pago_em
+          }))
+        });
+      } catch (err) {
+        console.error('Erro ao exportar conversões Google Ads:', err);
+        return res.status(500).json({ success: false, error: err.message });
+      }
+    }
+
+    // 1C. EXPORTAÇÃO OFICIAL DE AJUSTES GOOGLE ADS (RETRACT / RESTATE PARA CANCELAMENTOS E REEMBOLSOS)
+    if (action === 'exportar_google_ajustes') {
+      if (!checkAdminAuth()) {
+        return res.status(401).json({ success: false, error: 'Acesso não autorizado.' });
+      }
+
+      const conversionName = sanitizeTextParam(req.body?.conversion_name, 100) || 'Compra Confirmada Dom Duarte';
+      const modo = req.body?.modo === 'preview' ? 'preview' : 'exportar';
+
+      try {
+        const pendentes = await sql`
+          SELECT id, codigo, valor_pago, valor_reembolsado, moeda, status_financeiro,
+                 tipo_cancelamento, cancelado_em, updated_at, historico_alteracoes
+          FROM pedidos
+          WHERE is_teste = FALSE
+            AND google_conversion_status = 'ajuste_pendente'
+          ORDER BY updated_at ASC;
+        `;
+
+        const headerLines = [
+          'Parameters:TimeZone=-0300',
+          'Order ID,Conversion Name,Adjustment Time,Adjustment Type,Conversion Value,Conversion Currency'
+        ];
+
+        const dataLines = pendentes.map(p => {
+          const isPartial = p.tipo_cancelamento === 'reembolso_parcial' || p.status_financeiro === 'reembolsado_parcial';
+          const adjType = isPartial ? 'RESTATE' : 'RETRACT';
+          const adjTime = formatGoogleAdsTime(p.cancelado_em || p.updated_at, true);
+          const remainingValue = isPartial
+            ? Math.max(0, parseFloat(p.valor_pago || 0) - parseFloat(p.valor_reembolsado || 0)).toFixed(2)
+            : '';
+          const currency = isPartial ? (p.moeda || 'BRL') : '';
+
+          return [
+            csvSafeCell(p.codigo),
+            csvSafeCell(conversionName),
+            csvSafeCell(adjTime),
+            csvSafeCell(adjType),
+            csvSafeCell(remainingValue),
+            csvSafeCell(currency)
+          ].join(',');
+        });
+
+        const csv = [...headerLines, ...dataLines].join('\r\n');
+        const agoraIso = new Date().toISOString();
+        const loteId = `LOTE-GADS-ADJ-${agoraIso.slice(0, 19).replace(/[-:T]/g, '')}`;
+
+        if (modo === 'exportar' && pendentes.length > 0) {
+          for (const p of pendentes) {
+            const isPartial = p.tipo_cancelamento === 'reembolso_parcial' || p.status_financeiro === 'reembolsado_parcial';
+            const novoHistorico = [
+              ...(p.historico_alteracoes || []),
+              {
+                data: agoraIso,
+                acao: 'exportacao_ajuste_google_ads',
+                lote_id: loteId,
+                adjustment_type: isPartial ? 'RESTATE' : 'RETRACT',
+                order_id: p.codigo
+              }
+            ];
+
+            await sql`
+              UPDATE pedidos SET
+                google_conversion_status = 'ajustada',
+                google_conversion_lote_id = ${loteId},
+                updated_at = NOW(),
+                historico_alteracoes = ${JSON.stringify(novoHistorico)}::jsonb
+              WHERE id = ${p.id};
+            `;
+          }
+        }
+
+        return res.status(200).json({
+          success: true,
+          modo,
+          lote_id: pendentes.length > 0 ? loteId : null,
+          total_ajustes: pendentes.length,
+          csv
+        });
+      } catch (err) {
+        console.error('Erro ao exportar ajustes Google Ads:', err);
+        return res.status(500).json({ success: false, error: err.message });
+      }
+    }
+
+    // 1D. CRIAÇÃO DE PEDIDO (Site ou Manual Admin)
     try {
       const {
         itens,
@@ -104,12 +454,21 @@ export default async function handler(req, res) {
         valor_frete = 0,
         valor_desconto = 0,
         observacoes = '',
-        origem = 'site'
+        origem = 'site',
+        origem_declarada = null,
+        atribuicao_consentida = false,
+        consentimento_status = null,
+        atribuicao = null,
+        is_teste = false
       } = req.body || {};
 
       if (!itens || !Array.isArray(itens) || itens.length === 0) {
         return res.status(400).json({ success: false, error: 'A lista de produtos é obrigatória.' });
       }
+
+      // Somente administrador autenticado pode marcar um pedido como teste na criação
+      const isAdmin = checkAdminAuth();
+      const pedidoTeste = isAdmin && is_teste === true;
 
       // Validação estrita dos itens e recálculo no servidor contra fraudes
       const hasKit = itens.some(i => (i.title || i.nome || '').includes('Kit'));
@@ -137,17 +496,43 @@ export default async function handler(req, res) {
       const descontoNum = Math.max(0, parseFloat(valor_desconto) || 0);
       const valorTotalFinal = Math.max(0, valorProdutosCalculado + freteNum - descontoNum);
 
+      // Classificação segura da origem comercial com validação de consentimento no servidor
+      const origemData = classifyOrigin({
+        origem,
+        origem_declarada,
+        atribuicao_consentida: atribuicao_consentida === true,
+        consentimento_status,
+        atribuicao
+      });
+
       // Gera código sequencial atômico: DD-000001
       const proximo = await sql`SELECT nextval('seq_pedidos_codigo') AS num;`;
       const codigoComercial = 'DD-' + String(proximo[0].num).padStart(6, '0');
 
-      // Gera ID de evento de conversão único para garantir idempotência caso venha a ser autorizado
+      // Gera ID de evento de conversão único para Meta CAPI (preservado)
       const conversaoEventId = `conv_${codigoComercial}_${Date.now()}`;
 
       const novoPedido = await sql`
         INSERT INTO pedidos (
           codigo,
           origem,
+          origem_tipo,
+          origem_declarada,
+          origem_identificada,
+          atribuicao_consentida,
+          gclid,
+          gbraid,
+          wbraid,
+          fbclid,
+          utm_source,
+          utm_medium,
+          utm_campaign,
+          utm_term,
+          utm_content,
+          referrer_host,
+          landing_path,
+          is_teste,
+          moeda,
           cliente_nome,
           cliente_whatsapp,
           itens,
@@ -165,10 +550,28 @@ export default async function handler(req, res) {
           status,
           conversao_event_id,
           conversao_status,
+          google_conversion_status,
           historico_alteracoes
         ) VALUES (
           ${codigoComercial},
           ${origem},
+          ${origemData.origem_tipo},
+          ${origemData.origem_declarada},
+          ${origemData.origem_identificada},
+          ${origemData.atribuicao_consentida},
+          ${origemData.gclid},
+          ${origemData.gbraid},
+          ${origemData.wbraid},
+          ${origemData.fbclid},
+          ${origemData.utm_source},
+          ${origemData.utm_medium},
+          ${origemData.utm_campaign},
+          ${origemData.utm_term},
+          ${origemData.utm_content},
+          ${origemData.referrer_host},
+          ${origemData.landing_path},
+          ${pedidoTeste},
+          'BRL',
           ${cliente_nome || null},
           ${cliente_whatsapp || null},
           ${JSON.stringify(itensProcessados)},
@@ -186,14 +589,18 @@ export default async function handler(req, res) {
           'aguardando_pagamento',
           ${conversaoEventId},
           'pendente',
+          'nao_elegivel',
           ${JSON.stringify([{
             data: new Date().toISOString(),
             acao: 'criacao_pedido',
             origem: origem,
+            origem_tipo: origemData.origem_tipo,
+            atribuicao_consentida: origemData.atribuicao_consentida,
+            is_teste: pedidoTeste,
             detalhes: 'Pedido criado aguardando confirmação comercial'
           }])}::jsonb
         )
-        RETURNING id, codigo, valor_total, created_at;
+        RETURNING id, codigo, valor_total, created_at, origem_tipo, origem_identificada, atribuicao_consentida, is_teste, google_conversion_status;
       `;
 
       return res.status(201).json({
@@ -209,7 +616,7 @@ export default async function handler(req, res) {
   }
 
   // =========================================================================
-  // 2. GET: LISTAGEM DE PEDIDOS & MÉTRICAS (Área Administrativa)
+  // 2. GET: LISTAGEM DE PEDIDOS & MÉTRICAS FINANCEIRAS / ATRIBUIÇÃO (Admin)
   // =========================================================================
   if (req.method === 'GET') {
     if (!checkAdminAuth()) {
@@ -217,49 +624,71 @@ export default async function handler(req, res) {
     }
 
     try {
-      const { status_financeiro, busca, limite = 50, offset = 0 } = req.query;
+      const { status_financeiro, origem_tipo, google_status, incluir_testes = 'true', busca, limite = 100, offset = 0 } = req.query;
 
-      // Consulta de Métricas Resumo
+      // Consulta de Métricas Resumo (Verdade Financeira: exclui is_teste = TRUE e nunca duplica receita entre plataformas)
       const metricasResumo = await sql`
-        SELECT 
-          COUNT(*)::int AS total_pedidos,
-          COUNT(*) FILTER (WHERE status_financeiro = 'aguardando_pagamento')::int AS aguardando_pagamento,
-          COUNT(*) FILTER (WHERE status_financeiro = 'aguardando_conferencia')::int AS aguardando_conferencia,
-          COUNT(*) FILTER (WHERE status_financeiro = 'pago')::int AS pagos,
-          COUNT(*) FILTER (WHERE status_financeiro = 'cancelado')::int AS cancelados,
-          COALESCE(SUM(valor_pago) FILTER (WHERE status_financeiro = 'pago'), 0)::numeric AS faturamento_confirmado,
-          COALESCE(AVG(valor_pago) FILTER (WHERE status_financeiro = 'pago'), 0)::numeric AS ticket_medio,
-          COUNT(*) FILTER (WHERE conversao_status = 'pendente' AND status_financeiro = 'pago')::int AS conversoes_pendentes,
-          COUNT(*) FILTER (WHERE conversao_status = 'falha')::int AS conversoes_falha
+        SELECT
+          COUNT(*) FILTER (WHERE is_teste = FALSE)::int AS total_pedidos,
+          COUNT(*) FILTER (WHERE is_teste = TRUE)::int AS pedidos_teste,
+          COUNT(*) FILTER (WHERE status_financeiro = 'aguardando_pagamento' AND is_teste = FALSE)::int AS aguardando_pagamento,
+          COUNT(*) FILTER (WHERE status_financeiro = 'aguardando_conferencia' AND is_teste = FALSE)::int AS aguardando_conferencia,
+          COUNT(*) FILTER (WHERE status_financeiro IN ('pago', 'reembolsado_parcial') AND is_teste = FALSE)::int AS pagos,
+          COUNT(*) FILTER (WHERE status_financeiro IN ('cancelado', 'reembolsado', 'estornado') AND is_teste = FALSE)::int AS cancelados,
+          COALESCE(SUM(GREATEST(0, COALESCE(valor_pago, 0) - COALESCE(valor_reembolsado, 0))) FILTER (WHERE status_financeiro IN ('pago', 'reembolsado_parcial') AND is_teste = FALSE), 0)::numeric AS faturamento_confirmado,
+          COALESCE(AVG(GREATEST(0, COALESCE(valor_pago, 0) - COALESCE(valor_reembolsado, 0))) FILTER (WHERE status_financeiro IN ('pago', 'reembolsado_parcial') AND is_teste = FALSE), 0)::numeric AS ticket_medio,
+
+          -- Atribuição por plataforma (informativo — nunca somar para substituir faturamento_confirmado)
+          COALESCE(SUM(GREATEST(0, COALESCE(valor_pago, 0) - COALESCE(valor_reembolsado, 0))) FILTER (
+            WHERE status_financeiro IN ('pago', 'reembolsado_parcial') AND is_teste = FALSE
+              AND atribuicao_consentida = TRUE
+              AND (gclid IS NOT NULL OR gbraid IS NOT NULL OR wbraid IS NOT NULL OR origem_tipo = 'publicitario_google')
+          ), 0)::numeric AS receita_atribuida_google,
+          COALESCE(SUM(GREATEST(0, COALESCE(valor_pago, 0) - COALESCE(valor_reembolsado, 0))) FILTER (
+            WHERE status_financeiro IN ('pago', 'reembolsado_parcial') AND is_teste = FALSE
+              AND (fbclid IS NOT NULL OR origem_tipo = 'publicitario_meta' OR conversao_status = 'aceito')
+          ), 0)::numeric AS receita_atribuida_meta,
+          COALESCE(SUM(GREATEST(0, COALESCE(valor_pago, 0) - COALESCE(valor_reembolsado, 0))) FILTER (
+            WHERE status_financeiro IN ('pago', 'reembolsado_parcial') AND is_teste = FALSE
+              AND gclid IS NULL AND gbraid IS NULL AND wbraid IS NULL AND fbclid IS NULL
+              AND origem_tipo NOT IN ('publicitario_google', 'publicitario_meta')
+          ), 0)::numeric AS receita_sem_atribuicao,
+
+          -- Status de Conversão Google Ads
+          COUNT(*) FILTER (WHERE google_conversion_status = 'elegivel' AND is_teste = FALSE)::int AS google_elegiveis,
+          COUNT(*) FILTER (WHERE google_conversion_status = 'elegivel_sem_gclid' AND is_teste = FALSE)::int AS google_elegiveis_sem_gclid,
+          COUNT(*) FILTER (WHERE google_conversion_status IN ('exportada', 'importacao_pendente') AND is_teste = FALSE)::int AS google_exportadas,
+          COUNT(*) FILTER (WHERE google_conversion_status = 'aceita' AND is_teste = FALSE)::int AS google_aceitas,
+          COUNT(*) FILTER (WHERE google_conversion_status = 'rejeitada' AND is_teste = FALSE)::int AS google_rejeitadas,
+          COUNT(*) FILTER (WHERE google_conversion_status = 'ajuste_pendente' AND is_teste = FALSE)::int AS google_ajustes_pendentes,
+
+          -- Status Meta CAPI (preservados)
+          COUNT(*) FILTER (WHERE conversao_status = 'pendente' AND status_financeiro = 'pago' AND is_teste = FALSE)::int AS conversoes_pendentes,
+          COUNT(*) FILTER (WHERE conversao_status = 'falha' AND is_teste = FALSE)::int AS conversoes_falha
         FROM pedidos;
       `;
 
-      // Lista de Pedidos filtrada
-      let pedidosLista;
-      if (busca) {
-        const termoBusca = `%${busca.trim()}%`;
-        pedidosLista = await sql`
-          SELECT * FROM pedidos
-          WHERE codigo ILIKE ${termoBusca} 
-             OR cliente_nome ILIKE ${termoBusca}
-             OR cliente_whatsapp ILIKE ${termoBusca}
-          ORDER BY created_at DESC
-          LIMIT ${parseInt(limite, 10)} OFFSET ${parseInt(offset, 10)};
-        `;
-      } else if (status_financeiro && status_financeiro !== 'todos') {
-        pedidosLista = await sql`
-          SELECT * FROM pedidos
-          WHERE status_financeiro = ${status_financeiro}
-          ORDER BY created_at DESC
-          LIMIT ${parseInt(limite, 10)} OFFSET ${parseInt(offset, 10)};
-        `;
-      } else {
-        pedidosLista = await sql`
-          SELECT * FROM pedidos
-          ORDER BY created_at DESC
-          LIMIT ${parseInt(limite, 10)} OFFSET ${parseInt(offset, 10)};
-        `;
-      }
+      // Filtros parametrizados seguros
+      const termoBusca = busca ? `%${busca.trim()}%` : null;
+      const filtroStatus = (status_financeiro && status_financeiro !== 'todos') ? status_financeiro : null;
+      const filtroOrigem = (origem_tipo && origem_tipo !== 'todos') ? origem_tipo : null;
+      const filtroGoogle = (google_status && google_status !== 'todos') ? google_status : null;
+      const apenasReais = incluir_testes === 'false';
+      const apenasTestes = incluir_testes === 'only';
+      const lim = Math.min(500, Math.max(1, parseInt(limite, 10) || 100));
+      const off = Math.max(0, parseInt(offset, 10) || 0);
+
+      const pedidosLista = await sql`
+        SELECT * FROM pedidos
+        WHERE (${termoBusca}::text IS NULL OR codigo ILIKE ${termoBusca} OR cliente_nome ILIKE ${termoBusca} OR cliente_whatsapp ILIKE ${termoBusca} OR gclid ILIKE ${termoBusca})
+          AND (${filtroStatus}::text IS NULL OR status_financeiro = ${filtroStatus})
+          AND (${filtroOrigem}::text IS NULL OR origem_tipo = ${filtroOrigem})
+          AND (${filtroGoogle}::text IS NULL OR google_conversion_status = ${filtroGoogle})
+          AND (${!apenasReais} OR is_teste = FALSE)
+          AND (${!apenasTestes} OR is_teste = TRUE)
+        ORDER BY created_at DESC
+        LIMIT ${lim} OFFSET ${off};
+      `;
 
       return res.status(200).json({
         success: true,
@@ -274,21 +703,32 @@ export default async function handler(req, res) {
   }
 
   // =========================================================================
-  // 3. PATCH: CONFIRMAÇÃO MANUAL DE PAGAMENTO (Coração da Idempotência 2.0)
+  // 3. PATCH: CONFIRMAÇÃO DE PAGAMENTO, CANCELAMENTOS, REEMBOLSOS E STATUS GOOGLE
   // =========================================================================
   if (req.method === 'PATCH') {
     if (!checkAdminAuth()) {
       return res.status(401).json({ success: false, error: 'Acesso não autorizado.' });
     }
 
-    const { action, id, valor_pago, taxa_financeira = 0, transacao_referencia = '', observacoes = '', confirmado_por = 'Administrador' } = req.body || {};
+    const {
+      action,
+      id,
+      valor_pago,
+      taxa_financeira = 0,
+      transacao_referencia = '',
+      observacoes = '',
+      confirmado_por = 'Administrador',
+      tipo_cancelamento,
+      valor_reembolso,
+      google_conversion_status,
+      is_teste
+    } = req.body || {};
 
     if (!id) {
       return res.status(400).json({ success: false, error: 'ID do pedido obrigatório.' });
     }
 
     try {
-      // 1. Busca o pedido atual e bloqueia para concorrência
       const pedidosExistentes = await sql`SELECT * FROM pedidos WHERE id = ${id} LIMIT 1;`;
       if (pedidosExistentes.length === 0) {
         return res.status(404).json({ success: false, error: 'Pedido não encontrado.' });
@@ -296,10 +736,9 @@ export default async function handler(req, res) {
 
       const pedidoAtual = pedidosExistentes[0];
 
-      // AÇÃO A: CONFIRMAR PAGAMENTO (IDEMPOTÊNCIA OBRIGATÓRIA)
+      // AÇÃO A: CONFIRMAR PAGAMENTO (IDEMPOTÊNCIA ATÔMICA NO POSTGRESQL)
       if (action === 'confirmar_pagamento') {
-        // Se já está pago, rejeita nova confirmação para evitar duplicidade de venda/faturamento
-        if (pedidoAtual.status_financeiro === 'pago') {
+        if (pedidoAtual.status_financeiro === 'pago' || pedidoAtual.status_financeiro === 'reembolsado_parcial') {
           return res.status(409).json({
             success: false,
             error: 'Este pedido já foi confirmado anteriormente como PAGO. Nenhuma nova venda foi registrada.',
@@ -316,7 +755,19 @@ export default async function handler(req, res) {
         const valorLiquidoCalculado = Math.max(0, valorPagoNum - taxaNum);
         const agora = new Date().toISOString();
 
-        // Histórico de auditoria persistente
+        // Elegibilidade Google Ads: somente pago, não-teste, consentido e com click ID
+        let googleConvId = pedidoAtual.google_conversion_id || null;
+        let googleConvStatus = 'nao_elegivel';
+        if (!pedidoAtual.is_teste && pedidoAtual.atribuicao_consentida === true) {
+          if (pedidoAtual.gclid) {
+            googleConvId = googleConvId || `gads_${pedidoAtual.codigo}`;
+            googleConvStatus = 'elegivel';
+          } else if (pedidoAtual.gbraid || pedidoAtual.wbraid) {
+            googleConvId = googleConvId || `gads_${pedidoAtual.codigo}`;
+            googleConvStatus = 'elegivel_sem_gclid';
+          }
+        }
+
         const novoHistorico = [
           ...(pedidoAtual.historico_alteracoes || []),
           {
@@ -327,17 +778,18 @@ export default async function handler(req, res) {
             taxa: taxaNum,
             liquido: valorLiquidoCalculado,
             referencia: transacao_referencia,
+            google_elegibilidade: googleConvStatus,
             obs: observacoes
           }
         ];
 
-        // Atualização atômica
+        // Atualização atômica protegida contra requisições simultâneas (T04 e T05)
         const pedidoAtualizado = await sql`
           UPDATE pedidos SET
             status_financeiro = 'pago',
-            status_operacional = CASE 
+            status_operacional = CASE
               WHEN status_operacional = 'aguardando_atendimento' THEN 'em_preparacao'
-              ELSE status_operacional 
+              ELSE status_operacional
             END,
             status = 'pago',
             valor_pago = ${valorPagoNum},
@@ -346,9 +798,11 @@ export default async function handler(req, res) {
             transacao_referencia = ${transacao_referencia || null},
             confirmado_por = ${confirmado_por},
             pago_em = NOW(),
+            google_conversion_id = ${googleConvId},
+            google_conversion_status = ${googleConvStatus},
             updated_at = NOW(),
             historico_alteracoes = ${JSON.stringify(novoHistorico)}::jsonb
-          WHERE id = ${id} AND status_financeiro != 'pago'
+          WHERE id = ${id} AND status_financeiro NOT IN ('pago', 'reembolsado_parcial')
           RETURNING *;
         `;
 
@@ -357,15 +811,15 @@ export default async function handler(req, res) {
         }
 
         // =========================================================================
-        // DISPARO SEGURO DA META CONVERSIONS API (CAPI) VIA SERVIDOR
+        // DISPARO SEGURO DA META CONVERSIONS API (CAPI) VIA SERVIDOR (PRESERVADO)
+        // Não dispara para pedidos de teste nem quando consentimento foi recusado.
         // =========================================================================
         const metaToken = process.env.META_CONVERSIONS_TOKEN || process.env.FB_ACCESS_TOKEN;
         const pixelId = process.env.META_PIXEL_ID || '1182655650987753';
-        const testEventCode = process.env.META_TEST_EVENT_CODE; // Código da aba 'Testar Eventos' do Gerenciador de Eventos
+        const testEventCode = process.env.META_TEST_EVENT_CODE;
 
-        if (metaToken) {
+        if (metaToken && !pedidoAtualizado[0].is_teste && pedidoAtualizado[0].origem_identificada !== 'consentimento_recusado') {
           try {
-            // Normalização e hashing seguro dos dados para Advanced Matching
             const cleanPhone = (pedidoAtualizado[0].cliente_whatsapp || '').replace(/\D/g, '');
             const phArray = cleanPhone ? [crypto.createHash('sha256').update(cleanPhone.startsWith('55') ? cleanPhone : '55' + cleanPhone).digest('hex')] : [];
 
@@ -390,13 +844,8 @@ export default async function handler(req, res) {
               }
             };
 
-            const payload = {
-              data: [eventData]
-            };
-
-            if (testEventCode) {
-              payload.test_event_code = testEventCode;
-            }
+            const payload = { data: [eventData] };
+            if (testEventCode) payload.test_event_code = testEventCode;
 
             const metaUrl = `https://graph.facebook.com/v19.0/${pixelId}/events?access_token=${metaToken}`;
             const metaRes = await fetch(metaUrl, {
@@ -475,24 +924,164 @@ export default async function handler(req, res) {
         return res.status(200).json({ success: true, pedido: atualizado[0] });
       }
 
-      // AÇÃO C: CANCELAR OU REEMBOLSAR
+      // AÇÃO C: CANCELAR, REEMBOLSAR (INTEGRAL OU PARCIAL) OU ESTORNAR (PRESERVA HISTÓRICO)
       if (action === 'cancelar' || action === 'reembolsar') {
-        const novoStatus = action === 'cancelar' ? 'cancelado' : 'reembolsado';
+        const estavaPago = pedidoAtual.status_financeiro === 'pago' || pedidoAtual.status_financeiro === 'reembolsado_parcial';
+        const valorPagoOriginal = parseFloat(pedidoAtual.valor_pago || 0);
+        const taxaOriginal = parseFloat(pedidoAtual.taxa_financeira || 0);
+
+        let tipoCanc = tipo_cancelamento;
+        let novoStatusFinanceiro = 'cancelado';
+        let novoStatusOperacional = 'cancelado';
+        let valorReembolsadoNovo = parseFloat(pedidoAtual.valor_reembolsado || 0);
+        let valorLiquidoNovo = parseFloat(pedidoAtual.valor_liquido || 0);
+
+        if (!estavaPago) {
+          tipoCanc = 'cancelamento_pre_pagamento';
+          novoStatusFinanceiro = 'cancelado';
+          valorReembolsadoNovo = 0;
+          valorLiquidoNovo = 0;
+        } else {
+          if (tipoCanc === 'reembolso_parcial') {
+            const valReemb = parseFloat(valor_reembolso);
+            if (isNaN(valReemb) || valReemb <= 0 || valReemb >= valorPagoOriginal) {
+              return res.status(400).json({
+                success: false,
+                error: 'Para reembolso parcial, informe um valor maior que zero e menor que o valor pago.'
+              });
+            }
+            novoStatusFinanceiro = 'reembolsado_parcial';
+            novoStatusOperacional = pedidoAtual.status_operacional;
+            valorReembolsadoNovo = valReemb;
+            valorLiquidoNovo = Math.max(0, valorPagoOriginal - valReemb - taxaOriginal);
+          } else if (tipoCanc === 'estorno_cartao') {
+            novoStatusFinanceiro = 'estornado';
+            valorReembolsadoNovo = valorPagoOriginal;
+            valorLiquidoNovo = 0;
+          } else if (action === 'reembolsar' || tipoCanc === 'reembolso_integral') {
+            tipoCanc = 'reembolso_integral';
+            novoStatusFinanceiro = 'reembolsado';
+            valorReembolsadoNovo = valorPagoOriginal;
+            valorLiquidoNovo = 0;
+          } else {
+            tipoCanc = 'cancelamento_pos_pagamento';
+            novoStatusFinanceiro = 'cancelado';
+            valorReembolsadoNovo = valorPagoOriginal;
+            valorLiquidoNovo = 0;
+          }
+        }
+
+        // Atualiza status da conversão Google Ads conforme histórico de exportação
+        let novoGoogleStatus = pedidoAtual.google_conversion_status || 'nao_elegivel';
+        if (['exportada', 'importacao_pendente', 'aceita'].includes(novoGoogleStatus)) {
+          novoGoogleStatus = 'ajuste_pendente';
+        } else if (['elegivel', 'elegivel_sem_gclid'].includes(novoGoogleStatus)) {
+          novoGoogleStatus = 'nao_elegivel';
+        }
+
         const novoHistorico = [
           ...(pedidoAtual.historico_alteracoes || []),
           {
             data: new Date().toISOString(),
-            acao: novoStatus,
+            acao: tipoCanc,
             responsavel: confirmado_por,
+            valor_pago_original: valorPagoOriginal,
+            valor_reembolsado: valorReembolsadoNovo,
+            google_status_anterior: pedidoAtual.google_conversion_status,
+            google_status_novo: novoGoogleStatus,
             motivo: observacoes
           }
         ];
 
         const atualizado = await sql`
           UPDATE pedidos SET
-            status_financeiro = ${novoStatus},
-            status_operacional = 'cancelado',
-            status = ${novoStatus},
+            status_financeiro = ${novoStatusFinanceiro},
+            status_operacional = ${novoStatusOperacional},
+            status = ${novoStatusFinanceiro},
+            valor_reembolsado = ${valorReembolsadoNovo},
+            valor_liquido = ${valorLiquidoNovo},
+            tipo_cancelamento = ${tipoCanc},
+            cancelado_em = NOW(),
+            motivo_cancelamento = ${sanitizeTextParam(observacoes, 500)},
+            google_conversion_status = ${novoGoogleStatus},
+            updated_at = NOW(),
+            historico_alteracoes = ${JSON.stringify(novoHistorico)}::jsonb
+          WHERE id = ${id}
+          RETURNING *;
+        `;
+
+        return res.status(200).json({
+          success: true,
+          message: `Registro atualizado (${tipoCanc}). Histórico financeiro preservado.`,
+          pedido: atualizado[0]
+        });
+      }
+
+      // AÇÃO D: ATUALIZAR STATUS REAL DA IMPORTAÇÃO NO GOOGLE ADS (NUNCA CONSIDERA ACEITA AUTOMATICAMENTE)
+      if (action === 'atualizar_google_status') {
+        const permitidos = ['elegivel', 'exportada', 'importacao_pendente', 'aceita', 'rejeitada', 'ajuste_pendente', 'ajustada', 'nao_elegivel'];
+        if (!permitidos.includes(google_conversion_status)) {
+          return res.status(400).json({ success: false, error: 'Status de conversão Google Ads inválido.' });
+        }
+
+        if (google_conversion_status === 'aceita' && (pedidoAtual.is_teste || pedidoAtual.status_financeiro !== 'pago')) {
+          return res.status(400).json({
+            success: false,
+            error: 'Somente pedidos reais com pagamento confirmado podem ser marcados como conversão aceita.'
+          });
+        }
+
+        const obsSanitizada = sanitizeTextParam(observacoes, 500);
+        if (google_conversion_status === 'rejeitada' && !obsSanitizada) {
+          return res.status(400).json({
+            success: false,
+            error: 'Informe o motivo da rejeição retornada pelo Google Ads nas observações.'
+          });
+        }
+
+        const novoHistorico = [
+          ...(pedidoAtual.historico_alteracoes || []),
+          {
+            data: new Date().toISOString(),
+            acao: 'atualizacao_status_google_ads',
+            de: pedidoAtual.google_conversion_status,
+            para: google_conversion_status,
+            responsavel: confirmado_por,
+            observacao: obsSanitizada
+          }
+        ];
+
+        const atualizado = await sql`
+          UPDATE pedidos SET
+            google_conversion_status = ${google_conversion_status},
+            google_conversion_observacao = COALESCE(${obsSanitizada}, google_conversion_observacao),
+            updated_at = NOW(),
+            historico_alteracoes = ${JSON.stringify(novoHistorico)}::jsonb
+          WHERE id = ${id}
+          RETURNING *;
+        `;
+
+        return res.status(200).json({ success: true, pedido: atualizado[0] });
+      }
+
+      // AÇÃO E: MARCAR/DESMARCAR PEDIDO DE TESTE (ISOLAMENTO DE RESULTADOS)
+      if (action === 'marcar_teste') {
+        const flagTeste = is_teste === true;
+        const novoGoogleStatus = flagTeste ? 'nao_elegivel' : pedidoAtual.google_conversion_status;
+
+        const novoHistorico = [
+          ...(pedidoAtual.historico_alteracoes || []),
+          {
+            data: new Date().toISOString(),
+            acao: flagTeste ? 'marcado_como_teste' : 'desmarcado_como_teste',
+            responsavel: confirmado_por
+          }
+        ];
+
+        const atualizado = await sql`
+          UPDATE pedidos SET
+            is_teste = ${flagTeste},
+            google_conversion_status = ${novoGoogleStatus},
             updated_at = NOW(),
             historico_alteracoes = ${JSON.stringify(novoHistorico)}::jsonb
           WHERE id = ${id}
@@ -524,9 +1113,9 @@ export default async function handler(req, res) {
     try {
       const pedidoExistente = await sql`SELECT * FROM pedidos WHERE id = ${id} LIMIT 1;`;
       if (pedidoExistente.length === 0) return res.status(404).json({ success: false, error: 'Pedido não encontrado.' });
-      
+
       const atual = pedidoExistente[0];
-      if (atual.status_financeiro === 'pago') {
+      if (atual.status_financeiro === 'pago' || atual.status_financeiro === 'reembolsado_parcial') {
         return res.status(400).json({ success: false, error: 'Pedidos já pagos não podem ter seus itens comerciais alterados.' });
       }
 
@@ -582,7 +1171,7 @@ export default async function handler(req, res) {
   }
 
   // =========================================================================
-  // DELETE: EXCLUIR PEDIDO (APENAS ADMINISTRADOR AUTENTICADO)
+  // 5. DELETE: EXCLUIR PEDIDO (BLOQUEADO PARA PEDIDOS REAIS PAGOS — PRESERVA HISTÓRICO)
   // =========================================================================
   if (req.method === 'DELETE') {
     if (!checkAdminAuth()) {
@@ -596,24 +1185,28 @@ export default async function handler(req, res) {
 
     try {
       const numericId = parseInt(id, 10);
-      let removido;
-      if (!isNaN(numericId) && String(numericId) === String(id).trim()) {
-        removido = await sql`
-          DELETE FROM pedidos
-          WHERE id = ${numericId}
-          RETURNING id, codigo;
-        `;
-      } else {
-        removido = await sql`
-          DELETE FROM pedidos
-          WHERE codigo = ${String(id).trim()}
-          RETURNING id, codigo;
-        `;
-      }
+      const isNum = !isNaN(numericId) && String(numericId) === String(id).trim();
+      const existente = isNum
+        ? await sql`SELECT id, codigo, is_teste, status_financeiro FROM pedidos WHERE id = ${numericId} LIMIT 1;`
+        : await sql`SELECT id, codigo, is_teste, status_financeiro FROM pedidos WHERE codigo = ${String(id).trim()} LIMIT 1;`;
 
-      if (removido.length === 0) {
+      if (existente.length === 0) {
         return res.status(404).json({ success: false, error: 'Pedido não encontrado para exclusão.' });
       }
+
+      const alvo = existente[0];
+      if (!alvo.is_teste && ['pago', 'reembolsado_parcial', 'reembolsado', 'estornado'].includes(alvo.status_financeiro)) {
+        return res.status(409).json({
+          success: false,
+          error: 'Pedidos reais com histórico financeiro não podem ser excluídos. Utilize Cancelamento ou Reembolso para preservar a auditoria.'
+        });
+      }
+
+      const removido = await sql`
+        DELETE FROM pedidos
+        WHERE id = ${alvo.id}
+        RETURNING id, codigo;
+      `;
 
       return res.status(200).json({
         success: true,

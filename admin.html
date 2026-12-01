@@ -118,6 +118,21 @@
     .badge-aguardando { background: #FFF6E5; color: var(--warning); border: 1px solid rgba(230,126,34,0.3); }
     .badge-conferencia { background: #EBF5FB; color: var(--info); border: 1px solid rgba(41,128,185,0.3); }
     .badge-cancelado { background: #FDEDEC; color: var(--danger); border: 1px solid rgba(211,47,47,0.3); }
+    .badge-google { background: #E8F0FE; color: #1967D2; border: 1px solid rgba(25,103,210,0.3); }
+    .badge-meta { background: #EDE7F6; color: #5E35B1; border: 1px solid rgba(94,53,177,0.3); }
+    .badge-teste { background: #F5F5F5; color: #616161; border: 1px dashed #9E9E9E; }
+    .badge-neutro { background: #F4EFE6; color: #5A5A5A; border: 1px solid var(--border); }
+
+    .attribution-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
+      margin-bottom: 22px; background: #FFF; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--border);
+    }
+    .attr-item { font-size: 0.76rem; color: var(--text-muted); line-height: 1.5; }
+    .attr-item strong { color: var(--primary); font-size: 0.92rem; display: block; }
+    .gads-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      background: #F8FAFC; border: 1px solid #D6E4F0; border-radius: 8px; padding: 12px 16px; margin-bottom: 16px;
+    }
 
     /* MODAL */
     .modal-overlay {
@@ -179,19 +194,15 @@
 
     <div class="container">
 
-      <!-- Indicadores Oficiais do Briefing 2.0 -->
+      <!-- Indicadores Oficiais do Briefing 2.0 (Somente Pedidos Reais — Exclui Testes) -->
       <div class="stats-grid">
         <div class="stat-card">
           <div id="statTotalPedidos" class="stat-num">0</div>
-          <div class="stat-label">Total de Pedidos</div>
+          <div class="stat-label">Pedidos Reais</div>
         </div>
         <div class="stat-card">
           <div id="statAguardandoPagamento" class="stat-num" style="color: var(--warning);">0</div>
           <div class="stat-label">Aguardando Pagamento</div>
-        </div>
-        <div class="stat-card">
-          <div id="statAguardandoConferencia" class="stat-num" style="color: var(--info);">0</div>
-          <div class="stat-label">Aguardando Conferência</div>
         </div>
         <div class="stat-card">
           <div id="statPedidosPagos" class="stat-num" style="color: var(--success);">0</div>
@@ -199,11 +210,29 @@
         </div>
         <div class="stat-card">
           <div id="statFaturamentoConfirmado" class="stat-num" style="color: var(--primary);">R$ 0,00</div>
-          <div class="stat-label">Faturamento Confirmado</div>
+          <div class="stat-label">Faturamento Real Confirmado</div>
         </div>
         <div class="stat-card">
           <div id="statTicketMedio" class="stat-num">R$ 0,00</div>
-          <div class="stat-label">Ticket Médio</div>
+          <div class="stat-label">Ticket Médio Real</div>
+        </div>
+        <div class="stat-card">
+          <div id="statCanceladosTestes" class="stat-num" style="color: var(--text-muted); font-size: 1.35rem;">0 / 0</div>
+          <div class="stat-label">Cancelados / Testes</div>
+        </div>
+      </div>
+
+      <!-- Painel Resumo de Atribuição e Conversões Google Ads (Informativo — Verdade Financeira acima) -->
+      <div class="attribution-strip">
+        <div class="attr-item">
+          <span>Google Ads — Conversões Offline</span>
+          <strong id="statGoogleResumo">0 elegíveis • 0 exportadas • 0 aceitas • 0 rejeitadas</strong>
+          <span id="statGoogleAjustes" style="color: var(--warning); font-weight: 600;"></span>
+        </div>
+        <div class="attr-item">
+          <span>Atribuição por Plataforma (Informativo — não somar)</span>
+          <strong id="statAtribuicaoCanais">Google: R$ 0,00 | Meta: R$ 0,00</strong>
+          <span id="statSemAtribuicao">Sem atribuição paga: R$ 0,00</span>
         </div>
       </div>
 
@@ -218,24 +247,70 @@
       <div id="tabContentPedidos" class="card">
         <div class="card-title">
           <span><i class="fas fa-boxes"></i> Fila de Pedidos & Confirmação Manual</span>
-          <div style="display: flex; gap: 8px;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
             <button class="btn-action btn-gold" onclick="abrirModalPedidoManual()"><i class="fas fa-plus-circle"></i> Novo Pedido Manual</button>
-            <button class="btn-action btn-outline" onclick="exportarCSV()"><i class="fas fa-file-csv"></i> Exportar CSV</button>
+            <button class="btn-action btn-outline" onclick="exportarCSV()"><i class="fas fa-file-csv"></i> CSV Financeiro</button>
             <button class="btn-action btn-outline" onclick="carregarPedidos()"><i class="fas fa-sync-alt"></i> Atualizar</button>
+          </div>
+        </div>
+
+        <!-- Barra Operacional de Exportação Google Ads (Conversões Offline 80/20) -->
+        <div class="gads-bar">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span style="font-size: 0.78rem; font-weight: 700; color: #1967D2;">
+              <i class="fab fa-google"></i> Google Ads Offline:
+            </span>
+            <input type="text" id="gadsConversionName" class="form-control" style="min-width: 240px; font-size: 0.78rem; padding: 6px 10px;" value="Compra Confirmada Dom Duarte" placeholder="Nome exato da conversão no Google Ads" onchange="localStorage.setItem('domduarte_gads_conv_name', this.value.trim())">
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn-action" style="background: #1967D2; color: #FFF;" onclick="exportarGoogleAdsCSV(false)">
+              <i class="fas fa-download"></i> Exportar Elegíveis (<span id="btnGadsElegiveisCount">0</span>)
+            </button>
+            <button class="btn-action btn-outline" id="btnExportarAjustesGads" style="color: #B9770E; border-color: #F5B041; display: none;" onclick="exportarGoogleAjustesCSV()">
+              <i class="fas fa-undo-alt"></i> Exportar Ajustes (<span id="btnGadsAjustesCount">0</span>)
+            </button>
           </div>
         </div>
 
         <!-- Filtros Rápidos -->
         <div class="table-controls">
           <div class="filter-group">
-            <input type="text" id="filtroBusca" class="form-control" placeholder="Buscar por código (ex: DD-000001)..." onkeyup="if(event.key==='Enter') carregarPedidos()">
+            <input type="text" id="filtroBusca" class="form-control" placeholder="Buscar código, cliente ou gclid..." onkeyup="if(event.key==='Enter') carregarPedidos()">
             <select id="filtroStatus" class="form-control" onchange="carregarPedidos()">
               <option value="todos">Todos os Status Financeiros</option>
               <option value="aguardando_pagamento">Aguardando Pagamento</option>
               <option value="aguardando_conferencia">Aguardando Conferência (MP)</option>
               <option value="pago">Pago</option>
+              <option value="reembolsado_parcial">Reembolsado Parcial</option>
               <option value="cancelado">Cancelado</option>
               <option value="reembolsado">Reembolsado</option>
+              <option value="estornado">Estornado</option>
+            </select>
+            <select id="filtroOrigem" class="form-control" onchange="carregarPedidos()">
+              <option value="todos">Todas as Origens</option>
+              <option value="publicitario_google">Google Ads</option>
+              <option value="publicitario_meta">Meta Ads</option>
+              <option value="organico">Tráfego Orgânico</option>
+              <option value="direto">Tráfego Direto</option>
+              <option value="referencia">Referência</option>
+              <option value="manual_whatsapp">Manual WhatsApp</option>
+              <option value="desconhecida">Desconhecida / Sem Consent.</option>
+            </select>
+            <select id="filtroGoogleStatus" class="form-control" onchange="carregarPedidos()">
+              <option value="todos">Status Google Ads (Todos)</option>
+              <option value="elegivel">Elegível CSV</option>
+              <option value="elegivel_sem_gclid">Sem GCLID (Braid)</option>
+              <option value="exportada">Exportada</option>
+              <option value="importacao_pendente">Importação Pendente</option>
+              <option value="aceita">Aceita</option>
+              <option value="rejeitada">Rejeitada</option>
+              <option value="ajuste_pendente">Ajuste Pendente</option>
+              <option value="ajustada">Ajustada</option>
+            </select>
+            <select id="filtroTestes" class="form-control" onchange="carregarPedidos()">
+              <option value="true">Reais + Testes</option>
+              <option value="false">Somente Reais</option>
+              <option value="only">Somente Testes</option>
             </select>
             <button class="btn-action btn-primary" onclick="carregarPedidos()"><i class="fas fa-search"></i> Filtrar</button>
           </div>
@@ -247,9 +322,9 @@
               <tr>
                 <th>Código</th>
                 <th>Data</th>
+                <th>Origem / Google Ads</th>
                 <th>Itens / Fragrâncias</th>
-                <th>Valor Total</th>
-                <th>Pagamento</th>
+                <th>Valor</th>
                 <th>Status Financeiro</th>
                 <th>Status Operacional</th>
                 <th>Ações</th>
@@ -413,11 +488,113 @@
           <input type="text" id="manCliente" class="form-control" placeholder="Ex: Maria Clara - (81) 98888-7777">
         </div>
 
+        <div class="form-group">
+          <label>Origem Declarada (Opcional):</label>
+          <select id="manOrigemDeclarada" class="form-control">
+            <option value="whatsapp_direto">WhatsApp Direto / Cliente Recorrente</option>
+            <option value="indicacao">Indicação</option>
+            <option value="instagram_organico">Instagram Orgânico</option>
+            <option value="google_organico">Google Orgânico (Busca)</option>
+            <option value="anuncio_google_declarado">Google Ads (Declarado pelo cliente — sem GCLID)</option>
+            <option value="anuncio_meta_declarado">Meta Ads (Declarado pelo cliente)</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="display: flex; align-items: center; gap: 8px; background: #F8F5EE; padding: 10px 12px; border-radius: 6px;">
+          <input type="checkbox" id="manIsTeste" style="width: auto; margin: 0;">
+          <label for="manIsTeste" style="margin: 0; text-transform: none; font-size: 0.82rem; cursor: pointer;">
+            Marcar como <strong>Pedido de Teste</strong> (não soma no financeiro nem gera conversões)
+          </label>
+        </div>
+
         <div style="display: flex; gap: 10px; margin-top: 20px;">
           <button type="submit" class="btn-action btn-gold" style="flex: 1; justify-content: center; padding: 12px;">
             <i class="fas fa-save"></i> Criar Pedido no Sistema
           </button>
           <button type="button" class="btn-action btn-outline" onclick="fecharModal('modalPedidoManual')">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: REEMBOLSO / ESTORNO / CANCELAMENTO PÓS-PAGAMENTO (PRESERVA HISTÓRICO) -->
+  <div id="modalAjusteFinanceiro" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Cancelamento / Reembolso / Estorno</h3>
+        <button class="modal-close" onclick="fecharModal('modalAjusteFinanceiro')">&times;</button>
+      </div>
+      <div class="alert-box alert-warning">
+        <i class="fas fa-history"></i> O histórico financeiro será preservado sem exclusão. Caso a conversão já tenha sido exportada para o Google Ads, o pedido entrará na fila de <strong>Ajustes (RETRACT / RESTATE)</strong>.
+      </div>
+      <form onsubmit="executarAjusteFinanceiro(event)">
+        <input type="hidden" id="ajId">
+        <div class="form-group">
+          <label>Pedido / Valor Pago Original:</label>
+          <input type="text" id="ajResumo" readonly style="background: #F4EFE6; font-weight: 700;">
+        </div>
+        <div class="form-group">
+          <label>Tipo de Operação: *</label>
+          <select id="ajTipo" class="form-control" onchange="toggleValorReembolsoParcial()">
+            <option value="reembolso_integral">Reembolso Integral (RETRACT)</option>
+            <option value="reembolso_parcial">Reembolso Parcial (RESTATE)</option>
+            <option value="estorno_cartao">Estorno de Cartão / Chargeback (RETRACT)</option>
+            <option value="cancelamento_pos_pagamento">Cancelamento Pós-Pagamento (RETRACT)</option>
+          </select>
+        </div>
+        <div class="form-group" id="ajValorParcialGroup" style="display: none;">
+          <label>Valor a Reembolsar (R$): *</label>
+          <input type="number" step="0.01" id="ajValorReembolso" class="form-control" placeholder="Ex: 50.00">
+        </div>
+        <div class="form-group">
+          <label>Motivo / Comprovante do Ajuste: *</label>
+          <input type="text" id="ajMotivo" required class="form-control" placeholder="Ex: Devolução de item ou estorno bancário">
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 18px;">
+          <button type="submit" class="btn-action" style="flex: 1; justify-content: center; background: var(--danger); color: #FFF; padding: 12px;">
+            <i class="fas fa-check"></i> Registrar Ajuste Financeiro
+          </button>
+          <button type="button" class="btn-action btn-outline" onclick="fecharModal('modalAjusteFinanceiro')">Fechar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: VERIFICAÇÃO REAL DO STATUS NO GOOGLE ADS -->
+  <div id="modalGoogleStatus" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Status de Importação — Google Ads</h3>
+        <button class="modal-close" onclick="fecharModal('modalGoogleStatus')">&times;</button>
+      </div>
+      <div class="alert-box alert-warning">
+        <i class="fab fa-google"></i> Marque como <strong>Aceita</strong> somente após confirmar o processamento sem erros na tela <em>Metas &gt; Conversões &gt; Uploads</em> do Google Ads.
+      </div>
+      <form onsubmit="executarAtualizacaoGoogleStatus(event)">
+        <input type="hidden" id="gsId">
+        <div class="form-group">
+          <label>Pedido / Order ID:</label>
+          <input type="text" id="gsCodigo" readonly style="background: #F4EFE6; font-weight: 700;">
+        </div>
+        <div class="form-group">
+          <label>Resultado no Google Ads: *</label>
+          <select id="gsStatus" class="form-control">
+            <option value="importacao_pendente">Importação Pendente de Verificação</option>
+            <option value="aceita">Conversão Aceita pelo Google Ads</option>
+            <option value="rejeitada">Conversão Rejeitada (informe o motivo abaixo)</option>
+            <option value="elegivel">Voltar para Elegível (para reexportar)</option>
+            <option value="ajustada">Ajuste (RETRACT/RESTATE) Confirmado</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Observação / Motivo de Rejeição (obrigatório se rejeitada):</label>
+          <textarea id="gsObs" class="form-control" rows="2" placeholder="Ex: Erro de janela > 90 dias ou GCLID inválido"></textarea>
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 18px;">
+          <button type="submit" class="btn-action btn-primary" style="flex: 1; justify-content: center; padding: 12px;">
+            <i class="fas fa-save"></i> Salvar Status Google Ads
+          </button>
+          <button type="button" class="btn-action btn-outline" onclick="fecharModal('modalGoogleStatus')">Cancelar</button>
         </div>
       </form>
     </div>
@@ -500,17 +677,31 @@
     }
 
     // 2. CARREGAR PEDIDOS & MÉTRICAS
+    let isConfirmingPayment = false;
+
     async function carregarPedidos() {
       const token = sessionStorage.getItem("domduarte_session_token");
       const statusFiltro = document.getElementById("filtroStatus").value;
+      const origemFiltro = document.getElementById("filtroOrigem").value;
+      const googleFiltro = document.getElementById("filtroGoogleStatus").value;
+      const testesFiltro = document.getElementById("filtroTestes").value;
       const busca = document.getElementById("filtroBusca").value.trim();
+
+      const savedConvName = localStorage.getItem("domduarte_gads_conv_name");
+      const convNameEl = document.getElementById("gadsConversionName");
+      if (savedConvName && convNameEl && !convNameEl.dataset.initialized) {
+        convNameEl.value = savedConvName;
+        convNameEl.dataset.initialized = "1";
+      }
 
       const tbody = document.getElementById("pedidosTableBody");
       tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--text-muted); padding: 20px;"><i class="fas fa-spinner fa-spin"></i> Atualizando...</td></tr>`;
 
       try {
-        let url = `/api/pedidos?limite=100`;
+        let url = `/api/pedidos?limite=100&incluir_testes=${encodeURIComponent(testesFiltro)}`;
         if (statusFiltro !== "todos") url += `&status_financeiro=${encodeURIComponent(statusFiltro)}`;
+        if (origemFiltro !== "todos") url += `&origem_tipo=${encodeURIComponent(origemFiltro)}`;
+        if (googleFiltro !== "todos") url += `&google_status=${encodeURIComponent(googleFiltro)}`;
         if (busca) url += `&busca=${encodeURIComponent(busca)}`;
 
         const res = await fetch(url, { headers: { "X-Session-Token": token } });
@@ -528,17 +719,92 @@
       }
     }
 
+    function fmtBRL(v) {
+      return `R$ ${(parseFloat(v) || 0).toFixed(2).replace('.', ',')}`;
+    }
+
     function renderMetricas(m = {}) {
       document.getElementById("statTotalPedidos").textContent = m.total_pedidos || 0;
       document.getElementById("statAguardandoPagamento").textContent = m.aguardando_pagamento || 0;
-      document.getElementById("statAguardandoConferencia").textContent = m.aguardando_conferencia || 0;
       document.getElementById("statPedidosPagos").textContent = m.pagos || 0;
+      document.getElementById("statFaturamentoConfirmado").textContent = fmtBRL(m.faturamento_confirmado);
+      document.getElementById("statTicketMedio").textContent = fmtBRL(m.ticket_medio);
+      document.getElementById("statCanceladosTestes").textContent = `${m.cancelados || 0} / ${m.pedidos_teste || 0}`;
 
-      const faturamento = parseFloat(m.faturamento_confirmado || 0);
-      document.getElementById("statFaturamentoConfirmado").textContent = `R$ ${faturamento.toFixed(2).replace('.', ',')}`;
+      // Resumo Google Ads Offline
+      const elegiveis = m.google_elegiveis || 0;
+      const semGclid = m.google_elegiveis_sem_gclid || 0;
+      const exportadas = m.google_exportadas || 0;
+      const aceitas = m.google_aceitas || 0;
+      const rejeitadas = m.google_rejeitadas || 0;
+      const ajustes = m.google_ajustes_pendentes || 0;
 
-      const ticket = parseFloat(m.ticket_medio || 0);
-      document.getElementById("statTicketMedio").textContent = `R$ ${ticket.toFixed(2).replace('.', ',')}`;
+      let resumoGads = `${elegiveis} elegíveis • ${exportadas} exportadas • ${aceitas} aceitas • ${rejeitadas} rejeitadas`;
+      if (semGclid > 0) resumoGads += ` • ${semGclid} sem GCLID (Braid)`;
+      document.getElementById("statGoogleResumo").textContent = resumoGads;
+      document.getElementById("statGoogleAjustes").textContent = ajustes > 0
+        ? `⚠ ${ajustes} ajuste(s) RETRACT/RESTATE pendente(s) de exportação`
+        : "Nenhum ajuste pendente";
+
+      document.getElementById("btnGadsElegiveisCount").textContent = elegiveis;
+      document.getElementById("btnGadsAjustesCount").textContent = ajustes;
+      const btnAj = document.getElementById("btnExportarAjustesGads");
+      if (btnAj) btnAj.style.display = ajustes > 0 ? "inline-flex" : "none";
+
+      // Atribuição transparente (informativa — não somar!)
+      document.getElementById("statAtribuicaoCanais").textContent =
+        `Google: ${fmtBRL(m.receita_atribuida_google)} | Meta: ${fmtBRL(m.receita_atribuida_meta)}`;
+      document.getElementById("statSemAtribuicao").textContent =
+        `Sem atribuição paga: ${fmtBRL(m.receita_sem_atribuicao)}`;
+    }
+
+    function formatOrigemBadge(p) {
+      const map = {
+        publicitario_google: { cls: "badge-google", txt: "Google Ads" },
+        publicitario_meta: { cls: "badge-meta", txt: "Meta Ads" },
+        publicitario_outro: { cls: "badge-neutro", txt: "Anúncio Ext." },
+        organico: { cls: "badge-pago", txt: "Orgânico" },
+        direto: { cls: "badge-neutro", txt: "Direto" },
+        referencia: { cls: "badge-conferencia", txt: "Referência" },
+        manual_whatsapp: { cls: "badge-neutro", txt: "Manual WPP" },
+        desconhecida: { cls: "badge-neutro", txt: p.origem_identificada === 'consentimento_recusado' ? "Sem Consent." : "Desconhecida" }
+      };
+      const info = map[p.origem_tipo] || map.desconhecida;
+      let html = `<span class="badge ${info.cls}">${info.txt}</span>`;
+      if (p.is_teste) {
+        html += ` <span class="badge badge-teste">TESTE</span>`;
+      }
+      if (p.gclid && p.fbclid) {
+        html += `<div style="font-size:0.68rem; color:var(--text-muted); margin-top:2px;">Atribuição dupla (Google + Meta)</div>`;
+      } else if (p.utm_campaign) {
+        html += `<div style="font-size:0.68rem; color:var(--text-muted); margin-top:2px;">Camp: ${p.utm_campaign.slice(0, 24)}</div>`;
+      }
+      return html;
+    }
+
+    function formatGoogleStatusBadge(p) {
+      const st = p.google_conversion_status || 'nao_elegivel';
+      const labels = {
+        nao_elegivel: { cls: "badge-neutro", txt: "GAds: Não elegível" },
+        elegivel: { cls: "badge-google", txt: "GAds: Elegível CSV" },
+        elegivel_sem_gclid: { cls: "badge-aguardando", txt: "GAds: Sem GCLID (Braid)" },
+        exportada: { cls: "badge-conferencia", txt: "GAds: Exportada" },
+        importacao_pendente: { cls: "badge-aguardando", txt: "GAds: Verif. Pendente" },
+        aceita: { cls: "badge-pago", txt: "GAds: Aceita ✓" },
+        rejeitada: { cls: "badge-cancelado", txt: "GAds: Rejeitada ✕" },
+        ajuste_pendente: { cls: "badge-aguardando", txt: "GAds: Ajuste Pendente" },
+        ajustada: { cls: "badge-neutro", txt: "GAds: Ajustada" }
+      };
+      const info = labels[st] || labels.nao_elegivel;
+      let html = `<div style="margin-top:4px;"><span class="badge ${info.cls}" style="font-size:0.64rem;">${info.txt}</span>`;
+      if (!p.is_teste && ['elegivel', 'exportada', 'importacao_pendente', 'aceita', 'rejeitada', 'ajuste_pendente', 'ajustada'].includes(st)) {
+        html += ` <button type="button" onclick="abrirModalGoogleStatus(${p.id})" title="Atualizar retorno do Google Ads" style="border:none; background:none; color:#1967D2; cursor:pointer; font-size:0.72rem;"><i class="fas fa-edit"></i></button>`;
+      }
+      if (st === 'rejeitada' && p.google_conversion_observacao) {
+        html += `<div style="font-size:0.66rem; color:var(--danger); margin-top:2px;">Motivo: ${p.google_conversion_observacao.slice(0, 45)}</div>`;
+      }
+      html += `</div>`;
+      return html;
     }
 
     function renderTabelaPedidos(lista) {
@@ -550,39 +816,52 @@
 
       tbody.innerHTML = lista.map(p => {
         const dataFormatada = p.created_at ? new Date(p.created_at).toLocaleString('pt-BR') : '-';
-        const valorFormatado = `R$ ${(parseFloat(p.valor_total) || 0).toFixed(2).replace('.', ',')}`;
+        const valorBase = p.status_financeiro === 'pago' || p.status_financeiro === 'reembolsado_parcial'
+          ? (parseFloat(p.valor_pago) || parseFloat(p.valor_total) || 0)
+          : (parseFloat(p.valor_total) || 0);
+        const reemb = parseFloat(p.valor_reembolsado || 0);
+        let valorHtml = `<strong>${fmtBRL(valorBase)}</strong><div style="font-size:0.68rem; color:var(--text-muted); text-transform:uppercase;">${p.forma_pagamento || 'PIX'}</div>`;
+        if (reemb > 0) {
+          valorHtml += `<div style="font-size:0.68rem; color:var(--danger);">Reemb: -${fmtBRL(reemb)}</div>`;
+        }
 
-        // Resumo de Itens
         let itensTexto = "-";
         if (Array.isArray(p.itens)) {
           itensTexto = p.itens.map(i => `<strong>${i.quantity || i.quantidade}x</strong> ${i.title || i.nome} (${i.scent || i.fragrancia})`).join("<br>");
         }
 
-        // Badges
         let badgeClass = "badge-aguardando";
         let statusLabel = p.status_financeiro || 'Aguardando Pagamento';
         if (p.status_financeiro === 'pago') {
           badgeClass = "badge-pago";
           statusLabel = "Pago";
+        } else if (p.status_financeiro === 'reembolsado_parcial') {
+          badgeClass = "badge-conferencia";
+          statusLabel = "Reemb. Parcial";
         } else if (p.status_financeiro === 'aguardando_conferencia') {
           badgeClass = "badge-conferencia";
-          statusLabel = "Aguardando Conferência";
-        } else if (p.status_financeiro === 'cancelado' || p.status_financeiro === 'reembolsado') {
+          statusLabel = "Aguard. Conferência";
+        } else if (['cancelado', 'reembolsado', 'estornado'].includes(p.status_financeiro)) {
           badgeClass = "badge-cancelado";
         }
 
-        const isPago = p.status_financeiro === 'pago';
+        const isPago = p.status_financeiro === 'pago' || p.status_financeiro === 'reembolsado_parcial';
+        const isEncerrado = ['cancelado', 'reembolsado', 'estornado'].includes(p.status_financeiro);
+        const podeExcluir = p.is_teste || !['pago', 'reembolsado_parcial', 'reembolsado', 'estornado'].includes(p.status_financeiro);
 
         return `
-          <tr>
+          <tr style="${p.is_teste ? 'opacity:0.75; background:#FAFAFA;' : ''}">
             <td><strong style="color: var(--primary);">${p.codigo || 'DD-' + p.id}</strong></td>
-            <td style="font-size: 0.78rem; color: var(--text-muted);">${dataFormatada}</td>
-            <td>${itensTexto}</td>
-            <td><strong>${valorFormatado}</strong></td>
-            <td><span style="text-transform: uppercase; font-size: 0.72rem; font-weight: 600;">${p.forma_pagamento || 'PIX'}</span></td>
+            <td style="font-size: 0.76rem; color: var(--text-muted);">${dataFormatada}</td>
+            <td>
+              ${formatOrigemBadge(p)}
+              ${formatGoogleStatusBadge(p)}
+            </td>
+            <td style="font-size: 0.8rem;">${itensTexto}</td>
+            <td>${valorHtml}</td>
             <td><span class="badge ${badgeClass}">${statusLabel}</span></td>
             <td>
-              <select onchange="alterarStatusOperacional(${p.id}, this.value)" class="form-control" style="font-size: 0.76rem; padding: 4px 6px;">
+              <select onchange="alterarStatusOperacional(${p.id}, this.value)" class="form-control" style="font-size: 0.74rem; padding: 4px 6px;">
                 <option value="aguardando_atendimento" ${p.status_operacional==='aguardando_atendimento'?'selected':''}>Aguardando Atendimento</option>
                 <option value="em_preparacao" ${p.status_operacional==='em_preparacao'?'selected':''}>Em Preparação</option>
                 <option value="pronto_para_entrega" ${p.status_operacional==='pronto_para_entrega'?'selected':''}>Pronto para Entrega</option>
@@ -592,20 +871,27 @@
               </select>
             </td>
             <td>
-              <div style="display: flex; gap: 6px; align-items: center;">
-                ${!isPago ? `
-                  <button class="btn-action btn-success" style="padding: 6px 10px;" onclick="abrirModalConfirmacao(${p.id})">
+              <div style="display: flex; gap: 5px; align-items: center; flex-wrap: wrap;">
+                ${!isPago && !isEncerrado ? `
+                  <button class="btn-action btn-success" style="padding: 5px 9px; font-size:0.76rem;" onclick="abrirModalConfirmacao(${p.id})">
                     <i class="fas fa-check"></i> Confirmar
                   </button>
-                  <button class="btn-action btn-outline" style="padding: 6px 8px; color: #D32F2F;" title="Cancelar pedido" onclick="cancelarPedido(${p.id})">
+                  <button class="btn-action btn-outline" style="padding: 5px 7px; color: #D32F2F;" title="Cancelar pedido pré-pagamento" onclick="cancelarPedido(${p.id})">
                     <i class="fas fa-ban"></i>
                   </button>
-                ` : `
-                  <span style="font-size: 0.72rem; color: var(--success); font-weight: 600;"><i class="fas fa-lock"></i> Confirmado</span>
-                `}
-                <button class="btn-action btn-outline" style="padding: 6px 8px; color: #888;" title="Excluir pedido do banco" onclick="excluirPedido(${p.id}, '${p.codigo}')">
-                  <i class="fas fa-trash-alt"></i>
+                ` : isPago ? `
+                  <button class="btn-action btn-outline" style="padding: 5px 8px; color: #B9770E; font-size:0.74rem;" title="Registrar Reembolso / Estorno / Cancelamento" onclick="abrirModalAjusteFinanceiro(${p.id})">
+                    <i class="fas fa-undo"></i> Ajuste
+                  </button>
+                ` : `<span style="font-size:0.72rem; color:var(--text-muted);">Encerrado</span>`}
+                <button class="btn-action btn-outline" style="padding: 5px 7px; color: ${p.is_teste ? '#1967D2' : '#777'};" title="${p.is_teste ? 'Desmarcar Teste' : 'Marcar como Pedido de Teste'}" onclick="alternarPedidoTeste(${p.id}, ${!p.is_teste})">
+                  <i class="fas fa-flask"></i>
                 </button>
+                ${podeExcluir ? `
+                  <button class="btn-action btn-outline" style="padding: 5px 7px; color: #888;" title="Excluir pedido" onclick="excluirPedido(${p.id}, '${p.codigo}')">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                ` : ''}
               </div>
             </td>
           </tr>
@@ -613,14 +899,14 @@
       }).join("");
     }
 
-    // 3. CONFIRMAÇÃO MANUAL DE PAGAMENTO
+    // 3. CONFIRMAÇÃO MANUAL DE PAGAMENTO (COM TRAVA DE DUPLO CLIQUE + IDEMPOTÊNCIA NO SERVIDOR)
     function abrirModalConfirmacao(id) {
       const pedido = pedidosCache.find(p => p.id === id);
       if (!pedido) return;
 
       document.getElementById("confId").value = pedido.id;
       document.getElementById("confCodigo").value = pedido.codigo || ('DD-' + pedido.id);
-      document.getElementById("confValorEsperado").value = `R$ ${(parseFloat(pedido.valor_total) || 0).toFixed(2).replace('.', ',')}`;
+      document.getElementById("confValorEsperado").value = fmtBRL(pedido.valor_total);
       document.getElementById("confValorPago").value = parseFloat(pedido.valor_total || 0).toFixed(2);
       document.getElementById("confTaxa").value = pedido.forma_pagamento === 'card' ? "8.50" : "0.00";
       document.getElementById("confReferencia").value = "";
@@ -630,6 +916,8 @@
 
     async function executarConfirmacaoPagamento(e) {
       e.preventDefault();
+      if (isConfirmingPayment) return;
+
       const token = sessionStorage.getItem("domduarte_session_token");
       const id = document.getElementById("confId").value;
       const valor_pago = parseFloat(document.getElementById("confValorPago").value);
@@ -641,6 +929,7 @@
         return;
       }
 
+      isConfirmingPayment = true;
       try {
         const res = await fetch("/api/pedidos", {
           method: "PATCH",
@@ -668,6 +957,8 @@
         }
       } catch (err) {
         alert("Erro de comunicação com o servidor.");
+      } finally {
+        isConfirmingPayment = false;
       }
     }
 
@@ -697,6 +988,193 @@
         if (data.success) carregarPedidos();
       } catch (e) {
         alert("Erro ao cancelar pedido.");
+      }
+    }
+
+    // AJUSTES FINANCEIROS PÓS-PAGAMENTO (REEMBOLSO / ESTORNO / CANCELAMENTO)
+    function abrirModalAjusteFinanceiro(id) {
+      const p = pedidosCache.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("ajId").value = p.id;
+      document.getElementById("ajResumo").value = `${p.codigo} — Pago: ${fmtBRL(p.valor_pago)}`;
+      document.getElementById("ajTipo").value = "reembolso_integral";
+      document.getElementById("ajValorReembolso").value = "";
+      document.getElementById("ajMotivo").value = "";
+      toggleValorReembolsoParcial();
+      document.getElementById("modalAjusteFinanceiro").style.display = "flex";
+    }
+
+    function toggleValorReembolsoParcial() {
+      const tipo = document.getElementById("ajTipo").value;
+      document.getElementById("ajValorParcialGroup").style.display = tipo === "reembolso_parcial" ? "block" : "none";
+    }
+
+    async function executarAjusteFinanceiro(e) {
+      e.preventDefault();
+      const token = sessionStorage.getItem("domduarte_session_token");
+      const id = document.getElementById("ajId").value;
+      const tipo_cancelamento = document.getElementById("ajTipo").value;
+      const valor_reembolso = parseFloat(document.getElementById("ajValorReembolso").value) || 0;
+      const observacoes = document.getElementById("ajMotivo").value.trim();
+
+      try {
+        const res = await fetch("/api/pedidos", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json", "X-Session-Token": token },
+          body: JSON.stringify({
+            action: tipo_cancelamento === "cancelamento_pos_pagamento" ? "cancelar" : "reembolsar",
+            id,
+            tipo_cancelamento,
+            valor_reembolso,
+            observacoes
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          alert(data.message);
+          fecharModal("modalAjusteFinanceiro");
+          carregarPedidos();
+        } else {
+          alert("Erro: " + (data.error || "Falha ao registrar ajuste."));
+        }
+      } catch (err) {
+        alert("Erro de comunicação ao registrar ajuste.");
+      }
+    }
+
+    // ATUALIZAÇÃO MANUAL DO STATUS DE IMPORTAÇÃO NO GOOGLE ADS
+    function abrirModalGoogleStatus(id) {
+      const p = pedidosCache.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("gsId").value = p.id;
+      document.getElementById("gsCodigo").value = `${p.codigo} (Status atual: ${p.google_conversion_status})`;
+      document.getElementById("gsStatus").value = p.google_conversion_status === 'exportada' ? 'aceita' : p.google_conversion_status;
+      document.getElementById("gsObs").value = p.google_conversion_observacao || "";
+      document.getElementById("modalGoogleStatus").style.display = "flex";
+    }
+
+    async function executarAtualizacaoGoogleStatus(e) {
+      e.preventDefault();
+      const token = sessionStorage.getItem("domduarte_session_token");
+      const id = document.getElementById("gsId").value;
+      const google_conversion_status = document.getElementById("gsStatus").value;
+      const observacoes = document.getElementById("gsObs").value.trim();
+
+      try {
+        const res = await fetch("/api/pedidos", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json", "X-Session-Token": token },
+          body: JSON.stringify({ action: "atualizar_google_status", id, google_conversion_status, observacoes })
+        });
+        const data = await res.json();
+        if (data.success) {
+          fecharModal("modalGoogleStatus");
+          carregarPedidos();
+        } else {
+          alert("Aviso: " + (data.error || "Não foi possível atualizar."));
+        }
+      } catch (err) {
+        alert("Erro de comunicação.");
+      }
+    }
+
+    async function alternarPedidoTeste(id, flagTeste) {
+      const msg = flagTeste
+        ? "Marcar este pedido como PEDIDO DE TESTE? Ele deixará de contar no faturamento real e não será exportado para o Google Ads."
+        : "Desmarcar como teste e voltar a tratar como pedido comercial real?";
+      if (!confirm(msg)) return;
+      const token = sessionStorage.getItem("domduarte_session_token");
+      try {
+        const res = await fetch("/api/pedidos", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json", "X-Session-Token": token },
+          body: JSON.stringify({ action: "marcar_teste", id, is_teste: flagTeste })
+        });
+        const data = await res.json();
+        if (data.success) carregarPedidos();
+      } catch (e) {
+        alert("Erro ao atualizar flag de teste.");
+      }
+    }
+
+    // EXPORTAÇÃO OFICIAL GOOGLE ADS OFFLINE CONVERSIONS (CSV)
+    async function exportarGoogleAdsCSV(incluirJaExportadas = false) {
+      const token = sessionStorage.getItem("domduarte_session_token");
+      const conversionName = (document.getElementById("gadsConversionName").value || "Compra Confirmada Dom Duarte").trim();
+      localStorage.setItem("domduarte_gads_conv_name", conversionName);
+
+      try {
+        const res = await fetch("/api/pedidos", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Session-Token": token },
+          body: JSON.stringify({
+            action: "exportar_google_ads",
+            conversion_name: conversionName,
+            incluir_ja_exportadas: incluirJaExportadas,
+            modo: "exportar"
+          })
+        });
+        const data = await res.json();
+        if (!data.success) {
+          alert("Erro: " + (data.error || "Falha ao exportar."));
+          return;
+        }
+        if (data.total_exportados === 0) {
+          alert("Não há novos pedidos pagos elegíveis com GCLID para exportar no momento.");
+          return;
+        }
+
+        const blob = new Blob([data.csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `google_ads_conversoes_${data.lote_id}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        alert(`${data.total_exportados} conversão(ões) exportada(s) no lote ${data.lote_id}.\n\nImporte o arquivo no Google Ads (Metas > Conversões > Uploads) e depois atualize o status para Aceita ou Rejeitada no painel.`);
+        carregarPedidos();
+      } catch (e) {
+        alert("Erro ao gerar exportação Google Ads.");
+      }
+    }
+
+    async function exportarGoogleAjustesCSV() {
+      const token = sessionStorage.getItem("domduarte_session_token");
+      const conversionName = (document.getElementById("gadsConversionName").value || "Compra Confirmada Dom Duarte").trim();
+
+      try {
+        const res = await fetch("/api/pedidos", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Session-Token": token },
+          body: JSON.stringify({
+            action: "exportar_google_ajustes",
+            conversion_name: conversionName,
+            modo: "exportar"
+          })
+        });
+        const data = await res.json();
+        if (!data.success || data.total_ajustes === 0) {
+          alert(data.error || "Não há ajustes RETRACT/RESTATE pendentes.");
+          return;
+        }
+
+        const blob = new Blob([data.csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `google_ads_ajustes_${data.lote_id}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        alert(`${data.total_ajustes} ajuste(s) RETRACT/RESTATE exportado(s) no lote ${data.lote_id}. Suba em Uploads > Ajustes de conversão no Google Ads.`);
+        carregarPedidos();
+      } catch (e) {
+        alert("Erro ao gerar CSV de ajustes.");
       }
     }
 
@@ -738,6 +1216,8 @@
       const desconto = parseFloat(document.getElementById("manDesconto").value) || 0;
       const dedicatoria = document.getElementById("manDedicatoria").value.trim();
       const clienteInfo = document.getElementById("manCliente").value.trim();
+      const origemDeclarada = document.getElementById("manOrigemDeclarada").value;
+      const isTeste = document.getElementById("manIsTeste").checked;
 
       try {
         const res = await fetch("/api/pedidos", {
@@ -745,6 +1225,8 @@
           headers: { "Content-Type": "application/json", "X-Session-Token": token },
           body: JSON.stringify({
             origem: "manual_whatsapp",
+            origem_declarada: origemDeclarada,
+            is_teste: isTeste,
             cliente_nome: clienteInfo,
             forma_pagamento: pagamento,
             valor_frete: frete,
@@ -774,7 +1256,7 @@
         return;
       }
 
-      const headers = ["Codigo", "Data", "Itens", "Valor_Total", "Forma_Pagamento", "Status_Financeiro", "Status_Operacional", "Valor_Pago", "Valor_Liquido", "Transacao_Ref"];
+      const headers = ["Codigo", "Data", "Origem_Tipo", "Origem_Identificada", "Is_Teste", "Itens", "Valor_Total", "Forma_Pagamento", "Status_Financeiro", "Status_Operacional", "Valor_Pago", "Valor_Reembolsado", "Valor_Liquido", "Google_Status", "Transacao_Ref"];
       
       const rows = pedidosCache.map(p => {
         const sanitize = val => {
@@ -790,13 +1272,18 @@
         return [
           sanitize(p.codigo),
           sanitize(p.created_at),
+          sanitize(p.origem_tipo),
+          sanitize(p.origem_identificada),
+          sanitize(p.is_teste ? "SIM" : "NAO"),
           sanitize(itensStr),
           sanitize(p.valor_total),
           sanitize(p.forma_pagamento),
           sanitize(p.status_financeiro),
           sanitize(p.status_operacional),
           sanitize(p.valor_pago),
+          sanitize(p.valor_reembolsado),
           sanitize(p.valor_liquido),
+          sanitize(p.google_conversion_status),
           sanitize(p.transacao_referencia)
         ].join(",");
       });
