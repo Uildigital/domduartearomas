@@ -1946,10 +1946,45 @@ button {
 }
 
 @media (max-width: 768px) {
-  .top-bar {
+  /* Ritmo global mobile limpo e sem espaços mortos */
+  .container {
+    width: 100%;
+    padding: 0 16px;
+  }
+
+  .section {
+    padding: 40px 0;
+  }
+
+  .section-header {
+    margin: 0 auto 24px;
+  }
+
+  .section-tag {
     font-size: 0.68rem;
-    padding: 7px 10px;
-    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+    letter-spacing: 0.14em;
+  }
+
+  .section-title {
+    font-size: 1.72rem;
+    line-height: 1.18;
+    margin-bottom: 8px;
+  }
+
+  .section-desc {
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  /* Top bar em linha única limpa */
+  .top-bar {
+    font-size: 0.62rem;
+    padding: 6px 12px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .nav-links,
@@ -1958,153 +1993,175 @@ button {
   }
 
   .mobile-menu-toggle {
-    display: flex;
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
   }
 
   .hide-on-mobile-sm {
     display: none !important;
   }
 
-  /* No celular, mantemos o botão concierge visível e delicado */
+  /* Header mobile limpo padrão boutique (sem espremer o logo) */
   .btn-whatsapp-header {
-    display: inline-flex;
-    padding: 6px 12px;
-    font-size: 0.75rem;
-    gap: 5px;
-  }
-  .btn-whatsapp-header span {
-    display: inline;
+    display: none !important;
   }
 
-  /* Header compacto no mobile */
   .header {
+    padding: 0;
+  }
+  .header-container {
     padding: 10px 0;
+    gap: 8px;
+  }
+  .brand-logo {
+    align-items: flex-start;
+    text-align: left;
   }
   .brand-title {
-    font-size: 1.35rem;
+    font-size: 1.32rem;
+    letter-spacing: 0.08em;
   }
   .brand-subtitle {
     font-size: 0.52rem;
     letter-spacing: 0.16em;
+    margin-top: 1px;
+  }
+  .nav-actions {
+    gap: 6px;
+  }
+  .cart-icon-btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
   }
 
-  /* Primeira Dobra (Hero) Perfeita no Smartphone - Padrão Boutique */
+  /* Primeira Dobra (Hero) Mobile — CTA 100% visível sem precisar rolar */
   .hero {
-    padding: 16px 0 32px;
+    padding: 12px 0 22px;
   }
   .hero-grid {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
   }
 
-  /* No Mobile: A Imagem é o PRIMEIRO elemento visual visível */
   .hero-media-wrapper {
     order: 1;
-    margin-bottom: 4px;
+    margin-bottom: 0;
     position: relative;
   }
   .hero-main-card {
     border-radius: var(--radius-md);
-    box-shadow: 0 8px 24px rgba(45, 64, 48, 0.12);
+    box-shadow: 0 8px 20px rgba(45, 64, 48, 0.12);
   }
   .hero-main-card img {
+    aspect-ratio: 16 / 10;
     height: auto;
-    max-height: 250px;
+    max-height: 215px;
     object-fit: cover;
     object-position: center;
     display: block;
     width: 100%;
   }
   .hero-floating-badge {
-    position: static;
-    margin-top: 8px;
-    max-width: none;
-    padding: 8px 12px;
-    border-radius: var(--radius-sm);
-    text-align: center;
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid var(--color-border);
-    box-shadow: none;
-  }
-  .floating-badge-title {
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--color-primary);
-  }
-  .floating-badge-desc {
-    font-size: 0.7rem;
-    color: var(--color-text-muted);
-    line-height: 1.35;
+    display: none;
   }
 
-  /* O Texto e Título vêm logo após o impacto da imagem */
   .hero-content {
     order: 2;
     text-align: center;
   }
   .hero-badge {
-    margin-bottom: 8px;
-    font-size: 0.68rem;
-    padding: 4px 12px;
+    display: none;
   }
   .hero-title {
-    font-size: 1.85rem;
-    line-height: 1.2;
+    font-size: 1.62rem;
+    line-height: 1.16;
     margin-bottom: 8px;
     letter-spacing: -0.01em;
   }
   .hero-desc {
-    font-size: 0.88rem;
-    line-height: 1.5;
-    margin-bottom: 14px;
+    font-size: 0.83rem;
+    line-height: 1.45;
+    margin-bottom: 10px;
     color: var(--color-text-muted);
   }
+  .hero-content > div[style*="margin-bottom: 24px"] {
+    margin-bottom: 12px !important;
+    font-size: 0.92rem !important;
+  }
 
-  /* Botões de Ação Logo Abaixo do Texto */
+  /* CTA Principal imediato + link secundário leve */
   .hero-cta-group {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-top: 6px;
-    margin-bottom: 16px;
+    gap: 6px;
+    margin-top: 0;
+    margin-bottom: 12px;
   }
-  .hero-cta-group .btn-primary,
+  .hero-cta-group .btn-primary {
+    width: 100%;
+    min-height: 46px;
+    justify-content: center;
+    padding: 12px 16px;
+    font-size: 0.84rem;
+  }
   .hero-cta-group .btn-secondary {
     width: 100%;
     justify-content: center;
-    padding: 13px 18px;
-    font-size: 0.85rem;
+    padding: 7px 12px;
+    font-size: 0.78rem;
+    border: none;
+    background: transparent;
+    text-decoration: underline;
+    color: var(--color-primary);
   }
 
   .hero-perks {
     order: 3;
     grid-template-columns: repeat(3, 1fr);
     gap: 6px;
-    padding-top: 10px;
+    padding-top: 8px;
   }
   .perk-item {
     padding: 8px 6px;
-    background: rgba(255, 255, 255, 0.78);
+    background: rgba(255, 255, 255, 0.82);
     border-radius: var(--radius-sm);
     border: 1px solid var(--color-border);
     text-align: center;
   }
   .perk-title {
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     line-height: 1.25;
   }
   .perk-sub {
     display: none;
   }
 
-  /* Pilares da Marca */
+  /* Pilares da Marca em 2 colunas compactas */
   .pillars-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
   }
   .pillar-card {
-    padding: 24px 18px;
+    padding: 16px 12px;
+  }
+  .pillar-icon-box {
+    width: 42px;
+    height: 42px;
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+  }
+  .pillar-title {
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+  }
+  .pillar-desc {
+    font-size: 0.75rem;
+    line-height: 1.4;
   }
 
   /* Catálogo Mobile — Padrão 2 Colunas de Lojas Premium (Granado / L'Occitane) */
@@ -2112,17 +2169,21 @@ button {
     overflow-x: auto;
     white-space: nowrap;
     padding-bottom: 8px;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
     justify-content: flex-start;
     -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .catalog-filters::-webkit-scrollbar {
+    display: none;
   }
   .catalog-filter-btn {
     padding: 8px 14px;
-    font-size: 0.76rem;
+    font-size: 0.75rem;
   }
   .catalog-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    gap: 10px;
   }
   .product-media-box {
     height: auto;
@@ -2182,27 +2243,171 @@ button {
     letter-spacing: 0.04em;
   }
 
-  /* Kits de Presente */
-  .featured-content {
-    padding: 20px 16px;
+  /* Kits de Presente Mobile — Foto proporcional, aroma em carrossel horizontal e CTA imediato */
+  #featuredKitSacolaBox {
+    margin-bottom: 24px !important;
   }
-  .featured-title {
-    font-size: 1.55rem;
-    margin-bottom: 10px;
-  }
-  .featured-desc {
-    font-size: 0.86rem;
-    margin-bottom: 16px;
-    line-height: 1.55;
+  .featured-box {
+    border-radius: var(--radius-md);
   }
   .featured-media {
-    min-height: 260px;
+    min-height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .featured-tag-badge {
+    top: 10px;
+    left: 10px;
+    font-size: 0.6rem;
+    padding: 4px 10px;
+    letter-spacing: 0.06em;
+    max-width: calc(100% - 20px);
+  }
+  .featured-content {
+    padding: 18px 14px;
+  }
+  .featured-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+  .featured-title {
+    font-size: 1.42rem;
+    line-height: 1.18;
+    margin-bottom: 8px;
+  }
+  .featured-desc {
+    font-size: 0.84rem;
+    margin-bottom: 14px;
+    line-height: 1.5;
   }
   .scent-selector-group {
-    margin-bottom: 18px;
+    margin-bottom: 16px;
+  }
+  .scent-label {
+    font-size: 0.74rem;
+    margin-bottom: 8px;
+  }
+  .scent-options {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 6px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .scent-options::-webkit-scrollbar {
+    display: none;
+  }
+  .scent-pill {
+    flex-shrink: 0;
+    padding: 7px 12px;
+    font-size: 0.74rem;
   }
   .price-row {
-    margin-bottom: 16px;
+    margin-bottom: 14px;
+  }
+  .current-price {
+    font-size: 1.9rem;
+  }
+  .featured-content .btn-primary {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    font-size: 0.82rem;
+    justify-content: center;
+  }
+
+  /* Guia Olfativo Mobile (Corrige pirâmide espremida em 3 colunas) */
+  .fragrances-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .fragrances-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .fragrance-tab-btn {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    font-size: 0.76rem;
+  }
+  .fragrance-details-card {
+    padding: 20px 16px;
+    border-radius: var(--radius-md);
+  }
+  .fragrance-details-card h3 {
+    font-size: 1.55rem !important;
+  }
+  .pyramid-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 18px;
+  }
+  .pyramid-level {
+    padding: 12px 14px;
+    text-align: left;
+  }
+  .pyramid-notes {
+    font-size: 0.98rem;
+  }
+
+  /* Banner Entrega Local, FAQ & Rodapé Mobile */
+  .local-banner {
+    padding: 24px 16px;
+    gap: 18px;
+    border-radius: var(--radius-md);
+  }
+  .local-banner-title {
+    font-size: 1.52rem;
+    margin-bottom: 10px;
+  }
+  .local-banner-desc {
+    font-size: 0.83rem;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .region-tag {
+    font-size: 0.68rem;
+    padding: 4px 10px;
+  }
+  .faq-wrapper {
+    gap: 10px;
+  }
+  .faq-question {
+    padding: 14px 16px;
+    font-size: 1.02rem;
+  }
+  .faq-answer {
+    padding: 0 16px;
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+  .faq-item.active .faq-answer {
+    padding-bottom: 16px;
+  }
+  .footer {
+    padding: 40px 0 24px;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  .footer-heading {
+    margin-bottom: 10px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+    padding-top: 16px;
+    font-size: 0.7rem;
   }
 
   /* Gaveta de Carrinho em tela cheia no celular com layout flexível */
@@ -2889,21 +3094,60 @@ button {
 @media (max-width: 600px) {
   .comparison-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 16px;
   }
   .occasions-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .occasion-card {
+    padding: 14px 10px;
+  }
+  .occasion-icon {
+    font-size: 1.45rem;
+    margin-bottom: 6px;
+  }
+  .occasion-title {
+    font-size: 1rem;
+  }
+  .occasion-desc {
+    font-size: 0.74rem;
+    line-height: 1.35;
   }
   .unboxing-gallery-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .unboxing-card img {
+    height: 130px;
+  }
+  .unboxing-info {
+    padding: 10px;
+  }
+  .unboxing-title {
+    font-size: 0.94rem;
+  }
+  .unboxing-desc {
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+  .cookie-banner {
+    padding: 10px 0;
+    font-size: 0.74rem;
   }
   .cookie-content {
     flex-direction: column;
     text-align: center;
+    gap: 10px;
   }
   .cookie-buttons {
     width: 100%;
     justify-content: center;
+  }
+  .btn-cookie-accept,
+  .btn-cookie-reject {
+    padding: 7px 14px;
+    font-size: 0.74rem;
   }
 }
 
