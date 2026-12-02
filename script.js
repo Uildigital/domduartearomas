@@ -117,15 +117,14 @@ document.addEventListener("DOMContentLoaded", () => {
   handleHashNavigation();
   window.addEventListener("hashchange", handleHashNavigation);
 
-  // Rastreamento automático no Meta Pixel de qualquer clique em links do WhatsApp (microconversão auxiliar — nunca Purchase)
+  // Rastreamento automático no Meta Pixel + CAPI desduplicado de cliques em links do WhatsApp
   document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
     link.addEventListener("click", () => {
-      if (window.fbq && localStorage.getItem("domduarte_cookie_consent") !== "rejected") {
-        try {
-          window.fbq('track', 'Contact', {
-            content_name: link.getAttribute("title") || 'WhatsApp Atendimento'
-          });
-        } catch (e) {}
+      const payload = { content_name: link.getAttribute("title") || 'WhatsApp Atendimento' };
+      if (typeof window.ddTrackMetaEvent === "function") {
+        window.ddTrackMetaEvent('Contact', payload);
+      } else if (window.fbq && localStorage.getItem("domduarte_cookie_consent") !== "rejected") {
+        try { window.fbq('track', 'Contact', payload); } catch (e) {}
       }
     });
   });
@@ -349,8 +348,12 @@ function acceptCookies() {
   if (window.fbq) {
     try {
       window.fbq('consent', 'grant');
-      window.fbq('track', 'PageView');
     } catch (e) {}
+  }
+  if (typeof window.ddTrackMetaEvent === "function") {
+    window.ddTrackMetaEvent('PageView');
+  } else if (window.fbq) {
+    try { window.fbq('track', 'PageView'); } catch (e) {}
   }
 }
 
@@ -451,16 +454,17 @@ function addToCart(title, scent, price, image) {
   updateCartUI();
   openCart();
 
-  // Disparo do evento AddToCart no Meta Pixel (com valor PIX exato)
-  if (window.fbq && localStorage.getItem("domduarte_cookie_consent") !== "rejected") {
-    try {
-      window.fbq('track', 'AddToCart', {
-        content_name: title,
-        content_category: scent,
-        value: pricing.pix,
-        currency: 'BRL'
-      });
-    } catch (e) {}
+  // Disparo do evento AddToCart no Meta Pixel + CAPI desduplicado (com valor PIX exato)
+  const addPayload = {
+    content_name: title,
+    content_category: scent,
+    value: pricing.pix,
+    currency: 'BRL'
+  };
+  if (typeof window.ddTrackMetaEvent === "function") {
+    window.ddTrackMetaEvent('AddToCart', addPayload);
+  } else if (window.fbq && localStorage.getItem("domduarte_cookie_consent") !== "rejected") {
+    try { window.fbq('track', 'AddToCart', addPayload); } catch (e) {}
   }
 }
 
@@ -716,19 +720,22 @@ async function proceedToWhatsApp() {
       console.warn("Aviso: Conexão offline ou indisponível para registro de pedidos:", apiErr);
     }
 
-    // 2. Dispara eventos Meta Pixel (InitiateCheckout e Contact) sem dados pessoais
-    if (window.fbq && localStorage.getItem("domduarte_cookie_consent") !== "rejected") {
+    // 2. Dispara eventos Meta Pixel + CAPI desduplicados (InitiateCheckout e Contact)
+    const icPayload = {
+      value: totalPix,
+      currency: 'BRL',
+      num_items: cart.reduce((acc, item) => acc + item.quantity, 0),
+      content_name: 'Sacola WhatsApp',
+      order_id: codigoPedido || undefined
+    };
+    const ctPayload = { content_name: 'Finalizacao Sacola WhatsApp' };
+    if (typeof window.ddTrackMetaEvent === "function") {
+      window.ddTrackMetaEvent('InitiateCheckout', icPayload);
+      window.ddTrackMetaEvent('Contact', ctPayload);
+    } else if (window.fbq && localStorage.getItem("domduarte_cookie_consent") !== "rejected") {
       try {
-        window.fbq('track', 'InitiateCheckout', {
-          value: totalPix,
-          currency: 'BRL',
-          num_items: cart.reduce((acc, item) => acc + item.quantity, 0),
-          content_name: 'Sacola WhatsApp',
-          order_id: codigoPedido || undefined
-        });
-        window.fbq('track', 'Contact', {
-          content_name: 'Finalizacao Sacola WhatsApp'
-        });
+        window.fbq('track', 'InitiateCheckout', icPayload);
+        window.fbq('track', 'Contact', ctPayload);
       } catch (e) {}
     }
 

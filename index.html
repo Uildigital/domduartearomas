@@ -33,7 +33,7 @@
     content="Surpreenda com velas, difusores e kits de presentes sofisticados. Embalagem elegante, cartão personalizado e entrega expressa local.">
   <meta name="twitter:image" content="https://www.domduarteatelier.com.br/assets/produtos/kit-caixa-lavanda.jpg">
 
-  <!-- META PIXEL CODE (Carregamento assíncrono imediato para máxima taxa de conexão Meta Ads) -->
+  <!-- META PIXEL + CAPI DESDUPLICADO (Navegador + Servidor com o mesmo event_id) -->
   <script>
     !function (f, b, e, v, n, t, s) {
       if (f.fbq) return; n = f.fbq = function () {
@@ -47,10 +47,58 @@
     }(window, document, 'script',
       'https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', '1182655650987753');
+
+    window.ddGetCookie = function (name) {
+      try {
+        var m = document.cookie.match(new RegExp('(?:^|; )' + name.replace(/([.$?*|{}()[\]\\/+^])/g, '\\$1') + '=([^;]*)'));
+        return m ? decodeURIComponent(m[1]) : null;
+      } catch (e) { return null; }
+    };
+
+    window.ddTrackMetaEvent = function (eventName, customData) {
+      try {
+        if (localStorage.getItem("domduarte_cookie_consent") === "rejected") return;
+      } catch (e) {}
+
+      var eventId = eventName.toLowerCase() + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+
+      try {
+        if (window.fbq) {
+          if (customData && Object.keys(customData).length > 0) {
+            window.fbq('track', eventName, customData, { eventID: eventId });
+          } else {
+            window.fbq('track', eventName, {}, { eventID: eventId });
+          }
+        }
+      } catch (e) {}
+
+      try {
+        var fbp = window.ddGetCookie('_fbp');
+        var fbc = window.ddGetCookie('_fbc');
+        if (!fbc) {
+          var fbclid = new URLSearchParams(window.location.search).get('fbclid');
+          if (fbclid) fbc = 'fb.1.' + Date.now() + '.' + fbclid;
+        }
+        fetch('/api/meta-event', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          keepalive: true,
+          body: JSON.stringify({
+            event_name: eventName,
+            event_id: eventId,
+            event_source_url: window.location.href,
+            fbp: fbp,
+            fbc: fbc,
+            custom_data: customData || undefined
+          })
+        }).catch(function () {});
+      } catch (e) {}
+    };
+
     if (localStorage.getItem("domduarte_cookie_consent") === "rejected") {
       fbq('consent', 'revoke');
     } else {
-      fbq('track', 'PageView');
+      window.ddTrackMetaEvent('PageView');
     }
   </script>
   <noscript>
@@ -2050,7 +2098,7 @@
   </a>
 
   <!-- Script JS Interativo (Diferido e versionado para invalidação imediata de cache) -->
-  <script src="script.min.js?v=20261201c" defer></script>
+  <script src="script.min.js?v=20261202" defer></script>
 </body>
 
 </html>
