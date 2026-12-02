@@ -322,7 +322,7 @@
               <tr>
                 <th>Código</th>
                 <th>Data</th>
-                <th>Origem / Google Ads</th>
+                <th>Origem / Conversões</th>
                 <th>Itens / Fragrâncias</th>
                 <th>Valor</th>
                 <th>Status Financeiro</th>
@@ -484,19 +484,29 @@
         </div>
 
         <div class="form-group">
-          <label>Nome do Cliente / Telefone WhatsApp:</label>
-          <input type="text" id="manCliente" class="form-control" placeholder="Ex: Maria Clara - (81) 98888-7777">
+          <label>Nome Completo do Cliente: *</label>
+          <input type="text" id="manClienteNome" class="form-control" required placeholder="Ex: Maria Clara Silva">
         </div>
 
         <div class="form-group">
-          <label>Origem Declarada (Opcional):</label>
+          <label>WhatsApp do Cliente (com DDD — essencial p/ Meta Ads): *</label>
+          <input type="tel" id="manClienteWhatsapp" class="form-control" required placeholder="Ex: (81) 98888-7777">
+        </div>
+
+        <div class="form-group">
+          <label>E-mail do Cliente (Opcional — aumenta match na Meta):</label>
+          <input type="email" id="manClienteEmail" class="form-control" placeholder="Ex: maria@email.com">
+        </div>
+
+        <div class="form-group">
+          <label>Origem do Atendimento:</label>
           <select id="manOrigemDeclarada" class="form-control">
+            <option value="anuncio_meta_declarado">Meta Ads — Anúncio WhatsApp (Instagram / Facebook)</option>
             <option value="whatsapp_direto">WhatsApp Direto / Cliente Recorrente</option>
-            <option value="indicacao">Indicação</option>
             <option value="instagram_organico">Instagram Orgânico</option>
+            <option value="indicacao">Indicação</option>
             <option value="google_organico">Google Orgânico (Busca)</option>
             <option value="anuncio_google_declarado">Google Ads (Declarado pelo cliente — sem GCLID)</option>
-            <option value="anuncio_meta_declarado">Meta Ads (Declarado pelo cliente)</option>
           </select>
         </div>
 
@@ -807,6 +817,29 @@
       return html;
     }
 
+    function formatMetaStatusBadge(p) {
+      if (p.is_teste) return '';
+      const isPago = p.status_financeiro === 'pago' || p.status_financeiro === 'reembolsado_parcial';
+      const st = p.conversao_status || 'pendente';
+      if (!isPago && st === 'pendente') return '';
+
+      const map = {
+        aceito: { cls: "badge-pago", txt: "Meta CAPI: Aceito ✓" },
+        falha: { cls: "badge-cancelado", txt: "Meta CAPI: Falha ✕" },
+        sem_token: { cls: "badge-aguardando", txt: "Meta: Sem Token Vercel" },
+        sem_dados_cliente: { cls: "badge-aguardando", txt: "Meta: Falta WhatsApp" },
+        pendente: { cls: "badge-neutro", txt: "Meta CAPI: Pendente" }
+      };
+      const info = map[st] || map.pendente;
+      const podeReenviar = isPago && st !== 'aceito';
+      let html = `<div style="margin-top:4px;"><span class="badge ${info.cls}" style="font-size:0.64rem;" title="${(p.conversao_resposta || '').replace(/"/g, '&quot;').slice(0, 180)}">${info.txt}</span>`;
+      if (podeReenviar) {
+        html += ` <button type="button" onclick="reenviarMetaCapi(${p.id})" title="Enviar/Reenviar Purchase para Meta CAPI" style="border:none; background:none; color:#5E35B1; cursor:pointer; font-size:0.72rem;"><i class="fas fa-paper-plane"></i></button>`;
+      }
+      html += `</div>`;
+      return html;
+    }
+
     function renderTabelaPedidos(lista) {
       const tbody = document.getElementById("pedidosTableBody");
       if (!lista || lista.length === 0) {
@@ -856,6 +889,7 @@
             <td>
               ${formatOrigemBadge(p)}
               ${formatGoogleStatusBadge(p)}
+              ${formatMetaStatusBadge(p)}
             </td>
             <td style="font-size: 0.8rem;">${itensTexto}</td>
             <td>${valorHtml}</td>
@@ -949,7 +983,11 @@
 
         const data = await res.json();
         if (data.success) {
-          alert(data.message);
+          let extra = "";
+          if (data.meta_capi) {
+            extra = `\n\nMeta CAPI: ${data.meta_capi.status.toUpperCase()} — ${data.meta_capi.detail || ''}`;
+          }
+          alert(data.message + extra);
           fecharModal("modalConfirmarPagamento");
           carregarPedidos();
         } else {
@@ -1199,6 +1237,42 @@
       }
     }
 
+    async function reenviarMetaCapi(id) {
+      const p = pedidosCache.find(x => x.id === id);
+      if (!p) return;
+      let cliente_whatsapp = p.cliente_whatsapp || "";
+      let cliente_nome = p.cliente_nome || "";
+
+      if (!cliente_whatsapp) {
+        const wpp = prompt(`Informe o WhatsApp do cliente (com DDD) para enviar a compra ${p.codigo} para a Meta CAPI:`, "");
+        if (wpp === null) return;
+        cliente_whatsapp = wpp.trim();
+      }
+      if (!cliente_nome) {
+        const nome = prompt(`Informe o nome do cliente para o pedido ${p.codigo} (opcional):`, "");
+        if (nome !== null) cliente_nome = nome.trim();
+      }
+
+      const token = sessionStorage.getItem("domduarte_session_token");
+      try {
+        const res = await fetch("/api/pedidos", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json", "X-Session-Token": token },
+          body: JSON.stringify({
+            action: "reenviar_meta_capi",
+            id,
+            cliente_nome: cliente_nome || undefined,
+            cliente_whatsapp: cliente_whatsapp || undefined
+          })
+        });
+        const data = await res.json();
+        alert(`Meta CAPI (${data.meta_capi?.status || (data.success ? 'aceito' : 'falha')}): ${data.message || data.error || ''}`);
+        carregarPedidos();
+      } catch (e) {
+        alert("Erro de comunicação ao enviar para a Meta CAPI.");
+      }
+    }
+
     // 4. CRIAÇÃO MANUAL DE PEDIDO
     function abrirModalPedidoManual() {
       document.getElementById("modalPedidoManual").style.display = "flex";
@@ -1215,7 +1289,9 @@
       const frete = parseFloat(document.getElementById("manFrete").value) || 0;
       const desconto = parseFloat(document.getElementById("manDesconto").value) || 0;
       const dedicatoria = document.getElementById("manDedicatoria").value.trim();
-      const clienteInfo = document.getElementById("manCliente").value.trim();
+      const clienteNome = document.getElementById("manClienteNome").value.trim();
+      const clienteWhatsapp = document.getElementById("manClienteWhatsapp").value.trim();
+      const clienteEmail = document.getElementById("manClienteEmail").value.trim();
       const origemDeclarada = document.getElementById("manOrigemDeclarada").value;
       const isTeste = document.getElementById("manIsTeste").checked;
 
@@ -1227,7 +1303,9 @@
             origem: "manual_whatsapp",
             origem_declarada: origemDeclarada,
             is_teste: isTeste,
-            cliente_nome: clienteInfo,
+            cliente_nome: clienteNome,
+            cliente_whatsapp: clienteWhatsapp,
+            observacoes: clienteEmail ? `Email: ${clienteEmail}` : '',
             forma_pagamento: pagamento,
             valor_frete: frete,
             valor_desconto: desconto,
@@ -1239,6 +1317,7 @@
         const data = await res.json();
         if (data.success) {
           alert(`Pedido manual ${data.pedido.codigo} criado com sucesso!`);
+          document.getElementById("formPedidoManual").reset();
           fecharModal("modalPedidoManual");
           carregarPedidos();
         } else {

@@ -185,6 +185,191 @@ function csvSafeCell(val) {
   return str;
 }
 
+// =========================================================================
+// HELPERS META CONVERSIONS API (CAPI) — WHATSAPP (CHAT) & SITE
+// =========================================================================
+function sha256Meta(val) {
+  if (!val || typeof val !== 'string') return null;
+  const norm = val
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+  if (!norm) return null;
+  return crypto.createHash('sha256').update(norm).digest('hex');
+}
+
+function normalizeBrPhoneForMeta(rawPhone) {
+  if (!rawPhone || typeof rawPhone !== 'string') return null;
+  let digits = rawPhone.replace(/\D/g, '');
+  if (digits.startsWith('0')) digits = digits.slice(1);
+  if (digits.length === 10 || digits.length === 11) {
+    digits = '55' + digits;
+  }
+  // Exige no mínimo DDI (2) + DDD (2) + número (8) = 12 dígitos
+  if (digits.length < 12 || digits.length > 15) return null;
+  // Proteção extra: nunca enviar o telefone da própria loja como se fosse o cliente
+  if (digits === '5581920047133' || digits === '558120047133') return null;
+  return digits;
+}
+
+function splitFirstLastName(rawName) {
+  if (!rawName || typeof rawName !== 'string') return { fn: null, ln: null };
+  const cleaned = rawName
+    .replace(/[\d()\-+]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!cleaned) return { fn: null, ln: null };
+  const parts = cleaned.split(' ').filter(p => p.length >= 2);
+  if (parts.length === 0) return { fn: null, ln: null };
+  return {
+    fn: parts[0],
+    ln: parts.length > 1 ? parts[parts.length - 1] : null
+  };
+}
+
+function extractEmail(raw) {
+  if (!raw || typeof raw !== 'string') return null;
+  const m = raw.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+  return m ? m[0].toLowerCase().trim() : null;
+}
+
+async function dispararMetaCapiPurchase(sql, pedido, valorPagoNum) {
+  const metaToken = process.env.META_CONVERSIONS_TOKEN || process.env.FB_ACCESS_TOKEN;
+  const pixelId = process.env.META_PIXEL_ID || '1182655650987753';
+  const testEventCode = process.env.META_TEST_EVENT_CODE;
+
+  if (pedido.is_teste || pedido.origem_identificada === 'consentimento_recusado') {
+    return { status: 'ignorado', detail: 'Pedido de teste ou sem consentimento.' };
+  }
+
+  if (!metaToken) {
+    await sql`
+      UPDATE pedidos SET
+        conversao_status = 'sem_token',
+        conversao_processado_em = NOW(),
+        conversao_resposta = 'META_CONVERSIONS_TOKEN não configurado na Vercel'
+      WHERE id = ${pedido.id};
+    `;
+    return { status: 'sem_token', detail: 'Variável META_CONVERSIONS_TOKEN não configurada na Vercel.' };
+  }
+
+  // Extrai dados reais do comprador (WhatsApp pode vir em cliente_whatsapp ou legado em cliente_nome)
+  const phoneNormalized =
+    normalizeBrPhoneForMeta(pedido.cliente_whatsapp) ||
+    normalizeBrPhoneForMeta(pedido.cliente_nome);
+  const { fn, ln } = splitFirstLastName(pedido.cliente_nome);
+  const email = extractEmail(pedido.observacoes) || extractEmail(pedido.cliente_nome);
+
+  const fbc = pedido.fbclid
+    ? `fb.1.${new Date(pedido.created_at || Date.now()).getTime()}.${pedido.fbclid}`
+    : null;
+
+  if (!phoneNormalized && !fn && !email && !fbc) {
+    await sql`
+      UPDATE pedidos SET
+        conversao_status = 'sem_dados_cliente',
+        conversao_processado_em = NOW(),
+        conversao_resposta = 'Informe o WhatsApp ou nome real do cliente para enviar à Meta CAPI'
+      WHERE id = ${pedido.id};
+    `;
+    return { status: 'sem_dados_cliente', detail: 'Pedido sem WhatsApp/nome do cliente para match na Meta.' };
+  }
+
+  const userData = {
+    ct: [sha256Meta('recife')],
+    st: [sha256Meta('pe')],
+    country: [sha256Meta('br')]
+  };
+
+  if (phoneNormalized) {
+    userData.ph = [crypto.createHash('sha256').update(phoneNormalized).digest('hex')];
+    userData.external_id = [crypto.createHash('sha256').update(phoneNormalized).digest('hex')];
+  } else {
+    userData.external_id = [sha256Meta(pedido.codigo || String(pedido.id))];
+  }
+  if (fn) userData.fn = [sha256Meta(fn)];
+  if (ln) userData.ln = [sha256Meta(ln)];
+  if (email) userData.em = [sha256Meta(email)];
+  if (fbc) userData.fbc = fbc;
+
+  const itensArr = Array.isArray(pedido.itens) ? pedido.itens : [];
+  const contents = itensArr.map((it, idx) => ({
+    id: (it.title || it.nome || `item_${idx + 1}`).slice(0, 60),
+    quantity: Math.max(1, parseInt(it.quantity || it.quantidade, 10) || 1),
+    item_price: parseFloat(it.unit_price || it.preco || 0) || undefined
+  }));
+  const numItems = contents.reduce((acc, c) => acc + c.quantity, 0) || 1;
+
+  // Para vendas fechadas direto no WhatsApp (Click-to-WhatsApp), action_source = 'chat' (sem IP/UA do admin)
+  const isWhatsappChat = pedido.origem === 'manual_whatsapp' || pedido.origem_tipo === 'manual_whatsapp';
+
+  const eventData = {
+    event_name: 'Purchase',
+    event_time: Math.floor(new Date(pedido.pago_em || Date.now()).getTime() / 1000),
+    event_id: pedido.conversao_event_id || `conv_${pedido.codigo}`,
+    action_source: isWhatsappChat ? 'chat' : 'website',
+    user_data: userData,
+    custom_data: {
+      currency: pedido.moeda || 'BRL',
+      value: parseFloat(valorPagoNum),
+      order_id: pedido.codigo,
+      content_type: 'product',
+      num_items: numItems,
+      ...(contents.length > 0 ? { contents } : {})
+    }
+  };
+
+  if (!isWhatsappChat) {
+    eventData.event_source_url = 'https://www.domduarteatelier.com.br/';
+  }
+
+  const payload = { data: [eventData] };
+  if (testEventCode) payload.test_event_code = testEventCode;
+
+  try {
+    const metaUrl = `https://graph.facebook.com/v19.0/${pixelId}/events?access_token=${metaToken}`;
+    const metaRes = await fetch(metaUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    const metaJson = await metaRes.json();
+    const agoraIso = new Date().toISOString();
+
+    if (metaRes.ok && metaJson.events_received > 0) {
+      await sql`
+        UPDATE pedidos SET
+          conversao_status = 'aceito',
+          conversao_processado_em = ${agoraIso},
+          conversao_resposta = ${JSON.stringify(metaJson)}
+        WHERE id = ${pedido.id};
+      `;
+      return { status: 'aceito', detail: 'Evento Purchase aceito pela Meta CAPI.', response: metaJson };
+    } else {
+      await sql`
+        UPDATE pedidos SET
+          conversao_status = 'falha',
+          conversao_processado_em = ${agoraIso},
+          conversao_resposta = ${JSON.stringify(metaJson)}
+        WHERE id = ${pedido.id};
+      `;
+      return { status: 'falha', detail: metaJson?.error?.message || 'Meta rejeitou o evento.', response: metaJson };
+    }
+  } catch (metaErr) {
+    console.error('Aviso: Falha de conexão com a Meta Conversions API:', metaErr);
+    await sql`
+      UPDATE pedidos SET
+        conversao_status = 'falha',
+        conversao_processado_em = NOW(),
+        conversao_resposta = ${metaErr.message}
+      WHERE id = ${pedido.id};
+    `;
+    return { status: 'falha', detail: metaErr.message };
+  }
+}
+
 export default async function handler(req, res) {
   // CORS seguro
   res.setHeader('Access-Control-Allow-Credentials', 'true');
@@ -811,84 +996,14 @@ export default async function handler(req, res) {
         }
 
         // =========================================================================
-        // DISPARO SEGURO DA META CONVERSIONS API (CAPI) VIA SERVIDOR (PRESERVADO)
-        // Não dispara para pedidos de teste nem quando consentimento foi recusado.
+        // DISPARO SEGURO DA META CONVERSIONS API (CAPI) VIA SERVIDOR (WHATSAPP + SITE)
         // =========================================================================
-        const metaToken = process.env.META_CONVERSIONS_TOKEN || process.env.FB_ACCESS_TOKEN;
-        const pixelId = process.env.META_PIXEL_ID || '1182655650987753';
-        const testEventCode = process.env.META_TEST_EVENT_CODE;
-
-        if (metaToken && !pedidoAtualizado[0].is_teste && pedidoAtualizado[0].origem_identificada !== 'consentimento_recusado') {
-          try {
-            const cleanPhone = (pedidoAtualizado[0].cliente_whatsapp || '').replace(/\D/g, '');
-            const phArray = cleanPhone ? [crypto.createHash('sha256').update(cleanPhone.startsWith('55') ? cleanPhone : '55' + cleanPhone).digest('hex')] : [];
-
-            const eventData = {
-              event_name: 'Purchase',
-              event_time: Math.floor(Date.now() / 1000),
-              event_id: pedidoAtualizado[0].conversao_event_id || `conv_${pedidoAtualizado[0].codigo}`,
-              action_source: 'website',
-              event_source_url: 'https://www.domduarteatelier.com.br/admin.html',
-              user_data: {
-                client_user_agent: req.headers['user-agent'] || 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) DomDuarte/2.0',
-                client_ip_address: req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '177.136.240.10',
-                ph: phArray.length > 0 ? phArray : [crypto.createHash('sha256').update('5581920047133').digest('hex')],
-                ct: [crypto.createHash('sha256').update('recife').digest('hex')],
-                st: [crypto.createHash('sha256').update('pe').digest('hex')],
-                country: [crypto.createHash('sha256').update('br').digest('hex')]
-              },
-              custom_data: {
-                currency: 'BRL',
-                value: valorPagoNum,
-                order_id: pedidoAtualizado[0].codigo
-              }
-            };
-
-            const payload = { data: [eventData] };
-            if (testEventCode) payload.test_event_code = testEventCode;
-
-            const metaUrl = `https://graph.facebook.com/v19.0/${pixelId}/events?access_token=${metaToken}`;
-            const metaRes = await fetch(metaUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload)
-            });
-
-            const metaJson = await metaRes.json();
-            const agoraIso = new Date().toISOString();
-
-            if (metaRes.ok && metaJson.events_received > 0) {
-              await sql`
-                UPDATE pedidos SET
-                  conversao_status = 'aceito',
-                  conversao_processado_em = ${agoraIso},
-                  conversao_resposta = ${JSON.stringify(metaJson)}
-                WHERE id = ${id};
-              `;
-            } else {
-              await sql`
-                UPDATE pedidos SET
-                  conversao_status = 'falha',
-                  conversao_processado_em = ${agoraIso},
-                  conversao_resposta = ${JSON.stringify(metaJson)}
-                WHERE id = ${id};
-              `;
-            }
-          } catch (metaErr) {
-            console.error('Aviso: Falha de conexão com a Meta Conversions API:', metaErr);
-            await sql`
-              UPDATE pedidos SET
-                conversao_status = 'falha',
-                conversao_processado_em = NOW(),
-                conversao_resposta = ${metaErr.message}
-              WHERE id = ${id};
-            `;
-          }
-        }
+        const metaResult = await dispararMetaCapiPurchase(sql, pedidoAtualizado[0], valorPagoNum);
 
         return res.status(200).json({
           success: true,
           message: `Pagamento do pedido ${pedidoAtualizado[0].codigo} confirmado com sucesso!`,
+          meta_capi: metaResult,
           pedido: pedidoAtualizado[0]
         });
       }
@@ -1089,6 +1204,41 @@ export default async function handler(req, res) {
         `;
 
         return res.status(200).json({ success: true, pedido: atualizado[0] });
+      }
+
+      // AÇÃO F: REENVIAR EVENTO PURCHASE PARA A META CAPI (opcionalmente atualizando WhatsApp/Nome do cliente)
+      if (action === 'reenviar_meta_capi') {
+        if (pedidoAtual.status_financeiro !== 'pago' && pedidoAtual.status_financeiro !== 'reembolsado_parcial') {
+          return res.status(400).json({ success: false, error: 'Apenas pedidos pagos podem enviar Purchase para a Meta CAPI.' });
+        }
+        if (pedidoAtual.is_teste) {
+          return res.status(400).json({ success: false, error: 'Pedidos de teste não são enviados para a Meta CAPI.' });
+        }
+
+        const novoNome = sanitizeTextParam(req.body?.cliente_nome, 160);
+        const novoWhatsapp = sanitizeTextParam(req.body?.cliente_whatsapp, 40);
+        let pedidoParaEnvio = pedidoAtual;
+
+        if (novoNome || novoWhatsapp) {
+          const upd = await sql`
+            UPDATE pedidos SET
+              cliente_nome = COALESCE(${novoNome}, cliente_nome),
+              cliente_whatsapp = COALESCE(${novoWhatsapp}, cliente_whatsapp),
+              updated_at = NOW()
+            WHERE id = ${id}
+            RETURNING *;
+          `;
+          pedidoParaEnvio = upd[0];
+        }
+
+        const valorConfirmado = parseFloat(pedidoParaEnvio.valor_pago || pedidoParaEnvio.valor_total || 0);
+        const metaResult = await dispararMetaCapiPurchase(sql, pedidoParaEnvio, valorConfirmado);
+
+        return res.status(200).json({
+          success: metaResult.status === 'aceito',
+          meta_capi: metaResult,
+          message: metaResult.detail
+        });
       }
 
       return res.status(400).json({ success: false, error: 'Ação não reconhecida.' });

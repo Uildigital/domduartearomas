@@ -33,38 +33,25 @@
     content="Surpreenda com velas, difusores e kits de presentes sofisticados. Embalagem elegante, cartão personalizado e entrega expressa local.">
   <meta name="twitter:image" content="https://www.domduarteatelier.com.br/assets/produtos/kit-caixa-lavanda.jpg">
 
-  <!-- META PIXEL CODE (FACEBOOK & INSTAGRAM ADS - Carregamento otimizado pós-interação/onload) -->
+  <!-- META PIXEL CODE (Carregamento assíncrono imediato para máxima taxa de conexão Meta Ads) -->
   <script>
-    window._fbqInit = function () {
-      if (window._fbqLoaded) return;
-      window._fbqLoaded = true;
-      !function (f, b, e, v, n, t, s) {
-        if (f.fbq) return; n = f.fbq = function () {
-          n.callMethod ?
-            n.callMethod.apply(n, arguments) : n.queue.push(arguments)
-        };
-        if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
-        n.queue = []; t = b.createElement(e); t.async = !0;
-        t.src = v; s = b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t, s)
-      }(window, document, 'script',
-        'https://connect.facebook.net/en_US/fbevents.js');
-
-      fbq('init', '1182655650987753');
-      if (localStorage.getItem("domduarte_cookie_consent") !== "rejected") {
-        fbq('track', 'PageView');
-      }
-    };
-
-    // Carrega após o carregamento inicial da página ou na primeira interação do usuário
-    if (document.readyState === 'complete') {
-      setTimeout(window._fbqInit, 1200);
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () {
+        n.callMethod ?
+          n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+      };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+      n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s)
+    }(window, document, 'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1182655650987753');
+    if (localStorage.getItem("domduarte_cookie_consent") === "rejected") {
+      fbq('consent', 'revoke');
     } else {
-      window.addEventListener('load', function () { setTimeout(window._fbqInit, 1200); });
+      fbq('track', 'PageView');
     }
-    ['scroll', 'touchstart', 'mousemove', 'click'].forEach(function (evt) {
-      window.addEventListener(evt, window._fbqInit, { once: true, passive: true });
-    });
   </script>
   <noscript>
     <img height="1" width="1" style="display:none"
