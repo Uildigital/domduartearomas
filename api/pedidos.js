@@ -6,7 +6,9 @@ import { verifySessionToken } from './auth.js';
 const PRICING_TABLE = {
   "Vela Aromática 160g": { pix: 69.90, card: 74.90, diff: 5.00 },
   "Difusor 200ml": { pix: 79.90, card: 84.90, diff: 5.00 },
+  "Home Spray 200ml": { pix: 79.90, card: 84.90, diff: 5.00 },
   "Kit Riviera": { pix: 169.00, card: 179.00, diff: 10.00 },
+  "Kit Riviera (Difusor + Home Spray)": { pix: 179.00, card: 189.00, diff: 10.00 },
   "Kit Grand Luxo": { pix: 219.00, card: 229.00, diff: 10.00 },
   "Acendedor Elétrico de Plasma": { pix: 39.90, card: 44.90, diff: 5.00 },
   "Acendedor Elétrico (Combo Kit Presente)": { pix: 29.90, card: 34.90, diff: 5.00 }
@@ -14,8 +16,10 @@ const PRICING_TABLE = {
 
 function getOfficialPrice(title, formaPagamento = 'pix', hasKit = false) {
   let item = null;
-  if (title.includes("Riviera")) item = PRICING_TABLE["Kit Riviera"];
+  if (title.includes("Riviera") && title.includes("Home Spray")) item = PRICING_TABLE["Kit Riviera (Difusor + Home Spray)"];
+  else if (title.includes("Riviera")) item = PRICING_TABLE["Kit Riviera"];
   else if (title.includes("Grand Luxo")) item = PRICING_TABLE["Kit Grand Luxo"];
+  else if (title.includes("Home Spray")) item = PRICING_TABLE["Home Spray 200ml"];
   else if (title.includes("Vela")) item = PRICING_TABLE["Vela Aromática 160g"];
   else if (title.includes("Difusor")) item = PRICING_TABLE["Difusor 200ml"];
   else if (title.includes("Acendedor")) {

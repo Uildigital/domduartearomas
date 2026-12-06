@@ -140,8 +140,11 @@
       padding: 16px;
     }
     .modal-box {
-      background: #FFF; border-radius: 12px; max-width: 540px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 28px;
+      background: #FFF; border-radius: 12px; max-width: 640px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 28px;
       box-shadow: 0 15px 40px rgba(0,0,0,0.3); border: 1px solid var(--border);
+    }
+    @media (max-width: 600px) {
+      .man-item-row { grid-template-columns: 1fr 1fr !important; }
     }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
     .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--primary); }
@@ -434,48 +437,43 @@
 
       <form id="formPedidoManual" onsubmit="criarPedidoManual(event)">
         <div class="form-group">
-          <label>Produto Principal: *</label>
-          <select id="manProduto" class="form-control" required onchange="atualizarPrecoManual()">
-            <option value="Kit Riviera">Kit Riviera (Vela 160g + Difusor 200ml + Sacola Cristal)</option>
-            <option value="Kit Grand Luxo">Kit Grand Luxo (Vela 160g + Difusor 200ml + Caixa Rígida)</option>
-            <option value="Vela Aromática 160g">Vela Aromática 160g (Pavio de Madeira)</option>
-            <option value="Difusor 200ml">Difusor Aromático 200ml (Vidro + Varetas)</option>
-            <option value="Acendedor Elétrico de Plasma">Acendedor Elétrico de Plasma USB</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label>Fragrância Selecionada: *</label>
-          <select id="manFragrancia" class="form-control" required>
-            <option value="Chá Branco Real">Chá Branco Real</option>
-            <option value="Bamboo">Bamboo</option>
-            <option value="Lavanda Francesa">Lavanda Francesa</option>
-            <option value="Vanilla Bourbon">Vanilla Bourbon</option>
-            <option value="Capim-Limão">Capim-Limão</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label>Quantidade: *</label>
-          <input type="number" id="manQuantidade" value="1" min="1" required class="form-control">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <label style="margin: 0;">Itens do Pedido: *</label>
+            <button type="button" class="btn-action btn-outline" style="padding: 5px 10px; font-size: 0.76rem;" onclick="adicionarLinhaItemManual()">
+              <i class="fas fa-plus"></i> Adicionar outro item
+            </button>
+          </div>
+          <div id="manItensContainer" style="display: flex; flex-direction: column; gap: 10px;"></div>
         </div>
 
         <div class="form-group">
           <label>Forma de Pagamento: *</label>
-          <select id="manPagamento" class="form-control" required>
+          <select id="manPagamento" class="form-control" required onchange="atualizarTotalManual()">
             <option value="pix">Pix Direto</option>
             <option value="card">Cartão de Crédito (Mercado Pago)</option>
           </select>
         </div>
 
-        <div class="form-group">
-          <label>Valor do Frete (R$):</label>
-          <input type="number" step="0.01" id="manFrete" value="0.00" class="form-control">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="form-group">
+            <label>Valor do Frete (R$):</label>
+            <input type="number" step="0.01" id="manFrete" value="0.00" class="form-control" oninput="atualizarTotalManual()">
+          </div>
+
+          <div class="form-group">
+            <label>Desconto Autorizado (R$):</label>
+            <input type="number" step="0.01" id="manDesconto" value="0.00" class="form-control" oninput="atualizarTotalManual()">
+          </div>
+        </div>
+
+        <div id="manResumoTotalBox" style="background: #F4EFE6; border: 1px solid #DCD4C5; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem;">
+          <span style="color: #555;">Total calculado (Produtos + Frete - Desc.):</span>
+          <strong id="manTotalPreview" style="color: var(--primary); font-size: 1.05rem;">R$ 169,00</strong>
         </div>
 
         <div class="form-group">
-          <label>Desconto Autorizado (R$):</label>
-          <input type="number" step="0.01" id="manDesconto" value="0.00" class="form-control">
+          <label>Endereço de Entrega (Rua, Nº, Bairro, Apt):</label>
+          <input type="text" id="manEndereco" class="form-control" placeholder="Ex: Rua Petrolina, 105 - Boa Viagem, Apt 901">
         </div>
 
         <div class="form-group">
@@ -861,6 +859,12 @@
         let itensTexto = "-";
         if (Array.isArray(p.itens)) {
           itensTexto = p.itens.map(i => `<strong>${i.quantity || i.quantidade}x</strong> ${i.title || i.nome} (${i.scent || i.fragrancia})`).join("<br>");
+        }
+        if (p.cliente_nome || p.cliente_whatsapp) {
+          itensTexto += `<div style="font-size:0.72rem; color:var(--primary); margin-top:4px;"><i class="fas fa-user"></i> ${p.cliente_nome || ''} ${p.cliente_whatsapp ? '• ' + p.cliente_whatsapp : ''}</div>`;
+        }
+        if (p.observacoes) {
+          itensTexto += `<div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">${String(p.observacoes).slice(0, 140)}</div>`;
         }
 
         let badgeClass = "badge-aguardando";
@@ -1273,8 +1277,104 @@
       }
     }
 
-    // 4. CRIAÇÃO MANUAL DE PEDIDO
+    // 4. CRIAÇÃO MANUAL DE PEDIDO (MÚLTIPLOS ITENS + FRETE + ENDEREÇO)
+    const MANUAL_PRICES = {
+      "Kit Riviera": { pix: 169.00, card: 179.00 },
+      "Kit Riviera (Difusor + Home Spray)": { pix: 179.00, card: 189.00 },
+      "Kit Grand Luxo": { pix: 219.00, card: 229.00 },
+      "Vela Aromática 160g": { pix: 69.90, card: 74.90 },
+      "Difusor 200ml": { pix: 79.90, card: 84.90 },
+      "Home Spray 200ml": { pix: 79.90, card: 84.90 },
+      "Acendedor Elétrico de Plasma": { pix: 39.90, card: 44.90 }
+    };
+
+    function adicionarLinhaItemManual(produtoDefault = "Kit Riviera", fragranciaDefault = "Chá Branco Real", qtdDefault = 1) {
+      const container = document.getElementById("manItensContainer");
+      const row = document.createElement("div");
+      row.className = "man-item-row";
+      row.style.cssText = "background:#FAF8F3; border:1px solid #E5DFD3; border-radius:8px; padding:10px; display:grid; grid-template-columns: 1.5fr 1fr 70px auto; gap:8px; align-items:end;";
+
+      row.innerHTML = `
+        <div>
+          <label style="font-size:0.7rem; display:block; margin-bottom:3px;">Produto</label>
+          <select class="form-control man-item-produto" style="padding:7px 8px; font-size:0.8rem;" onchange="atualizarTotalManual()">
+            <option value="Kit Riviera">Kit Riviera (R$ 169 Pix)</option>
+            <option value="Kit Riviera (Difusor + Home Spray)">Kit Riviera c/ Home Spray (R$ 179 Pix)</option>
+            <option value="Kit Grand Luxo">Kit Grand Luxo (R$ 219 Pix)</option>
+            <option value="Vela Aromática 160g">Vela Aromática 160g (R$ 69,90)</option>
+            <option value="Difusor 200ml">Difusor 200ml (R$ 79,90)</option>
+            <option value="Home Spray 200ml">Home Spray 200ml (R$ 79,90)</option>
+            <option value="Acendedor Elétrico de Plasma">Acendedor Elétrico USB (R$ 39,90)</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:0.7rem; display:block; margin-bottom:3px;">Fragrância</label>
+          <select class="form-control man-item-fragrancia" style="padding:7px 8px; font-size:0.8rem;">
+            <option value="Chá Branco Real">Chá Branco Real</option>
+            <option value="Bamboo">Bamboo</option>
+            <option value="Lavanda Francesa">Lavanda Francesa</option>
+            <option value="Vanilla Bourbon">Vanilla Bourbon</option>
+            <option value="Capim-Limão">Capim-Limão</option>
+            <option value="N/A">N/A (Acessório)</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:0.7rem; display:block; margin-bottom:3px;">Qtd</label>
+          <input type="number" class="form-control man-item-qtd" value="${qtdDefault}" min="1" required style="padding:7px 8px; font-size:0.82rem;" oninput="atualizarTotalManual()">
+        </div>
+        <div>
+          <button type="button" class="btn-action btn-outline" style="padding:7px 9px; color:#D32F2F;" title="Remover item" onclick="removerLinhaItemManual(this)">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      `;
+
+      row.querySelector(".man-item-produto").value = produtoDefault;
+      row.querySelector(".man-item-fragrancia").value = fragranciaDefault;
+      container.appendChild(row);
+      atualizarTotalManual();
+    }
+
+    function removerLinhaItemManual(btn) {
+      const container = document.getElementById("manItensContainer");
+      if (container.querySelectorAll(".man-item-row").length <= 1) {
+        alert("O pedido precisa ter pelo menos 1 item.");
+        return;
+      }
+      btn.closest(".man-item-row").remove();
+      atualizarTotalManual();
+    }
+
+    function atualizarTotalManual() {
+      const rows = document.querySelectorAll("#manItensContainer .man-item-row");
+      const pagamento = document.getElementById("manPagamento")?.value || "pix";
+      const frete = parseFloat(document.getElementById("manFrete")?.value) || 0;
+      const desconto = parseFloat(document.getElementById("manDesconto")?.value) || 0;
+
+      const hasKit = Array.from(rows).some(r => (r.querySelector(".man-item-produto")?.value || "").includes("Kit"));
+      let subtotal = 0;
+
+      rows.forEach(r => {
+        const prod = r.querySelector(".man-item-produto").value;
+        const qtd = Math.max(1, parseInt(r.querySelector(".man-item-qtd").value, 10) || 1);
+        let unit = MANUAL_PRICES[prod]?.[pagamento] ?? 69.90;
+        if (prod.includes("Acendedor") && hasKit) {
+          unit = pagamento === "card" ? 34.90 : 29.90;
+        }
+        subtotal += unit * qtd;
+      });
+
+      const total = Math.max(0, subtotal + frete - desconto);
+      const previewEl = document.getElementById("manTotalPreview");
+      if (previewEl) previewEl.textContent = fmtBRL(total);
+    }
+
     function abrirModalPedidoManual() {
+      const container = document.getElementById("manItensContainer");
+      if (container && container.children.length === 0) {
+        adicionarLinhaItemManual();
+      }
+      atualizarTotalManual();
       document.getElementById("modalPedidoManual").style.display = "flex";
     }
 
@@ -1282,18 +1382,32 @@
       e.preventDefault();
       const token = sessionStorage.getItem("domduarte_session_token");
 
-      const produto = document.getElementById("manProduto").value;
-      const fragrancia = document.getElementById("manFragrancia").value;
-      const quantidade = parseInt(document.getElementById("manQuantidade").value, 10);
+      const rows = document.querySelectorAll("#manItensContainer .man-item-row");
+      const itens = Array.from(rows).map(r => ({
+        title: r.querySelector(".man-item-produto").value,
+        scent: r.querySelector(".man-item-fragrancia").value,
+        quantity: Math.max(1, parseInt(r.querySelector(".man-item-qtd").value, 10) || 1)
+      }));
+
+      if (itens.length === 0) {
+        alert("Adicione pelo menos 1 item ao pedido.");
+        return;
+      }
+
       const pagamento = document.getElementById("manPagamento").value;
       const frete = parseFloat(document.getElementById("manFrete").value) || 0;
       const desconto = parseFloat(document.getElementById("manDesconto").value) || 0;
+      const endereco = document.getElementById("manEndereco").value.trim();
       const dedicatoria = document.getElementById("manDedicatoria").value.trim();
       const clienteNome = document.getElementById("manClienteNome").value.trim();
       const clienteWhatsapp = document.getElementById("manClienteWhatsapp").value.trim();
       const clienteEmail = document.getElementById("manClienteEmail").value.trim();
       const origemDeclarada = document.getElementById("manOrigemDeclarada").value;
       const isTeste = document.getElementById("manIsTeste").checked;
+
+      const obsParts = [];
+      if (endereco) obsParts.push(`End: ${endereco}`);
+      if (clienteEmail) obsParts.push(`Email: ${clienteEmail}`);
 
       try {
         const res = await fetch("/api/pedidos", {
@@ -1305,19 +1419,21 @@
             is_teste: isTeste,
             cliente_nome: clienteNome,
             cliente_whatsapp: clienteWhatsapp,
-            observacoes: clienteEmail ? `Email: ${clienteEmail}` : '',
+            observacoes: obsParts.join(" | "),
             forma_pagamento: pagamento,
             valor_frete: frete,
             valor_desconto: desconto,
             dedicatoria_cartao: dedicatoria,
-            itens: [{ title: produto, scent: fragrancia, quantity: quantidade }]
+            itens
           })
         });
 
         const data = await res.json();
         if (data.success) {
-          alert(`Pedido manual ${data.pedido.codigo} criado com sucesso!`);
+          alert(`Pedido manual ${data.pedido.codigo} criado com sucesso! Total: ${fmtBRL(data.pedido.valor_total)}`);
           document.getElementById("formPedidoManual").reset();
+          const container = document.getElementById("manItensContainer");
+          if (container) container.innerHTML = "";
           fecharModal("modalPedidoManual");
           carregarPedidos();
         } else {
