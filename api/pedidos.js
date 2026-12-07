@@ -792,6 +792,47 @@ export default async function handler(req, res) {
         RETURNING id, codigo, valor_total, created_at, origem_tipo, origem_identificada, atribuicao_consentida, is_teste, google_conversion_status;
       `;
 
+      // Sincronização automática com a tabela de Clientes (somente pedidos reais com nome + WhatsApp)
+      if (!pedidoTeste && cliente_nome && cliente_whatsapp) {
+        try {
+          const wppLimpo = String(cliente_whatsapp).replace(/\D/g, '');
+          if (wppLimpo.length >= 10) {
+            const aromasUnicos = [...new Set(
+              itensProcessados
+                .map(i => i.scent)
+                .filter(s => s && s !== 'N/A')
+            )].join(', ');
+            const emailCliente = extractEmail(observacoes) || null;
+            const obsStr = String(observacoes || '');
+            const bairroMatch = obsStr.match(/(Boa Viagem|Piedade|Candeias|Barra de Jangada|Reserva do Paiva|Paiva|Casa Forte|Graças|Espinheiro|Parnamirim|Aflitos|Jaqueira|Setúbal|Setubal|Pina|Madalena|Torre|Olinda)/i);
+            const bairroDetectado = bairroMatch ? bairroMatch[1] : null;
+            const cidadeDetectada = bairroDetectado && /Piedade|Candeias|Barra de Jangada|Paiva/i.test(bairroDetectado)
+              ? 'Jaboatão dos Guararapes'
+              : 'Recife';
+            const obsCliente = obsStr
+              ? `${obsStr} | Último pedido: ${codigoComercial}`
+              : `Último pedido: ${codigoComercial}`;
+
+            await sql`
+              INSERT INTO clientes (
+                nome, whatsapp, email, bairro, cidade, aromas_favoritos, observacoes
+              ) VALUES (
+                ${cliente_nome.trim()}, ${wppLimpo}, ${emailCliente}, ${bairroDetectado}, ${cidadeDetectada}, ${aromasUnicos || null}, ${obsCliente}
+              )
+              ON CONFLICT (whatsapp) DO UPDATE SET
+                nome = EXCLUDED.nome,
+                email = COALESCE(EXCLUDED.email, clientes.email),
+                bairro = COALESCE(EXCLUDED.bairro, clientes.bairro),
+                cidade = COALESCE(EXCLUDED.cidade, clientes.cidade),
+                aromas_favoritos = COALESCE(EXCLUDED.aromas_favoritos, clientes.aromas_favoritos),
+                observacoes = EXCLUDED.observacoes;
+            `;
+          }
+        } catch (cliErr) {
+          console.warn('Aviso: pedido criado, mas falha ao sincronizar tabela clientes:', cliErr.message);
+        }
+      }
+
       return res.status(201).json({
         success: true,
         message: 'Pedido criado com sucesso.',
