@@ -7,15 +7,29 @@
 // 1. Configuração Comercial Oficial da Dom Duarte
 const WHATSAPP_NUMBER = "5581920047133";
 
-// Tabela de Preços e Economia Oficial Centralizada
+// Tabela de Preços e Economia Oficial Centralizada (sincronizada com data/catalogo.json)
 const PRICING_TABLE = {
   "Vela Aromática 160g": { pix: 69.90, card: 74.90, diff: 5.00 },
   "Difusor 200ml": { pix: 79.90, card: 84.90, diff: 5.00 },
+  "Home Spray 200ml": { pix: 79.90, card: 84.90, diff: 5.00 },
   "Kit Riviera": { pix: 169.00, card: 179.00, diff: 10.00 },
+  "Kit Riviera (Difusor + Home Spray)": { pix: 179.00, card: 189.00, diff: 10.00 },
   "Kit Grand Luxo": { pix: 219.00, card: 229.00, diff: 10.00 },
   "Acendedor Elétrico de Plasma": { pix: 39.90, card: 44.90, diff: 5.00 },
   "Acendedor Elétrico (Combo Kit Presente)": { pix: 29.90, card: 34.90, diff: 5.00 }
 };
+
+// Controle de disparo único por sessão para evento ViewContent (Pixel + CAPI)
+const viewedContentKeys = new Set();
+function trackViewContentOnce(key, payload) {
+  if (!key || viewedContentKeys.has(key)) return;
+  viewedContentKeys.add(key);
+  if (typeof window.ddTrackMetaEvent === "function") {
+    window.ddTrackMetaEvent("ViewContent", payload);
+  } else if (window.fbq && localStorage.getItem("domduarte_cookie_consent") !== "rejected") {
+    try { window.fbq("track", "ViewContent", payload); } catch (e) {}
+  }
+}
 
 // Estado Global do Carrinho (Persistência no localStorage)
 let cart = [];
@@ -108,6 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initConsentBanner();
   initAttributionCapture();
   initDrawerCart();
+  initCardLivePreview();
   initMobileMenu();
   initScentSelectors();
   initFragranceTabs();
@@ -328,6 +343,7 @@ function initConsentBanner() {
 
   if (!consent && banner) {
     banner.style.display = "block";
+    document.body.classList.add("has-cookie-banner");
   }
 
   // Se já recusou, revoga rastreamento Meta Pixel e limpa atribuição local
@@ -343,6 +359,7 @@ function acceptCookies() {
   localStorage.setItem("domduarte_cookie_consent", "accepted");
   const banner = document.getElementById("cookieConsentBanner");
   if (banner) banner.style.display = "none";
+  document.body.classList.remove("has-cookie-banner");
   persistAttributionIfConsented(pendingAttributionBuffer || readCurrentLandingAttribution());
   pendingAttributionBuffer = null;
   if (window.fbq) {
@@ -362,6 +379,7 @@ function rejectCookies() {
   clearAttributionStorage();
   const banner = document.getElementById("cookieConsentBanner");
   if (banner) banner.style.display = "none";
+  document.body.classList.remove("has-cookie-banner");
   if (window.fbq) {
     try { window.fbq('consent', 'revoke'); } catch (e) {}
   }
@@ -418,8 +436,10 @@ function closeCart() {
 }
 
 function getItemPricing(title) {
+  if (title.includes("Riviera") && title.includes("Home Spray")) return PRICING_TABLE["Kit Riviera (Difusor + Home Spray)"];
   if (title.includes("Riviera")) return PRICING_TABLE["Kit Riviera"];
   if (title.includes("Grand Luxo")) return PRICING_TABLE["Kit Grand Luxo"];
+  if (title.includes("Home Spray")) return PRICING_TABLE["Home Spray 200ml"];
   if (title.includes("Vela")) return PRICING_TABLE["Vela Aromática 160g"];
   if (title.includes("Difusor")) return PRICING_TABLE["Difusor 200ml"];
   if (title.includes("Acendedor")) {
@@ -850,6 +870,15 @@ function initScentSelectors() {
           if (kitType && scentImagesMap[kitType] && scentImagesMap[kitType][scentText]) {
             updateContainerImageWithFade(container, scentImagesMap[kitType][scentText]);
           }
+          const isCaixa = kitType === "caixa";
+          const kitLabel = isCaixa ? "Kit Grand Luxo" : "Kit Riviera";
+          trackViewContentOnce(`kit_${kitType || "destaque"}_${scentKey}`, {
+            content_name: kitLabel,
+            content_category: scentText,
+            content_type: "product",
+            value: isCaixa ? 219.00 : 169.00,
+            currency: "BRL"
+          });
         }
       });
     });
@@ -955,6 +984,11 @@ function filterCatalog(category, btnElement) {
     } else {
       noticeTextEl.textContent = labels[category];
       noticeEl.style.display = "flex";
+      trackViewContentOnce(`catalog_${category}`, {
+        content_name: `Catálogo — ${category}`,
+        content_category: category,
+        content_type: "product_group"
+      });
     }
   }
 }
@@ -989,6 +1023,11 @@ function initFragranceTabs() {
         document.getElementById("olfativeTop").textContent = data.top;
         document.getElementById("olfativeHeart").textContent = data.heart;
         document.getElementById("olfativeBase").textContent = data.base;
+        trackViewContentOnce(`olfativo_${scentKey}`, {
+          content_name: `Guia Olfativo — ${data.name}`,
+          content_category: "Guia de Fragrâncias",
+          content_type: "product_group"
+        });
       }
     });
   });

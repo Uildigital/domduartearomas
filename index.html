@@ -309,8 +309,9 @@
   }
   </script>
 
-  <!-- Preload da Imagem LCP (Elemento Crítico da Primeira Dobra) -->
-  <link rel="preload" as="image" href="assets/dom-duarte-capa-mobile.webp" type="image/webp" fetchpriority="high">
+  <!-- Preload Condicional da Imagem LCP (Mobile vs Desktop) -->
+  <link rel="preload" as="image" href="assets/dom-duarte-capa-mobile.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/dom-duarte-capa.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
 
   <!-- Google Fonts: Cormorant Garamond & Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -334,7 +335,7 @@
   </noscript>
 
   <!-- Estilos Customizados (minificado e versionado para invalidação imediata de cache) -->
-  <link rel="stylesheet" href="styles.min.css?v=20261201c">
+  <link rel="stylesheet" href="styles.min.css?v=20261211">
 </head>
 
 <body>
@@ -540,8 +541,11 @@
         <!-- Mídia Principal da Hero -->
         <div class="hero-media-wrapper">
           <div class="hero-main-card">
-            <img src="assets/dom-duarte-capa-mobile.webp" alt="Kits de Presente Dom Duarte Atelier de Aromas"
-              fetchpriority="high" loading="eager" width="700" height="700">
+            <picture>
+              <source media="(min-width: 769px)" srcset="assets/dom-duarte-capa.webp" type="image/webp">
+              <img src="assets/dom-duarte-capa-mobile.webp" alt="Kits de Presente Dom Duarte Atelier de Aromas"
+                fetchpriority="high" loading="eager" width="700" height="700">
+            </picture>
           </div>
 
           <div class="hero-floating-badge">
@@ -1735,6 +1739,33 @@
           </div>
         </div>
 
+        <!-- Prova Social Real Verificada (Clientes Locais em Recife e Jaboatão) -->
+        <div class="real-proof-box" aria-label="Avaliação real de cliente Dom Duarte">
+          <div class="real-proof-quote">
+            <div class="real-proof-stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            <p class="real-proof-text">
+              “Obrigada, achei linda a embalagem! Vou encomendar mais na próxima semana.”
+            </p>
+            <div class="real-proof-author">
+              Cláudia M. • Boa Viagem, Recife — Pedido verificado (2 Difusores 200ml)
+            </div>
+          </div>
+          <div class="real-proof-badges">
+            <div class="real-proof-pill">
+              <i class="fas fa-award"></i>
+              <span><strong>Produção artesanal local</strong> em lotes pequenos em Piedade</span>
+            </div>
+            <div class="real-proof-pill">
+              <i class="fas fa-feather-alt"></i>
+              <span><strong>Cartão manuscrito de cortesia</strong> em todos os presentes</span>
+            </div>
+            <div class="real-proof-pill">
+              <i class="fas fa-motorcycle"></i>
+              <span><strong>Entrega própria agendada</strong> em Recife, Jaboatão e Paiva</span>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -1997,7 +2028,7 @@
               style="color: inherit; text-decoration: underline;">@domduarte.home</a>
           </p>
           <div style="font-size: 0.8rem; color: rgba(235, 229, 216, 0.65);">
-            Horário de atendimento: Segunda a Sexta, das 09h às 18h. Sábados das 09h às 13h.
+            Horário de atendimento: Segunda a Sexta, das 08h às 18h. Sábados das 09h às 13h.
           </div>
         </div>
 
@@ -2038,6 +2069,10 @@
           </div>
           <textarea id="giftCardNote" class="gift-card-textarea"
             placeholder="Deixe o nome de quem vai receber ou uma mensagem afetuosa para escrevermos no cartão..."></textarea>
+          <div id="cardPreviewBox" class="card-preview-container" style="display: none;">
+            <div class="card-preview-label">Prévia do seu cartão manuscrito</div>
+            <div id="cardPreviewText" class="card-preview-letter"></div>
+          </div>
         </div>
 
         <div class="cart-subtotal-row">
@@ -2098,7 +2133,7 @@
   </a>
 
   <!-- Script JS Interativo (Diferido e versionado para invalidação imediata de cache) -->
-  <script src="script.min.js?v=20261211" defer></script>
+  <script src="script.min.js?v=20261211b" defer></script>
 </body>
 
 </html>

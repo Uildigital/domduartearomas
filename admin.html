@@ -144,6 +144,37 @@
       background: #FFF; border-radius: 12px; max-width: 640px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 28px;
       box-shadow: 0 15px 40px rgba(0,0,0,0.3); border: 1px solid var(--border);
     }
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 14px 16px;
+      }
+      .brand-title { font-size: 1.55rem; }
+      .brand-sub { font-size: 0.64rem; letter-spacing: 0.1em; }
+      .container { margin: 14px auto; padding: 0 12px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+      .stat-card { padding: 12px 10px; }
+      .stat-num { font-size: 1.35rem; }
+      .stat-label { font-size: 0.62rem; }
+      .attribution-strip { grid-template-columns: 1fr; padding: 12px; gap: 10px; }
+      .tabs { gap: 6px; margin-bottom: 16px; }
+      .tab-btn { flex: 1 1 auto; text-align: center; padding: 9px 10px; font-size: 0.78rem; }
+      .card { padding: 16px 12px; border-radius: 10px; }
+      .card-title { flex-direction: column; align-items: flex-start; gap: 10px; font-size: 1.25rem; }
+      .gads-bar { flex-direction: column; align-items: stretch; padding: 12px; }
+      #gadsConversionName { min-width: 0 !important; width: 100%; }
+      .table-controls { flex-direction: column; align-items: stretch; }
+      .filter-group { width: 100%; flex-direction: column; align-items: stretch; }
+      .filter-group .form-control,
+      .filter-group .btn-action { width: 100%; min-height: 40px; justify-content: center; }
+      th, td { padding: 9px 8px; font-size: 0.76rem; }
+      #orcamentoFrame { height: 75dvh !important; min-height: 520px; }
+      .modal-overlay { padding: 10px; }
+      .modal-box { padding: 18px 14px; max-height: 92dvh; }
+      .modal-title { font-size: 1.35rem; }
+    }
     @media (max-width: 600px) {
       .man-item-row { grid-template-columns: 1fr 1fr !important; }
     }
@@ -1302,7 +1333,8 @@
     }
 
     // 4. CRIAÇÃO MANUAL DE PEDIDO (MÚLTIPLOS ITENS + FRETE + ENDEREÇO)
-    const MANUAL_PRICES = {
+    // Sincronizado automaticamente com a fonte única /data/catalogo.json
+    let MANUAL_PRICES = {
       "Kit Riviera": { pix: 169.00, card: 179.00 },
       "Kit Riviera (Difusor + Home Spray)": { pix: 179.00, card: 189.00 },
       "Kit Grand Luxo": { pix: 219.00, card: 229.00 },
@@ -1311,6 +1343,17 @@
       "Home Spray 200ml": { pix: 79.90, card: 84.90 },
       "Acendedor Elétrico de Plasma": { pix: 39.90, card: 44.90 }
     };
+
+    async function sincronizarCatalogoOficial() {
+      try {
+        const res = await fetch("/data/catalogo.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const cat = await res.json();
+        if (cat && cat.pricing_table) {
+          MANUAL_PRICES = Object.assign({}, MANUAL_PRICES, cat.pricing_table);
+        }
+      } catch (e) {}
+    }
 
     function adicionarLinhaItemManual(produtoDefault = "Kit Riviera", fragranciaDefault = "Chá Branco Real", qtdDefault = 1) {
       const container = document.getElementById("manItensContainer");
@@ -1547,7 +1590,10 @@
     }
 
     // Inicialização
-    document.addEventListener("DOMContentLoaded", checkAuth);
+    document.addEventListener("DOMContentLoaded", () => {
+      sincronizarCatalogoOficial();
+      checkAuth();
+    });
   </script>
 </body>
 </html>

@@ -201,9 +201,13 @@
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
     
-    // Inicia o Pixel oficial Dom Duarte (Apenas PageView na tela de obrigado, sem disparar Purchase automático)
+    // Inicia o Pixel oficial Dom Duarte respeitando LGPD (Apenas PageView na tela de obrigado, sem disparar Purchase automático)
     fbq('init', '1182655650987753');
-    fbq('track', 'PageView');
+    if (localStorage.getItem('domduarte_cookie_consent') === 'rejected') {
+      fbq('consent', 'revoke');
+    } else {
+      fbq('track', 'PageView');
+    }
   </script>
 </head>
 <body>

@@ -1314,16 +1314,20 @@
       { id: "varetas", nome: "Kit 6 Varetas Fibra Preta Condutora", categoria: "Acessório", fornecedor: "Mercado Livre", qtd: 50, unidade: "kit", precoCompra: 125.00, frete: 0, perda: 0, usoVela: 0, usoDifusor: 1, ativo: true },
       { id: "rotulos", nome: "Rótulos Vinil Bopp Premium (Frente+Verso)", categoria: "Rótulo", fornecedor: "Gráfica Especializada", qtd: 100, unidade: "par", precoCompra: 160.00, frete: 0, perda: 1, usoVela: 1, usoDifusor: 1, ativo: true },
       { id: "caixa_magn", nome: "Caixa Cartonada Rígida Yushima c/ Laço", categoria: "Embalagem Kit", fornecedor: "Fabricante", qtd: 20, unidade: "un", precoCompra: 660.00, frete: 0, perda: 0, usoVela: 0, usoDifusor: 0, usoKitCaixa: 1, ativo: true },
-      { id: "sacola_couro", nome: "Sacola PVC Cristal c/ Alça de Couro Legítimo", categoria: "Embalagem Kit", fornecedor: "Fornecedor Boutique", qtd: 30, unidade: "un", precoCompra: 332.70, frete: 0, perda: 0, usoVela: 0, usoDifusor: 0, usoKitSacola: 1, ativo: true },
-      { id: "cartao_dedic", nome: "Cartão Especial e Dedicatória Manuscrita", categoria: "Acessório", fornecedor: "Atelier", qtd: 100, unidade: "un", precoCompra: 120.00, frete: 0, perda: 0, usoKitCaixa: 1, usoKitSacola: 1, ativo: true }
+      { id: "sacola_couro", nome: "Sacola PVC Cristal c/ Alça de Couro Sintético", categoria: "Embalagem Kit", fornecedor: "Fornecedor Boutique", qtd: 30, unidade: "un", precoCompra: 332.70, frete: 0, perda: 0, usoVela: 0, usoDifusor: 0, usoKitSacola: 1, ativo: true },
+      { id: "cartao_dedic", nome: "Cartão Especial e Dedicatória Manuscrita", categoria: "Acessório", fornecedor: "Atelier", qtd: 100, unidade: "un", precoCompra: 120.00, frete: 0, perda: 0, usoKitCaixa: 1, usoKitSacola: 1, ativo: true },
+      { id: "acendedor_usb", nome: "Acendedor Elétrico de Plasma USB (Revenda/Upsell)", categoria: "Acessório", fornecedor: "Mercado Livre", qtd: 5, unidade: "un", precoCompra: 50.99, frete: 12.99, perda: 0, usoVela: 0, usoDifusor: 0, ativo: true }
     ];
 
-    // Preços Oficiais da Dom Duarte
+    // Preços Oficiais da Dom Duarte (sincronizados com data/catalogo.json)
     const officialPricing = {
       vela: { pix: 69.90, card: 74.90, defaultCAC: 12.00, embalagem: 2.50 },
       difusor: { pix: 79.90, card: 84.90, defaultCAC: 12.00, embalagem: 2.50 },
+      home_spray: { pix: 79.90, card: 84.90, defaultCAC: 12.00, embalagem: 2.50 },
       kit_sacola: { pix: 169.00, card: 179.00, defaultCAC: 20.00, embalagem: 3.00 },
-      kit_caixa: { pix: 219.00, card: 229.00, defaultCAC: 25.00, embalagem: 3.50 }
+      kit_sacola_spray: { pix: 179.00, card: 189.00, defaultCAC: 20.00, embalagem: 3.00 },
+      kit_caixa: { pix: 219.00, card: 229.00, defaultCAC: 25.00, embalagem: 3.50 },
+      acendedor: { pix: 39.90, card: 44.90, comboPix: 29.90, comboCard: 34.90, defaultCAC: 0.00, embalagem: 0.00 }
     };
 
     // Parâmetros Editáveis Individuais por Produto e Pagamento (Preservam digitação)

@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.domduarteatelier.com.br/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -13,8 +13,8 @@
     </image:image>
     <image:image>
       <image:loc>https://www.domduarteatelier.com.br/assets/produtos/kit-sacola-lavanda.jpg</image:loc>
-      <image:title>Kit Riviera Sacola Transparente com Alça de Couro</image:title>
-      <image:caption>Apresentação estilo boutique europeia para presentes inesquecíveis</image:caption>
+      <image:title>Kit Riviera Sacola Transparente com Alça de Couro Sintético</image:title>
+      <image:caption>Apresentação estilo boutique europeia para presentes especiais</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.domduarteatelier.com.br/assets/produtos/vela-lavanda.jpg</image:loc>
@@ -26,5 +26,23 @@
       <image:title>Difusor de Ambientes 200ml em Vidro Nobre</image:title>
       <image:caption>Varetas condutoras de fibra preta para difusão contínua</image:caption>
     </image:image>
+  </url>
+  <url>
+    <loc>https://www.domduarteatelier.com.br/termos-de-entrega.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.domduarteatelier.com.br/trocas-e-devolucoes.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.domduarteatelier.com.br/politica-de-privacidade.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
   </url>
 </urlset>

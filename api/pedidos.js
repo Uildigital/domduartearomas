@@ -1,9 +1,10 @@
 import crypto from 'crypto';
+import fs from 'fs';
 import { neon } from '@neondatabase/serverless';
 import { verifySessionToken, extractSessionToken, applySecureCors } from './auth.js';
 
-// Tabela oficial de preços no servidor (Fonte da Verdade contra manipulações no frontend)
-const PRICING_TABLE = {
+// Tabela oficial de preços no servidor carregada da fonte única data/catalogo.json
+const FALLBACK_PRICING_TABLE = {
   "Vela Aromática 160g": { pix: 69.90, card: 74.90, diff: 5.00 },
   "Difusor 200ml": { pix: 79.90, card: 84.90, diff: 5.00 },
   "Home Spray 200ml": { pix: 79.90, card: 84.90, diff: 5.00 },
@@ -13,6 +14,17 @@ const PRICING_TABLE = {
   "Acendedor Elétrico de Plasma": { pix: 39.90, card: 44.90, diff: 5.00 },
   "Acendedor Elétrico (Combo Kit Presente)": { pix: 29.90, card: 34.90, diff: 5.00 }
 };
+
+let PRICING_TABLE = FALLBACK_PRICING_TABLE;
+try {
+  const catalogRaw = fs.readFileSync(new URL('../data/catalogo.json', import.meta.url), 'utf8');
+  const parsedCatalog = JSON.parse(catalogRaw);
+  if (parsedCatalog && parsedCatalog.pricing_table) {
+    PRICING_TABLE = parsedCatalog.pricing_table;
+  }
+} catch (catalogErr) {
+  console.warn('Aviso: usando tabela fallback de preços:', catalogErr.message);
+}
 
 function getOfficialPrice(title, formaPagamento = 'pix', hasKit = false) {
   let item = null;

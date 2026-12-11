@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dom Duarte Atelier | Perfumaria & Presentes</title>
   <meta name="description" content="Perfumaria artesanal, velas com pavio de madeira, difusores e kits de presentes em Recife e região.">
   <link rel="canonical" href="https://www.domduarteatelier.com.br/bio.html">
@@ -25,7 +25,11 @@
     'https://connect.facebook.net/en_US/fbevents.js');
     
     fbq('init', '1182655650987753');
-    fbq('track', 'PageView');
+    if (localStorage.getItem('domduarte_cookie_consent') === 'rejected') {
+      fbq('consent', 'revoke');
+    } else {
+      fbq('track', 'PageView');
+    }
   </script>
   <noscript>
     <img height="1" width="1" style="display:none" 
@@ -466,17 +470,17 @@
     <div class="section-title">Coleções em Destaque</div>
     <div class="quick-products-row">
       <a href="index.html#velas" class="product-pill">
-        <img src="assets/produtos/vela-cha-branco-1.jpg" alt="Vela Artesanal">
+        <img src="assets/produtos/thumbs/vela-cha-branco-1.webp" alt="Vela Artesanal" width="48" height="48" loading="lazy">
         <span>Velas 160g</span>
         <strong>R$ 69,90</strong>
       </a>
       <a href="index.html#difusores" class="product-pill">
-        <img src="assets/produtos/difusor-cha-branco-1.jpg" alt="Difusor de Vidro">
+        <img src="assets/produtos/thumbs/difusor-cha-branco-1.webp" alt="Difusor de Vidro" width="48" height="48" loading="lazy">
         <span>Difusores 200ml</span>
         <strong>R$ 79,90</strong>
       </a>
       <a href="index.html#kits" class="product-pill">
-        <img src="assets/produtos/kit-sacola-lavanda.jpg" alt="Kit Riviera Presente">
+        <img src="assets/produtos/thumbs/kit-sacola-lavanda.webp" alt="Kit Riviera Presente" width="48" height="48" loading="lazy">
         <span>Kit Riviera</span>
         <strong>R$ 169,00</strong>
       </a>

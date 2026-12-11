@@ -1,0 +1,23 @@
+{
+  "versao": "2.0.0",
+  "atualizado_em": "2026-12-11",
+  "moeda": "BRL",
+  "horario_atendimento": "Segunda a Sexta, das 08h às 18h. Sábados das 09h às 13h.",
+  "pricing_table": {
+    "Vela Aromática 160g": { "pix": 69.90, "card": 74.90, "diff": 5.00 },
+    "Difusor 200ml": { "pix": 79.90, "card": 84.90, "diff": 5.00 },
+    "Home Spray 200ml": { "pix": 79.90, "card": 84.90, "diff": 5.00 },
+    "Kit Riviera": { "pix": 169.00, "card": 179.00, "diff": 10.00 },
+    "Kit Riviera (Difusor + Home Spray)": { "pix": 179.00, "card": 189.00, "diff": 10.00 },
+    "Kit Grand Luxo": { "pix": 219.00, "card": 229.00, "diff": 10.00 },
+    "Acendedor Elétrico de Plasma": { "pix": 39.90, "card": 44.90, "diff": 5.00 },
+    "Acendedor Elétrico (Combo Kit Presente)": { "pix": 29.90, "card": 34.90, "diff": 5.00 }
+  },
+  "fragrancias": [
+    "Chá Branco Real",
+    "Bamboo",
+    "Lavanda Francesa",
+    "Vanilla Bourbon",
+    "Capim-Limão"
+  ]
+}
