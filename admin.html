@@ -279,9 +279,10 @@
 
       <!-- Abas de Navegação -->
       <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('pedidos')"><i class="fas fa-receipt"></i> Gestão de Pedidos (WhatsApp)</button>
-        <button class="tab-btn" onclick="switchTab('clientes')"><i class="fas fa-users"></i> Clientes & CRM</button>
-        <button class="tab-btn" onclick="switchTab('orcamento')"><i class="fas fa-calculator"></i> Orçamento & DRE</button>
+        <button class="tab-btn active" onclick="switchTab('pedidos', this)"><i class="fas fa-receipt"></i> Gestão de Pedidos</button>
+        <button class="tab-btn" onclick="switchTab('clientes', this)"><i class="fas fa-users"></i> Clientes & CRM <span id="tabRecompraBadge" class="badge badge-aguardando" style="display:none; margin-left:4px;">0</span></button>
+        <button class="tab-btn" onclick="switchTab('estoque', this)"><i class="fas fa-warehouse"></i> Estoque Mínimo <span id="tabEstoqueAlertaBadge" class="badge badge-cancelado" style="display:none; margin-left:4px;">0</span></button>
+        <button class="tab-btn" onclick="switchTab('orcamento', this)"><i class="fas fa-calculator"></i> Orçamento & DRE</button>
       </div>
 
       <!-- ABA 1: GESTÃO DE PEDIDOS -->
@@ -378,28 +379,104 @@
         </div>
       </div>
 
-      <!-- ABA 2: CLIENTES & CRM -->
+      <!-- ABA 2: CLIENTES & CRM ATIVO (RECOMPRA 35+ DIAS) -->
       <div id="tabContentClientes" class="card" style="display: none;">
-        <h3 class="card-title"><i class="fas fa-address-book"></i> Clientes Cadastrados</h3>
+        <div class="card-title">
+          <span><i class="fas fa-address-book"></i> Clientes & Rotina de Recompra</span>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn-action btn-gold" onclick="abrirModalCliente()"><i class="fas fa-user-plus"></i> Novo Cliente</button>
+            <button class="btn-action btn-outline" onclick="carregarClientes()"><i class="fas fa-sync-alt"></i> Atualizar</button>
+          </div>
+        </div>
+
+        <div class="attribution-strip" style="margin-bottom: 16px;">
+          <div class="attr-item">
+            <span>Total na Base CRM</span>
+            <strong id="crmStatTotal">0 clientes</strong>
+          </div>
+          <div class="attr-item">
+            <span>Prontos para Recompra (35+ dias)</span>
+            <strong id="crmStatRecompra" style="color: var(--warning);">0 clientes</strong>
+          </div>
+          <div class="attr-item">
+            <span>Receita Vinculada ao CRM</span>
+            <strong id="crmStatReceita" style="color: var(--success);">R$ 0,00</strong>
+          </div>
+        </div>
+
+        <div class="table-controls">
+          <div class="filter-group">
+            <input type="text" id="filtroBuscaCliente" class="form-control" placeholder="Buscar nome, WhatsApp, bairro ou aroma..." oninput="renderTabelaClientes()">
+            <select id="filtroRecompraCliente" class="form-control" onchange="renderTabelaClientes()">
+              <option value="todos">Todos os Clientes</option>
+              <option value="recompra">Prontos para Recompra (35+ dias)</option>
+              <option value="compradores">Somente com Pedido Pago</option>
+            </select>
+          </div>
+        </div>
+
         <div class="table-responsive">
           <table>
             <thead>
               <tr>
-                <th>Nome</th>
-                <th>WhatsApp</th>
+                <th>Cliente</th>
+                <th>WhatsApp / Contato</th>
                 <th>Bairro</th>
                 <th>Aromas Favoritos</th>
+                <th>Histórico & Recompra</th>
                 <th>Observações</th>
+                <th>Ações</th>
               </tr>
             </thead>
             <tbody id="clientesTableBody">
-              <tr><td colspan="5" style="text-align: center; color: var(--text-muted);">Carregando clientes...</td></tr>
+              <tr><td colspan="7" style="text-align: center; color: var(--text-muted); padding: 20px;">Carregando clientes...</td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- ABA 3: ORÇAMENTOS E DRE -->
+      <!-- ABA 3: ESTOQUE MÍNIMO DE INSUMOS -->
+      <div id="tabContentEstoque" class="card" style="display: none;">
+        <div class="card-title">
+          <span><i class="fas fa-warehouse"></i> Controle de Estoque Mínimo de Insumos</span>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn-action btn-gold" onclick="abrirModalInsumo()"><i class="fas fa-plus-circle"></i> Novo Insumo</button>
+            <button class="btn-action btn-outline" onclick="carregarEstoque()"><i class="fas fa-sync-alt"></i> Atualizar</button>
+          </div>
+        </div>
+
+        <div id="estoqueAlertBanner" class="alert-box alert-warning" style="display: none; margin-bottom: 16px;"></div>
+
+        <div class="table-controls">
+          <div class="filter-group">
+            <input type="text" id="filtroBuscaEstoque" class="form-control" placeholder="Buscar insumo ou categoria..." oninput="renderTabelaEstoque()">
+            <select id="filtroStatusEstoque" class="form-control" onchange="renderTabelaEstoque()">
+              <option value="todos">Todos os Insumos</option>
+              <option value="alerta">Somente Abaixo do Mínimo</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Insumo</th>
+                <th>Categoria</th>
+                <th>Qtd Atual</th>
+                <th>Mínimo</th>
+                <th>Status</th>
+                <th>Ajuste Rápido</th>
+              </tr>
+            </thead>
+            <tbody id="estoqueTableBody">
+              <tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 20px;">Carregando estoque de insumos...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ABA 4: ORÇAMENTOS E DRE -->
       <div id="tabContentOrcamento" style="display: none;">
         <div class="card">
           <h3 class="card-title"><i class="fas fa-calculator"></i> Calculadora DRE e Insumos</h3>
@@ -407,6 +484,113 @@
         </div>
       </div>
 
+    </div>
+  </div>
+
+  <!-- MODAL: CADASTRAR / EDITAR CLIENTE CRM -->
+  <div id="modalNovoCliente" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalClienteTitulo">Novo Cliente CRM</h3>
+        <button class="modal-close" onclick="fecharModal('modalNovoCliente')">&times;</button>
+      </div>
+      <form id="formNovoCliente" onsubmit="salvarClienteModal(event)">
+        <div class="form-group">
+          <label>Nome Completo *</label>
+          <input type="text" id="cliNome" required placeholder="Ex: Cláudia Tereza Melo">
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="form-group">
+            <label>WhatsApp (com DDD) *</label>
+            <input type="text" id="cliWhatsapp" required placeholder="Ex: 81996003322">
+          </div>
+          <div class="form-group">
+            <label>Bairro</label>
+            <input type="text" id="cliBairro" placeholder="Ex: Boa Viagem, Piedade, Candeias">
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="form-group">
+            <label>Aromas Favoritos</label>
+            <input type="text" id="cliAromas" placeholder="Ex: Chá Branco Real, Lavanda">
+          </div>
+          <div class="form-group">
+            <label>E-mail (Opcional)</label>
+            <input type="email" id="cliEmail" placeholder="cliente@email.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Observações / Endereço de Entrega</label>
+          <textarea id="cliObs" rows="2" placeholder="Rua, número, apto, preferências de presente..."></textarea>
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 16px;">
+          <button type="submit" class="btn-action btn-success" style="flex:1; justify-content:center; padding: 11px;">
+            <i class="fas fa-save"></i> Salvar Cliente
+          </button>
+          <button type="button" class="btn-action btn-outline" onclick="fecharModal('modalNovoCliente')">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CADASTRAR / EDITAR INSUMO DE ESTOQUE -->
+  <div id="modalNovoInsumo" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalInsumoTitulo">Novo Insumo de Estoque</h3>
+        <button class="modal-close" onclick="fecharModal('modalNovoInsumo')">&times;</button>
+      </div>
+      <form id="formNovoInsumo" onsubmit="salvarInsumoModal(event)">
+        <div class="form-group">
+          <label>Nome do Insumo *</label>
+          <input type="text" id="estNome" required placeholder="Ex: Copo Nadir Rocks + Tampa Madeira">
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="form-group">
+            <label>Categoria</label>
+            <select id="estCategoria" class="form-control">
+              <option value="Recipiente">Recipiente</option>
+              <option value="Matéria-prima">Matéria-prima</option>
+              <option value="Fragrância Vela">Fragrância Vela</option>
+              <option value="Fragrância Difusor">Fragrância Difusor</option>
+              <option value="Insumo Vela">Insumo Vela</option>
+              <option value="Insumo Difusor">Insumo Difusor</option>
+              <option value="Embalagem">Embalagem</option>
+              <option value="Acessório">Acessório</option>
+              <option value="Geral">Geral</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Unidade</label>
+            <select id="estUnidade" class="form-control">
+              <option value="un">un (unidades)</option>
+              <option value="kit">kit</option>
+              <option value="g">g (gramas)</option>
+              <option value="ml">ml (mililitros)</option>
+            </select>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="form-group">
+            <label>Quantidade Atual *</label>
+            <input type="number" step="0.01" min="0" id="estQtd" required value="0">
+          </div>
+          <div class="form-group">
+            <label>Estoque Mínimo (Alerta) *</label>
+            <input type="number" step="0.01" min="0" id="estMin" required value="10">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Observações (Opcional)</label>
+          <input type="text" id="estObs" placeholder="Ex: Fornecedor ML, uso por unidade...">
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 16px;">
+          <button type="submit" class="btn-action btn-success" style="flex:1; justify-content:center; padding: 11px;">
+            <i class="fas fa-save"></i> Salvar Insumo
+          </button>
+          <button type="button" class="btn-action btn-outline" onclick="fecharModal('modalNovoInsumo')">Cancelar</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -672,6 +856,7 @@
           }
           carregarPedidos();
           carregarClientes();
+          carregarEstoque();
         } else {
           sessionStorage.removeItem("domduarte_session_token");
           document.getElementById("authOverlay").style.display = "flex";
@@ -712,14 +897,19 @@
       window.location.reload();
     }
 
-    function switchTab(tab) {
+    function switchTab(tab, btnEl) {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      event.target.closest(".tab-btn").classList.add("active");
+      const targetBtn = btnEl || (typeof event !== "undefined" && event.target ? event.target.closest(".tab-btn") : null);
+      if (targetBtn) targetBtn.classList.add("active");
 
       document.getElementById("tabContentPedidos").style.display = tab === "pedidos" ? "block" : "none";
       document.getElementById("tabContentClientes").style.display = tab === "clientes" ? "block" : "none";
+      document.getElementById("tabContentEstoque").style.display = tab === "estoque" ? "block" : "none";
       document.getElementById("tabContentOrcamento").style.display = tab === "orcamento" ? "block" : "none";
 
+      if (tab === "estoque" && estoqueCache.length === 0) {
+        carregarEstoque();
+      }
       if (tab === "orcamento") {
         const iframe = document.getElementById("orcamentoFrame");
         if (iframe.src === "about:blank") iframe.src = "orcamento.html";
@@ -1504,6 +1694,7 @@
           fecharModal("modalPedidoManual");
           carregarPedidos();
           carregarClientes();
+          carregarEstoque();
         } else {
           alert("Erro: " + data.error);
         }
@@ -1566,26 +1757,354 @@
       document.getElementById(id).style.display = "none";
     }
 
-    // CLIENTES
+    // CLIENTES & CRM ATIVO (BUSCA, WHATSAPP DIRETO E RECOMPRA 35+ DIAS)
+    let clientesCache = [];
+
+    function normalizarWppUrl(wpp) {
+      let digits = String(wpp || "").replace(/\D/g, "");
+      if (!digits) return "";
+      if (digits.length === 10 || digits.length === 11) digits = "55" + digits;
+      return digits;
+    }
+
+    function montarLinkRecompra(c) {
+      const digits = normalizarWppUrl(c.whatsapp);
+      if (!digits) return "#";
+      const primeiroNome = String(c.nome || "").trim().split(/\s+/)[0] || "";
+      const aroma = c.aromas_favoritos ? ` (${c.aromas_favoritos})` : "";
+      const msg = `Olá${primeiroNome ? ", " + primeiroNome : ""}! Tudo bem? 🤍\nAqui é da Dom Duarte Atelier. Passando para saber como está a sua experiência com as nossas fragrâncias${aroma} — quando quiser repor seu difusor ou vela, ou escolher um presente especial com entrega expressa, estamos por aqui! ✨`;
+      return `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function montarLinkWhatsappDireto(c) {
+      const digits = normalizarWppUrl(c.whatsapp);
+      if (!digits) return "#";
+      const primeiroNome = String(c.nome || "").trim().split(/\s+/)[0] || "";
+      const msg = `Olá${primeiroNome ? ", " + primeiroNome : ""}! Tudo bem? Aqui é da Dom Duarte Atelier.`;
+      return `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
+    }
+
     async function carregarClientes() {
       const token = sessionStorage.getItem("domduarte_session_token");
       try {
         const res = await fetch("/api/clientes", { headers: { "X-Session-Token": token } });
         const data = await res.json();
-        const tbody = document.getElementById("clientesTableBody");
-        if (data.clientes && data.clientes.length > 0) {
-          tbody.innerHTML = data.clientes.map(c => `
-            <tr>
-              <td><strong>${escapeHtml(c.nome || '-')}</strong></td>
-              <td>${escapeHtml(c.whatsapp || '-')}</td>
-              <td>${escapeHtml(c.bairro || '-')}</td>
-              <td>${escapeHtml(c.aromas_favoritos || '-')}</td>
-              <td>${escapeHtml(c.observacoes || '-')}</td>
-            </tr>
-          `).join("");
-        } else {
-          tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 20px;">Nenhum cliente cadastrado ainda.</td></tr>`;
+        clientesCache = Array.isArray(data.clientes) ? data.clientes : [];
+
+        const totalRecompra = clientesCache.filter(c => Number(c.dias_sem_compra || 0) >= 35).length;
+        const totalReceita = clientesCache.reduce((acc, c) => acc + (parseFloat(c.total_gasto) || 0), 0);
+
+        const elTotal = document.getElementById("crmStatTotal");
+        const elRec = document.getElementById("crmStatRecompra");
+        const elRev = document.getElementById("crmStatReceita");
+        const badgeTab = document.getElementById("tabRecompraBadge");
+
+        if (elTotal) elTotal.textContent = `${clientesCache.length} cliente(s)`;
+        if (elRec) elRec.textContent = `${totalRecompra} cliente(s)`;
+        if (elRev) elRev.textContent = fmtBRL(totalReceita);
+        if (badgeTab) {
+          badgeTab.textContent = totalRecompra;
+          badgeTab.style.display = totalRecompra > 0 ? "inline-block" : "none";
         }
+
+        renderTabelaClientes();
+      } catch (e) {}
+    }
+
+    function renderTabelaClientes() {
+      const tbody = document.getElementById("clientesTableBody");
+      if (!tbody) return;
+      const termo = (document.getElementById("filtroBuscaCliente")?.value || "").trim().toLowerCase();
+      const filtroTipo = document.getElementById("filtroRecompraCliente")?.value || "todos";
+
+      const filtrados = clientesCache.filter(c => {
+        if (filtroTipo === "recompra" && Number(c.dias_sem_compra || 0) < 35) return false;
+        if (filtroTipo === "compradores" && Number(c.total_pedidos_pagos || 0) <= 0) return false;
+        if (termo) {
+          const alvo = `${c.nome || ""} ${c.whatsapp || ""} ${c.bairro || ""} ${c.aromas_favoritos || ""} ${c.observacoes || ""}`.toLowerCase();
+          if (!alvo.includes(termo)) return false;
+        }
+        return true;
+      });
+
+      if (filtrados.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted); padding: 20px;">Nenhum cliente encontrado para este filtro.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtrados.map(c => {
+        const dias = Number(c.dias_sem_compra || 0);
+        const prontoRecompra = dias >= 35;
+        const pedidosPagos = Number(c.total_pedidos_pagos || 0);
+        const gasto = parseFloat(c.total_gasto || 0);
+        const ultimaData = c.ultima_compra_em ? new Date(c.ultima_compra_em).toLocaleDateString("pt-BR") : "-";
+        const idNum = Number(c.id) || 0;
+        const wppUrl = montarLinkWhatsappDireto(c);
+        const recompraUrl = montarLinkRecompra(c);
+
+        return `
+          <tr>
+            <td><strong>${escapeHtml(c.nome || "-")}</strong></td>
+            <td>
+              <div>${escapeHtml(c.whatsapp || "-")}</div>
+              ${normalizarWppUrl(c.whatsapp) ? `
+                <div style="display:flex; gap:6px; margin-top:4px; flex-wrap:wrap;">
+                  <a href="${wppUrl}" target="_blank" rel="noopener noreferrer" class="btn-action btn-success" style="padding:3px 8px; font-size:0.7rem; text-decoration:none;">
+                    <i class="fab fa-whatsapp"></i> Chamar
+                  </a>
+                  <a href="${recompraUrl}" target="_blank" rel="noopener noreferrer" class="btn-action btn-gold" style="padding:3px 8px; font-size:0.7rem; text-decoration:none;" title="Abrir WhatsApp com mensagem elegante de recompra">
+                    <i class="fas fa-redo"></i> Recompra
+                  </a>
+                </div>
+              ` : ""}
+            </td>
+            <td>${escapeHtml(c.bairro || "-")}</td>
+            <td>${escapeHtml(c.aromas_favoritos || "-")}</td>
+            <td style="font-size:0.76rem;">
+              <div><strong>${pedidosPagos}</strong> pedido(s) • <strong>${fmtBRL(gasto)}</strong></div>
+              <div style="color:var(--text-muted);">Última: ${escapeHtml(ultimaData)} (${dias}d)</div>
+              ${prontoRecompra ? `<span class="badge badge-aguardando" style="margin-top:3px;">Recompra 35d+</span>` : ""}
+            </td>
+            <td style="font-size:0.76rem; color:var(--text-muted);">${escapeHtml(String(c.observacoes || "-").slice(0, 120))}</td>
+            <td>
+              <div style="display:flex; gap:5px;">
+                <button class="btn-action btn-outline" style="padding:5px 8px;" title="Editar cliente" onclick="abrirModalCliente(${idNum})"><i class="fas fa-edit"></i></button>
+                <button class="btn-action btn-outline" style="padding:5px 8px; color:#D32F2F;" title="Excluir cliente" onclick="excluirCliente(${idNum})"><i class="fas fa-trash-alt"></i></button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function abrirModalCliente(id = null) {
+      const form = document.getElementById("formNovoCliente");
+      if (form) form.reset();
+      const titulo = document.getElementById("modalClienteTitulo");
+      if (id) {
+        const c = clientesCache.find(item => Number(item.id) === Number(id));
+        if (c) {
+          if (titulo) titulo.textContent = "Editar Cliente CRM";
+          document.getElementById("cliNome").value = c.nome || "";
+          document.getElementById("cliWhatsapp").value = c.whatsapp || "";
+          document.getElementById("cliBairro").value = c.bairro || "";
+          document.getElementById("cliAromas").value = c.aromas_favoritos || "";
+          document.getElementById("cliEmail").value = c.email || "";
+          document.getElementById("cliObs").value = c.observacoes || "";
+        }
+      } else if (titulo) {
+        titulo.textContent = "Novo Cliente CRM";
+      }
+      document.getElementById("modalNovoCliente").style.display = "flex";
+    }
+
+    async function salvarClienteModal(e) {
+      e.preventDefault();
+      const token = sessionStorage.getItem("domduarte_session_token");
+      const payload = {
+        nome: document.getElementById("cliNome").value.trim(),
+        whatsapp: document.getElementById("cliWhatsapp").value.trim(),
+        bairro: document.getElementById("cliBairro").value.trim(),
+        aromas_favoritos: document.getElementById("cliAromas").value.trim(),
+        email: document.getElementById("cliEmail").value.trim(),
+        observacoes: document.getElementById("cliObs").value.trim()
+      };
+
+      try {
+        const res = await fetch("/api/clientes", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Session-Token": token },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.success) {
+          fecharModal("modalNovoCliente");
+          carregarClientes();
+        } else {
+          alert("Erro ao salvar cliente: " + (data.error || "tente novamente."));
+        }
+      } catch (err) {
+        alert("Falha de conexão ao salvar cliente.");
+      }
+    }
+
+    async function excluirCliente(id) {
+      if (!confirm("Deseja remover este cliente da base CRM? (Os pedidos financeiros dele continuam preservados.)")) return;
+      const token = sessionStorage.getItem("domduarte_session_token");
+      try {
+        const res = await fetch(`/api/clientes?id=${encodeURIComponent(id)}`, {
+          method: "DELETE",
+          headers: { "X-Session-Token": token }
+        });
+        const data = await res.json();
+        if (data.success) carregarClientes();
+        else alert("Erro: " + (data.error || "não foi possível excluir."));
+      } catch (err) {
+        alert("Falha ao excluir cliente.");
+      }
+    }
+
+    // ESTOQUE MÍNIMO DE INSUMOS
+    let estoqueCache = [];
+
+    function formatarQtdEstoque(val, unidade) {
+      const n = parseFloat(val) || 0;
+      const formatted = Number.isInteger(n) ? String(n) : n.toFixed(1).replace(".", ",");
+      return `${formatted} ${unidade || "un"}`;
+    }
+
+    async function carregarEstoque() {
+      const token = sessionStorage.getItem("domduarte_session_token");
+      try {
+        const res = await fetch("/api/estoque", { headers: { "X-Session-Token": token } });
+        const data = await res.json();
+        estoqueCache = Array.isArray(data.itens) ? data.itens : [];
+
+        const emAlerta = estoqueCache.filter(i => i.em_alerta);
+        const badge = document.getElementById("tabEstoqueAlertaBadge");
+        if (badge) {
+          badge.textContent = emAlerta.length;
+          badge.style.display = emAlerta.length > 0 ? "inline-block" : "none";
+        }
+
+        const banner = document.getElementById("estoqueAlertBanner");
+        if (banner) {
+          if (emAlerta.length > 0) {
+            const listaNomes = emAlerta.slice(0, 5).map(i => `<strong>${escapeHtml(i.nome)}</strong> (${escapeHtml(formatarQtdEstoque(i.quantidade_atual, i.unidade))})`).join(", ");
+            banner.innerHTML = `<i class="fas fa-exclamation-triangle"></i> <strong>${emAlerta.length} insumo(s) abaixo do mínimo:</strong> ${listaNomes}${emAlerta.length > 5 ? " e outros..." : ""}. Reponha antes de comprometer a entrega expressa no mesmo dia.`;
+            banner.style.display = "block";
+          } else {
+            banner.style.display = "none";
+          }
+        }
+
+        renderTabelaEstoque();
+      } catch (e) {}
+    }
+
+    function renderTabelaEstoque() {
+      const tbody = document.getElementById("estoqueTableBody");
+      if (!tbody) return;
+      const termo = (document.getElementById("filtroBuscaEstoque")?.value || "").trim().toLowerCase();
+      const filtro = document.getElementById("filtroStatusEstoque")?.value || "todos";
+
+      const filtrados = estoqueCache.filter(i => {
+        if (filtro === "alerta" && !i.em_alerta) return false;
+        if (termo) {
+          const alvo = `${i.nome || ""} ${i.categoria || ""} ${i.observacoes || ""}`.toLowerCase();
+          if (!alvo.includes(termo)) return false;
+        }
+        return true;
+      });
+
+      if (filtrados.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted); padding:20px;">Nenhum insumo encontrado para este filtro.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtrados.map(i => {
+        const idNum = Number(i.id) || 0;
+        const step = (i.unidade === "g" || i.unidade === "ml") ? 50 : 1;
+        let badge = `<span class="badge badge-pago">OK</span>`;
+        if (i.zerado) badge = `<span class="badge badge-cancelado">Zerado</span>`;
+        else if (i.em_alerta) badge = `<span class="badge badge-aguardando">Repor</span>`;
+
+        return `
+          <tr style="${i.zerado ? "background:#FFF5F5;" : i.em_alerta ? "background:#FFFDF5;" : ""}">
+            <td>
+              <strong>${escapeHtml(i.nome)}</strong>
+              ${i.observacoes ? `<div style="font-size:0.7rem; color:var(--text-muted);">${escapeHtml(i.observacoes)}</div>` : ""}
+            </td>
+            <td><span class="badge badge-neutro">${escapeHtml(i.categoria || "Geral")}</span></td>
+            <td><strong>${escapeHtml(formatarQtdEstoque(i.quantidade_atual, i.unidade))}</strong></td>
+            <td style="color:var(--text-muted);">${escapeHtml(formatarQtdEstoque(i.estoque_minimo, i.unidade))}</td>
+            <td>${badge}</td>
+            <td>
+              <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
+                <button class="btn-action btn-outline" style="padding:4px 9px;" title="Retirar ${step} ${escapeHtml(i.unidade)}" onclick="ajustarEstoqueDelta(${idNum}, ${-step})">-${step}</button>
+                <button class="btn-action btn-outline" style="padding:4px 9px; color:var(--success);" title="Adicionar ${step} ${escapeHtml(i.unidade)}" onclick="ajustarEstoqueDelta(${idNum}, ${step})">+${step}</button>
+                <button class="btn-action btn-outline" style="padding:4px 8px;" title="Editar quantidade ou mínimo" onclick="abrirModalInsumo(${idNum})"><i class="fas fa-edit"></i></button>
+                <button class="btn-action btn-outline" style="padding:4px 8px; color:#D32F2F;" title="Excluir insumo" onclick="excluirInsumo(${idNum})"><i class="fas fa-trash-alt"></i></button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function ajustarEstoqueDelta(id, delta) {
+      const token = sessionStorage.getItem("domduarte_session_token");
+      try {
+        const res = await fetch("/api/estoque", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json", "X-Session-Token": token },
+          body: JSON.stringify({ id, delta })
+        });
+        const data = await res.json();
+        if (data.success) carregarEstoque();
+      } catch (e) {}
+    }
+
+    function abrirModalInsumo(id = null) {
+      const form = document.getElementById("formNovoInsumo");
+      if (form) form.reset();
+      const titulo = document.getElementById("modalInsumoTitulo");
+      if (id) {
+        const item = estoqueCache.find(x => Number(x.id) === Number(id));
+        if (item) {
+          if (titulo) titulo.textContent = "Editar Insumo de Estoque";
+          document.getElementById("estNome").value = item.nome || "";
+          document.getElementById("estCategoria").value = item.categoria || "Geral";
+          document.getElementById("estUnidade").value = item.unidade || "un";
+          document.getElementById("estQtd").value = parseFloat(item.quantidade_atual) || 0;
+          document.getElementById("estMin").value = parseFloat(item.estoque_minimo) || 5;
+          document.getElementById("estObs").value = item.observacoes || "";
+        }
+      } else if (titulo) {
+        titulo.textContent = "Novo Insumo de Estoque";
+      }
+      document.getElementById("modalNovoInsumo").style.display = "flex";
+    }
+
+    async function salvarInsumoModal(e) {
+      e.preventDefault();
+      const token = sessionStorage.getItem("domduarte_session_token");
+      const payload = {
+        nome: document.getElementById("estNome").value.trim(),
+        categoria: document.getElementById("estCategoria").value,
+        unidade: document.getElementById("estUnidade").value,
+        quantidade_atual: parseFloat(document.getElementById("estQtd").value) || 0,
+        estoque_minimo: parseFloat(document.getElementById("estMin").value) || 0,
+        observacoes: document.getElementById("estObs").value.trim()
+      };
+      try {
+        const res = await fetch("/api/estoque", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Session-Token": token },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.success) {
+          fecharModal("modalNovoInsumo");
+          carregarEstoque();
+        } else {
+          alert("Erro ao salvar insumo: " + (data.error || "tente novamente."));
+        }
+      } catch (err) {
+        alert("Falha ao salvar insumo.");
+      }
+    }
+
+    async function excluirInsumo(id) {
+      if (!confirm("Remover este insumo da lista de estoque?")) return;
+      const token = sessionStorage.getItem("domduarte_session_token");
+      try {
+        const res = await fetch(`/api/estoque?id=${encodeURIComponent(id)}`, {
+          method: "DELETE",
+          headers: { "X-Session-Token": token }
+        });
+        const data = await res.json();
+        if (data.success) carregarEstoque();
       } catch (e) {}
     }
 

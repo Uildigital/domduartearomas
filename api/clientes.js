@@ -2,7 +2,7 @@ import { neon } from '@neondatabase/serverless';
 import { verifySessionToken, extractSessionToken, applySecureCors } from './auth.js';
 
 export default async function handler(req, res) {
-  applySecureCors(req, res, 'GET, POST, OPTIONS');
+  applySecureCors(req, res, 'GET, POST, DELETE, OPTIONS');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
@@ -34,21 +34,52 @@ export default async function handler(req, res) {
   if (req.method === 'GET') {
     try {
       const { search } = req.query;
-      let clientes;
-      if (search) {
-        const queryTerm = `%${String(search).trim().slice(0, 100)}%`;
-        clientes = await sql`
-          SELECT * FROM clientes
-          WHERE nome ILIKE ${queryTerm} OR whatsapp ILIKE ${queryTerm} OR bairro ILIKE ${queryTerm}
-          ORDER BY created_at DESC;
-        `;
-      } else {
-        clientes = await sql`
-          SELECT * FROM clientes
-          ORDER BY created_at DESC;
-        `;
-      }
-      return res.status(200).json({ success: true, count: clientes.length, clientes });
+      const queryTerm = search ? `%${String(search).trim().slice(0, 100)}%` : null;
+
+      // Consulta enriquecida com histórico real de pedidos pagos (para rotina de recompra 35+ dias)
+      const clientes = await sql`
+        WITH pedidos_por_cliente AS (
+          SELECT
+            regexp_replace(COALESCE(cliente_whatsapp, ''), '\\D', '', 'g') AS wpp_digits,
+            COUNT(*)::int AS total_pedidos_pagos,
+            COALESCE(SUM(GREATEST(0, COALESCE(valor_pago, valor_total, 0) - COALESCE(valor_reembolsado, 0))), 0)::numeric AS total_gasto,
+            MAX(COALESCE(pago_em, created_at)) AS ultima_compra_em
+          FROM pedidos
+          WHERE is_teste = FALSE
+            AND status_financeiro IN ('pago', 'reembolsado_parcial')
+            AND cliente_whatsapp IS NOT NULL
+            AND cliente_whatsapp != ''
+          GROUP BY regexp_replace(COALESCE(cliente_whatsapp, ''), '\\D', '', 'g')
+        )
+        SELECT
+          c.*,
+          COALESCE(p.total_pedidos_pagos, 0)::int AS total_pedidos_pagos,
+          COALESCE(p.total_gasto, 0)::numeric AS total_gasto,
+          p.ultima_compra_em,
+          CASE
+            WHEN p.ultima_compra_em IS NOT NULL THEN FLOOR(EXTRACT(EPOCH FROM (NOW() - p.ultima_compra_em)) / 86400)::int
+            WHEN c.created_at IS NOT NULL THEN FLOOR(EXTRACT(EPOCH FROM (NOW() - c.created_at)) / 86400)::int
+            ELSE 0
+          END AS dias_sem_compra
+        FROM clientes c
+        LEFT JOIN pedidos_por_cliente p
+          ON RIGHT(regexp_replace(COALESCE(c.whatsapp, ''), '\\D', '', 'g'), 10) = RIGHT(p.wpp_digits, 10)
+          AND LENGTH(regexp_replace(COALESCE(c.whatsapp, ''), '\\D', '', 'g')) >= 8
+        WHERE (${queryTerm}::text IS NULL
+          OR c.nome ILIKE ${queryTerm}
+          OR c.whatsapp ILIKE ${queryTerm}
+          OR c.bairro ILIKE ${queryTerm}
+          OR c.aromas_favoritos ILIKE ${queryTerm})
+        ORDER BY COALESCE(p.ultima_compra_em, c.created_at) DESC;
+      `;
+
+      const prontosRecompra = clientes.filter(c => Number(c.dias_sem_compra || 0) >= 35).length;
+      return res.status(200).json({
+        success: true,
+        count: clientes.length,
+        prontos_recompra: prontosRecompra,
+        clientes
+      });
     } catch (err) {
       console.error('Erro ao consultar clientes:', err);
       return res.status(500).json({ success: false, error: 'Erro interno ao consultar clientes.' });
@@ -92,6 +123,23 @@ export default async function handler(req, res) {
     } catch (err) {
       console.error('Erro ao salvar cliente:', err);
       return res.status(500).json({ success: false, error: 'Erro interno ao salvar cliente.' });
+    }
+  }
+
+  if (req.method === 'DELETE') {
+    try {
+      const id = parseInt(req.query?.id || req.body?.id, 10);
+      if (!Number.isFinite(id)) {
+        return res.status(400).json({ success: false, error: 'ID válido do cliente é obrigatório.' });
+      }
+      const removed = await sql`DELETE FROM clientes WHERE id = ${id} RETURNING id;`;
+      if (removed.length === 0) {
+        return res.status(404).json({ success: false, error: 'Cliente não encontrado.' });
+      }
+      return res.status(200).json({ success: true, id });
+    } catch (err) {
+      console.error('Erro ao excluir cliente:', err);
+      return res.status(500).json({ success: false, error: 'Erro interno ao excluir cliente.' });
     }
   }
 
