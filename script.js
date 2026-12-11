@@ -668,7 +668,17 @@ async function proceedToWhatsApp() {
 
   const checkoutBtn = document.getElementById("checkoutWhatsappBtn");
   const originalBtnHtml = checkoutBtn ? checkoutBtn.innerHTML : "";
+  const isMobileBrowser = /Android|iPhone|iPad|iPod|Instagram|FBAN|FBAV/i.test(navigator.userAgent || "");
+  let pendingWhatsappWindow = null;
 
+  // No desktop, abre a aba ainda dentro do gesto do usuário para evitar bloqueio de pop-up pós-await
+  if (!isMobileBrowser) {
+    try {
+      pendingWhatsappWindow = window.open("about:blank", "_blank");
+    } catch (e) {}
+  }
+
+  let redirectedToWhatsapp = false;
   try {
     isSubmittingOrder = true;
     if (checkoutBtn) {
@@ -777,9 +787,27 @@ async function proceedToWhatsApp() {
 
     const encodedMsg = encodeURIComponent(msg);
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMsg}`;
-    window.open(whatsappUrl, "_blank");
+
+    if (isMobileBrowser) {
+      // No mobile (Safari iOS, Android e navegador interno do Instagram/Facebook), evita bloqueio de pop-up
+      redirectedToWhatsapp = true;
+      window.location.href = whatsappUrl;
+    } else if (pendingWhatsappWindow && !pendingWhatsappWindow.closed) {
+      redirectedToWhatsapp = true;
+      pendingWhatsappWindow.opener = null;
+      pendingWhatsappWindow.location.href = whatsappUrl;
+    } else {
+      const opened = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      redirectedToWhatsapp = true;
+      if (!opened) {
+        window.location.href = whatsappUrl;
+      }
+    }
 
   } finally {
+    if (!redirectedToWhatsapp && pendingWhatsappWindow && !pendingWhatsappWindow.closed) {
+      try { pendingWhatsappWindow.close(); } catch (e) {}
+    }
     isSubmittingOrder = false;
     if (checkoutBtn) {
       checkoutBtn.disabled = false;
@@ -1005,9 +1033,10 @@ function initMobileMenu() {
       drawer.classList.remove("active");
       overlay.classList.remove("active");
       // Se o carrinho não estiver aberto, restaura rolagem
-      const cartDrawer = document.getElementById("cartDrawer");
-      if (!cartDrawer || !cartDrawer.classList.contains("active")) {
+      const cartOverlay = document.getElementById("cartOverlay");
+      if (!cartOverlay || !cartOverlay.classList.contains("open")) {
         document.body.style.overflow = "";
+        document.documentElement.style.overflow = "";
       }
     }
   }

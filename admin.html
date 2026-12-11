@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
   <title>Gestão de Pedidos & Concierge | Dom Duarte Atelier</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -196,6 +197,12 @@
     </header>
 
     <div class="container">
+
+      <!-- Alerta de Segurança (exibido apenas se credenciais padrão estiverem ativas na Vercel) -->
+      <div id="securityWarningBanner" class="alert-box alert-warning" style="display: none; margin-bottom: 18px;">
+        <i class="fas fa-exclamation-triangle"></i>
+        <strong>Aviso de Segurança:</strong> As variáveis <code>ADMIN_TOKEN</code> e <code>SESSION_SECRET</code> ainda não foram configuradas na Vercel. Cadastre uma senha forte em <em>Vercel &gt; Settings &gt; Environment Variables</em> e faça Redeploy para desativar a credencial padrão.
+      </div>
 
       <!-- Indicadores Oficiais do Briefing 2.0 (Somente Pedidos Reais — Exclui Testes) -->
       <div class="stats-grid">
@@ -628,6 +635,10 @@
         if (data.authenticated) {
           document.getElementById("authOverlay").style.display = "none";
           document.getElementById("adminContent").style.display = "block";
+          const secBanner = document.getElementById("securityWarningBanner");
+          if (secBanner) {
+            secBanner.style.display = data.securityWarning === "default_credentials" ? "block" : "none";
+          }
           carregarPedidos();
           carregarClientes();
         } else {
@@ -720,11 +731,21 @@
           renderMetricas(data.metricas);
           renderTabelaPedidos(pedidosCache);
         } else {
-          tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#D32F2F;">${data.error || 'Erro ao carregar'}</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#D32F2F;">${escapeHtml(data.error || 'Erro ao carregar')}</td></tr>`;
         }
       } catch (e) {
         tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#D32F2F;">Falha na conexão com a API de pedidos.</td></tr>`;
       }
+    }
+
+    function escapeHtml(val) {
+      if (val === null || val === undefined) return '';
+      return String(val)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     function fmtBRL(v) {
@@ -785,7 +806,7 @@
       if (p.gclid && p.fbclid) {
         html += `<div style="font-size:0.68rem; color:var(--text-muted); margin-top:2px;">Atribuição dupla (Google + Meta)</div>`;
       } else if (p.utm_campaign) {
-        html += `<div style="font-size:0.68rem; color:var(--text-muted); margin-top:2px;">Camp: ${p.utm_campaign.slice(0, 24)}</div>`;
+        html += `<div style="font-size:0.68rem; color:var(--text-muted); margin-top:2px;">Camp: ${escapeHtml(String(p.utm_campaign).slice(0, 24))}</div>`;
       }
       return html;
     }
@@ -809,7 +830,7 @@
         html += ` <button type="button" onclick="abrirModalGoogleStatus(${p.id})" title="Atualizar retorno do Google Ads" style="border:none; background:none; color:#1967D2; cursor:pointer; font-size:0.72rem;"><i class="fas fa-edit"></i></button>`;
       }
       if (st === 'rejeitada' && p.google_conversion_observacao) {
-        html += `<div style="font-size:0.66rem; color:var(--danger); margin-top:2px;">Motivo: ${p.google_conversion_observacao.slice(0, 45)}</div>`;
+        html += `<div style="font-size:0.66rem; color:var(--danger); margin-top:2px;">Motivo: ${escapeHtml(String(p.google_conversion_observacao).slice(0, 45))}</div>`;
       }
       html += `</div>`;
       return html;
@@ -830,7 +851,7 @@
       };
       const info = map[st] || map.pendente;
       const podeReenviar = isPago && st !== 'aceito';
-      let html = `<div style="margin-top:4px;"><span class="badge ${info.cls}" style="font-size:0.64rem;" title="${(p.conversao_resposta || '').replace(/"/g, '&quot;').slice(0, 180)}">${info.txt}</span>`;
+      let html = `<div style="margin-top:4px;"><span class="badge ${info.cls}" style="font-size:0.64rem;" title="${escapeHtml(String(p.conversao_resposta || '').slice(0, 180))}">${info.txt}</span>`;
       if (podeReenviar) {
         html += ` <button type="button" onclick="reenviarMetaCapi(${p.id})" title="Enviar/Reenviar Purchase para Meta CAPI" style="border:none; background:none; color:#5E35B1; cursor:pointer; font-size:0.72rem;"><i class="fas fa-paper-plane"></i></button>`;
       }
@@ -851,20 +872,20 @@
           ? (parseFloat(p.valor_pago) || parseFloat(p.valor_total) || 0)
           : (parseFloat(p.valor_total) || 0);
         const reemb = parseFloat(p.valor_reembolsado || 0);
-        let valorHtml = `<strong>${fmtBRL(valorBase)}</strong><div style="font-size:0.68rem; color:var(--text-muted); text-transform:uppercase;">${p.forma_pagamento || 'PIX'}</div>`;
+        let valorHtml = `<strong>${fmtBRL(valorBase)}</strong><div style="font-size:0.68rem; color:var(--text-muted); text-transform:uppercase;">${escapeHtml(p.forma_pagamento || 'PIX')}</div>`;
         if (reemb > 0) {
           valorHtml += `<div style="font-size:0.68rem; color:var(--danger);">Reemb: -${fmtBRL(reemb)}</div>`;
         }
 
         let itensTexto = "-";
         if (Array.isArray(p.itens)) {
-          itensTexto = p.itens.map(i => `<strong>${i.quantity || i.quantidade}x</strong> ${i.title || i.nome} (${i.scent || i.fragrancia})`).join("<br>");
+          itensTexto = p.itens.map(i => `<strong>${escapeHtml(i.quantity || i.quantidade)}x</strong> ${escapeHtml(i.title || i.nome)} (${escapeHtml(i.scent || i.fragrancia)})`).join("<br>");
         }
         if (p.cliente_nome || p.cliente_whatsapp) {
-          itensTexto += `<div style="font-size:0.72rem; color:var(--primary); margin-top:4px;"><i class="fas fa-user"></i> ${p.cliente_nome || ''} ${p.cliente_whatsapp ? '• ' + p.cliente_whatsapp : ''}</div>`;
+          itensTexto += `<div style="font-size:0.72rem; color:var(--primary); margin-top:4px;"><i class="fas fa-user"></i> ${escapeHtml(p.cliente_nome || '')} ${p.cliente_whatsapp ? '• ' + escapeHtml(p.cliente_whatsapp) : ''}</div>`;
         }
         if (p.observacoes) {
-          itensTexto += `<div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">${String(p.observacoes).slice(0, 140)}</div>`;
+          itensTexto += `<div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">${escapeHtml(String(p.observacoes).slice(0, 140))}</div>`;
         }
 
         let badgeClass = "badge-aguardando";
@@ -886,10 +907,13 @@
         const isEncerrado = ['cancelado', 'reembolsado', 'estornado'].includes(p.status_financeiro);
         const podeExcluir = p.is_teste || !['pago', 'reembolsado_parcial', 'reembolsado', 'estornado'].includes(p.status_financeiro);
 
+        const codigoSeguro = escapeHtml(p.codigo || 'DD-' + p.id);
+        const pedidoIdNum = Number(p.id) || 0;
+
         return `
           <tr style="${p.is_teste ? 'opacity:0.75; background:#FAFAFA;' : ''}">
-            <td><strong style="color: var(--primary);">${p.codigo || 'DD-' + p.id}</strong></td>
-            <td style="font-size: 0.76rem; color: var(--text-muted);">${dataFormatada}</td>
+            <td><strong style="color: var(--primary);">${codigoSeguro}</strong></td>
+            <td style="font-size: 0.76rem; color: var(--text-muted);">${escapeHtml(dataFormatada)}</td>
             <td>
               ${formatOrigemBadge(p)}
               ${formatGoogleStatusBadge(p)}
@@ -897,9 +921,9 @@
             </td>
             <td style="font-size: 0.8rem;">${itensTexto}</td>
             <td>${valorHtml}</td>
-            <td><span class="badge ${badgeClass}">${statusLabel}</span></td>
+            <td><span class="badge ${badgeClass}">${escapeHtml(statusLabel)}</span></td>
             <td>
-              <select onchange="alterarStatusOperacional(${p.id}, this.value)" class="form-control" style="font-size: 0.74rem; padding: 4px 6px;">
+              <select onchange="alterarStatusOperacional(${pedidoIdNum}, this.value)" class="form-control" style="font-size: 0.74rem; padding: 4px 6px;">
                 <option value="aguardando_atendimento" ${p.status_operacional==='aguardando_atendimento'?'selected':''}>Aguardando Atendimento</option>
                 <option value="em_preparacao" ${p.status_operacional==='em_preparacao'?'selected':''}>Em Preparação</option>
                 <option value="pronto_para_entrega" ${p.status_operacional==='pronto_para_entrega'?'selected':''}>Pronto para Entrega</option>
@@ -911,22 +935,22 @@
             <td>
               <div style="display: flex; gap: 5px; align-items: center; flex-wrap: wrap;">
                 ${!isPago && !isEncerrado ? `
-                  <button class="btn-action btn-success" style="padding: 5px 9px; font-size:0.76rem;" onclick="abrirModalConfirmacao(${p.id})">
+                  <button class="btn-action btn-success" style="padding: 5px 9px; font-size:0.76rem;" onclick="abrirModalConfirmacao(${pedidoIdNum})">
                     <i class="fas fa-check"></i> Confirmar
                   </button>
-                  <button class="btn-action btn-outline" style="padding: 5px 7px; color: #D32F2F;" title="Cancelar pedido pré-pagamento" onclick="cancelarPedido(${p.id})">
+                  <button class="btn-action btn-outline" style="padding: 5px 7px; color: #D32F2F;" title="Cancelar pedido pré-pagamento" onclick="cancelarPedido(${pedidoIdNum})">
                     <i class="fas fa-ban"></i>
                   </button>
                 ` : isPago ? `
-                  <button class="btn-action btn-outline" style="padding: 5px 8px; color: #B9770E; font-size:0.74rem;" title="Registrar Reembolso / Estorno / Cancelamento" onclick="abrirModalAjusteFinanceiro(${p.id})">
+                  <button class="btn-action btn-outline" style="padding: 5px 8px; color: #B9770E; font-size:0.74rem;" title="Registrar Reembolso / Estorno / Cancelamento" onclick="abrirModalAjusteFinanceiro(${pedidoIdNum})">
                     <i class="fas fa-undo"></i> Ajuste
                   </button>
                 ` : `<span style="font-size:0.72rem; color:var(--text-muted);">Encerrado</span>`}
-                <button class="btn-action btn-outline" style="padding: 5px 7px; color: ${p.is_teste ? '#1967D2' : '#777'};" title="${p.is_teste ? 'Desmarcar Teste' : 'Marcar como Pedido de Teste'}" onclick="alternarPedidoTeste(${p.id}, ${!p.is_teste})">
+                <button class="btn-action btn-outline" style="padding: 5px 7px; color: ${p.is_teste ? '#1967D2' : '#777'};" title="${p.is_teste ? 'Desmarcar Teste' : 'Marcar como Pedido de Teste'}" onclick="alternarPedidoTeste(${pedidoIdNum}, ${!p.is_teste})">
                   <i class="fas fa-flask"></i>
                 </button>
                 ${podeExcluir ? `
-                  <button class="btn-action btn-outline" style="padding: 5px 7px; color: #888;" title="Excluir pedido" onclick="excluirPedido(${p.id}, '${p.codigo}')">
+                  <button class="btn-action btn-outline" style="padding: 5px 7px; color: #888;" title="Excluir pedido" onclick="excluirPedido(${pedidoIdNum}, '${codigoSeguro}')">
                     <i class="fas fa-trash-alt"></i>
                   </button>
                 ` : ''}
@@ -1509,11 +1533,11 @@
         if (data.clientes && data.clientes.length > 0) {
           tbody.innerHTML = data.clientes.map(c => `
             <tr>
-              <td><strong>${c.nome || '-'}</strong></td>
-              <td>${c.whatsapp || '-'}</td>
-              <td>${c.bairro || '-'}</td>
-              <td>${c.aromas_favoritos || '-'}</td>
-              <td>${c.observacoes || '-'}</td>
+              <td><strong>${escapeHtml(c.nome || '-')}</strong></td>
+              <td>${escapeHtml(c.whatsapp || '-')}</td>
+              <td>${escapeHtml(c.bairro || '-')}</td>
+              <td>${escapeHtml(c.aromas_favoritos || '-')}</td>
+              <td>${escapeHtml(c.observacoes || '-')}</td>
             </tr>
           `).join("");
         } else {

@@ -1,19 +1,17 @@
 import { neon } from '@neondatabase/serverless';
-import { verifySessionToken } from './auth.js';
+import { verifySessionToken, extractSessionToken, applySecureCors } from './auth.js';
+
+let orcamentosSchemaReady = false;
 
 export default async function handler(req, res) {
-  // CORS
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Session-Token');
+  applySecureCors(req, res, 'GET, POST, PUT, DELETE, OPTIONS');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
   }
 
   // Verificação de Autenticação Segura via Sessão Criptografada
-  const authHeader = req.headers['authorization'] || '';
-  const token = authHeader.replace(/^Bearer\s+/i, '').trim() || req.headers['x-session-token'] || '';
+  const token = extractSessionToken(req);
 
   // Para TODAS as operações de gravação (POST, PUT, DELETE) e consulta detalhada, exige sessão válida
   if (!verifySessionToken(token)) {
@@ -22,40 +20,43 @@ export default async function handler(req, res) {
 
   const databaseUrl = process.env.DATABASE_URL || process.env.POSTGRES_URL;
   if (!databaseUrl) {
-    return res.status(500).json({ error: 'DATABASE_URL não configurada no servidor.' });
+    return res.status(500).json({ error: 'Configuração de banco de dados indisponível no servidor.' });
   }
 
   const sql = neon(databaseUrl);
 
   try {
-    // 1. Tabela de orçamentos e simulações completas
-    await sql`
-      CREATE TABLE IF NOT EXISTS orcamentos (
-        id SERIAL PRIMARY KEY,
-        titulo VARCHAR(255) NOT NULL,
-        tipo_produto VARCHAR(50) NOT NULL,
-        preco_venda NUMERIC(10, 2) NOT NULL,
-        cmv NUMERIC(10, 2) NOT NULL,
-        custos_totais NUMERIC(10, 2) NOT NULL,
-        margem_contribuicao NUMERIC(10, 2) NOT NULL,
-        margem_perc NUMERIC(5, 2) NOT NULL,
-        ponto_equilibrio NUMERIC(10, 2) DEFAULT 0,
-        cac_maximo NUMERIC(10, 2) DEFAULT 0,
-        cenario VARCHAR(50) DEFAULT 'base',
-        dados_json JSONB,
-        data_criacao TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-        data_atualizacao TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-      )
-    `;
+    if (!orcamentosSchemaReady) {
+      // 1. Tabela de orçamentos e simulações completas
+      await sql`
+        CREATE TABLE IF NOT EXISTS orcamentos (
+          id SERIAL PRIMARY KEY,
+          titulo VARCHAR(255) NOT NULL,
+          tipo_produto VARCHAR(50) NOT NULL,
+          preco_venda NUMERIC(10, 2) NOT NULL,
+          cmv NUMERIC(10, 2) NOT NULL,
+          custos_totais NUMERIC(10, 2) NOT NULL,
+          margem_contribuicao NUMERIC(10, 2) NOT NULL,
+          margem_perc NUMERIC(5, 2) NOT NULL,
+          ponto_equilibrio NUMERIC(10, 2) DEFAULT 0,
+          cac_maximo NUMERIC(10, 2) DEFAULT 0,
+          cenario VARCHAR(50) DEFAULT 'base',
+          dados_json JSONB,
+          data_criacao TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+          data_atualizacao TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+        )
+      `;
 
-    // 2. Tabela de configurações globais persistentes (insumos mestre, parâmetros centrais, despesas e metas)
-    await sql`
-      CREATE TABLE IF NOT EXISTS config_financeira (
-        id VARCHAR(50) PRIMARY KEY,
-        dados JSONB NOT NULL,
-        data_atualizacao TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-      )
-    `;
+      // 2. Tabela de configurações globais persistentes (insumos mestre, parâmetros centrais, despesas e metas)
+      await sql`
+        CREATE TABLE IF NOT EXISTS config_financeira (
+          id VARCHAR(50) PRIMARY KEY,
+          dados JSONB NOT NULL,
+          data_atualizacao TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+        )
+      `;
+      orcamentosSchemaReady = true;
+    }
 
     const { type, id } = req.query;
 
@@ -248,6 +249,6 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Método não permitido.' });
   } catch (error) {
     console.error('Erro na API orcamentos:', error);
-    return res.status(500).json({ error: error.message || 'Erro interno no banco de dados.' });
+    return res.status(500).json({ error: 'Erro interno ao processar operação financeira.' });
   }
 }

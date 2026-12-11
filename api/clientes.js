@@ -1,27 +1,31 @@
 import { neon } from '@neondatabase/serverless';
+import { verifySessionToken, extractSessionToken, applySecureCors } from './auth.js';
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Credentials', true);
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,POST,PUT,DELETE');
-  res.setHeader(
-    'Access-Control-Allow-Headers',
-    'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version'
-  );
+  applySecureCors(req, res, 'GET, POST, OPTIONS');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
   }
 
-  const databaseUrl = process.env.DATABASE_URL || 
-                      process.env.POSTGRES_URL || 
-                      process.env.STORAGE_URL || 
+  // Proteção LGPD obrigatória: somente administradores autenticados podem ler ou gravar dados de clientes
+  const token = extractSessionToken(req);
+  if (!verifySessionToken(token)) {
+    return res.status(401).json({
+      success: false,
+      error: 'Acesso restrito. Faça login como administrador para acessar os dados de clientes.'
+    });
+  }
+
+  const databaseUrl = process.env.DATABASE_URL ||
+                      process.env.POSTGRES_URL ||
+                      process.env.STORAGE_URL ||
                       process.env.NEON_DATABASE_URL;
 
   if (!databaseUrl) {
-    return res.status(500).json({ 
-      success: false, 
-      error: 'Variável de conexão DATABASE_URL não encontrada no ambiente da Vercel. Configure DATABASE_URL em Settings > Environment Variables.' 
+    return res.status(500).json({
+      success: false,
+      error: 'Configuração de banco de dados indisponível no servidor.'
     });
   }
 
@@ -32,7 +36,7 @@ export default async function handler(req, res) {
       const { search } = req.query;
       let clientes;
       if (search) {
-        const queryTerm = `%${search}%`;
+        const queryTerm = `%${String(search).trim().slice(0, 100)}%`;
         clientes = await sql`
           SELECT * FROM clientes
           WHERE nome ILIKE ${queryTerm} OR whatsapp ILIKE ${queryTerm} OR bairro ILIKE ${queryTerm}
@@ -46,7 +50,8 @@ export default async function handler(req, res) {
       }
       return res.status(200).json({ success: true, count: clientes.length, clientes });
     } catch (err) {
-      return res.status(500).json({ success: false, error: err.message });
+      console.error('Erro ao consultar clientes:', err);
+      return res.status(500).json({ success: false, error: 'Erro interno ao consultar clientes.' });
     }
   }
 
@@ -63,8 +68,14 @@ export default async function handler(req, res) {
         INSERT INTO clientes (
           nome, whatsapp, email, bairro, cidade, aniversario, aromas_favoritos, observacoes
         ) VALUES (
-          ${nome}, ${whatsapp}, ${email || null}, ${bairro || null}, ${cidade || 'Jaboatão dos Guararapes'},
-          ${aniversario ? aniversario : null}, ${aromas_favoritos || null}, ${observacoes || null}
+          ${String(nome).trim().slice(0, 160)},
+          ${String(whatsapp).trim().slice(0, 40)},
+          ${email ? String(email).trim().slice(0, 160) : null},
+          ${bairro ? String(bairro).trim().slice(0, 100) : null},
+          ${cidade ? String(cidade).trim().slice(0, 100) : 'Jaboatão dos Guararapes'},
+          ${aniversario ? aniversario : null},
+          ${aromas_favoritos ? String(aromas_favoritos).trim().slice(0, 200) : null},
+          ${observacoes ? String(observacoes).trim().slice(0, 500) : null}
         )
         ON CONFLICT (whatsapp) DO UPDATE SET
           nome = EXCLUDED.nome,
@@ -79,7 +90,8 @@ export default async function handler(req, res) {
 
       return res.status(201).json({ success: true, cliente: resCliente[0] });
     } catch (err) {
-      return res.status(500).json({ success: false, error: err.message });
+      console.error('Erro ao salvar cliente:', err);
+      return res.status(500).json({ success: false, error: 'Erro interno ao salvar cliente.' });
     }
   }
 

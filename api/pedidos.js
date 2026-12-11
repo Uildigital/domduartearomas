@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 import { neon } from '@neondatabase/serverless';
-import { verifySessionToken } from './auth.js';
+import { verifySessionToken, extractSessionToken, applySecureCors } from './auth.js';
 
 // Tabela oficial de preços no servidor (Fonte da Verdade contra manipulações no frontend)
 const PRICING_TABLE = {
@@ -375,15 +375,7 @@ async function dispararMetaCapiPurchase(sql, pedido, valorPagoNum) {
 }
 
 export default async function handler(req, res) {
-  // CORS seguro
-  res.setHeader('Access-Control-Allow-Credentials', 'true');
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,PATCH,DELETE,POST,PUT');
-  res.setHeader(
-    'Access-Control-Allow-Headers',
-    'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization, X-Session-Token'
-  );
-  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+  applySecureCors(req, res, 'GET, OPTIONS, PATCH, DELETE, POST, PUT');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
@@ -397,7 +389,7 @@ export default async function handler(req, res) {
   if (!databaseUrl) {
     return res.status(500).json({
       success: false,
-      error: 'Variável DATABASE_URL não encontrada no ambiente.'
+      error: 'Configuração de banco de dados indisponível no servidor.'
     });
   }
 
@@ -405,8 +397,7 @@ export default async function handler(req, res) {
 
   // Helper para verificar autenticação em rotas administrativas
   function checkAdminAuth() {
-    const sessionToken = req.headers['x-session-token'] ||
-                         (req.headers['authorization'] ? req.headers['authorization'].replace('Bearer ', '') : null);
+    const sessionToken = extractSessionToken(req);
     return verifySessionToken(sessionToken);
   }
 
@@ -434,7 +425,8 @@ export default async function handler(req, res) {
         }
         return res.status(200).json({ success: true, pedido: rows[0] });
       } catch (err) {
-        return res.status(500).json({ success: false, error: err.message });
+        console.error('Erro no lookup de pedido:', err);
+        return res.status(500).json({ success: false, error: 'Erro interno ao consultar pedido.' });
       }
     }
 
@@ -543,7 +535,7 @@ export default async function handler(req, res) {
         });
       } catch (err) {
         console.error('Erro ao exportar conversões Google Ads:', err);
-        return res.status(500).json({ success: false, error: err.message });
+        return res.status(500).json({ success: false, error: 'Erro interno ao exportar conversões.' });
       }
     }
 
@@ -841,7 +833,7 @@ export default async function handler(req, res) {
 
     } catch (err) {
       console.error('Erro ao criar pedido:', err);
-      return res.status(500).json({ success: false, error: 'Falha ao registrar pedido: ' + err.message });
+      return res.status(500).json({ success: false, error: 'Falha interna ao registrar pedido.' });
     }
   }
 
@@ -928,7 +920,7 @@ export default async function handler(req, res) {
 
     } catch (err) {
       console.error('Erro ao listar pedidos:', err);
-      return res.status(500).json({ success: false, error: err.message });
+      return res.status(500).json({ success: false, error: 'Erro interno ao listar pedidos.' });
     }
   }
 
@@ -1290,7 +1282,7 @@ export default async function handler(req, res) {
 
     } catch (err) {
       console.error('Erro no PATCH de pedidos:', err);
-      return res.status(500).json({ success: false, error: err.message });
+      return res.status(500).json({ success: false, error: 'Erro interno ao atualizar pedido.' });
     }
   }
 
@@ -1361,7 +1353,8 @@ export default async function handler(req, res) {
       return res.status(200).json({ success: true, pedido: atualizado[0] });
 
     } catch (err) {
-      return res.status(500).json({ success: false, error: err.message });
+      console.error('Erro no PUT de pedidos:', err);
+      return res.status(500).json({ success: false, error: 'Erro interno ao editar pedido.' });
     }
   }
 
@@ -1410,7 +1403,7 @@ export default async function handler(req, res) {
       });
     } catch (err) {
       console.error('Erro ao deletar pedido:', err);
-      return res.status(500).json({ success: false, error: err.message });
+      return res.status(500).json({ success: false, error: 'Erro interno ao excluir pedido.' });
     }
   }
 
