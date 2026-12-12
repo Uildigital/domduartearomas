@@ -1070,10 +1070,13 @@
 
           <div class="form-group">
             <label class="form-label">
-              Parcela de Remuneração no Custo Fixo:
+              Parcela de Remuneração no Custo Fixo (R$/mês):
               <span id="badgeModeloAtual" class="badge-mode mode-a">Modelo A</span>
             </label>
-            <input type="text" id="fixoProlaboreExibicao" class="form-input" readonly style="font-weight: 700; color: var(--color-primary-dark);">
+            <input type="number" id="fixoProlaboreExibicao" class="form-input" min="0" step="100.00" oninput="handleProlaboreFixoEdit(this.value)" style="font-weight: 700; color: var(--color-primary-dark);">
+            <small id="hintProlaboreFixo" style="display: block; margin-top: 4px; font-size: 0.72rem; color: var(--color-text-muted);">
+              Editável no Modelo A (aceita R$ 0,00 ou valor inicial menor). Sincronizado automaticamente com a Remuneração Alvo.
+            </small>
           </div>
 
         </div>
@@ -1323,9 +1326,9 @@
     const officialPricing = {
       vela: { pix: 69.90, card: 74.90, defaultCAC: 12.00, embalagem: 2.50 },
       difusor: { pix: 79.90, card: 84.90, defaultCAC: 12.00, embalagem: 2.50 },
-      home_spray: { pix: 79.90, card: 84.90, defaultCAC: 12.00, embalagem: 2.50 },
+      home_spray: { pix: 59.90, card: 64.90, defaultCAC: 10.00, embalagem: 2.50 },
       kit_sacola: { pix: 169.00, card: 179.00, defaultCAC: 20.00, embalagem: 3.00 },
-      kit_sacola_spray: { pix: 179.00, card: 189.00, defaultCAC: 20.00, embalagem: 3.00 },
+      kit_sacola_spray: { pix: 169.00, card: 179.00, defaultCAC: 20.00, embalagem: 3.00 },
       kit_caixa: { pix: 219.00, card: 229.00, defaultCAC: 25.00, embalagem: 3.50 },
       acendedor: { pix: 39.90, card: 44.90, comboPix: 29.90, comboCard: 34.90, defaultCAC: 0.00, embalagem: 0.00 }
     };
@@ -1738,14 +1741,31 @@
 
       // 2. Atualizar Aba Despesas Fixas
       const badgeModo = document.getElementById('badgeModeloAtual');
+      const prolaboreInput = document.getElementById('fixoProlaboreExibicao');
+      const hintProlabore = document.getElementById('hintProlaboreFixo');
       if (labor.modelo === 'A') {
         badgeModo.textContent = `Modelo A (100% no Fixo: R$ ${labor.remuneracaoDesejada.toFixed(2).replace('.', ',')})`;
         badgeModo.className = "badge-mode mode-a";
+        if (prolaboreInput) {
+          prolaboreInput.readOnly = false;
+          prolaboreInput.style.background = '#FFFFFF';
+        }
+        if (hintProlabore) {
+          hintProlabore.textContent = "Editável no Modelo A (aceita R$ 0,00 ou valor inicial menor). Sincronizado automaticamente com a Remuneração Alvo.";
+        }
       } else {
         badgeModo.textContent = `Modelo B (Reconciliado no Fixo: R$ ${labor.prolaboreLancarNoFixo.toFixed(2).replace('.', ',')})`;
         badgeModo.className = "badge-mode mode-b";
+        if (prolaboreInput) {
+          prolaboreInput.readOnly = true;
+          prolaboreInput.style.background = '#F4EFE6';
+        }
+        if (hintProlabore) {
+          hintProlabore.textContent = "No Modelo B, este valor é reconciliado automaticamente a partir da Remuneração Alvo (aba Mão de Obra).";
+        }
       }
-      document.getElementById('fixoProlaboreExibicao').value = `R$ ${labor.prolaboreLancarNoFixo.toFixed(2).replace('.', ',')} / mês`;
+      updateInputIfNotActive('fixoProlaboreExibicao', labor.prolaboreLancarNoFixo.toFixed(2));
+      updateInputIfNotActive('remRemuneracaoAlvo', labor.remuneracaoDesejada.toFixed(2));
 
       // 3. Atualizar Simulador Unitário Atual
       const unitData = calculateProductUnit(currentProduct, currentPayment, labor, fixedExp);
@@ -2078,6 +2098,11 @@
     function restaurarMaoDeObraAutomatica() {
       productParams[currentProduct].manualMaoDeObra = null;
       recalcularTudo();
+    }
+
+    function handleProlaboreFixoEdit(value) {
+      if (globalConfig.modeloAlocacao !== 'A') return;
+      handleConfigEdit('remuneracaoAlvo', value);
     }
 
     function handleConfigEdit(field, value) {
