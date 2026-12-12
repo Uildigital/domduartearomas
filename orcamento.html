@@ -541,9 +541,10 @@
     <main id="viewSimulador">
       
       <!-- Seletor de Produtos -->
-      <div class="presets-row" style="max-width: 900px; margin: 0 auto 24px;">
+      <div class="presets-row" style="max-width: 960px; margin: 0 auto 24px;">
         <button class="btn-preset active" id="tabProd_vela" onclick="switchProduct('vela')">Vela Aromática 160g</button>
         <button class="btn-preset" id="tabProd_difusor" onclick="switchProduct('difusor')">Difusor 200ml</button>
+        <button class="btn-preset" id="tabProd_home_spray" onclick="switchProduct('home_spray')">Home Spray 115ml</button>
         <button class="btn-preset" id="tabProd_kit_sacola" onclick="switchProduct('kit_sacola')">Kit Riviera (Sacola Cristal)</button>
         <button class="btn-preset" id="tabProd_kit_caixa" onclick="switchProduct('kit_caixa')">Kit Grand Luxo (Caixa Rígida)</button>
       </div>
@@ -1220,6 +1221,16 @@
                 <td style="text-align: right; color: var(--color-success); font-weight: 700;" id="planMC_difusor">R$ 0,00</td>
               </tr>
               <tr>
+                <td><strong>Home Spray 115ml</strong></td>
+                <td style="text-align: right;" id="planPm_home_spray">R$ 0,00</td>
+                <td><input type="number" id="planQtd_home_spray" class="form-input" style="width: 80px; text-align: center;" min="0" oninput="handlePlanEdit('home_spray', 'qtd', this.value)"></td>
+                <td><input type="number" id="planPix_home_spray" class="form-input" style="width: 80px; text-align: center;" min="0" max="100" oninput="handlePlanEdit('home_spray', 'pix', this.value)"></td>
+                <td><input type="number" id="planCAC_home_spray" class="form-input" style="width: 80px; text-align: center;" min="0" oninput="handlePlanEdit('home_spray', 'cac', this.value)"></td>
+                <td style="text-align: right;" id="planRec_home_spray">R$ 0,00</td>
+                <td style="text-align: right; color: var(--color-success); font-weight: 600;" id="planMcUnit_home_spray">R$ 0,00</td>
+                <td style="text-align: right; color: var(--color-success); font-weight: 700;" id="planMC_home_spray">R$ 0,00</td>
+              </tr>
+              <tr>
                 <td><strong>Kit Riviera (Sacola Cristal)</strong></td>
                 <td style="text-align: right;" id="planPm_riviera">R$ 0,00</td>
                 <td><input type="number" id="planQtd_riviera" class="form-input" style="width: 80px; text-align: center;" min="0" oninput="handlePlanEdit('kit_sacola', 'qtd', this.value)"></td>
@@ -1312,10 +1323,11 @@
       { id: "essencia_vela", nome: "Essência Concentrada (Todas Fragrâncias)", categoria: "Fragrância", fornecedor: "Atelier Essências", qtd: 100, unidade: "g", precoCompra: 36.00, frete: 0, perda: 1, usoVela: 16, usoDifusor: 0, ativo: true },
       { id: "pavio", nome: "Pavio de Madeira + Ilhós Metálico", categoria: "Pavio", fornecedor: "Mercado Livre", qtd: 50, unidade: "un", precoCompra: 55.00, frete: 8.00, perda: 0, usoVela: 1, usoDifusor: 0, ativo: true },
       { id: "frasco_difusor", nome: "Frasco Vidro Quadrado 250ml + Tampa", categoria: "Recipiente", fornecedor: "Mercado Livre", qtd: 12, unidade: "un", precoCompra: 145.00, frete: 12.80, perda: 0, usoVela: 0, usoDifusor: 1, ativo: true },
-      { id: "base_difusor", nome: "Base Pronta Aromatizador Veículo", categoria: "Base", fornecedor: "Mercado Livre", qtd: 1000, unidade: "ml", precoCompra: 30.00, frete: 0, perda: 2, usoVela: 0, usoDifusor: 180, ativo: true },
-      { id: "essencia_difusor", nome: "Essência Difusor Alta Concentração", categoria: "Fragrância", fornecedor: "Atelier Essências", qtd: 100, unidade: "ml", precoCompra: 36.00, frete: 0, perda: 1, usoVela: 0, usoDifusor: 20, ativo: true },
+      { id: "frasco_home_spray", nome: "Frasco Vidro 115ml + Válvula Spray Dourada", categoria: "Recipiente", fornecedor: "Mercado Livre", qtd: 10, unidade: "un", precoCompra: 109.90, frete: 27.68, perda: 0, usoVela: 0, usoDifusor: 0, usoHomeSpray: 1, ativo: true },
+      { id: "base_difusor", nome: "Base Pronta Aromatizador Veículo", categoria: "Base", fornecedor: "Mercado Livre", qtd: 1000, unidade: "ml", precoCompra: 30.00, frete: 0, perda: 2, usoVela: 0, usoDifusor: 180, usoHomeSpray: 98, ativo: true },
+      { id: "essencia_difusor", nome: "Essência Difusor/Spray Alta Concentração", categoria: "Fragrância", fornecedor: "Atelier Essências", qtd: 100, unidade: "ml", precoCompra: 36.90, frete: 0, perda: 2, usoVela: 0, usoDifusor: 20, usoHomeSpray: 17.25, ativo: true },
       { id: "varetas", nome: "Kit 6 Varetas Fibra Preta Condutora", categoria: "Acessório", fornecedor: "Mercado Livre", qtd: 50, unidade: "kit", precoCompra: 125.00, frete: 0, perda: 0, usoVela: 0, usoDifusor: 1, ativo: true },
-      { id: "rotulos", nome: "Rótulos Vinil Bopp Premium (Frente+Verso)", categoria: "Rótulo", fornecedor: "Gráfica Especializada", qtd: 100, unidade: "par", precoCompra: 160.00, frete: 0, perda: 1, usoVela: 1, usoDifusor: 1, ativo: true },
+      { id: "rotulos", nome: "Rótulos Vinil Bopp Premium (Frente+Verso)", categoria: "Rótulo", fornecedor: "Gráfica Especializada", qtd: 100, unidade: "par", precoCompra: 160.00, frete: 0, perda: 1, usoVela: 1, usoDifusor: 1, usoHomeSpray: 1, ativo: true },
       { id: "caixa_magn", nome: "Caixa Cartonada Rígida Yushima c/ Laço", categoria: "Embalagem Kit", fornecedor: "Fabricante", qtd: 20, unidade: "un", precoCompra: 660.00, frete: 0, perda: 0, usoVela: 0, usoDifusor: 0, usoKitCaixa: 1, ativo: true },
       { id: "sacola_couro", nome: "Sacola PVC Cristal c/ Alça de Couro Sintético", categoria: "Embalagem Kit", fornecedor: "Fornecedor Boutique", qtd: 30, unidade: "un", precoCompra: 332.70, frete: 0, perda: 0, usoVela: 0, usoDifusor: 0, usoKitSacola: 1, ativo: true },
       { id: "cartao_dedic", nome: "Cartão Especial e Dedicatória Manuscrita", categoria: "Acessório", fornecedor: "Atelier", qtd: 100, unidade: "un", precoCompra: 120.00, frete: 0, perda: 0, usoKitCaixa: 1, usoKitSacola: 1, ativo: true },
@@ -1382,6 +1394,18 @@
         freteSubsidio: 0.00,
         customTaxaCartao: null,
         customImposto: null
+      },
+      home_spray: {
+        customPricePix: null,
+        customPriceCard: null,
+        manualMaoDeObra: null,
+        maoDeObraContratada: 0.00,
+        embalagem: 2.50,
+        cac: 10.00,
+        perdaPerc: 2.0,
+        freteSubsidio: 0.00,
+        customTaxaCartao: null,
+        customImposto: null
       }
     };
 
@@ -1389,9 +1413,47 @@
     let planData = {
       vela: { qtd: 25, pix: 50, cac: 12.00 },
       difusor: { qtd: 15, pix: 50, cac: 12.00 },
+      home_spray: { qtd: 10, pix: 50, cac: 10.00 },
       kit_sacola: { qtd: 20, pix: 60, cac: 20.00 },
       kit_caixa: { qtd: 15, pix: 60, cac: 25.00 }
     };
+
+    // Garante compatibilidade com configurações antigas salvas no Neon antes da criação do Home Spray 115ml
+    function ensureHomeSprayDefaults() {
+      if (!masterInsumos.some(i => i.id === 'frasco_home_spray')) {
+        masterInsumos.push({
+          id: "frasco_home_spray",
+          nome: "Frasco Vidro 115ml + Válvula Spray Dourada",
+          categoria: "Recipiente",
+          fornecedor: "Mercado Livre",
+          qtd: 10,
+          unidade: "un",
+          precoCompra: 109.90,
+          frete: 27.68,
+          perda: 0,
+          usoVela: 0,
+          usoDifusor: 0,
+          usoHomeSpray: 1,
+          ativo: true
+        });
+      }
+      const base = masterInsumos.find(i => i.id === 'base_difusor');
+      if (base && !base.usoHomeSpray) base.usoHomeSpray = 98;
+      const ess = masterInsumos.find(i => i.id === 'essencia_difusor');
+      if (ess && !ess.usoHomeSpray) ess.usoHomeSpray = 17.25;
+      const rot = masterInsumos.find(i => i.id === 'rotulos');
+      if (rot && !rot.usoHomeSpray) rot.usoHomeSpray = 1;
+      if (!productParams.home_spray) {
+        productParams.home_spray = {
+          customPricePix: null, customPriceCard: null, manualMaoDeObra: null,
+          maoDeObraContratada: 0.00, embalagem: 2.50, cac: 10.00, perdaPerc: 2.0,
+          freteSubsidio: 0.00, customTaxaCartao: null, customImposto: null
+        };
+      }
+      if (!planData.home_spray) {
+        planData.home_spray = { qtd: 10, pix: 50, cac: 10.00 };
+      }
+    }
 
     // Estado da Interface
     let currentProduct = 'vela';
@@ -1436,6 +1498,15 @@
         masterInsumos.forEach(item => {
           if (item.ativo !== false && item.usoDifusor) {
             cmv += getUnitCost(item) * item.usoDifusor;
+          }
+        });
+        return cmv;
+      }
+      if (prodKey === 'home_spray') {
+        let cmv = 0;
+        masterInsumos.forEach(item => {
+          if (item.ativo !== false && item.usoHomeSpray) {
+            cmv += getUnitCost(item) * item.usoHomeSpray;
           }
         });
         return cmv;
@@ -1514,11 +1585,13 @@
       // Reconciliação com base nas quantidades planejadas
       const qVela = parseSafeNum(planData.vela.qtd, 0);
       const qDif = parseSafeNum(planData.difusor.qtd, 0);
+      const qSpray = parseSafeNum(planData.home_spray?.qtd, 0);
       const qRiv = parseSafeNum(planData.kit_sacola.qtd, 0);
       const qLux = parseSafeNum(planData.kit_caixa.qtd, 0);
 
       const minutosNecessarios = (qVela * tempoUnitVelaMin) + 
                                  (qDif * tempoUnitDifMin) + 
+                                 (qSpray * tempoUnitDifMin) + 
                                  (qRiv * tempoTotalRivieraMin) + 
                                  (qLux * tempoTotalLuxoMin);
       
@@ -1538,7 +1611,7 @@
         remNaoAbsorvida = 0;
       } else {
         // Modelo B:
-        remIncorporadaProdutos = (qVela * moVelaPropria) + (qDif * moDifPropria) + (qRiv * moRivieraPropria) + (qLux * moLuxoPropria);
+        remIncorporadaProdutos = (qVela * moVelaPropria) + (qDif * moDifPropria) + (qSpray * moDifPropria) + (qRiv * moRivieraPropria) + (qLux * moLuxoPropria);
         remAdministrativa = horasAdmDisponiveis * valorHoraBase;
         const horasProdutivasNaoAbsorvidas = Math.max(0, horasProdutivasDisponiveis - horasProdutivasNecessarias);
         remNaoAbsorvida = horasProdutivasNaoAbsorvidas * valorHoraBase;
@@ -1626,7 +1699,7 @@
         moPropria = parseSafeNum(pParams.manualMaoDeObra, 0);
       } else {
         if (prodKey === 'vela') moPropria = labor.moVelaPropria;
-        else if (prodKey === 'difusor') moPropria = labor.moDifPropria;
+        else if (prodKey === 'difusor' || prodKey === 'home_spray') moPropria = labor.moDifPropria;
         else if (prodKey === 'kit_sacola') moPropria = labor.moRivieraPropria;
         else if (prodKey === 'kit_caixa') moPropria = labor.moLuxoPropria;
       }
@@ -1858,14 +1931,17 @@
     }
 
     function atualizarPlanejamentoEPontoEquilibrio(labor, fixedExp) {
+      ensureHomeSprayDefaults();
       const qVela = parseSafeNum(planData.vela.qtd, 0);
       const qDif = parseSafeNum(planData.difusor.qtd, 0);
+      const qSpray = parseSafeNum(planData.home_spray.qtd, 0);
       const qRiv = parseSafeNum(planData.kit_sacola.qtd, 0);
       const qLux = parseSafeNum(planData.kit_caixa.qtd, 0);
-      const totalQtd = qVela + qDif + qRiv + qLux;
+      const totalQtd = qVela + qDif + qSpray + qRiv + qLux;
 
       const pixVela = Math.max(0, Math.min(100, parseSafeNum(planData.vela.pix, 50))) / 100;
       const pixDif = Math.max(0, Math.min(100, parseSafeNum(planData.difusor.pix, 50))) / 100;
+      const pixSpray = Math.max(0, Math.min(100, parseSafeNum(planData.home_spray.pix, 50))) / 100;
       const pixRiv = Math.max(0, Math.min(100, parseSafeNum(planData.kit_sacola.pix, 60))) / 100;
       const pixLux = Math.max(0, Math.min(100, parseSafeNum(planData.kit_caixa.pix, 60))) / 100;
 
@@ -1888,40 +1964,47 @@
 
       const pVela = getProdPlanMetrics('vela', pixVela, parseSafeNum(planData.vela.cac, 12));
       const pDif = getProdPlanMetrics('difusor', pixDif, parseSafeNum(planData.difusor.cac, 12));
+      const pSpray = getProdPlanMetrics('home_spray', pixSpray, parseSafeNum(planData.home_spray.cac, 10));
       const pRiv = getProdPlanMetrics('kit_sacola', pixRiv, parseSafeNum(planData.kit_sacola.cac, 20));
       const pLux = getProdPlanMetrics('kit_caixa', pixLux, parseSafeNum(planData.kit_caixa.cac, 25));
 
       // Receitas e MC Totais
       const recVela = qVela * pVela.pmPonderado;
       const recDif = qDif * pDif.pmPonderado;
+      const recSpray = qSpray * pSpray.pmPonderado;
       const recRiv = qRiv * pRiv.pmPonderado;
       const recLux = qLux * pLux.pmPonderado;
-      const faturamentoTotal = recVela + recDif + recRiv + recLux;
+      const faturamentoTotal = recVela + recDif + recSpray + recRiv + recLux;
 
       const mcTotalVela = qVela * pVela.mcPonderada;
       const mcTotalDif = qDif * pDif.mcPonderada;
+      const mcTotalSpray = qSpray * pSpray.mcPonderada;
       const mcTotalRiv = qRiv * pRiv.mcPonderada;
       const mcTotalLux = qLux * pLux.mcPonderada;
-      const mcTotalGeral = mcTotalVela + mcTotalDif + mcTotalRiv + mcTotalLux;
+      const mcTotalGeral = mcTotalVela + mcTotalDif + mcTotalSpray + mcTotalRiv + mcTotalLux;
 
       // Atualiza tabela de planejamento
       document.getElementById('planPm_vela').textContent = `R$ ${pVela.pmPonderado.toFixed(2).replace('.', ',')}`;
       document.getElementById('planPm_difusor').textContent = `R$ ${pDif.pmPonderado.toFixed(2).replace('.', ',')}`;
+      document.getElementById('planPm_home_spray').textContent = `R$ ${pSpray.pmPonderado.toFixed(2).replace('.', ',')}`;
       document.getElementById('planPm_riviera').textContent = `R$ ${pRiv.pmPonderado.toFixed(2).replace('.', ',')}`;
       document.getElementById('planPm_grandluxo').textContent = `R$ ${pLux.pmPonderado.toFixed(2).replace('.', ',')}`;
 
       document.getElementById('planRec_vela').textContent = `R$ ${recVela.toFixed(2).replace('.', ',')}`;
       document.getElementById('planRec_difusor').textContent = `R$ ${recDif.toFixed(2).replace('.', ',')}`;
+      document.getElementById('planRec_home_spray').textContent = `R$ ${recSpray.toFixed(2).replace('.', ',')}`;
       document.getElementById('planRec_riviera').textContent = `R$ ${recRiv.toFixed(2).replace('.', ',')}`;
       document.getElementById('planRec_grandluxo').textContent = `R$ ${recLux.toFixed(2).replace('.', ',')}`;
 
       document.getElementById('planMcUnit_vela').textContent = `R$ ${pVela.mcPonderada.toFixed(2).replace('.', ',')}`;
       document.getElementById('planMcUnit_difusor').textContent = `R$ ${pDif.mcPonderada.toFixed(2).replace('.', ',')}`;
+      document.getElementById('planMcUnit_home_spray').textContent = `R$ ${pSpray.mcPonderada.toFixed(2).replace('.', ',')}`;
       document.getElementById('planMcUnit_riviera').textContent = `R$ ${pRiv.mcPonderada.toFixed(2).replace('.', ',')}`;
       document.getElementById('planMcUnit_grandluxo').textContent = `R$ ${pLux.mcPonderada.toFixed(2).replace('.', ',')}`;
 
       document.getElementById('planMC_vela').textContent = `R$ ${mcTotalVela.toFixed(2).replace('.', ',')}`;
       document.getElementById('planMC_difusor').textContent = `R$ ${mcTotalDif.toFixed(2).replace('.', ',')}`;
+      document.getElementById('planMC_home_spray').textContent = `R$ ${mcTotalSpray.toFixed(2).replace('.', ',')}`;
       document.getElementById('planMC_riviera').textContent = `R$ ${mcTotalRiv.toFixed(2).replace('.', ',')}`;
       document.getElementById('planMC_grandluxo').textContent = `R$ ${mcTotalLux.toFixed(2).replace('.', ',')}`;
 
@@ -1949,6 +2032,7 @@
       // Indicadores Gerenciais Adicionais (Seção 9)
       const investComercialTotal = (qVela * parseSafeNum(planData.vela.cac, 0)) + 
                                    (qDif * parseSafeNum(planData.difusor.cac, 0)) + 
+                                   (qSpray * parseSafeNum(planData.home_spray.cac, 0)) + 
                                    (qRiv * parseSafeNum(planData.kit_sacola.cac, 0)) + 
                                    (qLux * parseSafeNum(planData.kit_caixa.cac, 0));
 
@@ -1996,6 +2080,7 @@
       if (totalQtd > 0) {
         const somaMCAntesRem = (qVela * pVela.mcAntesRemPonderada) + 
                                (qDif * pDif.mcAntesRemPonderada) + 
+                               (qSpray * pSpray.mcAntesRemPonderada) + 
                                (qRiv * pRiv.mcAntesRemPonderada) + 
                                (qLux * pLux.mcAntesRemPonderada);
         mcMediaAntesRem = somaMCAntesRem / totalQtd;
@@ -2148,6 +2233,7 @@
       const titles = {
         vela: "Parâmetros da Vela Aromática 160g",
         difusor: "Parâmetros do Difusor de Ambientes 200ml",
+        home_spray: "Parâmetros do Home Spray 115ml (Vidro c/ Válvula Dourada)",
         kit_sacola: "Parâmetros do Kit Riviera (Sacola Cristal)",
         kit_caixa: "Parâmetros do Kit Grand Luxo (Caixa Rígida)"
       };
@@ -2171,24 +2257,26 @@
       document.getElementById('btnCen_otimista').classList.toggle('active', cen === 'otimista');
 
       if (cen === 'conservador') {
-        planData.vela.qtd = 15; planData.difusor.qtd = 8; planData.kit_sacola.qtd = 10; planData.kit_caixa.qtd = 8;
-        planData.vela.cac = 15; planData.difusor.cac = 15; planData.kit_sacola.cac = 25; planData.kit_caixa.cac = 30;
+        planData.vela.qtd = 15; planData.difusor.qtd = 8; planData.home_spray.qtd = 6; planData.kit_sacola.qtd = 10; planData.kit_caixa.qtd = 8;
+        planData.vela.cac = 15; planData.difusor.cac = 15; planData.home_spray.cac = 12; planData.kit_sacola.cac = 25; planData.kit_caixa.cac = 30;
       } else if (cen === 'otimista') {
-        planData.vela.qtd = 50; planData.difusor.qtd = 30; planData.kit_sacola.qtd = 40; planData.kit_caixa.qtd = 30;
-        planData.vela.cac = 10; planData.difusor.cac = 10; planData.kit_sacola.cac = 18; planData.kit_caixa.cac = 22;
+        planData.vela.qtd = 50; planData.difusor.qtd = 30; planData.home_spray.qtd = 25; planData.kit_sacola.qtd = 40; planData.kit_caixa.qtd = 30;
+        planData.vela.cac = 10; planData.difusor.cac = 10; planData.home_spray.cac = 8; planData.kit_sacola.cac = 18; planData.kit_caixa.cac = 22;
       } else {
-        planData.vela.qtd = 25; planData.difusor.qtd = 15; planData.kit_sacola.qtd = 20; planData.kit_caixa.qtd = 15;
-        planData.vela.cac = 12; planData.difusor.cac = 12; planData.kit_sacola.cac = 20; planData.kit_caixa.cac = 25;
+        planData.vela.qtd = 25; planData.difusor.qtd = 15; planData.home_spray.qtd = 10; planData.kit_sacola.qtd = 20; planData.kit_caixa.qtd = 15;
+        planData.vela.cac = 12; planData.difusor.cac = 12; planData.home_spray.cac = 10; planData.kit_sacola.cac = 20; planData.kit_caixa.cac = 25;
       }
 
       // Sincroniza inputs da tabela
       document.getElementById('planQtd_vela').value = planData.vela.qtd;
       document.getElementById('planQtd_difusor').value = planData.difusor.qtd;
+      document.getElementById('planQtd_home_spray').value = planData.home_spray.qtd;
       document.getElementById('planQtd_riviera').value = planData.kit_sacola.qtd;
       document.getElementById('planQtd_grandluxo').value = planData.kit_caixa.qtd;
 
       document.getElementById('planCAC_vela').value = planData.vela.cac;
       document.getElementById('planCAC_difusor').value = planData.difusor.cac;
+      document.getElementById('planCAC_home_spray').value = planData.home_spray.cac;
       document.getElementById('planCAC_riviera').value = planData.kit_sacola.cac;
       document.getElementById('planCAC_grandluxo').value = planData.kit_caixa.cac;
 
@@ -2245,6 +2333,29 @@
             <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(varas) + getUnitCost(rot)).toFixed(2).replace('.', ',')}">
           </div>
         `;
+      } else if (prodKey === 'home_spray') {
+        ensureHomeSprayDefaults();
+        const frasco = masterInsumos.find(i => i.id === 'frasco_home_spray');
+        const base = masterInsumos.find(i => i.id === 'base_difusor');
+        const ess = masterInsumos.find(i => i.id === 'essencia_difusor');
+        const rot = masterInsumos.find(i => i.id === 'rotulos');
+        const qtdBase = base?.usoHomeSpray || 98;
+        const qtdEss = ess?.usoHomeSpray || 17.25;
+
+        container.innerHTML = `
+          <div class="form-group">
+            <label class="form-label">${frasco.nome}:</label>
+            <input type="text" class="form-input" readonly value="R$ ${getUnitCost(frasco).toFixed(2).replace('.', ',')}">
+          </div>
+          <div class="form-group">
+            <label class="form-label">${base.nome} (${qtdBase}ml) + ${ess.nome} (${qtdEss}ml):</label>
+            <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(base) * qtdBase + getUnitCost(ess) * qtdEss).toFixed(2).replace('.', ',')}">
+          </div>
+          <div class="form-group">
+            <label class="form-label">${rot.nome}:</label>
+            <input type="text" class="form-input" readonly value="R$ ${getUnitCost(rot).toFixed(2).replace('.', ',')}">
+          </div>
+        `;
       } else if (prodKey === 'kit_sacola') {
         const cmvVela = calculateProductCMV('vela');
         const cmvDif = calculateProductCMV('difusor');
@@ -2296,11 +2407,13 @@
       const tbody = document.getElementById('tbodyInsumos');
       tbody.innerHTML = masterInsumos.map((item, idx) => {
         const unitCost = getUnitCost(item);
-        let appTxt = "-";
-        if (item.usoVela) appTxt = `Vela (${item.usoVela} ${item.unidade})`;
-        else if (item.usoDifusor) appTxt = `Difusor (${item.usoDifusor} ${item.unidade})`;
-        else if (item.usoKitCaixa) appTxt = "Kit Grand Luxo";
-        else if (item.usoKitSacola) appTxt = "Kit Riviera";
+        let appParts = [];
+        if (item.usoVela) appParts.push(`Vela (${item.usoVela} ${item.unidade})`);
+        if (item.usoDifusor) appParts.push(`Difusor (${item.usoDifusor} ${item.unidade})`);
+        if (item.usoHomeSpray) appParts.push(`Spray 115ml (${item.usoHomeSpray} ${item.unidade})`);
+        if (item.usoKitCaixa) appParts.push("Kit Grand Luxo");
+        if (item.usoKitSacola) appParts.push("Kit Riviera");
+        let appTxt = appParts.length > 0 ? appParts.join(" • ") : "-";
 
         const isAtivo = item.ativo !== false;
 
@@ -2477,6 +2590,7 @@
           if (result.config.masterInsumos && Array.isArray(result.config.masterInsumos)) masterInsumos = result.config.masterInsumos;
           if (result.config.productParams) Object.assign(productParams, result.config.productParams);
           if (result.config.planData) Object.assign(planData, result.config.planData);
+          ensureHomeSprayDefaults();
 
           // Sincroniza inputs com valores carregados
           sincronizarInputsComEstado();
@@ -2522,6 +2636,11 @@
       document.getElementById('planQtd_difusor').value = planData.difusor.qtd;
       document.getElementById('planPix_difusor').value = planData.difusor.pix;
       document.getElementById('planCAC_difusor').value = planData.difusor.cac;
+
+      ensureHomeSprayDefaults();
+      document.getElementById('planQtd_home_spray').value = planData.home_spray.qtd;
+      document.getElementById('planPix_home_spray').value = planData.home_spray.pix;
+      document.getElementById('planCAC_home_spray').value = planData.home_spray.cac;
 
       document.getElementById('planQtd_riviera').value = planData.kit_sacola.qtd;
       document.getElementById('planPix_riviera').value = planData.kit_sacola.pix;
@@ -2760,6 +2879,7 @@
         const prods = [
           { key: 'vela', nome: 'Vela Aromatica 160g' },
           { key: 'difusor', nome: 'Difusor 200ml' },
+          { key: 'home_spray', nome: 'Home Spray 115ml' },
           { key: 'kit_sacola', nome: 'Kit Riviera (Sacola Cristal)' },
           { key: 'kit_caixa', nome: 'Kit Grand Luxo (Caixa Rigida)' }
         ];
@@ -2808,6 +2928,7 @@
         const keys = [
           { k: 'vela', n: 'Vela Aromatica 160g' },
           { k: 'difusor', n: 'Difusor 200ml' },
+          { k: 'home_spray', n: 'Home Spray 115ml' },
           { k: 'kit_sacola', n: 'Kit Riviera (Sacola Cristal)' },
           { k: 'kit_caixa', n: 'Kit Grand Luxo (Caixa Rigida)' }
         ];
