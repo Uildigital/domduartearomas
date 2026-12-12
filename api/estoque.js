@@ -5,20 +5,21 @@ let estoqueSchemaReady = false;
 
 // Insumos críticos iniciais da Dom Duarte (populados apenas se a tabela estiver vazia)
 const DEFAULT_INSUMOS = [
-  { nome: 'Copo Nadir Rocks + Tampa Madeira', categoria: 'Recipiente', unidade: 'un', quantidade_atual: 20, estoque_minimo: 10, observacoes: 'Base das Velas 160g' },
-  { nome: 'Frasco Vidro Quadrado Difusor 250ml + Tampa', categoria: 'Recipiente', unidade: 'un', quantidade_atual: 20, estoque_minimo: 10, observacoes: 'Base dos Difusores 200ml' },
+  { nome: 'Copo Nadir Rocks + Tampa Madeira', categoria: 'Recipiente', unidade: 'un', quantidade_atual: 22, estoque_minimo: 10, observacoes: 'Base das Velas 160g (32 comprados - 10 Kits Riviera)' },
+  { nome: 'Frasco Vidro Quadrado Difusor 250ml + Tampa', categoria: 'Recipiente', unidade: 'un', quantidade_atual: 24, estoque_minimo: 10, observacoes: 'Base dos Difusores 200ml (36 comprados - 12 vendidos)' },
+  { nome: 'Frasco Home Spray 115ml Vidro c/ Válvula Dourada', categoria: 'Recipiente', unidade: 'un', quantidade_atual: 10, estoque_minimo: 5, observacoes: 'Lote ML 07/12 (R$ 13,76/un rateado c/ frete+3x)' },
   { nome: 'Cera Vegetal de Coco Pura', categoria: 'Matéria-prima', unidade: 'g', quantidade_atual: 3500, estoque_minimo: 1500, observacoes: '144g por vela (mínimo ~10 velas)' },
-  { nome: 'Base Veículo para Difusor', categoria: 'Matéria-prima', unidade: 'ml', quantidade_atual: 2000, estoque_minimo: 1000, observacoes: '180ml por difusor' },
-  { nome: 'Pavio de Madeira + Ilhós', categoria: 'Insumo Vela', unidade: 'un', quantidade_atual: 35, estoque_minimo: 15, observacoes: '1 por vela' },
+  { nome: 'Base Veículo para Difusor', categoria: 'Matéria-prima', unidade: 'ml', quantidade_atual: 2000, estoque_minimo: 1000, observacoes: '180ml por difusor / 98ml por home spray 115ml' },
+  { nome: 'Pavio de Madeira + Ilhós', categoria: 'Insumo Vela', unidade: 'un', quantidade_atual: 20, estoque_minimo: 15, observacoes: '1 por vela (30 comprados - 10 Kits Riviera)' },
   { nome: 'Kit 6 Varetas Fibra Preta', categoria: 'Insumo Difusor', unidade: 'kit', quantidade_atual: 25, estoque_minimo: 10, observacoes: '1 kit por difusor' },
-  { nome: 'Sacola PVC Cristal c/ Alça Couro Sintético', categoria: 'Embalagem', unidade: 'un', quantidade_atual: 30, estoque_minimo: 10, observacoes: 'Kit Riviera e presentes individuais' },
-  { nome: 'Caixa Rígida Magnética Preta Yushima', categoria: 'Embalagem', unidade: 'un', quantidade_atual: 5, estoque_minimo: 4, observacoes: 'Kit Grand Luxo' },
+  { nome: 'Sacola PVC Cristal c/ Alça Couro Sintético', categoria: 'Embalagem', unidade: 'un', quantidade_atual: 28, estoque_minimo: 10, observacoes: '40 compradas (30 lote 06/12 a R$ 10,12/un) - vendas' },
+  { nome: 'Caixa Rígida Magnética Preta Yushima', categoria: 'Embalagem', unidade: 'un', quantidade_atual: 5, estoque_minimo: 4, observacoes: 'Kit Grand Luxo (22x17x9cm + 1 grande)' },
   { nome: 'Cartão Personalizado Cortesia', categoria: 'Embalagem', unidade: 'un', quantidade_atual: 50, estoque_minimo: 20, observacoes: 'Acompanha todos os presentes' },
   { nome: 'Acendedor Elétrico de Plasma USB', categoria: 'Acessório', unidade: 'un', quantidade_atual: 5, estoque_minimo: 3, observacoes: 'Upsell / avulso (custo R$ 12,80)' },
   { nome: 'Essência Lipossolúvel (Velas) — Chá Branco', categoria: 'Fragrância Vela', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 50, observacoes: '16g/ml por vela' },
   { nome: 'Essência Lipossolúvel (Velas) — Bamboo', categoria: 'Fragrância Vela', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 50, observacoes: '16g/ml por vela' },
-  { nome: 'Essência Hidrossolúvel (Difusor) — Chá Branco', categoria: 'Fragrância Difusor', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 60, observacoes: '20ml por difusor' },
-  { nome: 'Essência Hidrossolúvel (Difusor) — Bamboo', categoria: 'Fragrância Difusor', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 60, observacoes: '20ml por difusor' }
+  { nome: 'Essência Hidrossolúvel (Difusor) — Chá Branco', categoria: 'Fragrância Difusor', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 60, observacoes: '20ml por difusor / 17,5ml por home spray' },
+  { nome: 'Essência Hidrossolúvel (Difusor) — Bamboo', categoria: 'Fragrância Difusor', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 60, observacoes: '20ml por difusor / 17,5ml por home spray' }
 ];
 
 export default async function handler(req, res) {
