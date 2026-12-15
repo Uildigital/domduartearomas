@@ -1525,6 +1525,8 @@
     // 4. CRIAÇÃO MANUAL DE PEDIDO (MÚLTIPLOS ITENS + FRETE + ENDEREÇO)
     // Sincronizado automaticamente com a fonte única /data/catalogo.json
     let MANUAL_PRICES = {
+      "Kit Essencial Vela": { pix: 81.90, card: 86.90 },
+      "Kit Essencial Difusor": { pix: 91.90, card: 96.90 },
       "Kit Riviera": { pix: 169.00, card: 179.00 },
       "Kit Riviera (Difusor + Home Spray)": { pix: 169.00, card: 179.00 },
       "Kit Grand Luxo": { pix: 219.00, card: 229.00 },
@@ -1555,6 +1557,8 @@
         <div>
           <label style="font-size:0.7rem; display:block; margin-bottom:3px;">Produto</label>
           <select class="form-control man-item-produto" style="padding:7px 8px; font-size:0.8rem;" onchange="atualizarTotalManual()">
+            <option value="Kit Essencial Vela">Kit Essencial Vela (R$ 81,90 Pix)</option>
+            <option value="Kit Essencial Difusor">Kit Essencial Difusor (R$ 91,90 Pix)</option>
             <option value="Kit Riviera">Kit Riviera (R$ 169 Pix)</option>
             <option value="Kit Riviera (Difusor + Home Spray)">Kit Riviera c/ Home Spray 115ml (R$ 169 Pix)</option>
             <option value="Kit Grand Luxo">Kit Grand Luxo (R$ 219 Pix)</option>

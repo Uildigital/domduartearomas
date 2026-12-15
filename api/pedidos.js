@@ -8,6 +8,8 @@ const FALLBACK_PRICING_TABLE = {
   "Vela Aromática 160g": { pix: 69.90, card: 74.90, diff: 5.00 },
   "Difusor 200ml": { pix: 79.90, card: 84.90, diff: 5.00 },
   "Home Spray 115ml": { pix: 59.90, card: 64.90, diff: 5.00 },
+  "Kit Essencial Vela": { pix: 81.90, card: 86.90, diff: 5.00 },
+  "Kit Essencial Difusor": { pix: 91.90, card: 96.90, diff: 5.00 },
   "Kit Riviera": { pix: 169.00, card: 179.00, diff: 10.00 },
   "Kit Riviera (Difusor + Home Spray)": { pix: 169.00, card: 179.00, diff: 10.00 },
   "Kit Grand Luxo": { pix: 219.00, card: 229.00, diff: 10.00 },
@@ -28,7 +30,9 @@ try {
 
 function getOfficialPrice(title, formaPagamento = 'pix', hasKit = false) {
   let item = null;
-  if (title.includes("Riviera") && title.includes("Home Spray")) item = PRICING_TABLE["Kit Riviera (Difusor + Home Spray)"];
+  if (title.includes("Essencial") && title.includes("Vela")) item = PRICING_TABLE["Kit Essencial Vela"];
+  else if (title.includes("Essencial") && title.includes("Difusor")) item = PRICING_TABLE["Kit Essencial Difusor"];
+  else if (title.includes("Riviera") && title.includes("Home Spray")) item = PRICING_TABLE["Kit Riviera (Difusor + Home Spray)"];
   else if (title.includes("Riviera")) item = PRICING_TABLE["Kit Riviera"];
   else if (title.includes("Grand Luxo")) item = PRICING_TABLE["Kit Grand Luxo"];
   else if (title.includes("Home Spray")) item = PRICING_TABLE["Home Spray 115ml"] || PRICING_TABLE["Home Spray 200ml"];

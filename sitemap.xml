@@ -3,9 +3,19 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.domduarteatelier.com.br/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.domduarteatelier.com.br/assets/produtos/kit-essencial-vela.jpg</image:loc>
+      <image:title>Kit Essencial Vela na Sacola Cristal com Cartão Dom Duarte</image:title>
+      <image:caption>Vela aromática artesanal 160g pronta para presentear na sacola cristal com laço e cartão</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.domduarteatelier.com.br/assets/produtos/kit-essencial-difusor.jpg</image:loc>
+      <image:title>Kit Essencial Difusor 200ml na Sacola Cristal com Cartão Dom Duarte</image:title>
+      <image:caption>Difusor de ambientes 200ml pronto para presentear na sacola cristal com laço e cartão</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://www.domduarteatelier.com.br/assets/produtos/kit-caixa-lavanda.jpg</image:loc>
       <image:title>Kit Grand Luxo Caixa Magnética Dom Duarte</image:title>
