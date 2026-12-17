@@ -442,6 +442,29 @@
       background-color: var(--color-bg-sand);
       color: var(--color-gold);
     }
+
+    @media (max-width: 640px) {
+      .presets-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .presets-row .btn-preset {
+        width: 100%;
+        padding: 9px 8px;
+        font-size: 0.76rem;
+        text-align: center;
+      }
+      .data-table th, .data-table td {
+        padding: 8px 6px;
+        font-size: 0.76rem;
+      }
+      .data-table input.form-input {
+        width: 64px !important;
+        padding: 5px 4px;
+        font-size: 0.76rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1340,7 +1363,7 @@
 
     // Cadastro Mestre de Insumos com suporte a categorias, fragrâncias e status ativo/inativo
     let masterInsumos = [
-      { id: "copo", nome: "Copo Nadir Rocks + Tampa de Madeira", categoria: "Recipiente", fornecedor: "Mercado Livre", qtd: 24, unidade: "un", precoCompra: 140.00, frete: 18.00, perda: 0, usoVela: 1, usoDifusor: 0, ativo: true },
+      { id: "copo", nome: "Copo Nadir Rocks + Tampa de Madeira", categoria: "Recipiente", fornecedor: "Mercado Livre (Média Lotes)", qtd: 32, unidade: "un", precoCompra: 218.80, frete: 35.28, perda: 0, usoVela: 1, usoDifusor: 0, ativo: true },
       { id: "cera", nome: "Cera Vegetal de Coco Pura", categoria: "Cera", fornecedor: "Mercado Livre", qtd: 1000, unidade: "g", precoCompra: 65.00, frete: 0, perda: 2, usoVela: 144, usoDifusor: 0, ativo: true },
       { id: "essencia_vela", nome: "Essência Concentrada (Todas Fragrâncias)", categoria: "Fragrância", fornecedor: "Atelier Essências", qtd: 100, unidade: "g", precoCompra: 36.00, frete: 0, perda: 1, usoVela: 16, usoDifusor: 0, ativo: true },
       { id: "pavio", nome: "Pavio de Madeira + Ilhós Metálico", categoria: "Pavio", fornecedor: "Mercado Livre", qtd: 50, unidade: "un", precoCompra: 55.00, frete: 8.00, perda: 0, usoVela: 1, usoDifusor: 0, ativo: true },
@@ -1351,7 +1374,7 @@
       { id: "varetas", nome: "Kit 6 Varetas Fibra Preta Condutora", categoria: "Acessório", fornecedor: "Mercado Livre", qtd: 50, unidade: "kit", precoCompra: 125.00, frete: 0, perda: 0, usoVela: 0, usoDifusor: 1, ativo: true },
       { id: "rotulos", nome: "Rótulos Vinil Bopp Premium (Frente+Verso)", categoria: "Rótulo", fornecedor: "Gráfica Especializada", qtd: 100, unidade: "par", precoCompra: 160.00, frete: 0, perda: 1, usoVela: 1, usoDifusor: 1, usoHomeSpray: 1, ativo: true },
       { id: "caixa_magn", nome: "Caixa Cartonada Rígida Yushima c/ Laço", categoria: "Embalagem Kit", fornecedor: "Fabricante", qtd: 20, unidade: "un", precoCompra: 660.00, frete: 0, perda: 0, usoVela: 0, usoDifusor: 0, usoKitCaixa: 1, ativo: true },
-      { id: "sacola_couro", nome: "Sacola PVC Cristal c/ Alça de Couro Sintético", categoria: "Embalagem Kit", fornecedor: "Fornecedor Boutique", qtd: 30, unidade: "un", precoCompra: 332.70, frete: 0, perda: 0, usoVela: 0, usoDifusor: 0, usoKitSacola: 1, ativo: true },
+      { id: "sacola_couro", nome: "Sacola PVC Cristal c/ Alça de Couro Sintético", categoria: "Embalagem Kit", fornecedor: "Mercado Livre (Lote 06/12)", qtd: 30, unidade: "un", precoCompra: 303.71, frete: 0, perda: 0, usoVela: 0, usoDifusor: 0, usoKitSacola: 1, ativo: true },
       { id: "cartao_dedic", nome: "Cartão Especial e Dedicatória Manuscrita", categoria: "Acessório", fornecedor: "Atelier", qtd: 100, unidade: "un", precoCompra: 120.00, frete: 0, perda: 0, usoKitCaixa: 1, usoKitSacola: 1, ativo: true },
       { id: "acendedor_usb", nome: "Acendedor Elétrico de Plasma USB (Revenda/Upsell)", categoria: "Acessório", fornecedor: "Mercado Livre", qtd: 5, unidade: "un", precoCompra: 50.99, frete: 12.99, perda: 0, usoVela: 0, usoDifusor: 0, ativo: true }
     ];
@@ -2411,19 +2434,19 @@
 
         container.innerHTML = `
           <div class="form-group">
-            <label class="form-label">${copo.nome}:</label>
+            <label class="form-label">${escapeHtml(copo.nome)}:</label>
             <input type="text" class="form-input" readonly value="R$ ${getUnitCost(copo).toFixed(2).replace('.', ',')}">
           </div>
           <div class="form-group">
-            <label class="form-label">${cera.nome} (144g):</label>
+            <label class="form-label">${escapeHtml(cera.nome)} (144g):</label>
             <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(cera) * 144).toFixed(2).replace('.', ',')}">
           </div>
           <div class="form-group">
-            <label class="form-label">${ess.nome} (16g):</label>
+            <label class="form-label">${escapeHtml(ess.nome)} (16g):</label>
             <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(ess) * 16).toFixed(2).replace('.', ',')}">
           </div>
           <div class="form-group">
-            <label class="form-label">${pav.nome} + ${rot.nome}:</label>
+            <label class="form-label">${escapeHtml(pav.nome)} + ${escapeHtml(rot.nome)}:</label>
             <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(pav) + getUnitCost(rot)).toFixed(2).replace('.', ',')}">
           </div>
         `;
@@ -2436,15 +2459,15 @@
 
         container.innerHTML = `
           <div class="form-group">
-            <label class="form-label">${frasco.nome}:</label>
+            <label class="form-label">${escapeHtml(frasco.nome)}:</label>
             <input type="text" class="form-input" readonly value="R$ ${getUnitCost(frasco).toFixed(2).replace('.', ',')}">
           </div>
           <div class="form-group">
-            <label class="form-label">${base.nome} (180ml) + ${ess.nome} (20ml):</label>
+            <label class="form-label">${escapeHtml(base.nome)} (180ml) + ${escapeHtml(ess.nome)} (20ml):</label>
             <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(base) * 180 + getUnitCost(ess) * 20).toFixed(2).replace('.', ',')}">
           </div>
           <div class="form-group">
-            <label class="form-label">${varas.nome} + ${rot.nome}:</label>
+            <label class="form-label">${escapeHtml(varas.nome)} + ${escapeHtml(rot.nome)}:</label>
             <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(varas) + getUnitCost(rot)).toFixed(2).replace('.', ',')}">
           </div>
         `;
@@ -2459,15 +2482,15 @@
 
         container.innerHTML = `
           <div class="form-group">
-            <label class="form-label">${frasco.nome}:</label>
+            <label class="form-label">${escapeHtml(frasco.nome)}:</label>
             <input type="text" class="form-input" readonly value="R$ ${getUnitCost(frasco).toFixed(2).replace('.', ',')}">
           </div>
           <div class="form-group">
-            <label class="form-label">${base.nome} (${qtdBase}ml) + ${ess.nome} (${qtdEss}ml):</label>
+            <label class="form-label">${escapeHtml(base.nome)} (${qtdBase}ml) + ${escapeHtml(ess.nome)} (${qtdEss}ml):</label>
             <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(base) * qtdBase + getUnitCost(ess) * qtdEss).toFixed(2).replace('.', ',')}">
           </div>
           <div class="form-group">
-            <label class="form-label">${rot.nome}:</label>
+            <label class="form-label">${escapeHtml(rot.nome)}:</label>
             <input type="text" class="form-input" readonly value="R$ ${getUnitCost(rot).toFixed(2).replace('.', ',')}">
           </div>
         `;
@@ -2482,7 +2505,7 @@
             <input type="text" class="form-input" readonly value="R$ ${cmvVela.toFixed(2).replace('.', ',')}">
           </div>
           <div class="form-group">
-            <label class="form-label">${sacola.nome} + ${cartao.nome}:</label>
+            <label class="form-label">${escapeHtml(sacola.nome)} + ${escapeHtml(cartao.nome)}:</label>
             <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(sacola) + getUnitCost(cartao)).toFixed(2).replace('.', ',')}">
           </div>
         `;
@@ -2497,7 +2520,7 @@
             <input type="text" class="form-input" readonly value="R$ ${cmvDif.toFixed(2).replace('.', ',')}">
           </div>
           <div class="form-group">
-            <label class="form-label">${sacola.nome} + ${cartao.nome}:</label>
+            <label class="form-label">${escapeHtml(sacola.nome)} + ${escapeHtml(cartao.nome)}:</label>
             <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(sacola) + getUnitCost(cartao)).toFixed(2).replace('.', ',')}">
           </div>
         `;
@@ -2517,7 +2540,7 @@
             <input type="text" class="form-input" readonly value="R$ ${cmvDif.toFixed(2).replace('.', ',')}">
           </div>
           <div class="form-group">
-            <label class="form-label">${sacola.nome} + ${cartao.nome}:</label>
+            <label class="form-label">${escapeHtml(sacola.nome)} + ${escapeHtml(cartao.nome)}:</label>
             <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(sacola) + getUnitCost(cartao)).toFixed(2).replace('.', ',')}">
           </div>
         `;
@@ -2537,7 +2560,7 @@
             <input type="text" class="form-input" readonly value="R$ ${cmvDif.toFixed(2).replace('.', ',')}">
           </div>
           <div class="form-group">
-            <label class="form-label">${caixa.nome} + ${cartao.nome}:</label>
+            <label class="form-label">${escapeHtml(caixa.nome)} + ${escapeHtml(cartao.nome)}:</label>
             <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(caixa) + getUnitCost(cartao)).toFixed(2).replace('.', ',')}">
           </div>
         `;
@@ -2567,13 +2590,13 @@
             <td>
               <input type="checkbox" ${isAtivo ? 'checked' : ''} onchange="toggleInsumoAtivo(${idx}, this.checked)" title="Ativar/Desativar insumo">
             </td>
-            <td><strong>${item.nome}</strong></td>
-            <td><span style="font-size: 0.76rem; color: var(--color-gold); font-weight: 600;">${item.categoria || 'Geral'}</span></td>
-            <td><span style="font-size: 0.78rem; color: var(--color-text-muted);">${item.fornecedor || '-'}</span></td>
+            <td><strong>${escapeHtml(item.nome)}</strong></td>
+            <td><span style="font-size: 0.76rem; color: var(--color-gold); font-weight: 600;">${escapeHtml(item.categoria || 'Geral')}</span></td>
+            <td><span style="font-size: 0.78rem; color: var(--color-text-muted);">${escapeHtml(item.fornecedor || '-')}</span></td>
             <td>
               <input type="number" class="form-input" style="padding: 4px 6px; font-size: 0.8rem; text-align: center;" value="${item.qtd}" min="0.01" step="any" oninput="updateInsumoField(${idx}, 'qtd', this.value)">
             </td>
-            <td><span style="font-size: 0.78rem;">${item.unidade}</span></td>
+            <td><span style="font-size: 0.78rem;">${escapeHtml(item.unidade)}</span></td>
             <td>
               <input type="number" class="form-input" style="padding: 4px 6px; font-size: 0.8rem; text-align: right;" value="${parseSafeNum(item.precoCompra, 0).toFixed(2)}" min="0" step="0.50" oninput="updateInsumoField(${idx}, 'precoCompra', this.value)">
             </td>
@@ -2584,7 +2607,7 @@
               <input type="number" class="form-input" style="padding: 4px 6px; font-size: 0.8rem; text-align: right;" value="${parseSafeNum(item.perda, 0).toFixed(1)}" min="0" step="0.50" oninput="updateInsumoField(${idx}, 'perda', this.value)">
             </td>
             <td style="text-align: right; font-weight: 700; color: var(--color-primary-dark);">R$ ${unitCost.toFixed(4).replace('.', ',')}</td>
-            <td><span style="font-size: 0.78rem; color: var(--color-primary);">${appTxt}</span></td>
+            <td><span style="font-size: 0.78rem; color: var(--color-primary);">${escapeHtml(appTxt)}</span></td>
             <td style="text-align: center;">
               <button onclick="removerInsumo(${idx})" style="background: none; border: none; color: #dc2626; cursor: pointer; padding: 4px;" title="Remover Insumo">
                 <i class="fas fa-trash"></i>
@@ -3019,6 +3042,21 @@
     // 8. EXPORTAÇÃO CSV MODULARIZADA E TOTALMENTE DINÂMICA (SEÇÃO 8)
     // =========================================================================
 
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function csvSafeCell(val) {
+      let s = String(val ?? '').replace(/\r?\n/g, ' ');
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+
     function exportarCSV(modulo) {
       const labor = calculateLaborEngine();
       const fixedExp = calculateFixedExpenses(labor);
@@ -3048,7 +3086,7 @@
       } else if (modulo === 'insumos') {
         csv = "Nome,Categoria,Fornecedor,Qtd_Lote,Unidade,Preco_Compra_R$,Frete_R$,Perda_Perc,Custo_Unit_Efetivo_R$,Status\n";
         masterInsumos.forEach(i => {
-          csv += `"${i.nome}","${i.categoria || 'Geral'}","${i.fornecedor || '-'}",${i.qtd},"${i.unidade}",${parseSafeNum(i.precoCompra,0).toFixed(2)},${parseSafeNum(i.frete,0).toFixed(2)},${parseSafeNum(i.perda,0).toFixed(1)},${getUnitCost(i).toFixed(4)},"${i.ativo !== false ? 'Ativo' : 'Inativo'}"\n`;
+          csv += `${csvSafeCell(i.nome)},${csvSafeCell(i.categoria || 'Geral')},${csvSafeCell(i.fornecedor || '-')},${i.qtd},${csvSafeCell(i.unidade)},${parseSafeNum(i.precoCompra,0).toFixed(2)},${parseSafeNum(i.frete,0).toFixed(2)},${parseSafeNum(i.perda,0).toFixed(1)},${getUnitCost(i).toFixed(4)},${csvSafeCell(i.ativo !== false ? 'Ativo' : 'Inativo')}\n`;
         });
       } else if (modulo === 'remuneracao') {
         csv = "Parametro,Valor\n";

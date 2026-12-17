@@ -2790,6 +2790,9 @@ button {
   .mobile-sticky-cart-bar {
     display: flex;
   }
+  body.has-sticky-cart .cookie-banner {
+    bottom: 66px;
+  }
 }
 
 @media (min-width: 769px) {

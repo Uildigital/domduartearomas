@@ -32,7 +32,7 @@
     }
   </script>
   <noscript>
-    <img height="1" width="1" style="display:none" 
+    <img height="1" width="1" style="display:none" alt=""
          src="https://www.facebook.com/tr?id=1182655650987753&ev=PageView&noscript=1"/>
   </noscript>
 
@@ -337,10 +337,10 @@
     }
 
     .quick-products-row {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
       width: 100%;
-      justify-content: center;
       margin-bottom: 10px;
     }
 
@@ -406,7 +406,7 @@
     <!-- Identidade e Logo Oficial -->
     <header class="brand-header">
       <div class="logo-frame">
-        <img src="assets/logo_oficial.jpg" class="logo-img" alt="Emblema Dom Duarte Atelier">
+        <img src="assets/logo_oficial.jpg" class="logo-img" alt="Emblema Dom Duarte Atelier" width="86" height="86">
       </div>
       <h1 class="brand-title">Dom Duarte</h1>
       <div class="brand-tagline">Atelier de Aromas · Recife</div>
@@ -469,6 +469,16 @@
     <!-- Atalhos Visuais de Coleção -->
     <div class="section-title">Coleções em Destaque</div>
     <div class="quick-products-row">
+      <a href="index.html#kits-essenciais" class="product-pill">
+        <img src="assets/produtos/thumbs/kit-essencial-vela.webp" alt="Kit Essencial Presente" width="48" height="48" loading="lazy">
+        <span>Kits Essenciais</span>
+        <strong>a partir R$ 81,90</strong>
+      </a>
+      <a href="index.html#kit-luxo" class="product-pill">
+        <img src="assets/produtos/thumbs/kit-sacola-lavanda.webp" alt="Kit Riviera Presente" width="48" height="48" loading="lazy">
+        <span>Kit Riviera</span>
+        <strong>R$ 169,00</strong>
+      </a>
       <a href="index.html#velas" class="product-pill">
         <img src="assets/produtos/thumbs/vela-cha-branco-1.webp" alt="Vela Artesanal" width="48" height="48" loading="lazy">
         <span>Velas 160g</span>
@@ -478,11 +488,6 @@
         <img src="assets/produtos/thumbs/difusor-cha-branco-1.webp" alt="Difusor de Vidro" width="48" height="48" loading="lazy">
         <span>Difusores 200ml</span>
         <strong>R$ 79,90</strong>
-      </a>
-      <a href="index.html#kits" class="product-pill">
-        <img src="assets/produtos/thumbs/kit-sacola-lavanda.webp" alt="Kit Riviera Presente" width="48" height="48" loading="lazy">
-        <span>Kit Riviera</span>
-        <strong>R$ 169,00</strong>
       </a>
     </div>
 

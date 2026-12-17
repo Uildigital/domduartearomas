@@ -39,7 +39,7 @@ function getOfficialPrice(title, formaPagamento = 'pix', hasKit = false) {
   else if (title.includes("Vela")) item = PRICING_TABLE["Vela Aromática 160g"];
   else if (title.includes("Difusor")) item = PRICING_TABLE["Difusor 200ml"];
   else if (title.includes("Acendedor")) {
-    if (hasKit || title.includes("Combo")) {
+    if (hasKit) {
       item = PRICING_TABLE["Acendedor Elétrico (Combo Kit Presente)"];
     } else {
       item = PRICING_TABLE["Acendedor Elétrico de Plasma"];

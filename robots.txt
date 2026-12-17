@@ -10,48 +10,56 @@ User-agent: GPTBot
 Allow: /
 Disallow: /admin.html
 Disallow: /orcamento.html
+Disallow: /obrigado.html
 Disallow: /api/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /admin.html
 Disallow: /orcamento.html
+Disallow: /obrigado.html
 Disallow: /api/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /admin.html
 Disallow: /orcamento.html
+Disallow: /obrigado.html
 Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /admin.html
 Disallow: /orcamento.html
+Disallow: /obrigado.html
 Disallow: /api/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /admin.html
 Disallow: /orcamento.html
+Disallow: /obrigado.html
 Disallow: /api/
 
 User-agent: anthropic-ai
 Allow: /
 Disallow: /admin.html
 Disallow: /orcamento.html
+Disallow: /obrigado.html
 Disallow: /api/
 
 User-agent: Bytespider
 Allow: /
 Disallow: /admin.html
 Disallow: /orcamento.html
+Disallow: /obrigado.html
 Disallow: /api/
 
 User-agent: CCBot
 Allow: /
 Disallow: /admin.html
 Disallow: /orcamento.html
+Disallow: /obrigado.html
 Disallow: /api/
 
 Sitemap: https://www.domduarteatelier.com.br/sitemap.xml

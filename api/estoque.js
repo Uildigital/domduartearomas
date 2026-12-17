@@ -18,8 +18,14 @@ const DEFAULT_INSUMOS = [
   { nome: 'Acendedor Elétrico de Plasma USB', categoria: 'Acessório', unidade: 'un', quantidade_atual: 5, estoque_minimo: 3, observacoes: 'Upsell / avulso (custo R$ 12,80)' },
   { nome: 'Essência Lipossolúvel (Velas) — Chá Branco', categoria: 'Fragrância Vela', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 50, observacoes: '16g/ml por vela' },
   { nome: 'Essência Lipossolúvel (Velas) — Bamboo', categoria: 'Fragrância Vela', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 50, observacoes: '16g/ml por vela' },
-  { nome: 'Essência Hidrossolúvel (Difusor) — Chá Branco', categoria: 'Fragrância Difusor', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 60, observacoes: '20ml por difusor / 17,5ml por home spray' },
-  { nome: 'Essência Hidrossolúvel (Difusor) — Bamboo', categoria: 'Fragrância Difusor', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 60, observacoes: '20ml por difusor / 17,5ml por home spray' }
+  { nome: 'Essência Lipossolúvel (Velas) — Lavanda Francesa', categoria: 'Fragrância Vela', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 50, observacoes: '16g/ml por vela (lote Baobá 100ml)' },
+  { nome: 'Essência Lipossolúvel (Velas) — Vanilla Bourbon', categoria: 'Fragrância Vela', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 50, observacoes: '16g/ml por vela (lote Baobá 100ml)' },
+  { nome: 'Essência Lipossolúvel (Velas) — Capim-Limão', categoria: 'Fragrância Vela', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 50, observacoes: '16g/ml por vela (lote Baobá 100ml)' },
+  { nome: 'Essência Hidrossolúvel (Difusor) — Chá Branco', categoria: 'Fragrância Difusor', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 60, observacoes: '20ml por difusor / 17,25ml por home spray' },
+  { nome: 'Essência Hidrossolúvel (Difusor) — Bamboo', categoria: 'Fragrância Difusor', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 60, observacoes: '20ml por difusor / 17,25ml por home spray' },
+  { nome: 'Essência Hidrossolúvel (Difusor) — Lavanda Francesa', categoria: 'Fragrância Difusor', unidade: 'ml', quantidade_atual: 80, estoque_minimo: 60, observacoes: '20ml por difusor / 17,25ml por home spray (-1 venda Cláudia)' },
+  { nome: 'Essência Hidrossolúvel (Difusor) — Vanilla Bourbon', categoria: 'Fragrância Difusor', unidade: 'ml', quantidade_atual: 80, estoque_minimo: 60, observacoes: '20ml por difusor / 17,25ml por home spray (-1 venda Cláudia)' },
+  { nome: 'Essência Hidrossolúvel (Difusor) — Capim-Limão', categoria: 'Fragrância Difusor', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 60, observacoes: '20ml por difusor / 17,25ml por home spray' }
 ];
 
 export default async function handler(req, res) {

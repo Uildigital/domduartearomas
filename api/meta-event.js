@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import { applySecureCors } from './auth.js';
 
 // Whitelist estrita: Purchase JAMAIS pode ser disparado por rota pública (apenas via api/pedidos.js autenticado pós-pagamento)
 const ALLOWED_EVENTS = new Set([
@@ -68,10 +69,7 @@ function sanitizeCustomData(raw) {
 }
 
 export default async function handler(req, res) {
-  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
-  res.setHeader('Access-Control-Allow-Origin', 'https://www.domduarteatelier.com.br');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  applySecureCors(req, res, 'POST, OPTIONS');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
