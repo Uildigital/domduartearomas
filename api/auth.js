@@ -1,10 +1,18 @@
 import crypto from 'crypto';
 
 // Sessões temporárias assinadas via HMAC (TTL de 4 horas)
-// No ambiente serverless, tokens assinados garantem validação sem estado entre reinicializações
-const SECRET_SALT = process.env.SESSION_SECRET || 'domduarte-atelier-session-salt-2026';
-const EXPECTED_ADMIN_PASSWORD = process.env.ADMIN_TOKEN || 'domduarte2026';
-const USING_DEFAULT_CREDENTIALS = !process.env.ADMIN_TOKEN || !process.env.SESSION_SECRET;
+// Fail-closed: exige ADMIN_TOKEN e SESSION_SECRET configurados nas Environment Variables da Vercel
+function getSecretSalt() {
+  return (process.env.SESSION_SECRET || '').trim();
+}
+
+function getExpectedAdminPassword() {
+  return (process.env.ADMIN_TOKEN || '').trim();
+}
+
+function isAuthConfigured() {
+  return Boolean(getSecretSalt() && getExpectedAdminPassword());
+}
 
 // Origens autorizadas (CORS restrito ao domínio oficial + desenvolvimento local)
 const ALLOWED_ORIGINS = new Set([
@@ -74,14 +82,19 @@ function registerFailedAttempt(ip) {
 }
 
 export function generateSessionToken() {
+  const secretSalt = getSecretSalt();
+  if (!secretSalt) {
+    throw new Error('SESSION_SECRET não configurado no servidor.');
+  }
   const timestamp = Date.now();
   const payload = `admin:${timestamp}`;
-  const hmac = crypto.createHmac('sha256', SECRET_SALT).update(payload).digest('hex');
+  const hmac = crypto.createHmac('sha256', secretSalt).update(payload).digest('hex');
   return Buffer.from(`${payload}:${hmac}`).toString('base64');
 }
 
 export function verifySessionToken(token) {
-  if (!token || typeof token !== 'string') return false;
+  const secretSalt = getSecretSalt();
+  if (!secretSalt || !token || typeof token !== 'string') return false;
   try {
     const decoded = Buffer.from(token, 'base64').toString('utf8');
     // Rejeita tokens com caracteres extras/adulterados ignorados pelo decoder base64
@@ -100,7 +113,7 @@ export function verifySessionToken(token) {
     }
 
     const expectedPayload = `${user}:${timestampStr}`;
-    const expectedSig = crypto.createHmac('sha256', SECRET_SALT).update(expectedPayload).digest('hex');
+    const expectedSig = crypto.createHmac('sha256', secretSalt).update(expectedPayload).digest('hex');
     if (signature.length !== expectedSig.length) return false;
 
     // Comparação de tempo constante contra timing attacks
@@ -122,8 +135,7 @@ export default async function handler(req, res) {
     const token = extractSessionToken(req);
     const isValid = verifySessionToken(token);
     return res.status(200).json({
-      authenticated: isValid,
-      ...(isValid && USING_DEFAULT_CREDENTIALS ? { securityWarning: 'default_credentials' } : {})
+      authenticated: isValid
     });
   }
 
@@ -132,6 +144,12 @@ export default async function handler(req, res) {
 
     if (action === 'logout') {
       return res.status(200).json({ success: true, message: 'Sessão encerrada com sucesso.' });
+    }
+
+    if (!isAuthConfigured()) {
+      return res.status(503).json({
+        error: 'Autenticação administrativa não configurada no servidor (defina ADMIN_TOKEN e SESSION_SECRET na Vercel).'
+      });
     }
 
     const clientIp = getClientIp(req);
@@ -143,7 +161,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Senha administrativa obrigatória.' });
     }
 
-    if (!safeCompareStrings(password.trim(), EXPECTED_ADMIN_PASSWORD)) {
+    if (!safeCompareStrings(password.trim(), getExpectedAdminPassword())) {
       registerFailedAttempt(clientIp);
       await new Promise(resolve => setTimeout(resolve, 350));
       return res.status(401).json({ error: 'Senha administrativa incorreta.' });
@@ -154,8 +172,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       success: true,
       token: sessionToken,
-      expiresIn: 14400, // 4 horas
-      ...(USING_DEFAULT_CREDENTIALS ? { securityWarning: 'default_credentials' } : {})
+      expiresIn: 14400 // 4 horas
     });
   }
 
