@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.domduarteatelier.com.br/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -36,22 +36,33 @@
       <image:title>Difusor de Ambientes 200ml em Vidro Nobre</image:title>
       <image:caption>Varetas condutoras de fibra preta para difusão contínua</image:caption>
     </image:image>
+    <image:image>
+      <image:loc>https://www.domduarteatelier.com.br/assets/produtos/acendedor-eletrico-dourado.jpg</image:loc>
+      <image:title>Acendedor Elétrico de Plasma USB Dom Duarte</image:title>
+      <image:caption>Acendedor elétrico recarregável via USB com haste flexível para velas aromáticas</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.domduarteatelier.com.br/bio.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.domduarteatelier.com.br/termos-de-entrega.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.domduarteatelier.com.br/trocas-e-devolucoes.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.domduarteatelier.com.br/politica-de-privacidade.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
