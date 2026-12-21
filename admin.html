@@ -177,6 +177,7 @@
     }
     @media (max-width: 600px) {
       .man-item-row { grid-template-columns: 1fr 1fr !important; }
+      .man-cliente-lookup-grid { grid-template-columns: 1fr !important; }
     }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
     .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--primary); }
@@ -658,6 +659,23 @@
       </div>
 
       <form id="formPedidoManual" onsubmit="criarPedidoManual(event)">
+        <!-- RESGATE RÁPIDO DE CLIENTE JÁ CADASTRADO -->
+        <div class="form-group" style="background: #F4EFE6; border: 1px solid #DCD4C5; border-radius: 8px; padding: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px;">
+            <label style="margin: 0; color: var(--primary);"><i class="fas fa-user-check"></i> Resgatar Cliente Cadastrado (2ª compra / Recompra)</label>
+            <button type="button" id="btnLimparClienteManual" class="btn-action btn-outline" style="padding: 3px 8px; font-size: 0.72rem; display: none;" onclick="limparClienteResgatado()">
+              <i class="fas fa-times"></i> Limpar
+            </button>
+          </div>
+          <div class="man-cliente-lookup-grid" style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px;">
+            <input type="text" id="manBuscarCliente" class="form-control" style="padding: 8px 10px; font-size: 0.82rem;" placeholder="Filtrar por nome, WhatsApp ou bairro..." oninput="popularSelectClientesManual(this.value)">
+            <select id="manSelectCliente" class="form-control" style="padding: 8px 10px; font-size: 0.82rem;" onchange="selecionarClienteManual(this.value)">
+              <option value="">-- Novo cliente (digitar abaixo) --</option>
+            </select>
+          </div>
+          <div id="manClienteRecorrenteInfo" style="display: none; margin-top: 8px; font-size: 0.78rem; color: var(--primary); background: #E9F7EF; border: 1px solid #B7E4C7; border-radius: 6px; padding: 7px 10px;"></div>
+        </div>
+
         <div class="form-group">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
             <label style="margin: 0;">Itens do Pedido: *</label>
@@ -1630,13 +1648,139 @@
       if (previewEl) previewEl.textContent = fmtBRL(total);
     }
 
-    function abrirModalPedidoManual() {
+    function extrairUltimoEnderecoCliente(cliente) {
+      if (!cliente) return "";
+      const wppTarget = normalizarWppUrl(cliente.whatsapp || "").slice(-10);
+      const nomeTarget = String(cliente.nome || "").trim().toLowerCase();
+      if (Array.isArray(pedidosCache) && pedidosCache.length > 0) {
+        for (const p of pedidosCache) {
+          const pWpp = normalizarWppUrl(p.cliente_whatsapp || "").slice(-10);
+          const pNome = String(p.cliente_nome || "").trim().toLowerCase();
+          const matchWpp = wppTarget.length >= 8 && pWpp === wppTarget;
+          const matchNome = nomeTarget.length >= 3 && pNome === nomeTarget;
+          if (matchWpp || matchNome) {
+            const obs = String(p.observacoes || "");
+            const m = obs.match(/(?:End(?:ere[cç]o)?:\s*)([^|]+)/i);
+            if (m && m[1] && m[1].trim()) {
+              return m[1].trim();
+            }
+          }
+        }
+      }
+      if (cliente.bairro) {
+        return cliente.cidade ? `${cliente.bairro} - ${cliente.cidade}` : cliente.bairro;
+      }
+      return "";
+    }
+
+    function popularSelectClientesManual(termo = "") {
+      const sel = document.getElementById("manSelectCliente");
+      if (!sel) return;
+      const valorAtual = sel.value;
+      const filtro = String(termo || "").trim().toLowerCase();
+
+      const lista = (clientesCache || []).filter(c => {
+        if (!filtro) return true;
+        const alvo = `${c.nome || ""} ${c.whatsapp || ""} ${c.bairro || ""} ${c.aromas_favoritos || ""}`.toLowerCase();
+        return alvo.includes(filtro);
+      });
+
+      sel.innerHTML = `<option value="">-- Novo cliente (${lista.length} cadastrado${lista.length === 1 ? "" : "s"}) --</option>` +
+        lista.map(c => {
+          const idNum = Number(c.id) || 0;
+          const bairroTxt = c.bairro ? ` • ${c.bairro}` : "";
+          const wppTxt = c.whatsapp ? ` (${c.whatsapp})` : "";
+          return `<option value="${idNum}">${escapeHtml(c.nome || "Sem nome")}${escapeHtml(wppTxt)}${escapeHtml(bairroTxt)}</option>`;
+        }).join("");
+
+      if (valorAtual && lista.some(c => String(c.id) === String(valorAtual))) {
+        sel.value = valorAtual;
+      }
+    }
+
+    function selecionarClienteManual(clienteId) {
+      const infoEl = document.getElementById("manClienteRecorrenteInfo");
+      const btnLimpar = document.getElementById("btnLimparClienteManual");
+      if (!clienteId) {
+        if (infoEl) infoEl.style.display = "none";
+        if (btnLimpar) btnLimpar.style.display = "none";
+        return;
+      }
+
+      const c = (clientesCache || []).find(item => String(item.id) === String(clienteId));
+      if (!c) return;
+
+      document.getElementById("manClienteNome").value = c.nome || "";
+      document.getElementById("manClienteWhatsapp").value = c.whatsapp || "";
+      document.getElementById("manClienteEmail").value = c.email || "";
+
+      const ultimoEnd = extrairUltimoEnderecoCliente(c);
+      if (ultimoEnd) {
+        document.getElementById("manEndereco").value = ultimoEnd;
+      }
+
+      const origemSel = document.getElementById("manOrigemDeclarada");
+      if (origemSel) {
+        origemSel.value = "whatsapp_direto";
+      }
+
+      if (infoEl) {
+        const qtdPed = Number(c.total_pedidos_pagos || 0);
+        const aromas = c.aromas_favoritos ? ` • Aromas: <strong>${escapeHtml(c.aromas_favoritos)}</strong>` : "";
+        infoEl.innerHTML = `<i class="fas fa-check-circle" style="color: var(--success);"></i> Cliente resgatado: <strong>${escapeHtml(c.nome || "")}</strong> (${qtdPed} pedido${qtdPed === 1 ? "" : "s"} pago${qtdPed === 1 ? "" : "s"}${aromas})`;
+        infoEl.style.display = "block";
+      }
+      if (btnLimpar) btnLimpar.style.display = "inline-flex";
+    }
+
+    function limparClienteResgatado() {
+      const busca = document.getElementById("manBuscarCliente");
+      const sel = document.getElementById("manSelectCliente");
+      const infoEl = document.getElementById("manClienteRecorrenteInfo");
+      const btnLimpar = document.getElementById("btnLimparClienteManual");
+      if (busca) busca.value = "";
+      popularSelectClientesManual("");
+      if (sel) sel.value = "";
+      if (infoEl) infoEl.style.display = "none";
+      if (btnLimpar) btnLimpar.style.display = "none";
+      document.getElementById("manClienteNome").value = "";
+      document.getElementById("manClienteWhatsapp").value = "";
+      document.getElementById("manClienteEmail").value = "";
+      document.getElementById("manEndereco").value = "";
+    }
+
+    async function abrirModalPedidoManual(clienteIdPreSelecionado = null) {
       const container = document.getElementById("manItensContainer");
       if (container && container.children.length === 0) {
         adicionarLinhaItemManual();
       }
+      const busca = document.getElementById("manBuscarCliente");
+      if (busca) busca.value = "";
+
+      if (!clientesCache || clientesCache.length === 0) {
+        await carregarClientes();
+      }
+      popularSelectClientesManual("");
+
+      if (clienteIdPreSelecionado) {
+        const sel = document.getElementById("manSelectCliente");
+        if (sel) sel.value = String(clienteIdPreSelecionado);
+        selecionarClienteManual(clienteIdPreSelecionado);
+      } else {
+        const infoEl = document.getElementById("manClienteRecorrenteInfo");
+        const btnLimpar = document.getElementById("btnLimparClienteManual");
+        const sel = document.getElementById("manSelectCliente");
+        if (sel) sel.value = "";
+        if (infoEl) infoEl.style.display = "none";
+        if (btnLimpar) btnLimpar.style.display = "none";
+      }
+
       atualizarTotalManual();
       document.getElementById("modalPedidoManual").style.display = "flex";
+    }
+
+    function abrirModalPedidoParaCliente(clienteId) {
+      abrirModalPedidoManual(clienteId);
     }
 
     async function criarPedidoManual(e) {
@@ -1872,6 +2016,7 @@
             <td style="font-size:0.76rem; color:var(--text-muted);">${escapeHtml(String(c.observacoes || "-").slice(0, 120))}</td>
             <td>
               <div style="display:flex; gap:5px;">
+                <button class="btn-action btn-gold" style="padding:5px 8px;" title="Novo pedido para este cliente" onclick="abrirModalPedidoParaCliente(${idNum})"><i class="fas fa-cart-plus"></i></button>
                 <button class="btn-action btn-outline" style="padding:5px 8px;" title="Editar cliente" onclick="abrirModalCliente(${idNum})"><i class="fas fa-edit"></i></button>
                 <button class="btn-action btn-outline" style="padding:5px 8px; color:#D32F2F;" title="Excluir cliente" onclick="excluirCliente(${idNum})"><i class="fas fa-trash-alt"></i></button>
               </div>
