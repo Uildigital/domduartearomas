@@ -21,6 +21,25 @@ const PRICING_TABLE = {
   "Acendedor Elétrico (Combo Kit Presente)": { pix: 29.90, card: 34.90, diff: 5.00 }
 };
 
+// Controle central de fragrâncias temporariamente esgotadas em produtos com Vela 160g
+const OUT_OF_STOCK_CANDLE_SCENTS = new Set(["cha_branco"]);
+
+function isKitTypeWithCandle(kitType) {
+  return kitType === "sacola" || kitType === "caixa" || kitType === "essencial_vela";
+}
+
+function isProductOutOfStock(title, scent) {
+  const t = String(title || "");
+  const sKey = getScentKeyFromName(String(scent || t));
+  if (!OUT_OF_STOCK_CANDLE_SCENTS.has(sKey)) return false;
+  if (t.includes("Acendedor")) return false;
+  // Difusor avulso e Kit Essencial Difusor NÃO levam vela e seguem disponíveis em Chá Branco Real
+  if (t.includes("Essencial") && t.includes("Difusor")) return false;
+  if (t.includes("Difusor") && !t.includes("Vela") && !t.includes("Riviera") && !t.includes("Grand Luxo")) return false;
+  if (t.includes("Riviera") && t.includes("Home Spray")) return false;
+  return t.includes("Vela") || t.includes("Riviera") || t.includes("Grand Luxo");
+}
+
 // Controle de disparo único por sessão para evento ViewContent (Pixel + CAPI)
 const viewedContentKeys = new Set();
 function trackViewContentOnce(key, payload) {
@@ -457,6 +476,11 @@ function getItemPricing(title) {
 }
 
 function addToCart(title, scent, price, image) {
+  if (isProductOutOfStock(title, scent)) {
+    alert("A Vela Chá Branco Real está temporariamente esgotada neste item. Escolha outra fragrância disponível (como Bamboo, Lavanda Francesa, Vanilla Bourbon ou Capim-Limão) ou leve Chá Branco Real no Difusor 200ml / Kit Essencial Difusor.");
+    return;
+  }
+
   const pricing = getItemPricing(title);
   const existingIndex = cart.findIndex(item => item.title === title && item.scent === scent);
 
@@ -560,6 +584,13 @@ function updateCartUI() {
     if (cardInstallmentEl) cardInstallmentEl.textContent = "R$ 0,00";
     if (stickyBar) stickyBar.style.display = "none";
     document.body.classList.remove("has-sticky-cart");
+    const checkoutBtnEmpty = document.getElementById("checkoutWhatsappBtn");
+    if (checkoutBtnEmpty) {
+      checkoutBtnEmpty.disabled = false;
+      checkoutBtnEmpty.classList.remove("btn-disabled-oos");
+      const labelEmpty = checkoutBtnEmpty.querySelector("span");
+      if (labelEmpty) labelEmpty.textContent = "Finalizar Pedido no WhatsApp";
+    }
     return;
   }
 
@@ -587,6 +618,7 @@ function updateCartUI() {
     const itemPix = itemPricing.pix;
     const itemCard = itemPricing.card;
     const itemDiff = itemPricing.diff;
+    const itemOos = isProductOutOfStock(item.title, item.scent);
 
     totalPix += itemPix * item.quantity;
     totalCard += itemCard * item.quantity;
@@ -604,6 +636,7 @@ function updateCartUI() {
           </button>
         </div>
         <div class="cart-item-scent">Fragrância: <strong>${item.scent}</strong></div>
+        ${itemOos ? `<div class="cart-item-oos-badge"><i class="fas fa-exclamation-triangle"></i> Esgotado — remova este item para concluir</div>` : ""}
         
         <div class="cart-item-price-row">
           <div class="cart-item-price">
@@ -694,6 +727,20 @@ function updateCartUI() {
   if (stickyTotalEl) {
     stickyTotalEl.textContent = `${formattedTotalPix} no PIX`;
   }
+
+  // Bloqueia o botão de finalizar caso exista algum item esgotado salvo anteriormente na sacola
+  const checkoutBtn = document.getElementById("checkoutWhatsappBtn");
+  const hasOosInCart = cart.some(item => isProductOutOfStock(item.title, item.scent));
+  if (checkoutBtn) {
+    checkoutBtn.disabled = hasOosInCart;
+    checkoutBtn.classList.toggle("btn-disabled-oos", hasOosInCart);
+    const labelSpan = checkoutBtn.querySelector("span");
+    if (labelSpan) {
+      labelSpan.textContent = hasOosInCart
+        ? "Remova o item esgotado para finalizar"
+        : "Finalizar Pedido no WhatsApp";
+    }
+  }
 }
 
 /* ==========================================================================
@@ -704,6 +751,12 @@ let isSubmittingOrder = false;
 async function proceedToWhatsApp() {
   if (cart.length === 0) {
     alert("Adicione um produto à sua sacola antes de finalizar o pedido.");
+    return;
+  }
+
+  const oosItem = cart.find(item => isProductOutOfStock(item.title, item.scent));
+  if (oosItem) {
+    alert(`O item "${oosItem.title}" na fragrância ${oosItem.scent} está temporariamente esgotado. Remova-o da sacola e escolha outra fragrância disponível para concluir seu pedido.`);
     return;
   }
 
@@ -876,12 +929,69 @@ async function proceedToWhatsApp() {
 /* ==========================================================================
    SELETORES DE FRAGRÂNCIA COM FEEDBACK SENSORIAL E IMAGEM
    ========================================================================== */
+function applyKitAvailabilityState(container, kitType, scentKey) {
+  if (!container || !isKitTypeWithCandle(kitType)) return;
+  const isOos = OUT_OF_STOCK_CANDLE_SCENTS.has(scentKey);
+  const selectorGroup = container.querySelector(".scent-selector-group");
+  let alertBox = container.querySelector(".scent-oos-alert");
+
+  if (isOos) {
+    if (!alertBox && selectorGroup) {
+      alertBox = document.createElement("div");
+      alertBox.className = "scent-oos-alert";
+      alertBox.setAttribute("role", "alert");
+      selectorGroup.appendChild(alertBox);
+    }
+    if (alertBox) {
+      alertBox.innerHTML = `<i class="fas fa-exclamation-triangle"></i> <strong>Chá Branco Real temporariamente esgotado</strong> neste kit (lote da vela em reposição). Escolha outra fragrância disponível — indicamos <strong>Bamboo</strong> ou <strong>Lavanda Francesa</strong> — ou leve Chá Branco Real no <strong>Kit Essencial Difusor</strong>.`;
+      alertBox.style.display = "block";
+    }
+  } else if (alertBox) {
+    alertBox.style.display = "none";
+  }
+
+  const addBtn = container.querySelector("button.btn-primary");
+  if (addBtn) {
+    if (!addBtn.dataset.originalHtml) {
+      addBtn.dataset.originalHtml = addBtn.innerHTML;
+    }
+    addBtn.disabled = isOos;
+    addBtn.classList.toggle("btn-disabled-oos", isOos);
+    addBtn.setAttribute("aria-disabled", isOos ? "true" : "false");
+    if (isOos) {
+      addBtn.innerHTML = `<i class="fas fa-ban"></i> <span>Chá Branco Real Esgotado — Escolha outro aroma</span>`;
+    } else {
+      addBtn.innerHTML = addBtn.dataset.originalHtml;
+    }
+  }
+}
+
 function initScentSelectors() {
   const pillGroups = document.querySelectorAll(".scent-options");
   pillGroups.forEach(group => {
     const pills = group.querySelectorAll(".scent-pill");
     const container = group.closest("[data-product-box]");
     const descHintEl = container ? container.querySelector(".scent-desc-hint") : null;
+    let initialKitType = container ? container.getAttribute("data-kit-type") : null;
+    if (!initialKitType && container) {
+      if (container.id === "featuredKitSacolaBox") initialKitType = "sacola";
+      else if (container.id === "featuredKitCaixaBox") initialKitType = "caixa";
+    }
+
+    // Marca visualmente a pílula esgotada nos kits que levam vela (mantendo clicável para exibir o aviso)
+    pills.forEach(pill => {
+      const pKey = pill.getAttribute("data-scent") || getScentKeyFromName(pill.textContent.trim());
+      if (isKitTypeWithCandle(initialKitType) && OUT_OF_STOCK_CANDLE_SCENTS.has(pKey)) {
+        pill.classList.add("scent-pill--oos");
+        pill.title = "Temporariamente esgotado neste kit — clique para ver opções";
+      }
+    });
+
+    const activeInitially = group.querySelector(".scent-pill.active");
+    if (activeInitially && container) {
+      const initKey = activeInitially.getAttribute("data-scent") || getScentKeyFromName(activeInitially.textContent.trim());
+      applyKitAvailabilityState(container, initialKitType, initKey);
+    }
 
     pills.forEach(pill => {
       pill.addEventListener("click", () => {
@@ -904,6 +1014,7 @@ function initScentSelectors() {
             if (container.id === "featuredKitSacolaBox") kitType = "sacola";
             else if (container.id === "featuredKitCaixaBox") kitType = "caixa";
           }
+          applyKitAvailabilityState(container, kitType, scentKey);
           if (kitType && scentImagesMap[kitType] && scentImagesMap[kitType][scentText]) {
             updateContainerImageWithFade(container, scentImagesMap[kitType][scentText]);
           }

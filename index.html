@@ -419,7 +419,7 @@
   </noscript>
 
   <!-- Estilos Customizados (minificado e versionado para invalidação imediata de cache) -->
-  <link rel="stylesheet" href="styles.min.css?v=20261217">
+  <link rel="stylesheet" href="styles.min.css?v=20261222">
 </head>
 
 <body>
@@ -1289,12 +1289,12 @@
             </div>
           </div>
 
-          <!-- PRODUTO 5: VELA CHÁ BRANCO REAL -->
-          <div class="product-card" data-category="velas" data-product-box>
+          <!-- PRODUTO 5: VELA CHÁ BRANCO REAL (TEMPORARIAMENTE ESGOTADA) -->
+          <div class="product-card product-card--oos" data-category="velas" data-product-box>
             <div class="product-media-box">
               <img src="assets/produtos/vela-cha-branco-1.webp" alt="Vela aromática artesanal 160 g Chá Branco Real para presente pronto em Recife e Jaboatão" loading="lazy"
                 width="400" height="400">
-              <span class="product-badge">Pavio de Madeira</span>
+              <span class="product-badge product-badge--oos">Esgotado Temporariamente</span>
               <div class="media-thumbs">
                 <button class="thumb-btn active" title="Frasco Oficial"
                   onclick="handleThumbClick(this, 'assets/produtos/vela-cha-branco-1.webp')">
@@ -1321,6 +1321,11 @@
                 Atmosfera fresca e elegante com jasmim, lima da pérsia e notas de sândalo.
               </p>
 
+              <div class="scent-oos-alert" style="margin-top: 0; margin-bottom: 12px;">
+                <i class="fas fa-exclamation-triangle"></i>
+                Vela Chá Branco Real temporariamente esgotada. Disponível no <strong>Difusor 200ml</strong> ou escolha Bamboo, Lavanda, Vanilla ou Capim-Limão.
+              </div>
+
               <div class="product-specs">
                 <span><i class="far fa-clock"></i> ~32h queima</span>
                 <span><i class="fas fa-seedling"></i> Cera de Coco</span>
@@ -1332,10 +1337,8 @@
                   <span class="product-card-price">R$ 69,90</span>
                   <span class="product-card-pix">no PIX (Economize R$ 5)</span>
                 </div>
-                <button
-                  onclick="handleAddSingleProduct('Vela Chá Branco Real 160g', 'Chá Branco Real', 69.90, 'assets/produtos/vela-cha-branco-1.webp')"
-                  class="btn-card-add">
-                  <i class="fas fa-shopping-bag"></i> <span>Adicionar</span>
+                <button type="button" disabled class="btn-card-add btn-disabled-oos" aria-disabled="true">
+                  <i class="fas fa-ban"></i> <span>Esgotado</span>
                 </button>
               </div>
             </div>
@@ -2324,7 +2327,7 @@
   </a>
 
   <!-- Script JS Interativo (Diferido e versionado para invalidação imediata de cache) -->
-  <script src="script.min.js?v=20261217" defer></script>
+  <script src="script.min.js?v=20261222" defer></script>
 </body>
 
 </html>

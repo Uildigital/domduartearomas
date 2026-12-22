@@ -3426,4 +3426,70 @@ button {
   }
 }
 
+/* Estados de Produto / Fragrância Temporariamente Esgotada */
+.scent-pill.scent-pill--oos {
+  opacity: 0.65;
+  border-style: dashed;
+  text-decoration: line-through;
+}
+
+.scent-pill.scent-pill--oos.active {
+  background-color: #6B2D2D;
+  border-color: #6B2D2D;
+  color: #FFFFFF;
+  opacity: 1;
+}
+
+.scent-oos-alert {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background-color: #FDF2F2;
+  border: 1px solid #E8B4B4;
+  color: #842029;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.scent-oos-alert i {
+  margin-right: 6px;
+  color: #B42318;
+}
+
+.btn-disabled-oos,
+.btn-primary:disabled,
+.btn-card-add:disabled,
+.btn-checkout-whatsapp:disabled {
+  background-color: #A6A29A !important;
+  border-color: #A6A29A !important;
+  color: #FFFFFF !important;
+  cursor: not-allowed !important;
+  opacity: 0.85;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.product-badge--oos {
+  background-color: #842029 !important;
+  color: #FFFFFF !important;
+}
+
+.product-card--oos .product-media-box img {
+  opacity: 0.78;
+}
+
+.cart-item-oos-badge {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background-color: #FDF2F2;
+  border: 1px solid #E8B4B4;
+  color: #842029;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+
 

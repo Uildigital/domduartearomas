@@ -663,6 +663,27 @@ export default async function handler(req, res) {
         return res.status(400).json({ success: false, error: 'A lista de produtos é obrigatória.' });
       }
 
+      // Bloqueio de segurança para itens temporariamente esgotados em pedidos públicos do site
+      if (origem !== 'manual_whatsapp') {
+        const itemEsgotado = itens.find(item => {
+          const title = String(item.title || item.nome || '');
+          const scent = String(item.scent || item.fragrancia || title);
+          const isChaBranco = /ch[aá]\s*branco/i.test(scent) || /ch[aá]\s*branco/i.test(title);
+          if (!isChaBranco) return false;
+          if (title.includes('Acendedor')) return false;
+          if (title.includes('Essencial') && title.includes('Difusor')) return false;
+          if (title.includes('Difusor') && !title.includes('Vela') && !title.includes('Riviera') && !title.includes('Grand Luxo')) return false;
+          if (title.includes('Riviera') && title.includes('Home Spray')) return false;
+          return title.includes('Vela') || title.includes('Riviera') || title.includes('Grand Luxo');
+        });
+        if (itemEsgotado) {
+          return res.status(409).json({
+            success: false,
+            error: 'A Vela Chá Branco Real está temporariamente esgotada neste produto. Escolha outra fragrância disponível.'
+          });
+        }
+      }
+
       // Somente administrador autenticado pode marcar um pedido como teste na criação
       const isAdmin = checkAdminAuth();
       const pedidoTeste = isAdmin && is_teste === true;
