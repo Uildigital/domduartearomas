@@ -284,9 +284,15 @@ function classifyOrigin({
   } else if (isPaidMedium) {
     origem_tipo = 'publicitario_outro';
     origem_identificada = src || 'anuncio_externo';
-  } else if (med === 'organic' || isSearchEngineRef) {
+  } else if (med === 'bio' || med === 'social' || med === 'organic' || isSearchEngineRef) {
     origem_tipo = 'organico';
-    origem_identificada = ref.includes('google.') ? 'google_organico' : (ref || 'organico');
+    if (src.includes('instagram') && med === 'bio') {
+      origem_identificada = 'instagram_bio';
+    } else if (src) {
+      origem_identificada = med ? `${src}_${med}` : src;
+    } else {
+      origem_identificada = ref.includes('google.') ? 'google_organico' : (ref || 'organico');
+    }
   } else if (ref) {
     origem_tipo = 'referencia';
     origem_identificada = ref;
