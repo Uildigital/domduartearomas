@@ -294,9 +294,11 @@ export function normalizeLojaConfig(raw) {
   // WhatsApp
   if (raw.whatsapp && typeof raw.whatsapp === 'object') {
     const w = raw.whatsapp;
-    const digits = String(w.numero || base.whatsapp.numero).replace(/\D/g, '');
+    let digits = String(w.numero || base.whatsapp.numero).replace(/\D/g, '');
+    if (digits.startsWith('0')) digits = digits.slice(1);
+    if (digits.length === 10 || digits.length === 11) digits = '55' + digits;
     base.whatsapp = {
-      numero: digits.length >= 10 && digits.length <= 15 ? digits : base.whatsapp.numero,
+      numero: digits.length >= 12 && digits.length <= 15 ? digits : base.whatsapp.numero,
       saudacao_inicial: sanitizeStr(w.saudacao_inicial, 260, base.whatsapp.saudacao_inicial),
       apresentacao_avulso: sanitizeStr(w.apresentacao_avulso, 220, base.whatsapp.apresentacao_avulso),
       apresentacao_kit: sanitizeStr(w.apresentacao_kit, 220, base.whatsapp.apresentacao_kit),
@@ -360,7 +362,7 @@ export default async function handler(req, res) {
   try {
     // GET público para a vitrine carregar preços, disponibilidade, upsell/downsell e textos WhatsApp
     if (req.method === 'GET') {
-      res.setHeader('Cache-Control', 'public, max-age=15, stale-while-revalidate=60');
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
       const { config, updated_at, source } = await loadLojaConfigFromDb(sql);
       return res.status(200).json({
         success: true,

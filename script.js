@@ -95,6 +95,43 @@ function formatDiffBRL(val) {
   return Number.isInteger(n) ? `R$ ${n}` : formatPriceBRL(n);
 }
 
+function escapeHtmlSafe(val) {
+  if (val === null || val === undefined) return "";
+  return String(val)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function getProductIdFromTitle(title) {
+  const t = String(title || "");
+  if (t.includes("Essencial") && t.includes("Vela")) return "kit_essencial_vela";
+  if (t.includes("Essencial") && t.includes("Difusor")) return "kit_essencial_difusor";
+  if (t.includes("Riviera")) return "kit_riviera";
+  if (t.includes("Grand Luxo")) return "kit_grand_luxo";
+  if (t.includes("Home Spray")) return "home_spray_115ml";
+  if (t.includes("Acendedor")) return "acendedor_usb";
+  if (t.includes("Vela")) return "vela_160g";
+  if (t.includes("Difusor")) return "difusor_200ml";
+  return null;
+}
+
+function getCartMaxParcelas() {
+  if (Array.isArray(cart) && cart.length > 0) {
+    const parcelValues = cart.map(item => {
+      const pid = getProductIdFromTitle(item.title);
+      const prod = pid ? getLojaProductById(pid) : null;
+      return Math.min(12, Math.max(1, parseInt(prod?.parcelas, 10) || 3));
+    });
+    return Math.max(1, ...parcelValues);
+  }
+  const activeProds = (LOJA_CONFIG.produtos || []).filter(p => p && p.ativo !== false);
+  if (activeProds.length === 0) return 3;
+  return Math.max(1, ...activeProds.map(p => Math.min(12, Math.max(1, parseInt(p.parcelas, 10) || 3))));
+}
+
 function getLojaProductById(id) {
   return (LOJA_CONFIG.produtos || []).find(p => p.id === id) || null;
 }
@@ -174,10 +211,21 @@ function applyLojaConfigToStorefront(cfg) {
     whatsapp: { ...LOJA_CONFIG.whatsapp, ...(cfg.whatsapp || {}) }
   };
 
-  // 1. WhatsApp
+  // 1. WhatsApp (normaliza DDI 55 e atualiza TODOS os links wa.me da página)
   if (LOJA_CONFIG.whatsapp?.numero) {
-    WHATSAPP_NUMBER = String(LOJA_CONFIG.whatsapp.numero).replace(/\D/g, "") || WHATSAPP_NUMBER;
+    let digits = String(LOJA_CONFIG.whatsapp.numero).replace(/\D/g, "");
+    if (digits.startsWith("0")) digits = digits.slice(1);
+    if (digits.length === 10 || digits.length === 11) digits = "55" + digits;
+    if (digits.length >= 12 && digits.length <= 15) {
+      WHATSAPP_NUMBER = digits;
+    }
   }
+  document.querySelectorAll('a[href*="wa.me/"]').forEach(link => {
+    const href = link.getAttribute("href") || "";
+    if (/wa\.me\/\d+/.test(href)) {
+      link.setAttribute("href", href.replace(/wa\.me\/\d+/, `wa.me/${WHATSAPP_NUMBER}`));
+    }
+  });
   const floatBtn = document.getElementById("whatsappFloatBtn");
   if (floatBtn && LOJA_CONFIG.whatsapp?.msg_botao_flutuante) {
     floatBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(LOJA_CONFIG.whatsapp.msg_botao_flutuante)}`;
@@ -1005,12 +1053,12 @@ function createDownsellElement() {
   const el = document.createElement("div");
   el.className = "cart-downsell-box";
   el.innerHTML = `
-    <span class="cart-downsell-badge">${offer.badge}</span>
-    <div class="cart-downsell-title">${offer.titulo}</div>
-    <p class="cart-downsell-desc">${offer.descricao}</p>
+    <span class="cart-downsell-badge">${escapeHtmlSafe(offer.badge)}</span>
+    <div class="cart-downsell-title">${escapeHtmlSafe(offer.titulo)}</div>
+    <p class="cart-downsell-desc">${escapeHtmlSafe(offer.descricao)}</p>
     <div class="cart-downsell-footer">
-      <div class="cart-downsell-price">${formatPriceBRL(offer.pricePix)} <small>no PIX • ${offer.scent}</small></div>
-      <button type="button" class="btn-downsell-add" onclick="addDownsellProductToCart()">${offer.texto_botao}</button>
+      <div class="cart-downsell-price">${formatPriceBRL(offer.pricePix)} <small>no PIX • ${escapeHtmlSafe(offer.scent)}</small></div>
+      <button type="button" class="btn-downsell-add" onclick="addDownsellProductToCart()">${escapeHtmlSafe(offer.texto_botao)}</button>
     </div>
   `;
   return el;
@@ -1111,7 +1159,7 @@ function updateCartUI() {
       : isAvulso
         ? `<div class="cart-item-pack-badge cart-item-pack-badge--avulso">
              <span><i class="fas fa-box-open"></i> Produto avulso (sem sacola cristal e sem cartão)</span>
-             ${!itemOos && upsellEssencialAtivo ? `<button type="button" class="btn-inline-upgrade" onclick="upgradeAvulsoToEssentialKit(${index})">${upsellEssencialBtnTxt} (+${formatDiffBRL(upgradeDelta)})</button>` : ""}
+             ${!itemOos && upsellEssencialAtivo ? `<button type="button" class="btn-inline-upgrade" onclick="upgradeAvulsoToEssentialKit(${index})">${escapeHtmlSafe(upsellEssencialBtnTxt)} (+${formatDiffBRL(upgradeDelta)})</button>` : ""}
            </div>`
         : "";
 
@@ -1193,13 +1241,13 @@ function updateCartUI() {
     upsellEl.className = "cart-upsell-box";
     upsellEl.innerHTML = `
       <div class="cart-upsell-header">
-        <span class="cart-upsell-tag">${upsellBadge}</span>
+        <span class="cart-upsell-tag">${escapeHtmlSafe(upsellBadge)}</span>
       </div>
       <div class="cart-upsell-content">
         <img src="assets/produtos/acendedor-eletrico-dourado.webp" alt="Acendedor Elétrico de Plasma" class="cart-upsell-img" width="56" height="56" loading="lazy">
         <div class="cart-upsell-info">
-          <div class="cart-upsell-title">${upsellTitle}</div>
-          <div class="cart-upsell-desc">${upsellDesc}</div>
+          <div class="cart-upsell-title">${escapeHtmlSafe(upsellTitle)}</div>
+          <div class="cart-upsell-desc">${escapeHtmlSafe(upsellDesc)}</div>
           <div class="cart-upsell-price-row">
             ${upsellPriceHtml}
             <button class="btn-upsell-add" onclick="handleAddSingleProduct('${upsellTitle}', 'Dourado / Preto', ${upsellPrice}, 'assets/produtos/acendedor-eletrico-dourado.webp')">
@@ -1219,7 +1267,7 @@ function updateCartUI() {
     if (dsEl) cartBody.appendChild(dsEl);
   }
 
-  const maxParcelas = Math.max(1, ...((LOJA_CONFIG.produtos || []).map(p => parseInt(p.parcelas, 10) || 3)));
+  const maxParcelas = getCartMaxParcelas();
   const formattedTotalPix = `R$ ${totalPix.toFixed(2).replace('.', ',')}`;
   const formattedTotalCard = `R$ ${totalCard.toFixed(2).replace('.', ',')}`;
   const formattedEconomy = `R$ ${totalEconomy.toFixed(2).replace('.', ',')}`;
@@ -1230,6 +1278,14 @@ function updateCartUI() {
   if (totalCardEl) totalCardEl.textContent = formattedTotalCard;
   if (economyPixEl) economyPixEl.textContent = formattedEconomy;
   if (cardInstallmentEl) cardInstallmentEl.textContent = installmentVal;
+  const cardInstallmentCountEl = document.getElementById("cartCardInstallmentCount");
+  if (cardInstallmentCountEl) cardInstallmentCountEl.textContent = `${maxParcelas}x`;
+  const trustInstallmentEl = document.getElementById("cartTrustInstallment");
+  if (trustInstallmentEl) {
+    trustInstallmentEl.textContent = maxParcelas > 1
+      ? `Condições especiais no PIX ou Cartão em até ${maxParcelas}x sem juros`
+      : `Condições especiais no PIX ou Cartão à vista`;
+  }
 
   if (stickyBar) {
     stickyBar.style.display = "";
@@ -1259,19 +1315,27 @@ function updateCartUI() {
     const upTitleEl = avulsoNoticeEl.querySelector(".avulso-upgrade-title");
     const upTextEl = avulsoNoticeEl.querySelector(".avulso-upgrade-text");
     if (upTitleEl && upsellEssencialCfg.titulo) {
-      upTitleEl.innerHTML = `<i class="fas fa-gift"></i> ${upsellEssencialCfg.titulo}`;
+      upTitleEl.innerHTML = `<i class="fas fa-gift"></i> ${escapeHtmlSafe(upsellEssencialCfg.titulo)}`;
     }
     if (upTextEl && upsellEssencialCfg.texto) {
       upTextEl.textContent = upsellEssencialCfg.texto;
     }
   }
   if (btnUpgradeAllEl) {
-    const qtdAvulsos = cart.reduce((acc, i) => acc + (isSingleAvulsoItem(i.title) ? i.quantity : 0), 0);
     const deltaVela = Math.max(0, (PRICING_TABLE["Kit Essencial Vela"]?.pix || 81.90) - (PRICING_TABLE["Vela Aromática 160g"]?.pix || 69.90));
-    const btnTxt = upsellEssencialCfg.texto_botao || "Transformar em Kit Essencial";
+    const deltaDif = Math.max(0, (PRICING_TABLE["Kit Essencial Difusor"]?.pix || 91.90) - (PRICING_TABLE["Difusor 200ml"]?.pix || 79.90));
+    let qtdAvulsos = 0;
+    let totalUpgradeDelta = 0;
+    cart.forEach(i => {
+      if (isSingleAvulsoItem(i.title) && !isProductOutOfStock(i.title, i.scent)) {
+        qtdAvulsos += i.quantity;
+        totalUpgradeDelta += (i.title.includes("Vela") ? deltaVela : deltaDif) * i.quantity;
+      }
+    });
+    const btnTxt = escapeHtmlSafe(upsellEssencialCfg.texto_botao || "Transformar em Kit Essencial");
     btnUpgradeAllEl.innerHTML = qtdAvulsos > 1
-      ? `<i class="fas fa-gift"></i> ${btnTxt} (${qtdAvulsos} itens • +${formatDiffBRL(deltaVela)}/un)`
-      : `<i class="fas fa-gift"></i> ${btnTxt} (+${formatPriceBRL(deltaVela)})`;
+      ? `<i class="fas fa-gift"></i> ${btnTxt} (${qtdAvulsos} itens • +${formatPriceBRL(totalUpgradeDelta)})`
+      : `<i class="fas fa-gift"></i> ${btnTxt} (+${formatPriceBRL(totalUpgradeDelta)})`;
   }
 
   // Bloqueia o botão de finalizar caso exista algum item esgotado salvo anteriormente na sacola
@@ -1407,7 +1471,7 @@ async function proceedToWhatsApp() {
 
     // 3. Montagem da Mensagem do WhatsApp com Textos Configuráveis do Gerenciador da Loja
     const wppCfg = LOJA_CONFIG.whatsapp || {};
-    const maxParcelasMsg = Math.max(1, ...((LOJA_CONFIG.produtos || []).map(p => parseInt(p.parcelas, 10) || 3)));
+    const maxParcelasMsg = getCartMaxParcelas();
     const formattedTotalPix = `R$ ${totalPix.toFixed(2).replace('.', ',')}`;
     const formattedTotalCard = `R$ ${totalCard.toFixed(2).replace('.', ',')}`;
     const formattedEconomy = `R$ ${totalEconomy.toFixed(2).replace('.', ',')}`;
@@ -1592,10 +1656,10 @@ function initScentSelectors() {
             updateContainerImageWithFade(container, scentImagesMap[kitType][scentText]);
           }
           let kitLabel = "Kit Riviera";
-          let kitVal = 169.00;
-          if (kitType === "caixa") { kitLabel = "Kit Grand Luxo"; kitVal = 219.00; }
-          else if (kitType === "essencial_vela") { kitLabel = "Kit Essencial Vela"; kitVal = 81.90; }
-          else if (kitType === "essencial_difusor") { kitLabel = "Kit Essencial Difusor"; kitVal = 91.90; }
+          if (kitType === "caixa") kitLabel = "Kit Grand Luxo";
+          else if (kitType === "essencial_vela") kitLabel = "Kit Essencial Vela";
+          else if (kitType === "essencial_difusor") kitLabel = "Kit Essencial Difusor";
+          const kitVal = PRICING_TABLE[kitLabel]?.pix || 169.00;
           trackViewContentOnce(`kit_${kitType || "destaque"}_${scentKey}`, {
             content_name: kitLabel,
             content_category: scentText,

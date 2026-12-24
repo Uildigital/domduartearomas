@@ -1,8 +1,8 @@
 {
   "versao": "2.2.0",
-  "atualizado_em": "2026-12-14",
+  "atualizado_em": "2026-12-24",
   "moeda": "BRL",
-  "horario_atendimento": "Segunda a Sexta, das 08h às 18h. Sábados das 09h às 13h.",
+  "horario_atendimento": "Segunda a Sexta, das 8h às 21h. Sábados das 8h às 16h. Domingo fechado.",
   "pricing_table": {
     "Vela Aromática 160g": { "pix": 69.90, "card": 74.90, "diff": 5.00 },
     "Difusor 200ml": { "pix": 79.90, "card": 84.90, "diff": 5.00 },

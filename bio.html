@@ -444,7 +444,7 @@
       </a>
 
       <!-- BOTÃO 2: CONCIERGE WHATSAPP -->
-      <a href="https://wa.me/5581920047133?text=Ol%C3%A1%2C%20Dom%20Duarte!%20Vim%20pelo%20Instagram%20e%20gostaria%20de%20ajuda%20para%20escolher%20meu%20presente%2Fperfume." 
+      <a id="bioWhatsappBtn" href="https://wa.me/5581920047133?text=Ol%C3%A1%2C%20Dom%20Duarte!%20Vim%20pelo%20Instagram%20e%20gostaria%20de%20ajuda%20para%20escolher%20meu%20presente%2Fperfume." 
          class="bio-button btn-whatsapp" 
          target="_blank" 
          rel="noopener noreferrer"
@@ -472,22 +472,22 @@
       <a href="index.html#kits-essenciais" class="product-pill">
         <img src="assets/produtos/thumbs/kit-essencial-vela.webp" alt="Kit Essencial Presente" width="48" height="48" loading="lazy">
         <span>Kits Essenciais</span>
-        <strong>a partir R$ 81,90</strong>
+        <strong id="bioKitEssencialPrice">a partir R$ 81,90</strong>
       </a>
       <a href="index.html#kit-luxo" class="product-pill">
         <img src="assets/produtos/thumbs/kit-sacola-lavanda.webp" alt="Kit Riviera Presente" width="48" height="48" loading="lazy">
         <span>Kit Riviera</span>
-        <strong>R$ 169,00</strong>
+        <strong id="bioKitRivieraPrice">R$ 169,00</strong>
       </a>
       <a href="index.html#velas" class="product-pill">
         <img src="assets/produtos/thumbs/vela-cha-branco-1.webp" alt="Vela Artesanal" width="48" height="48" loading="lazy">
         <span>Velas 160g</span>
-        <strong>R$ 69,90</strong>
+        <strong id="bioVelaPrice">R$ 69,90</strong>
       </a>
       <a href="index.html#difusores" class="product-pill">
         <img src="assets/produtos/thumbs/difusor-cha-branco-1.webp" alt="Difusor de Vidro" width="48" height="48" loading="lazy">
         <span>Difusores 200ml</span>
-        <strong>R$ 79,90</strong>
+        <strong id="bioDifusorPrice">R$ 79,90</strong>
       </a>
     </div>
 
@@ -498,5 +498,40 @@
     </footer>
   </main>
 
+  <script>
+    (async function syncBioFromLoja() {
+      try {
+        const res = await fetch('/api/loja', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        const cfg = data && data.success ? data.config : null;
+        if (!cfg) return;
+        const fmt = (v) => 'R$ ' + (parseFloat(v) || 0).toFixed(2).replace('.', ',');
+        const byId = (id) => (cfg.produtos || []).find(p => p.id === id);
+        const kVela = byId('kit_essencial_vela');
+        const kDif = byId('kit_essencial_difusor');
+        const kRiv = byId('kit_riviera');
+        const vela = byId('vela_160g');
+        const dif = byId('difusor_200ml');
+        const minEss = Math.min(...[kVela, kDif].filter(Boolean).map(p => parseFloat(p.preco_pix) || 81.90));
+        const elEss = document.getElementById('bioKitEssencialPrice');
+        if (elEss && Number.isFinite(minEss)) elEss.textContent = 'a partir ' + fmt(minEss);
+        const elRiv = document.getElementById('bioKitRivieraPrice');
+        if (elRiv && kRiv) elRiv.textContent = fmt(kRiv.preco_pix);
+        const elVela = document.getElementById('bioVelaPrice');
+        if (elVela && vela) elVela.textContent = fmt(vela.preco_pix);
+        const elDif = document.getElementById('bioDifusorPrice');
+        if (elDif && dif) elDif.textContent = fmt(dif.preco_pix);
+        if (cfg.whatsapp && cfg.whatsapp.numero) {
+          let num = String(cfg.whatsapp.numero).replace(/\D/g, '');
+          if (num.length === 10 || num.length === 11) num = '55' + num;
+          const wppBtn = document.getElementById('bioWhatsappBtn');
+          if (wppBtn && num.length >= 12) {
+            wppBtn.href = wppBtn.href.replace(/wa\.me\/\d+/, 'wa.me/' + num);
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>

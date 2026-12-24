@@ -321,11 +321,11 @@
 
       <!-- Abas de Navegação -->
       <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('pedidos', this)"><i class="fas fa-receipt"></i> Gestão de Pedidos</button>
-        <button class="tab-btn" onclick="switchTab('loja', this)"><i class="fas fa-store"></i> Gerenciador da Loja <span id="tabLojaOosBadge" class="badge badge-cancelado" style="display:none; margin-left:4px;">0</span></button>
-        <button class="tab-btn" onclick="switchTab('clientes', this)"><i class="fas fa-users"></i> Clientes & CRM <span id="tabRecompraBadge" class="badge badge-aguardando" style="display:none; margin-left:4px;">0</span></button>
-        <button class="tab-btn" onclick="switchTab('estoque', this)"><i class="fas fa-warehouse"></i> Estoque Mínimo <span id="tabEstoqueAlertaBadge" class="badge badge-cancelado" style="display:none; margin-left:4px;">0</span></button>
-        <button class="tab-btn" onclick="switchTab('orcamento', this)"><i class="fas fa-calculator"></i> Orçamento & DRE</button>
+        <button class="tab-btn active" data-tab="pedidos" onclick="switchTab('pedidos', this)"><i class="fas fa-receipt"></i> Gestão de Pedidos</button>
+        <button class="tab-btn" data-tab="loja" onclick="switchTab('loja', this)"><i class="fas fa-store"></i> Gerenciador da Loja <span id="tabLojaOosBadge" class="badge badge-cancelado" style="display:none; margin-left:4px;">0</span></button>
+        <button class="tab-btn" data-tab="clientes" onclick="switchTab('clientes', this)"><i class="fas fa-users"></i> Clientes & CRM <span id="tabRecompraBadge" class="badge badge-aguardando" style="display:none; margin-left:4px;">0</span></button>
+        <button class="tab-btn" data-tab="estoque" onclick="switchTab('estoque', this)"><i class="fas fa-warehouse"></i> Estoque Mínimo <span id="tabEstoqueAlertaBadge" class="badge badge-cancelado" style="display:none; margin-left:4px;">0</span></button>
+        <button class="tab-btn" data-tab="orcamento" onclick="switchTab('orcamento', this)"><i class="fas fa-calculator"></i> Orçamento & DRE</button>
       </div>
 
       <!-- ABA 1: GESTÃO DE PEDIDOS -->
@@ -477,9 +477,12 @@
 
           <!-- Form rápido para incluir novo produto -->
           <div class="loja-panel" style="margin-top: 18px;">
-            <div class="loja-panel-title" style="font-size: 1.15rem; margin-bottom: 10px;">
+            <div class="loja-panel-title" style="font-size: 1.15rem; margin-bottom: 6px;">
               <span><i class="fas fa-plus-circle"></i> Incluir Novo Produto no Catálogo</span>
             </div>
+            <p style="font-size:0.74rem; color:var(--text-muted); margin-bottom:10px;">
+              Novos produtos ficam disponíveis imediatamente no <strong>Pedido Manual</strong> e na validação oficial da API. (A vitrine principal exibe os cards diagramados com foto.)
+            </p>
             <div class="loja-new-prod-grid">
               <div>
                 <label style="font-size:0.7rem; font-weight:600; display:block; margin-bottom:4px;">Nome do Produto</label>
@@ -1294,7 +1297,7 @@
 
     function switchTab(tab, btnEl) {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      const targetBtn = btnEl || (typeof event !== "undefined" && event.target ? event.target.closest(".tab-btn") : null);
+      const targetBtn = btnEl || document.querySelector(`.tab-btn[data-tab="${tab}"]`) || (typeof event !== "undefined" && event.target ? event.target.closest(".tab-btn") : null);
       if (targetBtn) targetBtn.classList.add("active");
 
       document.getElementById("tabContentPedidos").style.display = tab === "pedidos" ? "block" : "none";
@@ -1937,10 +1940,11 @@
 
     async function sincronizarCatalogoOficial() {
       try {
+        if (lojaConfigState) return; // /api/loja (Neon) tem prioridade absoluta sobre o JSON estático
         const res = await fetch("/data/catalogo.json", { cache: "no-store" });
         if (!res.ok) return;
         const cat = await res.json();
-        if (cat && cat.pricing_table) {
+        if (!lojaConfigState && cat && cat.pricing_table) {
           MANUAL_PRICES = Object.assign({}, MANUAL_PRICES, cat.pricing_table);
         }
       } catch (e) {}
@@ -2037,7 +2041,12 @@
         const qtd = Math.max(1, parseInt(r.querySelector(".man-item-qtd").value, 10) || 1);
         let unit = MANUAL_PRICES[prod]?.[pagamento] ?? 69.90;
         if (prod.includes("Acendedor") && hasKit) {
-          unit = pagamento === "card" ? 34.90 : 29.90;
+          const ua = lojaConfigState?.ofertas?.upsell_acendedor;
+          const comboCard = parseFloat(ua?.preco_combo_cartao);
+          const comboPix = parseFloat(ua?.preco_combo_pix);
+          unit = pagamento === "card"
+            ? (Number.isFinite(comboCard) ? comboCard : 34.90)
+            : (Number.isFinite(comboPix) ? comboPix : 29.90);
         }
         subtotal += unit * qtd;
       });
@@ -2152,6 +2161,14 @@
       const container = document.getElementById("manItensContainer");
       if (container && container.children.length === 0) {
         adicionarLinhaItemManual();
+      } else if (container) {
+        // Atualiza opções e rótulos de preço caso o admin tenha alterado valores no Gerenciador da Loja
+        const optsHtml = buildManualProductOptionsHtml();
+        container.querySelectorAll(".man-item-produto").forEach(sel => {
+          const prev = sel.value;
+          sel.innerHTML = optsHtml;
+          if (prev) sel.value = prev;
+        });
       }
       const busca = document.getElementById("manBuscarCliente");
       if (busca) busca.value = "";

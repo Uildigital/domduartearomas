@@ -419,7 +419,7 @@
   </noscript>
 
   <!-- Estilos Customizados (minificado e versionado para invalidação imediata de cache) -->
-  <link rel="stylesheet" href="styles.min.css?v=20261224b">
+  <link rel="stylesheet" href="styles.min.css?v=20261224c">
 </head>
 
 <body>
@@ -2296,7 +2296,7 @@
           Economia no PIX: <span id="cartEconomyPix">R$ 0,00</span>
         </div>
         <div style="font-size: 0.78rem; color: var(--color-text-muted); margin-bottom: 14px; text-align: right;">
-          ou no cartão em até 3x sem juros de <span id="cartCardInstallment">R$ 0,00</span>
+          ou no cartão em até <span id="cartCardInstallmentCount">3x</span> sem juros de <span id="cartCardInstallment">R$ 0,00</span>
         </div>
         <button id="checkoutWhatsappBtn" class="btn-checkout-whatsapp">
           <i class="fab fa-whatsapp" style="font-size: 1.25rem;"></i>
@@ -2311,7 +2311,7 @@
           </div>
           <div class="trust-badge-item">
             <i class="fas fa-credit-card"></i>
-            <span>Condições especiais no PIX ou Cartão em até 3x sem juros</span>
+            <span id="cartTrustInstallment">Condições especiais no PIX ou Cartão em até 3x sem juros</span>
           </div>
           <div class="trust-badge-item">
             <i class="fas fa-gift"></i>
@@ -2342,7 +2342,7 @@
   </a>
 
   <!-- Script JS Interativo (Diferido e versionado para invalidação imediata de cache) -->
-  <script src="script.min.js?v=20261224b" defer></script>
+  <script src="script.min.js?v=20261224c" defer></script>
 </body>
 
 </html>
