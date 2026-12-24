@@ -40,6 +40,55 @@ function isProductOutOfStock(title, scent) {
   return t.includes("Vela") || t.includes("Riviera") || t.includes("Grand Luxo");
 }
 
+function isSingleAvulsoItem(title) {
+  const t = String(title || "");
+  if (t.includes("Kit") || t.includes("Acendedor")) return false;
+  return t.includes("Vela") || t.includes("Difusor");
+}
+
+function upgradeAvulsoToEssentialKit(index) {
+  const item = cart[index];
+  if (!item || !isSingleAvulsoItem(item.title)) return;
+  const isVela = item.title.includes("Vela");
+  const newTitle = isVela
+    ? "Kit Essencial Vela (Vela 160g + Sacola Cristal + Cartão)"
+    : "Kit Essencial Difusor (Difusor 200ml + Sacola Cristal + Cartão)";
+  const newImg = isVela
+    ? "assets/produtos/kit-essencial-vela.webp"
+    : "assets/produtos/kit-essencial-difusor.webp";
+
+  if (isProductOutOfStock(newTitle, item.scent)) {
+    alert("Este aroma está temporariamente esgotado no Kit Essencial Vela.");
+    return;
+  }
+
+  const pricing = getItemPricing(newTitle);
+  const existingIdx = cart.findIndex((c, i) => i !== index && c.title === newTitle && c.scent === item.scent);
+  if (existingIdx > -1) {
+    cart[existingIdx].quantity += item.quantity;
+    cart.splice(index, 1);
+  } else {
+    cart[index] = {
+      ...item,
+      title: newTitle,
+      pricePix: pricing.pix,
+      priceCard: pricing.card,
+      diffPix: pricing.diff,
+      image: newImg
+    };
+  }
+  saveCartState();
+  updateCartUI();
+}
+
+function upgradeAllAvulsosToEssential() {
+  for (let i = cart.length - 1; i >= 0; i--) {
+    if (isSingleAvulsoItem(cart[i].title)) {
+      upgradeAvulsoToEssentialKit(i);
+    }
+  }
+}
+
 // Controle de disparo único por sessão para evento ViewContent (Pixel + CAPI)
 const viewedContentKeys = new Set();
 function trackViewContentOnce(key, payload) {
@@ -584,6 +633,10 @@ function updateCartUI() {
     if (cardInstallmentEl) cardInstallmentEl.textContent = "R$ 0,00";
     if (stickyBar) stickyBar.style.display = "none";
     document.body.classList.remove("has-sticky-cart");
+    const giftBoxEmpty = document.getElementById("giftCardOptionBox");
+    const avulsoNoticeEmpty = document.getElementById("avulsoUpgradeNotice");
+    if (giftBoxEmpty) giftBoxEmpty.style.display = "none";
+    if (avulsoNoticeEmpty) avulsoNoticeEmpty.style.display = "none";
     const checkoutBtnEmpty = document.getElementById("checkoutWhatsappBtn");
     if (checkoutBtnEmpty) {
       checkoutBtnEmpty.disabled = false;
@@ -619,10 +672,21 @@ function updateCartUI() {
     const itemCard = itemPricing.card;
     const itemDiff = itemPricing.diff;
     const itemOos = isProductOutOfStock(item.title, item.scent);
+    const isAvulso = isSingleAvulsoItem(item.title);
+    const isKitItem = item.title.includes("Kit");
 
     totalPix += itemPix * item.quantity;
     totalCard += itemCard * item.quantity;
     totalEconomy += itemDiff * item.quantity;
+
+    const packBadgeHtml = isKitItem
+      ? `<div class="cart-item-pack-badge cart-item-pack-badge--kit"><i class="fas fa-gift"></i> Presente pronto: embalagem presenteável + cartão cortesia</div>`
+      : isAvulso
+        ? `<div class="cart-item-pack-badge cart-item-pack-badge--avulso">
+             <span><i class="fas fa-box-open"></i> Produto avulso (sem sacola cristal e sem cartão)</span>
+             ${!itemOos ? `<button type="button" class="btn-inline-upgrade" onclick="upgradeAvulsoToEssentialKit(${index})">Transformar em Kit Essencial (+R$ 12)</button>` : ""}
+           </div>`
+        : "";
 
     const itemEl = document.createElement("div");
     itemEl.className = "cart-item";
@@ -636,6 +700,7 @@ function updateCartUI() {
           </button>
         </div>
         <div class="cart-item-scent">Fragrância: <strong>${item.scent}</strong></div>
+        ${packBadgeHtml}
         ${itemOos ? `<div class="cart-item-oos-badge"><i class="fas fa-exclamation-triangle"></i> Esgotado — remova este item para concluir</div>` : ""}
         
         <div class="cart-item-price-row">
@@ -728,6 +793,26 @@ function updateCartUI() {
     stickyTotalEl.textContent = `${formattedTotalPix} no PIX`;
   }
 
+  // Exibe campo de dedicatória SOMENTE quando há pelo menos 1 Kit na sacola;
+  // Quando há apenas itens avulsos, mostra o aviso claro + botão de upgrade para Kit Essencial (+R$ 12)
+  const giftBoxEl = document.getElementById("giftCardOptionBox");
+  const avulsoNoticeEl = document.getElementById("avulsoUpgradeNotice");
+  const btnUpgradeAllEl = document.getElementById("btnUpgradeAllAvulsos");
+  const hasUpgradeableAvulso = cart.some(item => isSingleAvulsoItem(item.title) && !isProductOutOfStock(item.title, item.scent));
+
+  if (giftBoxEl) {
+    giftBoxEl.style.display = hasKitNow ? "block" : "none";
+  }
+  if (avulsoNoticeEl) {
+    avulsoNoticeEl.style.display = !hasKitNow && hasUpgradeableAvulso ? "block" : "none";
+  }
+  if (btnUpgradeAllEl) {
+    const qtdAvulsos = cart.reduce((acc, i) => acc + (isSingleAvulsoItem(i.title) ? i.quantity : 0), 0);
+    btnUpgradeAllEl.innerHTML = qtdAvulsos > 1
+      ? `<i class="fas fa-gift"></i> Transformar ${qtdAvulsos} itens em Kit Essencial (+R$ 12/un)`
+      : `<i class="fas fa-gift"></i> Transformar em Kit Essencial (+R$ 12,00)`;
+  }
+
   // Bloqueia o botão de finalizar caso exista algum item esgotado salvo anteriormente na sacola
   const checkoutBtn = document.getElementById("checkoutWhatsappBtn");
   const hasOosInCart = cart.some(item => isProductOutOfStock(item.title, item.scent));
@@ -808,7 +893,7 @@ async function proceedToWhatsApp() {
     });
 
     const noteEl = document.getElementById("giftCardNote");
-    const giftNote = noteEl ? noteEl.value.trim() : "";
+    const giftNote = hasKitNow && noteEl ? noteEl.value.trim() : "";
 
     // 1. Criação e Validação do Pedido no Banco Neon Postgres (com atribuição consentida LGPD)
     let codigoPedido = "";
@@ -874,8 +959,15 @@ async function proceedToWhatsApp() {
     cart.forEach(item => {
       const itemPricing = getItemPricing(item.title);
       const itemSubtotal = (itemPricing.pix * item.quantity).toFixed(2).replace('.', ',');
+      const isAvulso = isSingleAvulsoItem(item.title);
+      const isKitItem = item.title.includes("Kit");
       msg += `• Produto: ${item.title}\n`;
       msg += `  Fragrância: ${item.scent}\n`;
+      if (isAvulso) {
+        msg += `  Apresentação: Produto avulso (embalagem simples — sem sacola cristal e sem cartão)\n`;
+      } else if (isKitItem) {
+        msg += `  Apresentação: Kit pronto para presentear (embalagem presenteável + cartão cortesia)\n`;
+      }
       msg += `  Quantidade: ${item.quantity}\n`;
       msg += `  Subtotal no PIX: R$ ${itemSubtotal}\n\n`;
     });
@@ -888,9 +980,13 @@ async function proceedToWhatsApp() {
     msg += `• Bairro:\n`;
     msg += `• Data desejada:\n`;
     msg += `• Forma de pagamento (Pix / Cartão):\n`;
-    msg += `• Cartão personalizado de presente: ${giftNote ? "Sim" : "Sim/Não"}\n`;
-    if (giftNote) {
-      msg += `• Mensagem do cartão: "${giftNote}"\n`;
+    if (hasKitNow) {
+      msg += `• Cartão personalizado de presente (cortesia do kit): ${giftNote ? "Sim" : "Sim/Não"}\n`;
+      if (giftNote) {
+        msg += `• Mensagem do cartão: "${giftNote}"\n`;
+      }
+    } else {
+      msg += `• Embalagem: Produto avulso (uso próprio — sem sacola cristal de presente e sem cartão)\n`;
     }
 
     msg += `\nAguardo a confirmação da disponibilidade e do valor da entrega.`;

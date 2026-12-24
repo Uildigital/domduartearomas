@@ -419,7 +419,7 @@
   </noscript>
 
   <!-- Estilos Customizados (minificado e versionado para invalidação imediata de cache) -->
-  <link rel="stylesheet" href="styles.min.css?v=20261222">
+  <link rel="stylesheet" href="styles.min.css?v=20261224">
 </head>
 
 <body>
@@ -1038,10 +1038,11 @@
       <div class="container">
 
         <div class="section-header">
-          <span class="section-tag">Nossa Coleção</span>
+          <span class="section-tag">Coleção Individual (Avulsos)</span>
           <h2 class="section-title">Velas e Difusores Artesanais</h2>
           <p class="section-desc">
-            Escolha suas fragrâncias favoritas em velas em cera de coco ou difusores aromáticos com varetas de fibra.
+            Itens avulsos para uso próprio (envio em embalagem simples de proteção — não acompanha sacola cristal nem
+            cartão). Vai presentear? <a href="#kits-essenciais" style="color: var(--color-primary); font-weight: 600; text-decoration: underline;">Veja os Kits Essenciais com sacola, laço e cartão (+R$ 12)</a>.
           </p>
         </div>
 
@@ -1073,8 +1074,8 @@
           <div id="grupo-velas" class="catalog-group" data-group="velas">
             <div class="catalog-group-header">
               <div class="catalog-group-heading">
-                <h3 class="catalog-group-title"><i class="fas fa-fire-alt"></i> Velas Aromáticas 160g</h3>
-                <p class="catalog-group-subtitle">Cera vegetal de coco, copo de vidro pesado e pavio de madeira crepitante.</p>
+                <h3 class="catalog-group-title"><i class="fas fa-fire-alt"></i> Velas Aromáticas 160g (Avulsas)</h3>
+                <p class="catalog-group-subtitle">Cera vegetal de coco, copo de vidro pesado e pavio de madeira crepitante. Item avulso (sem sacola cristal e sem cartão).</p>
               </div>
               <span class="catalog-group-price-pill">R$ 69,90 no PIX</span>
             </div>
@@ -1351,8 +1352,8 @@
           <div id="grupo-difusores" class="catalog-group" data-group="difusores">
             <div class="catalog-group-header">
               <div class="catalog-group-heading">
-                <h3 class="catalog-group-title"><i class="fas fa-tint"></i> Difusores de Ambientes 200ml</h3>
-                <p class="catalog-group-subtitle">Frasco de vidro nobre com varetas de fibra condutora para aromatização contínua.</p>
+                <h3 class="catalog-group-title"><i class="fas fa-tint"></i> Difusores de Ambientes 200ml (Avulsos)</h3>
+                <p class="catalog-group-subtitle">Frasco de vidro nobre com varetas de fibra condutora para aromatização contínua. Item avulso (sem sacola cristal e sem cartão).</p>
               </div>
               <span class="catalog-group-price-pill">R$ 79,90 no PIX</span>
             </div>
@@ -1885,8 +1886,8 @@
           <span class="section-tag">Apresentação & Acabamento</span>
           <h2 class="section-title">A Experiência de Receber Dom Duarte</h2>
           <p class="section-desc">
-            Cada pedido é preparado com embalagem estruturada, laço montado e cartão com sua dedicatória. Conheça os
-            detalhes reais dos nossos produtos.
+            Cada kit de presente é preparado com embalagem estruturada, laço montado e cartão com sua dedicatória.
+            Conheça os detalhes reais dos nossos produtos.
           </p>
         </div>
 
@@ -1950,7 +1951,7 @@
             </div>
             <div class="real-proof-pill">
               <i class="fas fa-feather-alt"></i>
-              <span><strong>Cartão manuscrito de cortesia</strong> em todos os presentes</span>
+              <span><strong>Cartão manuscrito de cortesia</strong> em todos os kits de presente</span>
             </div>
             <div class="real-proof-pill">
               <i class="fas fa-motorcycle"></i>
@@ -2241,7 +2242,7 @@
     <div class="cart-drawer">
 
       <div class="cart-header">
-        <h3 class="cart-header-title">Sacola de Presentes</h3>
+        <h3 class="cart-header-title">Sua Sacola</h3>
         <button id="cartCloseBtn" class="cart-close-btn" aria-label="Fechar Sacola">
           <i class="fas fa-times"></i>
         </button>
@@ -2252,12 +2253,12 @@
       </div>
 
       <div class="cart-footer">
-        <!-- Campo de Dedicatória no Cartão (Cortesia) Simples e Direto -->
-        <div class="gift-card-option">
+        <!-- Campo de Dedicatória no Cartão (Exibido somente quando há pelo menos 1 Kit na sacola) -->
+        <div id="giftCardOptionBox" class="gift-card-option" style="display: none;">
           <div class="gift-card-header">
             <label for="giftCardNote" class="gift-card-label">
               <i class="fas fa-feather-alt" style="color: var(--color-gold);"></i>
-              <span>Dedicatória no Cartão (Cortesia)</span>
+              <span>Dedicatória no Cartão do Kit (Cortesia)</span>
             </label>
             <span style="font-size: 0.72rem; color: #1EBE5D; font-weight: 700;">GRÁTIS</span>
           </div>
@@ -2267,6 +2268,20 @@
             <div class="card-preview-label">Prévia do seu cartão manuscrito</div>
             <div id="cardPreviewText" class="card-preview-letter"></div>
           </div>
+        </div>
+
+        <!-- Aviso e Upgrade de 1 clique quando há apenas produtos avulsos na sacola -->
+        <div id="avulsoUpgradeNotice" class="avulso-upgrade-box" style="display: none;">
+          <div class="avulso-upgrade-title">
+            <i class="fas fa-gift"></i> Vai presentear? Transforme em Kit Essencial (+R$ 12)
+          </div>
+          <p class="avulso-upgrade-text">
+            Itens avulsos vão em embalagem simples de proteção (<strong>sem sacola cristal e sem cartão</strong>).
+            Para receber pronto para presente com sacola cristal, laço e cartão manuscrito:
+          </p>
+          <button type="button" id="btnUpgradeAllAvulsos" class="btn-upgrade-essential" onclick="upgradeAllAvulsosToEssential()">
+            <i class="fas fa-sparkles"></i> Transformar em Kit Essencial (+R$ 12/un)
+          </button>
         </div>
 
         <div class="cart-subtotal-row">
@@ -2327,7 +2342,7 @@
   </a>
 
   <!-- Script JS Interativo (Diferido e versionado para invalidação imediata de cache) -->
-  <script src="script.min.js?v=20261222" defer></script>
+  <script src="script.min.js?v=20261224" defer></script>
 </body>
 
 </html>
