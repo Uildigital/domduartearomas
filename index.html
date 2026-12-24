@@ -419,7 +419,7 @@
   </noscript>
 
   <!-- Estilos Customizados (minificado e versionado para invalidação imediata de cache) -->
-  <link rel="stylesheet" href="styles.min.css?v=20261224">
+  <link rel="stylesheet" href="styles.min.css?v=20261224b">
 </head>
 
 <body>
@@ -590,7 +590,7 @@
           </p>
 
           <div style="margin-bottom: 24px; font-weight: 600; color: var(--color-primary-dark); font-size: 1.05rem;">
-            Presentes prontos a partir de <strong style="color: #1EBE5D; font-size: 1.25rem;">R$ 81,90</strong> no PIX
+            Presentes prontos a partir de <strong id="heroMinKitPrice" style="color: #1EBE5D; font-size: 1.25rem;">R$ 81,90</strong> no PIX
           </div>
 
           <div class="hero-cta-group">
@@ -649,17 +649,17 @@
           <a href="#kit-luxo" class="quick-nav-pill">
             <i class="fas fa-gift" style="color: var(--color-gold);"></i>
             <span>Kits Presente</span>
-            <small>R$ 81,90–219</small>
+            <small id="quickNavKitsPrice">R$ 81,90–219</small>
           </a>
           <a href="#grupo-velas" class="quick-nav-pill" onclick="jumpToCatalogGroup('grupo-velas', event)">
             <i class="fas fa-fire-alt" style="color: var(--color-gold);"></i>
             <span>Velas 160g</span>
-            <small>R$ 69,90</small>
+            <small id="quickNavVelasPrice">R$ 69,90</small>
           </a>
           <a href="#grupo-difusores" class="quick-nav-pill" onclick="jumpToCatalogGroup('grupo-difusores', event)">
             <i class="fas fa-tint" style="color: var(--color-gold);"></i>
             <span>Difusores 200ml</span>
-            <small>R$ 79,90</small>
+            <small id="quickNavDifusoresPrice">R$ 79,90</small>
           </a>
           <a href="#catalogo" class="quick-nav-pill" onclick="jumpToCatalogCategory('bestsellers', event)">
             <i class="fas fa-star" style="color: var(--color-gold);"></i>
@@ -683,7 +683,7 @@
         </div>
 
         <!-- OFERTA PRINCIPAL: KIT RIVIERA -->
-        <div id="featuredKitSacolaBox" class="featured-box" data-product-box data-kit-type="sacola"
+        <div id="featuredKitSacolaBox" class="featured-box" data-product-box data-kit-type="sacola" data-product-id="kit_riviera"
           style="margin-bottom: 50px;">
 
           <!-- Mídia do Kit Riviera -->
@@ -802,7 +802,7 @@
         </div>
 
         <!-- OFERTA PREMIUM: KIT GRAND LUXO -->
-        <div id="featuredKitCaixaBox" class="featured-box" data-product-box data-kit-type="caixa">
+        <div id="featuredKitCaixaBox" class="featured-box" data-product-box data-kit-type="caixa" data-product-id="kit_grand_luxo">
 
           <!-- Mídia do Kit Grand Luxo -->
           <div class="featured-media">
@@ -938,7 +938,7 @@
           <div class="essential-kits-grid">
 
             <!-- KIT ESSENCIAL VELA -->
-            <article id="essentialKitVelaBox" class="essential-kit-card" data-product-box data-kit-type="essencial_vela">
+            <article id="essentialKitVelaBox" class="essential-kit-card" data-product-box data-kit-type="essencial_vela" data-product-id="kit_essencial_vela">
               <div class="essential-kit-media">
                 <img src="assets/produtos/kit-essencial-vela.webp"
                   alt="Kit Essencial Vela 160 g Vanilla Bourbon na sacola de presente com laço e cartão em Recife e Jaboatão" loading="lazy" width="800"
@@ -983,7 +983,7 @@
             </article>
 
             <!-- KIT ESSENCIAL DIFUSOR -->
-            <article id="essentialKitDifusorBox" class="essential-kit-card" data-product-box data-kit-type="essencial_difusor">
+            <article id="essentialKitDifusorBox" class="essential-kit-card" data-product-box data-kit-type="essencial_difusor" data-product-id="kit_essencial_difusor">
               <div class="essential-kit-media">
                 <img src="assets/produtos/kit-essencial-difusor.webp"
                   alt="Kit Essencial Difusor 200 ml Lavanda Francesa na sacola de presente com laço e cartão em Recife e Jaboatão" loading="lazy"
@@ -1083,7 +1083,7 @@
             <div class="catalog-grid">
 
           <!-- PRODUTO 1: VELA LAVANDA FRANCESA -->
-          <div class="product-card" data-category="velas" data-bestseller="true" data-product-box>
+          <div class="product-card" data-category="velas" data-bestseller="true" data-product-box data-product-id="vela_160g" data-scent-key="lavanda" data-add-title="Vela Lavanda Francesa 160g" data-add-scent="Lavanda Francesa" data-add-image="assets/produtos/vela-lavanda-2.webp">
             <div class="product-media-box">
               <img src="assets/produtos/vela-lavanda-2.webp" alt="Vela aromática artesanal 160 g Lavanda Francesa para presente pronto em Recife" loading="lazy"
                 width="400" height="400">
@@ -1135,7 +1135,7 @@
           </div>
 
           <!-- PRODUTO 2: VELA VANILLA BOURBON -->
-          <div class="product-card" data-category="velas" data-bestseller="true" data-product-box>
+          <div class="product-card" data-category="velas" data-bestseller="true" data-product-box data-product-id="vela_160g" data-scent-key="vanilla" data-add-title="Vela Vanilla Bourbon 160g" data-add-scent="Vanilla Bourbon" data-add-image="assets/produtos/vela-vanilla-2b.webp">
             <div class="product-media-box">
               <img src="assets/produtos/vela-vanilla-2b.webp" alt="Vela aromática artesanal 160 g Vanilla Bourbon para presente pronto em Jaboatão" loading="lazy"
                 width="400" height="400">
@@ -1187,7 +1187,7 @@
           </div>
 
           <!-- PRODUTO 3: VELA CAPIM-LIMÃO -->
-          <div class="product-card" data-category="velas" data-product-box>
+          <div class="product-card" data-category="velas" data-product-box data-product-id="vela_160g" data-scent-key="capim_limao" data-add-title="Vela Capim-Limão 160g" data-add-scent="Capim-Limão" data-add-image="assets/produtos/vela-capim-limao-2.webp">
             <div class="product-media-box">
               <img src="assets/produtos/vela-capim-limao-2.webp" alt="Vela aromática artesanal 160 g Capim-Limão para presente pronto em Recife" loading="lazy"
                 width="400" height="400">
@@ -1239,7 +1239,7 @@
           </div>
 
           <!-- PRODUTO 4: VELA BAMBOO -->
-          <div class="product-card" data-category="velas" data-product-box>
+          <div class="product-card" data-category="velas" data-product-box data-product-id="vela_160g" data-scent-key="bamboo" data-add-title="Vela Bamboo 160g" data-add-scent="Bamboo" data-add-image="assets/produtos/vela-bamboo-1.webp">
             <div class="product-media-box">
               <img src="assets/produtos/vela-bamboo-1.webp" alt="Vela aromática artesanal 160 g Bamboo para presente pronto em Recife e Jaboatão" loading="lazy" width="400"
                 height="400">
@@ -1290,8 +1290,8 @@
             </div>
           </div>
 
-          <!-- PRODUTO 5: VELA CHÁ BRANCO REAL (TEMPORARIAMENTE ESGOTADA) -->
-          <div class="product-card product-card--oos" data-category="velas" data-product-box>
+          <!-- PRODUTO 5: VELA CHÁ BRANCO REAL (CONTROLE DINÂMICO DE ESTOQUE) -->
+          <div class="product-card product-card--oos" data-category="velas" data-product-box data-product-id="vela_160g" data-scent-key="cha_branco" data-add-title="Vela Chá Branco Real 160g" data-add-scent="Chá Branco Real" data-add-image="assets/produtos/vela-cha-branco-1.webp" data-default-badge="Pavio de Madeira">
             <div class="product-media-box">
               <img src="assets/produtos/vela-cha-branco-1.webp" alt="Vela aromática artesanal 160 g Chá Branco Real para presente pronto em Recife e Jaboatão" loading="lazy"
                 width="400" height="400">
@@ -1361,7 +1361,7 @@
             <div class="catalog-grid">
 
           <!-- PRODUTO 6: DIFUSOR CHÁ BRANCO REAL -->
-          <div class="product-card" data-category="difusores" data-bestseller="true" data-product-box>
+          <div class="product-card" data-category="difusores" data-bestseller="true" data-product-box data-product-id="difusor_200ml" data-scent-key="cha_branco" data-add-title="Difusor Chá Branco Real 200ml" data-add-scent="Chá Branco Real" data-add-image="assets/produtos/difusor-cha-branco-1.webp">
             <div class="product-media-box">
               <img src="assets/produtos/difusor-cha-branco-1.webp" alt="Difusor de ambiente 200 ml Chá Branco Real com varetas pretas, presente pronto em Recife"
                 loading="lazy" width="400" height="400">
@@ -1413,7 +1413,7 @@
           </div>
 
           <!-- PRODUTO 7: DIFUSOR BAMBOO -->
-          <div class="product-card" data-category="difusores" data-product-box>
+          <div class="product-card" data-category="difusores" data-product-box data-product-id="difusor_200ml" data-scent-key="bamboo" data-add-title="Difusor Bamboo 200ml" data-add-scent="Bamboo" data-add-image="assets/produtos/difusor-bamboo-main.webp">
             <div class="product-media-box">
               <img src="assets/produtos/difusor-bamboo-main.webp" alt="Difusor de ambiente 200 ml Bamboo com varetas pretas, presente pronto em Jaboatão" loading="lazy"
                 width="400" height="400">
@@ -1465,7 +1465,7 @@
           </div>
 
           <!-- PRODUTO 8: DIFUSOR CAPIM-LIMÃO -->
-          <div class="product-card" data-category="difusores" data-product-box>
+          <div class="product-card" data-category="difusores" data-product-box data-product-id="difusor_200ml" data-scent-key="capim_limao" data-add-title="Difusor Capim-Limão 200ml" data-add-scent="Capim-Limão" data-add-image="assets/produtos/difusor-capim-limao-1.webp">
             <div class="product-media-box">
               <img src="assets/produtos/difusor-capim-limao-1.webp" alt="Difusor de ambiente 200 ml Capim-Limão com varetas pretas, presente pronto em Recife" loading="lazy"
                 width="400" height="400">
@@ -1517,7 +1517,7 @@
           </div>
 
           <!-- PRODUTO 9: DIFUSOR VANILLA BOURBON -->
-          <div class="product-card" data-category="difusores" data-product-box>
+          <div class="product-card" data-category="difusores" data-product-box data-product-id="difusor_200ml" data-scent-key="vanilla" data-add-title="Difusor Vanilla Bourbon 200ml" data-add-scent="Vanilla Bourbon" data-add-image="assets/produtos/difusor-vanilla-1.webp">
             <div class="product-media-box">
               <img src="assets/produtos/difusor-vanilla-1.webp" alt="Difusor de ambiente 200 ml Vanilla Bourbon com varetas pretas, presente pronto em Jaboatão" loading="lazy"
                 width="400" height="400">
@@ -1569,7 +1569,7 @@
           </div>
 
           <!-- PRODUTO 10: DIFUSOR LAVANDA PROVENÇAL -->
-          <div class="product-card" data-category="difusores" data-product-box>
+          <div class="product-card" data-category="difusores" data-product-box data-product-id="difusor_200ml" data-scent-key="lavanda" data-add-title="Difusor Lavanda Francesa 200ml" data-add-scent="Lavanda Francesa" data-add-image="assets/produtos/difusor-lavanda-1.webp">
             <div class="product-media-box">
               <img src="assets/produtos/difusor-lavanda-1.webp" alt="Difusor de ambiente 200 ml Lavanda Francesa com varetas pretas, presente pronto em Recife e Paiva" loading="lazy"
                 width="400" height="400">
@@ -1636,7 +1636,7 @@
             <div class="catalog-grid">
 
           <!-- PRODUTO 11: ACENDEDOR ELÉTRICO DE PLASMA USB -->
-          <div class="product-card" data-category="acessorios" data-bestseller="true" data-product-box>
+          <div class="product-card" data-category="acessorios" data-bestseller="true" data-product-box data-product-id="acendedor_usb" data-add-title="Acendedor Elétrico de Plasma" data-add-scent="Dourado / Preto" data-add-image="assets/produtos/acendedor-eletrico-dourado.webp">
             <div class="product-media-box">
               <img src="assets/produtos/acendedor-eletrico-dourado.webp" alt="Acendedor elétrico de plasma USB dourado para velas aromáticas em Recife e Jaboatão"
                 loading="lazy" width="400" height="400">
@@ -1999,7 +1999,7 @@
             <p style="font-size: 0.85rem; color: rgba(255,255,255,0.85); margin-bottom: 20px;">
               Consulte a disponibilidade de entrega para o mesmo dia e o valor do frete para o seu bairro pelo WhatsApp.
             </p>
-            <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20a%20disponibilidade%20de%20entrega%20expressa%20para%20o%20meu%20bairro."
+            <a id="whatsappDeliveryBtn" href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20a%20disponibilidade%20de%20entrega%20expressa%20para%20o%20meu%20bairro."
               target="_blank" rel="noopener noreferrer" class="btn-primary"
               style="background-color: var(--color-gold); color: var(--color-primary-dark); font-weight: 700;">
               <span>Consultar Entrega no WhatsApp</span>
@@ -2336,13 +2336,13 @@
   </div>
 
   <!-- 16. BOTÃO FLUTUANTE DO WHATSAPP -->
-  <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20as%20velas%20e%20kits%20da%20Dom%20Duarte."
+  <a id="whatsappFloatBtn" href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20as%20velas%20e%20kits%20da%20Dom%20Duarte."
     target="_blank" rel="noopener noreferrer" class="whatsapp-float-btn" title="Falar com o Atendimento Dom Duarte">
     <i class="fab fa-whatsapp"></i>
   </a>
 
   <!-- Script JS Interativo (Diferido e versionado para invalidação imediata de cache) -->
-  <script src="script.min.js?v=20261224" defer></script>
+  <script src="script.min.js?v=20261224b" defer></script>
 </body>
 
 </html>

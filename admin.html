@@ -191,6 +191,47 @@
     .alert-box { padding: 12px 14px; border-radius: 6px; font-size: 0.82rem; margin-bottom: 16px; line-height: 1.5; }
     .alert-warning { background: #FEF9E7; border: 1px solid #F9E79F; color: #7D6608; }
     .alert-success { background: #E8F8F5; border: 1px solid #A3E4D7; color: #117A65; }
+
+    /* GERENCIADOR DA LOJA (E-COMMERCE) */
+    .loja-sticky-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      background: #FAF8F3; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 18px;
+    }
+    .loja-subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .loja-subtab-btn {
+      background: #FAF8F3; border: 1px solid var(--border); color: var(--text-muted);
+      padding: 8px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: 0.2s;
+      display: inline-flex; align-items: center; gap: 6px; font-family: inherit;
+    }
+    .loja-subtab-btn.active { background: var(--primary); color: #FFF; border-color: var(--primary); }
+    .loja-section-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .loja-panel { background: #FAF8F3; border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .loja-panel-title { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--primary); font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .loja-toggle-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.82rem; font-weight: 600; color: var(--primary); cursor: pointer; }
+    .loja-toggle-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--primary); cursor: pointer; }
+    .stock-matrix-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0;
+      border-bottom: 1px dashed #E5DEC9; flex-wrap: wrap;
+    }
+    .stock-matrix-row:last-child { border-bottom: none; }
+    .stock-ctrl-group { display: flex; align-items: center; gap: 5px; }
+    .stock-qty-input { width: 64px; padding: 5px 6px; text-align: center; border: 1px solid var(--border); border-radius: 6px; font-weight: 700; font-family: inherit; }
+    .wpp-editor-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; align-items: start; }
+    .wpp-preview-shell {
+      background: #E5DDD5; border-radius: 12px; padding: 16px; border: 1px solid #CFC6BC;
+      position: sticky; top: 16px;
+    }
+    .wpp-preview-bubble {
+      background: #DCF8C6; color: #111B21; border-radius: 10px 0 10px 10px; padding: 12px 14px;
+      font-size: 0.78rem; line-height: 1.48; white-space: pre-wrap; box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .loja-new-prod-grid { display: grid; grid-template-columns: 1.8fr 1fr 110px 110px 80px auto; gap: 8px; align-items: end; }
+    @media (max-width: 900px) {
+      .wpp-editor-grid { grid-template-columns: 1fr; }
+      .wpp-preview-shell { position: static; }
+      .loja-new-prod-grid { grid-template-columns: 1fr 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -281,6 +322,7 @@
       <!-- Abas de Navegação -->
       <div class="tabs">
         <button class="tab-btn active" onclick="switchTab('pedidos', this)"><i class="fas fa-receipt"></i> Gestão de Pedidos</button>
+        <button class="tab-btn" onclick="switchTab('loja', this)"><i class="fas fa-store"></i> Gerenciador da Loja <span id="tabLojaOosBadge" class="badge badge-cancelado" style="display:none; margin-left:4px;">0</span></button>
         <button class="tab-btn" onclick="switchTab('clientes', this)"><i class="fas fa-users"></i> Clientes & CRM <span id="tabRecompraBadge" class="badge badge-aguardando" style="display:none; margin-left:4px;">0</span></button>
         <button class="tab-btn" onclick="switchTab('estoque', this)"><i class="fas fa-warehouse"></i> Estoque Mínimo <span id="tabEstoqueAlertaBadge" class="badge badge-cancelado" style="display:none; margin-left:4px;">0</span></button>
         <button class="tab-btn" onclick="switchTab('orcamento', this)"><i class="fas fa-calculator"></i> Orçamento & DRE</button>
@@ -380,7 +422,288 @@
         </div>
       </div>
 
-      <!-- ABA 2: CLIENTES & CRM ATIVO (RECOMPRA 35+ DIAS) -->
+      <!-- ABA 2: GERENCIADOR DA LOJA (E-COMMERCE COMPLETO) -->
+      <div id="tabContentLoja" class="card" style="display: none;">
+        <div class="loja-sticky-bar">
+          <div>
+            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; color: var(--primary); margin-bottom: 2px;">
+              <i class="fas fa-store"></i> Gerenciador da Loja (E-commerce em Tempo Real)
+            </h3>
+            <div id="lojaStatusInfo" style="font-size: 0.76rem; color: var(--text-muted);">
+              Altere preços Pix/Cartão, estoque pronto, Upsell/Downsell e textos do WhatsApp sem mexer em código.
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+            <span id="lojaUnsavedBadge" class="badge badge-aguardando" style="display: none;">Alterações não salvas</span>
+            <button type="button" class="btn-action btn-outline" onclick="carregarLojaConfig()"><i class="fas fa-sync-alt"></i> Recarregar</button>
+            <button type="button" id="btnSalvarLoja" class="btn-action btn-success" style="padding: 10px 18px;" onclick="salvarLojaConfig()">
+              <i class="fas fa-cloud-upload-alt"></i> Salvar e Publicar na Loja
+            </button>
+          </div>
+        </div>
+
+        <div class="loja-subtabs">
+          <button type="button" class="loja-subtab-btn active" onclick="switchLojaSubTab('precos', this)"><i class="fas fa-tags"></i> Preços Pix & Cartão</button>
+          <button type="button" class="loja-subtab-btn" onclick="switchLojaSubTab('estoque_pronto', this)"><i class="fas fa-boxes"></i> Estoque Pronto & Fragrâncias</button>
+          <button type="button" class="loja-subtab-btn" onclick="switchLojaSubTab('ofertas', this)"><i class="fas fa-bolt"></i> Upsell & Downsell</button>
+          <button type="button" class="loja-subtab-btn" onclick="switchLojaSubTab('whatsapp', this)"><i class="fab fa-whatsapp"></i> Textos do WhatsApp</button>
+        </div>
+
+        <!-- SUB-ABA 1: PREÇOS PIX & CARTÃO -->
+        <div id="lojaSubPrecos">
+          <div class="alert-box alert-success" style="margin-bottom: 14px;">
+            <i class="fas fa-check-circle"></i> Tudo que você editar aqui atualiza automaticamente a vitrine (<code>domduarteatelier.com.br</code>), a sacola, o cálculo oficial do servidor e o modal de Pedido Manual.
+          </div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Produto</th>
+                  <th>Categoria</th>
+                  <th style="width: 125px;">Preço PIX (R$)</th>
+                  <th style="width: 125px;">Preço Cartão (R$)</th>
+                  <th>Economia PIX</th>
+                  <th style="width: 90px;">Parcelas</th>
+                  <th>Ativo na Loja</th>
+                  <th style="width: 60px;"></th>
+                </tr>
+              </thead>
+              <tbody id="lojaProdutosTableBody">
+                <tr><td colspan="8" style="text-align:center; padding: 20px; color: var(--text-muted);">Carregando catálogo da loja...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Form rápido para incluir novo produto -->
+          <div class="loja-panel" style="margin-top: 18px;">
+            <div class="loja-panel-title" style="font-size: 1.15rem; margin-bottom: 10px;">
+              <span><i class="fas fa-plus-circle"></i> Incluir Novo Produto no Catálogo</span>
+            </div>
+            <div class="loja-new-prod-grid">
+              <div>
+                <label style="font-size:0.7rem; font-weight:600; display:block; margin-bottom:4px;">Nome do Produto</label>
+                <input type="text" id="novoProdNome" class="form-control" style="width:100%;" placeholder="Ex: Kit Home Spray + Difusor">
+              </div>
+              <div>
+                <label style="font-size:0.7rem; font-weight:600; display:block; margin-bottom:4px;">Categoria</label>
+                <select id="novoProdCat" class="form-control" style="width:100%;">
+                  <option value="Kit Presente">Kit Presente</option>
+                  <option value="Avulso">Avulso</option>
+                  <option value="Acessório">Acessório</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:0.7rem; font-weight:600; display:block; margin-bottom:4px;">PIX (R$)</label>
+                <input type="number" step="0.01" id="novoProdPix" class="form-control" style="width:100%;" placeholder="89.90">
+              </div>
+              <div>
+                <label style="font-size:0.7rem; font-weight:600; display:block; margin-bottom:4px;">Cartão (R$)</label>
+                <input type="number" step="0.01" id="novoProdCartao" class="form-control" style="width:100%;" placeholder="94.90">
+              </div>
+              <div>
+                <label style="font-size:0.7rem; font-weight:600; display:block; margin-bottom:4px;">Parcelas</label>
+                <input type="number" min="1" max="12" id="novoProdParcelas" class="form-control" style="width:100%;" value="3">
+              </div>
+              <button type="button" class="btn-action btn-gold" style="height: 38px;" onclick="adicionarProdutoCustomLoja()">
+                <i class="fas fa-plus"></i> Incluir
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-ABA 2: ESTOQUE DE PRODUTOS PRONTOS & FRAGRÂNCIAS -->
+        <div id="lojaSubEstoquePronto" style="display: none;">
+          <div class="alert-box alert-warning" style="margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span>
+              <i class="fas fa-info-circle"></i> <strong>Bloqueio automático na vitrine:</strong> quando uma fragrância fica com <strong>0</strong> unidades, ela é bloqueada na hora nos produtos correspondentes (ex: Vela Chá Branco = 0 bloqueia Vela + Kit Essencial Vela + Kit Riviera + Kit Grand Luxo em Chá Branco). Ao repor (&gt; 0) e salvar, volta a vender na hora!
+            </span>
+            <button type="button" class="btn-action btn-outline" onclick="switchTab('estoque')"><i class="fas fa-warehouse"></i> Ir para Estoque de Insumos</button>
+          </div>
+          <div id="lojaEstoqueProntoGrid" class="loja-section-grid"></div>
+        </div>
+
+        <!-- SUB-ABA 3: UPSELL & DOWNSELL -->
+        <div id="lojaSubOfertas" style="display: none;">
+          <div class="loja-section-grid">
+            <!-- Upsell 1: Acendedor -->
+            <div class="loja-panel">
+              <div class="loja-panel-title">
+                <span><i class="fas fa-bolt" style="color: var(--gold);"></i> Upsell 1 — Acendedor na Sacola</span>
+              </div>
+              <label class="loja-toggle-row">
+                <input type="checkbox" id="upAcendAtivo" onchange="syncOfertasFromInputs()">
+                <span>Ativar oferta de Acendedor USB dentro da sacola</span>
+              </label>
+              <label class="loja-toggle-row">
+                <input type="checkbox" id="upAcendApenasVela" onchange="syncOfertasFromInputs()">
+                <span>Mostrar apenas quando houver Vela ou Kit com Vela</span>
+              </label>
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                <div class="form-group">
+                  <label>Preço Combo c/ Kit (PIX R$)</label>
+                  <input type="number" step="0.01" id="upAcendComboPix" oninput="syncOfertasFromInputs()">
+                </div>
+                <div class="form-group">
+                  <label>Preço Combo c/ Kit (Cartão R$)</label>
+                  <input type="number" step="0.01" id="upAcendComboCartao" oninput="syncOfertasFromInputs()">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Selo/Badge (quando há Kit na sacola)</label>
+                <input type="text" id="upAcendBadgeKit" oninput="syncOfertasFromInputs()">
+              </div>
+              <div class="form-group">
+                <label>Descrição (quando há Kit na sacola)</label>
+                <input type="text" id="upAcendDescKit" oninput="syncOfertasFromInputs()">
+              </div>
+              <div class="form-group">
+                <label>Selo/Badge (quando há apenas Vela avulsa)</label>
+                <input type="text" id="upAcendBadgeAvulso" oninput="syncOfertasFromInputs()">
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Descrição (quando há apenas Vela avulsa)</label>
+                <input type="text" id="upAcendDescAvulso" oninput="syncOfertasFromInputs()">
+              </div>
+            </div>
+
+            <!-- Upsell 2: Transformar Avulso em Kit Essencial -->
+            <div class="loja-panel">
+              <div class="loja-panel-title">
+                <span><i class="fas fa-gift" style="color: var(--gold);"></i> Upsell 2 — Avulso → Kit Essencial</span>
+              </div>
+              <label class="loja-toggle-row">
+                <input type="checkbox" id="upKitEssAtivo" onchange="syncOfertasFromInputs()">
+                <span>Ativar oferta de upgrade para Kit Essencial na sacola</span>
+              </label>
+              <div class="form-group">
+                <label>Título da Oferta de Upgrade</label>
+                <input type="text" id="upKitEssTitulo" oninput="syncOfertasFromInputs()">
+              </div>
+              <div class="form-group">
+                <label>Texto Explicativo (Clareza Embalagem vs Presente)</label>
+                <textarea id="upKitEssTexto" rows="3" oninput="syncOfertasFromInputs()"></textarea>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Texto do Botão de 1 Clique</label>
+                <input type="text" id="upKitEssBtn" oninput="syncOfertasFromInputs()">
+              </div>
+            </div>
+
+            <!-- Downsell: Oferta de Entrada / Retenção -->
+            <div class="loja-panel">
+              <div class="loja-panel-title">
+                <span><i class="fas fa-hand-holding-heart" style="color: var(--gold);"></i> Downsell — Retenção / Presente de Entrada</span>
+              </div>
+              <label class="loja-toggle-row">
+                <input type="checkbox" id="dsAtivo" onchange="syncOfertasFromInputs()">
+                <span>Ativar Downsell inteligente na sacola</span>
+              </label>
+              <label class="loja-toggle-row">
+                <input type="checkbox" id="dsSacolaVazia" onchange="syncOfertasFromInputs()">
+                <span>Exibir na sacola vazia (opção de entrada abaixo de R$ 100)</span>
+              </label>
+              <label class="loja-toggle-row">
+                <input type="checkbox" id="dsRemoverKit" onchange="syncOfertasFromInputs()">
+                <span>Exibir quando cliente remover Kit Riviera ou Kit Grand Luxo</span>
+              </label>
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                <div class="form-group">
+                  <label>Produto Ofertado</label>
+                  <select id="dsProdutoId" onchange="syncOfertasFromInputs()">
+                    <option value="kit_essencial_difusor">Kit Essencial Difusor</option>
+                    <option value="kit_essencial_vela">Kit Essencial Vela</option>
+                    <option value="difusor_200ml">Difusor 200ml (Avulso)</option>
+                    <option value="vela_160g">Vela 160g (Avulsa)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Fragrância Padrão</label>
+                  <select id="dsAromaPadrao" onchange="syncOfertasFromInputs()">
+                    <option value="Chá Branco Real">Chá Branco Real</option>
+                    <option value="Bamboo">Bamboo</option>
+                    <option value="Lavanda Francesa">Lavanda Francesa</option>
+                    <option value="Vanilla Bourbon">Vanilla Bourbon</option>
+                    <option value="Capim-Limão">Capim-Limão</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Badge / Selo</label>
+                <input type="text" id="dsBadge" oninput="syncOfertasFromInputs()">
+              </div>
+              <div class="form-group">
+                <label>Título do Downsell</label>
+                <input type="text" id="dsTitulo" oninput="syncOfertasFromInputs()">
+              </div>
+              <div class="form-group">
+                <label>Descrição da Oferta</label>
+                <textarea id="dsDesc" rows="2" oninput="syncOfertasFromInputs()"></textarea>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Texto do Botão</label>
+                <input type="text" id="dsBtn" oninput="syncOfertasFromInputs()">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-ABA 4: TEXTOS DO WHATSAPP + PRÉVIA AO VIVO -->
+        <div id="lojaSubWhatsapp" style="display: none;">
+          <div class="wpp-editor-grid">
+            <div class="loja-panel">
+              <div class="loja-panel-title">
+                <span><i class="fab fa-whatsapp" style="color: var(--success);"></i> Textos Enviados ao WhatsApp</span>
+              </div>
+              <div class="form-group">
+                <label>Número do WhatsApp de Atendimento (com DDI 55 + DDD)</label>
+                <input type="text" id="wppNumero" oninput="syncWhatsappFromInputs()" placeholder="5581920047133">
+              </div>
+              <div class="form-group">
+                <label>Saudação Inicial do Pedido</label>
+                <input type="text" id="wppSaudacao" oninput="syncWhatsappFromInputs()">
+              </div>
+              <div class="form-group">
+                <label>Linha "Apresentação" para Item Avulso</label>
+                <input type="text" id="wppApresAvulso" oninput="syncWhatsappFromInputs()">
+              </div>
+              <div class="form-group">
+                <label>Linha "Apresentação" para Kit Presente</label>
+                <input type="text" id="wppApresKit" oninput="syncWhatsappFromInputs()">
+              </div>
+              <div class="form-group">
+                <label>Linha de Embalagem (quando o pedido tem só itens avulsos)</label>
+                <input type="text" id="wppRodapeAvulso" oninput="syncWhatsappFromInputs()">
+              </div>
+              <div class="form-group">
+                <label>Frase de Encerramento do Pedido</label>
+                <textarea id="wppRodapeFinal" rows="2" oninput="syncWhatsappFromInputs()"></textarea>
+              </div>
+              <div class="form-group">
+                <label>Texto do Botão Flutuante de Dúvidas (canto da tela)</label>
+                <input type="text" id="wppMsgFlutuante" oninput="syncWhatsappFromInputs()">
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Texto do Botão "Consultar Entrega no WhatsApp"</label>
+                <input type="text" id="wppMsgEntrega" oninput="syncWhatsappFromInputs()">
+              </div>
+            </div>
+
+            <div class="wpp-preview-shell">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; flex-wrap: wrap;">
+                <strong style="font-size: 0.78rem; color: var(--primary);"><i class="fab fa-whatsapp" style="color: var(--success);"></i> Prévia ao Vivo</strong>
+                <div style="display: flex; gap: 6px;">
+                  <button type="button" id="btnPrevWppAvulso" class="btn-action btn-primary" style="padding: 4px 9px; font-size: 0.72rem;" onclick="setWppPreviewMode('avulso')">Pedido Avulso</button>
+                  <button type="button" id="btnPrevWppKit" class="btn-action btn-outline" style="padding: 4px 9px; font-size: 0.72rem;" onclick="setWppPreviewMode('kit')">Pedido com Kit</button>
+                </div>
+              </div>
+              <div id="wppLivePreviewBubble" class="wpp-preview-bubble"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABA 3: CLIENTES & CRM ATIVO (RECOMPRA 35+ DIAS) -->
       <div id="tabContentClientes" class="card" style="display: none;">
         <div class="card-title">
           <span><i class="fas fa-address-book"></i> Clientes & Rotina de Recompra</span>
@@ -875,6 +1198,7 @@
           carregarPedidos();
           carregarClientes();
           carregarEstoque();
+          carregarLojaConfig();
         } else {
           sessionStorage.removeItem("domduarte_session_token");
           document.getElementById("authOverlay").style.display = "flex";
@@ -921,10 +1245,14 @@
       if (targetBtn) targetBtn.classList.add("active");
 
       document.getElementById("tabContentPedidos").style.display = tab === "pedidos" ? "block" : "none";
+      document.getElementById("tabContentLoja").style.display = tab === "loja" ? "block" : "none";
       document.getElementById("tabContentClientes").style.display = tab === "clientes" ? "block" : "none";
       document.getElementById("tabContentEstoque").style.display = tab === "estoque" ? "block" : "none";
       document.getElementById("tabContentOrcamento").style.display = tab === "orcamento" ? "block" : "none";
 
+      if (tab === "loja" && !lojaConfigState) {
+        carregarLojaConfig();
+      }
       if (tab === "estoque" && estoqueCache.length === 0) {
         carregarEstoque();
       }
@@ -1565,6 +1893,32 @@
       } catch (e) {}
     }
 
+    function buildManualProductOptionsHtml() {
+      const baseOptions = [
+        { key: "Kit Essencial Vela", label: "Kit Essencial Vela" },
+        { key: "Kit Essencial Difusor", label: "Kit Essencial Difusor" },
+        { key: "Kit Riviera", label: "Kit Riviera" },
+        { key: "Kit Riviera (Difusor + Home Spray)", label: "Kit Riviera c/ Home Spray 115ml" },
+        { key: "Kit Grand Luxo", label: "Kit Grand Luxo" },
+        { key: "Vela Aromática 160g", label: "Vela Aromática 160g" },
+        { key: "Difusor 200ml", label: "Difusor 200ml" },
+        { key: "Home Spray 115ml", label: "Home Spray 115ml" },
+        { key: "Acendedor Elétrico de Plasma", label: "Acendedor Elétrico USB" }
+      ];
+      if (lojaConfigState && Array.isArray(lojaConfigState.produtos)) {
+        lojaConfigState.produtos.forEach(p => {
+          if (p.custom && p.chave && !baseOptions.some(o => o.key === p.chave)) {
+            baseOptions.push({ key: p.chave, label: p.nome || p.chave });
+          }
+        });
+      }
+      return baseOptions.map(o => {
+        const pix = MANUAL_PRICES[o.key]?.pix;
+        const suffix = Number.isFinite(pix) ? ` (${fmtBRL(pix)} Pix)` : "";
+        return `<option value="${escapeHtml(o.key)}">${escapeHtml(o.label)}${escapeHtml(suffix)}</option>`;
+      }).join("");
+    }
+
     function adicionarLinhaItemManual(produtoDefault = "Kit Riviera", fragranciaDefault = "Chá Branco Real", qtdDefault = 1) {
       const container = document.getElementById("manItensContainer");
       const row = document.createElement("div");
@@ -1575,15 +1929,7 @@
         <div>
           <label style="font-size:0.7rem; display:block; margin-bottom:3px;">Produto</label>
           <select class="form-control man-item-produto" style="padding:7px 8px; font-size:0.8rem;" onchange="atualizarTotalManual()">
-            <option value="Kit Essencial Vela">Kit Essencial Vela (R$ 81,90 Pix)</option>
-            <option value="Kit Essencial Difusor">Kit Essencial Difusor (R$ 91,90 Pix)</option>
-            <option value="Kit Riviera">Kit Riviera (R$ 169 Pix)</option>
-            <option value="Kit Riviera (Difusor + Home Spray)">Kit Riviera c/ Home Spray 115ml (R$ 169 Pix)</option>
-            <option value="Kit Grand Luxo">Kit Grand Luxo (R$ 219 Pix)</option>
-            <option value="Vela Aromática 160g">Vela Aromática 160g (R$ 69,90)</option>
-            <option value="Difusor 200ml">Difusor 200ml (R$ 79,90)</option>
-            <option value="Home Spray 115ml">Home Spray 115ml (R$ 59,90)</option>
-            <option value="Acendedor Elétrico de Plasma">Acendedor Elétrico USB (R$ 39,90)</option>
+            ${buildManualProductOptionsHtml()}
           </select>
         </div>
         <div>
@@ -1843,6 +2189,7 @@
           carregarPedidos();
           carregarClientes();
           carregarEstoque();
+          carregarLojaConfig();
         } else {
           alert("Erro: " + data.error);
         }
@@ -2255,6 +2602,458 @@
         const data = await res.json();
         if (data.success) carregarEstoque();
       } catch (e) {}
+    }
+
+    // =========================================================================
+    // GERENCIADOR DA LOJA (E-COMMERCE: PREÇOS, ESTOQUE PRONTO, UPSELL/DOWNSELL, WHATSAPP)
+    // =========================================================================
+    let lojaConfigState = null;
+    let wppPreviewMode = "avulso";
+    const AROMAS_META = [
+      { key: "cha_branco", label: "Chá Branco Real" },
+      { key: "bamboo", label: "Bamboo" },
+      { key: "lavanda", label: "Lavanda Francesa" },
+      { key: "vanilla", label: "Vanilla Bourbon" },
+      { key: "capim_limao", label: "Capim-Limão" }
+    ];
+
+    function markLojaDirty(dirty = true) {
+      const badge = document.getElementById("lojaUnsavedBadge");
+      if (badge) badge.style.display = dirty ? "inline-block" : "none";
+    }
+
+    function switchLojaSubTab(sub, btnEl) {
+      document.querySelectorAll(".loja-subtab-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      document.getElementById("lojaSubPrecos").style.display = sub === "precos" ? "block" : "none";
+      document.getElementById("lojaSubEstoquePronto").style.display = sub === "estoque_pronto" ? "block" : "none";
+      document.getElementById("lojaSubOfertas").style.display = sub === "ofertas" ? "block" : "none";
+      document.getElementById("lojaSubWhatsapp").style.display = sub === "whatsapp" ? "block" : "none";
+      if (sub === "whatsapp") renderWppLivePreview();
+    }
+
+    function syncManualPricesFromLoja(cfg) {
+      if (!cfg || !Array.isArray(cfg.produtos)) return;
+      cfg.produtos.forEach(p => {
+        if (!p) return;
+        const pix = parseFloat(p.preco_pix);
+        const card = parseFloat(p.preco_cartao);
+        if (!Number.isFinite(pix) || !Number.isFinite(card)) return;
+        if (p.chave) MANUAL_PRICES[p.chave] = { pix, card };
+        if (p.id === "kit_riviera") MANUAL_PRICES["Kit Riviera (Difusor + Home Spray)"] = { pix, card };
+      });
+    }
+
+    async function carregarLojaConfig() {
+      const statusEl = document.getElementById("lojaStatusInfo");
+      try {
+        const res = await fetch("/api/loja", { cache: "no-store" });
+        const data = await res.json();
+        if (data && data.success && data.config) {
+          lojaConfigState = JSON.parse(JSON.stringify(data.config));
+          syncManualPricesFromLoja(lojaConfigState);
+          renderLojaAll();
+          markLojaDirty(false);
+          if (statusEl) {
+            const dt = data.updated_at ? new Date(data.updated_at).toLocaleString("pt-BR") : "Padrão inicial";
+            statusEl.textContent = `Sincronizado com o servidor (${data.source === "database" ? "Neon Postgres" : "Padrão"}) • Última publicação: ${dt}`;
+          }
+        }
+      } catch (err) {
+        if (statusEl) statusEl.textContent = "Falha ao carregar configurações da loja.";
+      }
+    }
+
+    function updateLojaOosBadge() {
+      const badge = document.getElementById("tabLojaOosBadge");
+      if (!badge || !lojaConfigState) return;
+      const est = lojaConfigState.estoque_produtos_prontos || {};
+      let oosCount = 0;
+      AROMAS_META.forEach(a => {
+        if (Number(est.velas?.[a.key] ?? 0) <= 0) oosCount++;
+        if (Number(est.difusores?.[a.key] ?? 0) <= 0) oosCount++;
+      });
+      if (Number(est.acendedor ?? 0) <= 0) oosCount++;
+      badge.textContent = `${oosCount} esgotado${oosCount === 1 ? "" : "s"}`;
+      badge.style.display = oosCount > 0 ? "inline-block" : "none";
+    }
+
+    function renderLojaAll() {
+      if (!lojaConfigState) return;
+      renderLojaProdutos();
+      renderLojaEstoquePronto();
+      renderLojaOfertas();
+      renderLojaWhatsapp();
+      updateLojaOosBadge();
+    }
+
+    function renderLojaProdutos() {
+      const tbody = document.getElementById("lojaProdutosTableBody");
+      if (!tbody || !lojaConfigState) return;
+      const list = lojaConfigState.produtos || [];
+      tbody.innerHTML = list.map((p, idx) => {
+        const diff = Math.max(0, (parseFloat(p.preco_cartao) || 0) - (parseFloat(p.preco_pix) || 0));
+        return `
+          <tr style="${p.ativo === false ? "opacity: 0.65; background: #FAF7F2;" : ""}">
+            <td>
+              <input type="text" class="form-control" style="width:100%; font-weight:600; padding:6px 8px;" value="${escapeHtml(p.nome)}" oninput="updateLojaProdutoField(${idx}, 'nome', this.value)">
+              <div style="font-size:0.68rem; color:var(--text-muted); margin-top:2px;">ID: <code>${escapeHtml(p.id)}</code></div>
+            </td>
+            <td><span class="badge badge-neutro">${escapeHtml(p.categoria || "Avulso")}</span></td>
+            <td>
+              <input type="number" step="0.01" min="1" class="form-control" style="width:110px; font-weight:700; color:var(--success); padding:6px 8px;" value="${Number(p.preco_pix).toFixed(2)}" oninput="updateLojaProdutoField(${idx}, 'preco_pix', this.value)">
+            </td>
+            <td>
+              <input type="number" step="0.01" min="1" class="form-control" style="width:110px; font-weight:600; padding:6px 8px;" value="${Number(p.preco_cartao).toFixed(2)}" oninput="updateLojaProdutoField(${idx}, 'preco_cartao', this.value)">
+            </td>
+            <td id="lojaProdDiff_${idx}" style="font-size:0.8rem; font-weight:600; color:#168F45;">${fmtBRL(diff)}</td>
+            <td>
+              <input type="number" min="1" max="12" class="form-control" style="width:68px; text-align:center; padding:6px;" value="${parseInt(p.parcelas, 10) || 3}" oninput="updateLojaProdutoField(${idx}, 'parcelas', this.value)">
+            </td>
+            <td>
+              <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-size:0.78rem; font-weight:600;">
+                <input type="checkbox" ${p.ativo !== false ? "checked" : ""} onchange="updateLojaProdutoField(${idx}, 'ativo', this.checked)" style="width:16px; height:16px; accent-color:var(--primary);">
+                <span>${p.ativo !== false ? "Ativo" : "Pausado"}</span>
+              </label>
+            </td>
+            <td>
+              ${p.custom ? `<button type="button" class="btn-action btn-outline" style="padding:5px 8px; color:#D32F2F;" title="Remover produto customizado" onclick="removerProdutoCustomLoja(${idx})"><i class="fas fa-trash-alt"></i></button>` : ""}
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function updateLojaProdutoField(idx, field, val) {
+      if (!lojaConfigState || !lojaConfigState.produtos[idx]) return;
+      const p = lojaConfigState.produtos[idx];
+      if (field === "preco_pix" || field === "preco_cartao") {
+        p[field] = Math.max(0, parseFloat(val) || 0);
+        const diffEl = document.getElementById(`lojaProdDiff_${idx}`);
+        if (diffEl) diffEl.textContent = fmtBRL(Math.max(0, (p.preco_cartao || 0) - (p.preco_pix || 0)));
+      } else if (field === "parcelas") {
+        p.parcelas = Math.min(12, Math.max(1, parseInt(val, 10) || 3));
+      } else if (field === "ativo") {
+        p.ativo = Boolean(val);
+        renderLojaProdutos();
+      } else {
+        p[field] = String(val || "").slice(0, 120);
+      }
+      markLojaDirty(true);
+    }
+
+    function adicionarProdutoCustomLoja() {
+      if (!lojaConfigState) return;
+      const nome = (document.getElementById("novoProdNome")?.value || "").trim();
+      const cat = document.getElementById("novoProdCat")?.value || "Kit Presente";
+      const pix = parseFloat(document.getElementById("novoProdPix")?.value);
+      const cartao = parseFloat(document.getElementById("novoProdCartao")?.value);
+      const parcelas = parseInt(document.getElementById("novoProdParcelas")?.value, 10) || 3;
+
+      if (!nome || !Number.isFinite(pix) || pix <= 0) {
+        alert("Informe o nome do produto e um preço PIX válido.");
+        return;
+      }
+      const cardFinal = Number.isFinite(cartao) && cartao > 0 ? cartao : Number((pix + 5).toFixed(2));
+      const slug = "custom_" + nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 32) + "_" + Date.now().toString().slice(-3);
+
+      lojaConfigState.produtos.push({
+        id: slug,
+        chave: nome,
+        nome,
+        categoria: cat,
+        preco_pix: Number(pix.toFixed(2)),
+        preco_cartao: Number(cardFinal.toFixed(2)),
+        parcelas,
+        ativo: true,
+        custom: true
+      });
+
+      document.getElementById("novoProdNome").value = "";
+      document.getElementById("novoProdPix").value = "";
+      document.getElementById("novoProdCartao").value = "";
+      renderLojaProdutos();
+      markLojaDirty(true);
+    }
+
+    function removerProdutoCustomLoja(idx) {
+      if (!lojaConfigState || !lojaConfigState.produtos[idx]?.custom) return;
+      if (!confirm("Remover este produto personalizado do catálogo?")) return;
+      lojaConfigState.produtos.splice(idx, 1);
+      renderLojaProdutos();
+      markLojaDirty(true);
+    }
+
+    function renderLojaEstoquePronto() {
+      const grid = document.getElementById("lojaEstoqueProntoGrid");
+      if (!grid || !lojaConfigState) return;
+      const est = lojaConfigState.estoque_produtos_prontos || {};
+
+      const renderGroupCard = (groupKey, title, icon, subtitle) => {
+        const grp = est[groupKey] || {};
+        const rows = AROMAS_META.map(a => {
+          const qty = parseInt(grp[a.key] ?? 0, 10) || 0;
+          const badge = qty <= 0
+            ? `<span class="badge badge-cancelado">Esgotado (Bloqueado)</span>`
+            : qty <= 2
+              ? `<span class="badge badge-aguardando">Baixo (${qty})</span>`
+              : `<span class="badge badge-pago">Disponível</span>`;
+          return `
+            <div class="stock-matrix-row">
+              <div>
+                <strong style="font-size:0.84rem;">${escapeHtml(a.label)}</strong>
+                <div style="margin-top:2px;">${badge}</div>
+              </div>
+              <div class="stock-ctrl-group">
+                <button type="button" class="btn-action btn-outline" style="padding:4px 8px;" onclick="alterarEstoquePronto('${groupKey}', '${a.key}', ${Math.max(0, qty - 1)})">−</button>
+                <input type="number" min="0" class="stock-qty-input" value="${qty}" onchange="alterarEstoquePronto('${groupKey}', '${a.key}', this.value)">
+                <button type="button" class="btn-action btn-outline" style="padding:4px 8px; color:var(--success);" onclick="alterarEstoquePronto('${groupKey}', '${a.key}', ${qty + 1})">+</button>
+                ${qty > 0
+                  ? `<button type="button" class="btn-action btn-outline" style="padding:4px 7px; font-size:0.7rem; color:#D32F2F;" title="Zerar e suspender no site" onclick="alterarEstoquePronto('${groupKey}', '${a.key}', 0)">Zerar</button>`
+                  : `<button type="button" class="btn-action btn-success" style="padding:4px 7px; font-size:0.7rem;" title="Repor 5 unidades e liberar no site" onclick="alterarEstoquePronto('${groupKey}', '${a.key}', 5)">+5</button>`
+                }
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="loja-panel">
+            <div class="loja-panel-title">
+              <span><i class="${icon}" style="color:var(--gold);"></i> ${title}</span>
+            </div>
+            <div style="font-size:0.74rem; color:var(--text-muted); margin-bottom:10px;">${subtitle}</div>
+            ${rows}
+          </div>
+        `;
+      };
+
+      const acendQty = parseInt(est.acendedor ?? 0, 10) || 0;
+      const acendCard = `
+        <div class="loja-panel">
+          <div class="loja-panel-title">
+            <span><i class="fas fa-bolt" style="color:var(--gold);"></i> Acessórios (Acendedor USB)</span>
+          </div>
+          <div style="font-size:0.74rem; color:var(--text-muted); margin-bottom:10px;">Controla a venda avulsa e o Upsell 1 dentro da sacola.</div>
+          <div class="stock-matrix-row">
+            <div>
+              <strong style="font-size:0.84rem;">Acendedor Elétrico de Plasma USB</strong>
+              <div style="margin-top:2px;">${acendQty <= 0 ? `<span class="badge badge-cancelado">Esgotado (Bloqueado)</span>` : `<span class="badge badge-pago">Disponível</span>`}</div>
+            </div>
+            <div class="stock-ctrl-group">
+              <button type="button" class="btn-action btn-outline" style="padding:4px 8px;" onclick="alterarEstoqueAcendedor(${Math.max(0, acendQty - 1)})">−</button>
+              <input type="number" min="0" class="stock-qty-input" value="${acendQty}" onchange="alterarEstoqueAcendedor(this.value)">
+              <button type="button" class="btn-action btn-outline" style="padding:4px 8px; color:var(--success);" onclick="alterarEstoqueAcendedor(${acendQty + 1})">+</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      grid.innerHTML =
+        renderGroupCard("velas", "Velas Aromáticas 160g", "fas fa-fire-alt", "Controla Velas avulsas, Kit Essencial Vela, Kit Riviera e Kit Grand Luxo.") +
+        renderGroupCard("difusores", "Difusores de Ambientes 200ml", "fas fa-tint", "Controla Difusores avulsos, Kit Essencial Difusor, Kit Riviera e Kit Grand Luxo.") +
+        renderGroupCard("home_spray", "Home Spray 115ml", "fas fa-spray-can", "Estoque interno para vendas no WhatsApp/Admin (e futura vitrine).") +
+        acendCard;
+    }
+
+    function alterarEstoquePronto(groupKey, aromaKey, newVal) {
+      if (!lojaConfigState) return;
+      const qty = Math.max(0, parseInt(newVal, 10) || 0);
+      if (!lojaConfigState.estoque_produtos_prontos[groupKey]) lojaConfigState.estoque_produtos_prontos[groupKey] = {};
+      lojaConfigState.estoque_produtos_prontos[groupKey][aromaKey] = qty;
+      renderLojaEstoquePronto();
+      updateLojaOosBadge();
+      markLojaDirty(true);
+    }
+
+    function alterarEstoqueAcendedor(newVal) {
+      if (!lojaConfigState) return;
+      lojaConfigState.estoque_produtos_prontos.acendedor = Math.max(0, parseInt(newVal, 10) || 0);
+      renderLojaEstoquePronto();
+      updateLojaOosBadge();
+      markLojaDirty(true);
+    }
+
+    function renderLojaOfertas() {
+      if (!lojaConfigState || !lojaConfigState.ofertas) return;
+      const ua = lojaConfigState.ofertas.upsell_acendedor || {};
+      const uk = lojaConfigState.ofertas.upsell_kit_essencial || {};
+      const ds = lojaConfigState.ofertas.downsell || {};
+
+      document.getElementById("upAcendAtivo").checked = ua.ativo !== false;
+      document.getElementById("upAcendApenasVela").checked = ua.apenas_com_vela !== false;
+      document.getElementById("upAcendComboPix").value = Number(ua.preco_combo_pix ?? 29.90).toFixed(2);
+      document.getElementById("upAcendComboCartao").value = Number(ua.preco_combo_cartao ?? 34.90).toFixed(2);
+      document.getElementById("upAcendBadgeKit").value = ua.badge_kit || "";
+      document.getElementById("upAcendDescKit").value = ua.descricao_kit || "";
+      document.getElementById("upAcendBadgeAvulso").value = ua.badge_avulso || "";
+      document.getElementById("upAcendDescAvulso").value = ua.descricao_avulso || "";
+
+      document.getElementById("upKitEssAtivo").checked = uk.ativo !== false;
+      document.getElementById("upKitEssTitulo").value = uk.titulo || "";
+      document.getElementById("upKitEssTexto").value = uk.texto || "";
+      document.getElementById("upKitEssBtn").value = uk.texto_botao || "";
+
+      document.getElementById("dsAtivo").checked = ds.ativo !== false;
+      document.getElementById("dsSacolaVazia").checked = ds.exibir_sacola_vazia !== false;
+      document.getElementById("dsRemoverKit").checked = ds.exibir_ao_remover_kit !== false;
+      document.getElementById("dsProdutoId").value = ds.produto_id || "kit_essencial_difusor";
+      document.getElementById("dsAromaPadrao").value = ds.aroma_padrao || "Chá Branco Real";
+      document.getElementById("dsBadge").value = ds.badge || "";
+      document.getElementById("dsTitulo").value = ds.titulo || "";
+      document.getElementById("dsDesc").value = ds.descricao || "";
+      document.getElementById("dsBtn").value = ds.texto_botao || "";
+    }
+
+    function syncOfertasFromInputs() {
+      if (!lojaConfigState) return;
+      lojaConfigState.ofertas = {
+        upsell_acendedor: {
+          ativo: document.getElementById("upAcendAtivo").checked,
+          apenas_com_vela: document.getElementById("upAcendApenasVela").checked,
+          preco_combo_pix: parseFloat(document.getElementById("upAcendComboPix").value) || 29.90,
+          preco_combo_cartao: parseFloat(document.getElementById("upAcendComboCartao").value) || 34.90,
+          badge_kit: document.getElementById("upAcendBadgeKit").value,
+          descricao_kit: document.getElementById("upAcendDescKit").value,
+          badge_avulso: document.getElementById("upAcendBadgeAvulso").value,
+          descricao_avulso: document.getElementById("upAcendDescAvulso").value
+        },
+        upsell_kit_essencial: {
+          ativo: document.getElementById("upKitEssAtivo").checked,
+          titulo: document.getElementById("upKitEssTitulo").value,
+          texto: document.getElementById("upKitEssTexto").value,
+          texto_botao: document.getElementById("upKitEssBtn").value
+        },
+        downsell: {
+          ativo: document.getElementById("dsAtivo").checked,
+          exibir_sacola_vazia: document.getElementById("dsSacolaVazia").checked,
+          exibir_ao_remover_kit: document.getElementById("dsRemoverKit").checked,
+          produto_id: document.getElementById("dsProdutoId").value,
+          aroma_padrao: document.getElementById("dsAromaPadrao").value,
+          badge: document.getElementById("dsBadge").value,
+          titulo: document.getElementById("dsTitulo").value,
+          descricao: document.getElementById("dsDesc").value,
+          texto_botao: document.getElementById("dsBtn").value
+        }
+      };
+      markLojaDirty(true);
+    }
+
+    function renderLojaWhatsapp() {
+      if (!lojaConfigState || !lojaConfigState.whatsapp) return;
+      const w = lojaConfigState.whatsapp;
+      document.getElementById("wppNumero").value = w.numero || "5581920047133";
+      document.getElementById("wppSaudacao").value = w.saudacao_inicial || "";
+      document.getElementById("wppApresAvulso").value = w.apresentacao_avulso || "";
+      document.getElementById("wppApresKit").value = w.apresentacao_kit || "";
+      document.getElementById("wppRodapeAvulso").value = w.rodape_embalagem_avulso || "";
+      document.getElementById("wppRodapeFinal").value = w.rodape_final || "";
+      document.getElementById("wppMsgFlutuante").value = w.msg_botao_flutuante || "";
+      document.getElementById("wppMsgEntrega").value = w.msg_entrega || "";
+      renderWppLivePreview();
+    }
+
+    function syncWhatsappFromInputs() {
+      if (!lojaConfigState) return;
+      lojaConfigState.whatsapp = {
+        numero: document.getElementById("wppNumero").value.replace(/\D/g, ""),
+        saudacao_inicial: document.getElementById("wppSaudacao").value,
+        apresentacao_avulso: document.getElementById("wppApresAvulso").value,
+        apresentacao_kit: document.getElementById("wppApresKit").value,
+        rodape_embalagem_avulso: document.getElementById("wppRodapeAvulso").value,
+        rodape_final: document.getElementById("wppRodapeFinal").value,
+        msg_botao_flutuante: document.getElementById("wppMsgFlutuante").value,
+        msg_entrega: document.getElementById("wppMsgEntrega").value
+      };
+      renderWppLivePreview();
+      markLojaDirty(true);
+    }
+
+    function setWppPreviewMode(mode) {
+      wppPreviewMode = mode;
+      const bAv = document.getElementById("btnPrevWppAvulso");
+      const bKt = document.getElementById("btnPrevWppKit");
+      if (bAv && bKt) {
+        bAv.className = mode === "avulso" ? "btn-action btn-primary" : "btn-action btn-outline";
+        bKt.className = mode === "kit" ? "btn-action btn-primary" : "btn-action btn-outline";
+        bAv.style.cssText = "padding: 4px 9px; font-size: 0.72rem;";
+        bKt.style.cssText = "padding: 4px 9px; font-size: 0.72rem;";
+      }
+      renderWppLivePreview();
+    }
+
+    function renderWppLivePreview() {
+      const bubble = document.getElementById("wppLivePreviewBubble");
+      if (!bubble || !lojaConfigState) return;
+      const w = lojaConfigState.whatsapp || {};
+      const isKit = wppPreviewMode === "kit";
+      const prodObj = (lojaConfigState.produtos || []).find(p => p.id === (isKit ? "kit_riviera" : "vela_160g")) || { preco_pix: isKit ? 169 : 69.9, preco_cartao: isKit ? 179 : 74.9, parcelas: 3 };
+      const pix = parseFloat(prodObj.preco_pix) || 0;
+      const card = parseFloat(prodObj.preco_cartao) || 0;
+      const eco = Math.max(0, card - pix);
+      const parc = parseInt(prodObj.parcelas, 10) || 3;
+
+      let text = `${w.saudacao_inicial || ""}\n\n*Pedido:* DD-000099\n\n*Meu pedido:*\n`;
+      if (isKit) {
+        text += `• Produto: Kit Riviera (Sacola Cristal com Alça de Couro Sintético + Vela + Difusor)\n`;
+        text += `  Fragrância: Lavanda Francesa\n`;
+        text += `  Apresentação: ${w.apresentacao_kit || ""}\n`;
+      } else {
+        text += `• Produto: Vela Lavanda Francesa 160g\n`;
+        text += `  Fragrância: Lavanda Francesa\n`;
+        text += `  Apresentação: ${w.apresentacao_avulso || ""}\n`;
+      }
+      text += `  Quantidade: 1\n  Subtotal no PIX: ${fmtBRL(pix)}\n\n`;
+      text += `*Totais do pedido:*\n`;
+      text += `• Total no PIX: ${fmtBRL(pix)} (Economia de ${fmtBRL(eco)})\n`;
+      text += `• Total no cartão: ${fmtBRL(card)} (em até ${parc}x sem juros de ${fmtBRL(card / parc)})\n\n`;
+      text += `*Informações para entrega:*\n• Bairro:\n• Data desejada:\n• Forma de pagamento (Pix / Cartão):\n`;
+      if (isKit) {
+        text += `• Cartão personalizado de presente (cortesia do kit): Sim\n• Mensagem do cartão: "Feliz aniversário!"\n`;
+      } else {
+        text += `• Embalagem: ${w.rodape_embalagem_avulso || ""}\n`;
+      }
+      text += `\n${w.rodape_final || ""}`;
+
+      bubble.textContent = text;
+    }
+
+    async function salvarLojaConfig() {
+      if (!lojaConfigState) return;
+      const token = sessionStorage.getItem("domduarte_session_token");
+      const btn = document.getElementById("btnSalvarLoja");
+      const statusEl = document.getElementById("lojaStatusInfo");
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Publicando...`;
+      }
+      try {
+        const res = await fetch("/api/loja", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json", "X-Session-Token": token },
+          body: JSON.stringify({ config: lojaConfigState })
+        });
+        const data = await res.json();
+        if (data.success && data.config) {
+          lojaConfigState = JSON.parse(JSON.stringify(data.config));
+          syncManualPricesFromLoja(lojaConfigState);
+          renderLojaAll();
+          markLojaDirty(false);
+          if (statusEl) {
+            statusEl.textContent = `Publicado com sucesso no Neon Postgres em ${new Date().toLocaleTimeString("pt-BR")}! A loja já está atualizada.`;
+          }
+          alert("Configurações da loja salvas e publicadas em tempo real!");
+        } else {
+          alert("Erro ao salvar: " + (data.error || "tente novamente."));
+        }
+      } catch (err) {
+        alert("Falha de conexão ao salvar configurações da loja.");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = `<i class="fas fa-cloud-upload-alt"></i> Salvar e Publicar na Loja`;
+        }
+      }
     }
 
     // Inicialização

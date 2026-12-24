@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import fs from 'fs';
 import { neon } from '@neondatabase/serverless';
 import { verifySessionToken, extractSessionToken, applySecureCors } from './auth.js';
+import { loadLojaConfigFromDb, DEFAULT_LOJA_CONFIG } from './loja.js';
 
 // Tabela oficial de preços no servidor carregada da fonte única data/catalogo.json
 const FALLBACK_PRICING_TABLE = {
@@ -28,21 +29,161 @@ try {
   console.warn('Aviso: usando tabela fallback de preços:', catalogErr.message);
 }
 
-function getOfficialPrice(title, formaPagamento = 'pix', hasKit = false) {
-  let item = null;
-  if (title.includes("Essencial") && title.includes("Vela")) item = PRICING_TABLE["Kit Essencial Vela"];
-  else if (title.includes("Essencial") && title.includes("Difusor")) item = PRICING_TABLE["Kit Essencial Difusor"];
-  else if (title.includes("Riviera") && title.includes("Home Spray")) item = PRICING_TABLE["Kit Riviera (Difusor + Home Spray)"];
-  else if (title.includes("Riviera")) item = PRICING_TABLE["Kit Riviera"];
-  else if (title.includes("Grand Luxo")) item = PRICING_TABLE["Kit Grand Luxo"];
-  else if (title.includes("Home Spray")) item = PRICING_TABLE["Home Spray 115ml"] || PRICING_TABLE["Home Spray 200ml"];
-  else if (title.includes("Vela")) item = PRICING_TABLE["Vela Aromática 160g"];
-  else if (title.includes("Difusor")) item = PRICING_TABLE["Difusor 200ml"];
-  else if (title.includes("Acendedor")) {
-    if (hasKit) {
-      item = PRICING_TABLE["Acendedor Elétrico (Combo Kit Presente)"];
-    } else {
-      item = PRICING_TABLE["Acendedor Elétrico de Plasma"];
+function buildDynamicPricingTable(lojaConfig) {
+  const table = { ...PRICING_TABLE };
+  const cfg = lojaConfig && typeof lojaConfig === 'object' ? lojaConfig : DEFAULT_LOJA_CONFIG;
+  if (Array.isArray(cfg.produtos)) {
+    for (const p of cfg.produtos) {
+      if (!p || (!p.chave && !p.nome)) continue;
+      const pix = parseFloat(p.preco_pix);
+      const card = parseFloat(p.preco_cartao);
+      if (!Number.isFinite(pix) || !Number.isFinite(card)) continue;
+      const entry = {
+        pix: Number(pix.toFixed(2)),
+        card: Number(card.toFixed(2)),
+        diff: Number(Math.max(0, card - pix).toFixed(2))
+      };
+      if (p.chave) table[p.chave] = entry;
+      if (p.nome) table[p.nome] = entry;
+      if (p.id === 'kit_riviera') {
+        table['Kit Riviera (Difusor + Home Spray)'] = entry;
+      }
+    }
+  }
+  const ua = cfg.ofertas?.upsell_acendedor;
+  if (ua && Number.isFinite(parseFloat(ua.preco_combo_pix)) && Number.isFinite(parseFloat(ua.preco_combo_cartao))) {
+    const cPix = Number(parseFloat(ua.preco_combo_pix).toFixed(2));
+    const cCard = Number(parseFloat(ua.preco_combo_cartao).toFixed(2));
+    table['Acendedor Elétrico (Combo Kit Presente)'] = {
+      pix: cPix,
+      card: cCard,
+      diff: Number(Math.max(0, cCard - cPix).toFixed(2))
+    };
+  }
+  return table;
+}
+
+function getScentKeyServer(text) {
+  const s = String(text || '').toLowerCase();
+  if (/ch[aá]\s*branco/.test(s)) return 'cha_branco';
+  if (/bamboo|bambu/.test(s)) return 'bamboo';
+  if (/lavanda/.test(s)) return 'lavanda';
+  if (/vanilla|baunilha/.test(s)) return 'vanilla';
+  if (/capim/.test(s)) return 'capim_limao';
+  return null;
+}
+
+function checkItemAvailabilityServer(item, lojaConfig) {
+  const cfg = lojaConfig && typeof lojaConfig === 'object' ? lojaConfig : DEFAULT_LOJA_CONFIG;
+  const est = cfg.estoque_produtos_prontos || DEFAULT_LOJA_CONFIG.estoque_produtos_prontos;
+  const produtos = Array.isArray(cfg.produtos) ? cfg.produtos : DEFAULT_LOJA_CONFIG.produtos;
+  const findProd = (id) => produtos.find(p => p.id === id);
+
+  const title = String(item.title || item.nome || '');
+  const scentText = String(item.scent || item.fragrancia || title);
+  const scentKey = getScentKeyServer(scentText) || getScentKeyServer(title);
+
+  // Acendedor
+  if (title.includes('Acendedor')) {
+    const prod = findProd('acendedor_usb');
+    if (prod && prod.ativo === false) return 'O Acendedor Elétrico de Plasma está temporariamente pausado na loja.';
+    if (Number(est.acendedor ?? 0) <= 0) return 'O Acendedor Elétrico de Plasma está temporariamente esgotado.';
+    return null;
+  }
+
+  // Kit Essencial Vela
+  if (title.includes('Essencial') && title.includes('Vela')) {
+    const prod = findProd('kit_essencial_vela');
+    if (prod && prod.ativo === false) return 'O Kit Essencial Vela está temporariamente indisponível.';
+    if (scentKey && Number(est.velas?.[scentKey] ?? 0) <= 0) {
+      return `A Vela ${scentText} está temporariamente esgotada neste kit. Escolha outra fragrância disponível.`;
+    }
+    return null;
+  }
+
+  // Kit Essencial Difusor
+  if (title.includes('Essencial') && title.includes('Difusor')) {
+    const prod = findProd('kit_essencial_difusor');
+    if (prod && prod.ativo === false) return 'O Kit Essencial Difusor está temporariamente indisponível.';
+    if (scentKey && Number(est.difusores?.[scentKey] ?? 0) <= 0) {
+      return `O Difusor ${scentText} está temporariamente esgotado neste kit. Escolha outra fragrância disponível.`;
+    }
+    return null;
+  }
+
+  // Kit Riviera (Difusor + Home Spray)
+  if (title.includes('Riviera') && title.includes('Home Spray')) {
+    if (scentKey && Number(est.difusores?.[scentKey] ?? 0) <= 0) {
+      return `O Difusor ${scentText} está temporariamente esgotado.`;
+    }
+    return null;
+  }
+
+  // Kit Riviera / Kit Grand Luxo (levam Vela + Difusor)
+  if (title.includes('Riviera') || title.includes('Grand Luxo')) {
+    const prodId = title.includes('Grand Luxo') ? 'kit_grand_luxo' : 'kit_riviera';
+    const prod = findProd(prodId);
+    if (prod && prod.ativo === false) return `${prod.chave || title} está temporariamente indisponível.`;
+    if (scentKey && Number(est.velas?.[scentKey] ?? 0) <= 0) {
+      return `A Vela ${scentText} está temporariamente esgotada neste kit. Escolha outra fragrância disponível.`;
+    }
+    if (scentKey && Number(est.difusores?.[scentKey] ?? 0) <= 0) {
+      return `O Difusor ${scentText} está temporariamente esgotado neste kit. Escolha outra fragrância disponível.`;
+    }
+    return null;
+  }
+
+  // Home Spray
+  if (title.includes('Home Spray')) {
+    const prod = findProd('home_spray_115ml');
+    if (prod && prod.ativo === false) return 'O Home Spray 115ml ainda não está liberado para compra na vitrine.';
+    if (scentKey && Number(est.home_spray?.[scentKey] ?? 0) <= 0) {
+      return `O Home Spray ${scentText} está temporariamente esgotado.`;
+    }
+    return null;
+  }
+
+  // Vela Avulsa
+  if (title.includes('Vela')) {
+    const prod = findProd('vela_160g');
+    if (prod && prod.ativo === false) return 'As Velas Aromáticas 160g estão temporariamente pausadas.';
+    if (scentKey && Number(est.velas?.[scentKey] ?? 0) <= 0) {
+      return `A Vela ${scentText} está temporariamente esgotada. Escolha outra fragrância disponível.`;
+    }
+    return null;
+  }
+
+  // Difusor Avulso
+  if (title.includes('Difusor')) {
+    const prod = findProd('difusor_200ml');
+    if (prod && prod.ativo === false) return 'Os Difusores 200ml estão temporariamente pausados.';
+    if (scentKey && Number(est.difusores?.[scentKey] ?? 0) <= 0) {
+      return `O Difusor ${scentText} está temporariamente esgotado. Escolha outra fragrância disponível.`;
+    }
+    return null;
+  }
+
+  return null;
+}
+
+function getOfficialPrice(title, formaPagamento = 'pix', hasKit = false, pricingTable = PRICING_TABLE) {
+  const table = pricingTable || PRICING_TABLE;
+  let item = table[title] || null;
+  if (!item) {
+    if (title.includes("Essencial") && title.includes("Vela")) item = table["Kit Essencial Vela"];
+    else if (title.includes("Essencial") && title.includes("Difusor")) item = table["Kit Essencial Difusor"];
+    else if (title.includes("Riviera") && title.includes("Home Spray")) item = table["Kit Riviera (Difusor + Home Spray)"];
+    else if (title.includes("Riviera")) item = table["Kit Riviera"];
+    else if (title.includes("Grand Luxo")) item = table["Kit Grand Luxo"];
+    else if (title.includes("Home Spray")) item = table["Home Spray 115ml"] || table["Home Spray 200ml"];
+    else if (title.includes("Vela")) item = table["Vela Aromática 160g"];
+    else if (title.includes("Difusor")) item = table["Difusor 200ml"];
+    else if (title.includes("Acendedor")) {
+      if (hasKit) {
+        item = table["Acendedor Elétrico (Combo Kit Presente)"];
+      } else {
+        item = table["Acendedor Elétrico de Plasma"];
+      }
     }
   }
 
@@ -663,24 +804,26 @@ export default async function handler(req, res) {
         return res.status(400).json({ success: false, error: 'A lista de produtos é obrigatória.' });
       }
 
-      // Bloqueio de segurança para itens temporariamente esgotados em pedidos públicos do site
+      // Carrega configuração dinâmica da loja (preços Pix/Cartão + estoque pronto) com fallback seguro
+      let liveLojaConfig = DEFAULT_LOJA_CONFIG;
+      try {
+        const loaded = await loadLojaConfigFromDb(sql);
+        if (loaded && loaded.config) liveLojaConfig = loaded.config;
+      } catch (lojaErr) {
+        console.warn('Aviso: usando configuração padrão da loja no pedido:', lojaErr.message);
+      }
+      const dynamicPricing = buildDynamicPricingTable(liveLojaConfig);
+
+      // Bloqueio dinâmico de itens esgotados/pausados em pedidos públicos do site
       if (origem !== 'manual_whatsapp') {
-        const itemEsgotado = itens.find(item => {
-          const title = String(item.title || item.nome || '');
-          const scent = String(item.scent || item.fragrancia || title);
-          const isChaBranco = /ch[aá]\s*branco/i.test(scent) || /ch[aá]\s*branco/i.test(title);
-          if (!isChaBranco) return false;
-          if (title.includes('Acendedor')) return false;
-          if (title.includes('Essencial') && title.includes('Difusor')) return false;
-          if (title.includes('Difusor') && !title.includes('Vela') && !title.includes('Riviera') && !title.includes('Grand Luxo')) return false;
-          if (title.includes('Riviera') && title.includes('Home Spray')) return false;
-          return title.includes('Vela') || title.includes('Riviera') || title.includes('Grand Luxo');
-        });
-        if (itemEsgotado) {
-          return res.status(409).json({
-            success: false,
-            error: 'A Vela Chá Branco Real está temporariamente esgotada neste produto. Escolha outra fragrância disponível.'
-          });
+        for (const item of itens) {
+          const erroDisp = checkItemAvailabilityServer(item, liveLojaConfig);
+          if (erroDisp) {
+            return res.status(409).json({
+              success: false,
+              error: erroDisp
+            });
+          }
         }
       }
 
@@ -696,7 +839,7 @@ export default async function handler(req, res) {
         const title = item.title || item.nome || 'Produto Dom Duarte';
         const scent = item.scent || item.fragrancia || 'Chá Branco Real';
         const quantity = Math.max(1, parseInt(item.quantity || item.quantidade, 10) || 1);
-        const precoUnitarioOficial = getOfficialPrice(title, forma_pagamento, hasKit);
+        const precoUnitarioOficial = getOfficialPrice(title, forma_pagamento, hasKit, dynamicPricing);
         const subtotalItem = precoUnitarioOficial * quantity;
 
         valorProdutosCalculado += subtotalItem;

@@ -3580,6 +3580,82 @@ button {
   background-color: var(--color-primary-dark);
 }
 
+/* Box de Downsell na Sacola (Oferta de Entrada / Retenção) */
+.cart-downsell-box {
+  background: linear-gradient(135deg, #F9F6F0 0%, #EFE8D9 100%);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  margin-top: 12px;
+  text-align: left;
+}
+
+.cart-downsell-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-primary);
+  background: rgba(197, 168, 128, 0.25);
+  padding: 3px 8px;
+  border-radius: 12px;
+  margin-bottom: 6px;
+}
+
+.cart-downsell-title {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  margin-bottom: 4px;
+  line-height: 1.25;
+}
+
+.cart-downsell-desc {
+  font-size: 0.76rem;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+
+.cart-downsell-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cart-downsell-price {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #168F45;
+}
+
+.cart-downsell-price small {
+  font-weight: 500;
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+}
+
+.btn-downsell-add {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.btn-downsell-add:hover {
+  background-color: var(--color-gold);
+}
+
+
 
 
 
