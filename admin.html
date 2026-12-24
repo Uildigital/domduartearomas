@@ -466,7 +466,7 @@
                   <th>Economia PIX</th>
                   <th style="width: 90px;">Parcelas</th>
                   <th>Ativo na Loja</th>
-                  <th style="width: 60px;"></th>
+                  <th style="width: 120px;">Ações</th>
                 </tr>
               </thead>
               <tbody id="lojaProdutosTableBody">
@@ -808,6 +808,59 @@
         </div>
       </div>
 
+    </div>
+  </div>
+
+  <!-- MODAL: EDITAR PRODUTO DA LOJA -->
+  <div id="modalEditarProdutoLoja" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fas fa-edit"></i> Editar Produto da Loja</h3>
+        <button class="modal-close" onclick="fecharModal('modalEditarProdutoLoja')">&times;</button>
+      </div>
+      <form id="formEditarProdutoLoja" onsubmit="salvarEdicaoProdutoModal(event)">
+        <input type="hidden" id="editLojaProdIdx">
+        <div class="form-group">
+          <label>Nome do Produto *</label>
+          <input type="text" id="editLojaProdNome" required maxlength="120" class="form-control">
+          <div style="font-size:0.72rem; color:var(--text-muted); margin-top:4px;">Identificador: <code id="editLojaProdIdLabel"></code></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="form-group">
+            <label>Categoria</label>
+            <select id="editLojaProdCat" class="form-control">
+              <option value="Kit Presente">Kit Presente</option>
+              <option value="Avulso">Avulso</option>
+              <option value="Acessório">Acessório</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Parcelas sem Juros (Cartão)</label>
+            <input type="number" id="editLojaProdParcelas" min="1" max="12" required class="form-control" oninput="atualizarPreviewModalProdutoLoja()">
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="form-group">
+            <label>Preço no PIX (R$) *</label>
+            <input type="number" step="0.01" min="1" id="editLojaProdPix" required class="form-control" style="font-weight:700; color:var(--success);" oninput="atualizarPreviewModalProdutoLoja()">
+          </div>
+          <div class="form-group">
+            <label>Preço no Cartão (R$) *</label>
+            <input type="number" step="0.01" min="1" id="editLojaProdCartao" required class="form-control" style="font-weight:600;" oninput="atualizarPreviewModalProdutoLoja()">
+          </div>
+        </div>
+        <div id="editLojaProdResumo" style="background:#FAF8F3; border:1px solid var(--border); border-radius:8px; padding:10px 12px; font-size:0.8rem; color:var(--primary); margin-bottom:14px;"></div>
+        <label class="loja-toggle-row" style="margin-bottom: 16px;">
+          <input type="checkbox" id="editLojaProdAtivo">
+          <span>Produto ativo e liberado para venda na loja</span>
+        </label>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="submit" class="btn-action btn-success" style="flex:1; justify-content:center; padding: 11px;">
+            <i class="fas fa-cloud-upload-alt"></i> Salvar e Publicar na Loja
+          </button>
+          <button type="button" class="btn-action btn-outline" onclick="fecharModal('modalEditarProdutoLoja')">Cancelar</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -2717,7 +2770,12 @@
               </label>
             </td>
             <td>
-              ${p.custom ? `<button type="button" class="btn-action btn-outline" style="padding:5px 8px; color:#D32F2F;" title="Remover produto customizado" onclick="removerProdutoCustomLoja(${idx})"><i class="fas fa-trash-alt"></i></button>` : ""}
+              <div style="display:flex; gap:5px; align-items:center;">
+                <button type="button" class="btn-action btn-outline" style="padding:5px 9px;" title="Editar produto" onclick="abrirModalEditarProdutoLoja(${idx})">
+                  <i class="fas fa-edit"></i> Editar
+                </button>
+                ${p.custom ? `<button type="button" class="btn-action btn-outline" style="padding:5px 8px; color:#D32F2F;" title="Remover produto customizado" onclick="removerProdutoCustomLoja(${idx})"><i class="fas fa-trash-alt"></i></button>` : ""}
+              </div>
             </td>
           </tr>
         `;
@@ -2740,6 +2798,60 @@
         p[field] = String(val || "").slice(0, 120);
       }
       markLojaDirty(true);
+    }
+
+    function abrirModalEditarProdutoLoja(idx) {
+      if (!lojaConfigState || !lojaConfigState.produtos[idx]) return;
+      const p = lojaConfigState.produtos[idx];
+      document.getElementById("editLojaProdIdx").value = String(idx);
+      document.getElementById("editLojaProdIdLabel").textContent = p.id || "";
+      document.getElementById("editLojaProdNome").value = p.nome || "";
+      document.getElementById("editLojaProdCat").value = p.categoria || "Avulso";
+      document.getElementById("editLojaProdPix").value = Number(p.preco_pix || 0).toFixed(2);
+      document.getElementById("editLojaProdCartao").value = Number(p.preco_cartao || 0).toFixed(2);
+      document.getElementById("editLojaProdParcelas").value = parseInt(p.parcelas, 10) || 3;
+      document.getElementById("editLojaProdAtivo").checked = p.ativo !== false;
+      atualizarPreviewModalProdutoLoja();
+      document.getElementById("modalEditarProdutoLoja").style.display = "flex";
+    }
+
+    function atualizarPreviewModalProdutoLoja() {
+      const pix = Math.max(0, parseFloat(document.getElementById("editLojaProdPix")?.value) || 0);
+      const card = Math.max(0, parseFloat(document.getElementById("editLojaProdCartao")?.value) || 0);
+      const parc = Math.min(12, Math.max(1, parseInt(document.getElementById("editLojaProdParcelas")?.value, 10) || 3));
+      const eco = Math.max(0, card - pix);
+      const resumoEl = document.getElementById("editLojaProdResumo");
+      if (resumoEl) {
+        resumoEl.innerHTML = `Economia no PIX: <strong style="color:#168F45;">${fmtBRL(eco)}</strong> • Cartão em até <strong>${parc}x sem juros de ${fmtBRL(card / parc)}</strong>`;
+      }
+    }
+
+    async function salvarEdicaoProdutoModal(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById("editLojaProdIdx").value, 10);
+      if (!lojaConfigState || !lojaConfigState.produtos[idx]) return;
+      const p = lojaConfigState.produtos[idx];
+      const nome = document.getElementById("editLojaProdNome").value.trim();
+      const pix = parseFloat(document.getElementById("editLojaProdPix").value);
+      const cartao = parseFloat(document.getElementById("editLojaProdCartao").value);
+      const parcelas = Math.min(12, Math.max(1, parseInt(document.getElementById("editLojaProdParcelas").value, 10) || 3));
+
+      if (!nome || !Number.isFinite(pix) || pix <= 0 || !Number.isFinite(cartao) || cartao <= 0) {
+        alert("Preencha o nome e valores válidos para PIX e Cartão.");
+        return;
+      }
+
+      p.nome = nome;
+      p.categoria = document.getElementById("editLojaProdCat").value || p.categoria || "Avulso";
+      p.preco_pix = Number(pix.toFixed(2));
+      p.preco_cartao = Number(cartao.toFixed(2));
+      p.parcelas = parcelas;
+      p.ativo = document.getElementById("editLojaProdAtivo").checked;
+
+      renderLojaProdutos();
+      markLojaDirty(true);
+      fecharModal("modalEditarProdutoLoja");
+      await salvarLojaConfig();
     }
 
     function adicionarProdutoCustomLoja() {

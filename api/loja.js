@@ -203,6 +203,7 @@ export function normalizeLojaConfig(raw) {
       return {
         ...def,
         nome: sanitizeStr(inc.nome, 120, def.nome),
+        categoria: sanitizeStr(inc.categoria, 40, def.categoria),
         preco_pix: sanitizeNum(inc.preco_pix, 1, 50000, def.preco_pix),
         preco_cartao: sanitizeNum(inc.preco_cartao, 1, 50000, def.preco_cartao),
         parcelas: sanitizeInt(inc.parcelas, 1, 12, def.parcelas || 3),
