@@ -52,7 +52,7 @@ let LOJA_CONFIG = {
     upsell_kit_essencial: {
       ativo: true,
       titulo: "Vai presentear? Transforme em Kit Essencial (+R$ 12)",
-      texto: "Itens avulsos vão em embalagem simples de proteção (sem sacola cristal e sem cartão). Para receber pronto para presente com sacola cristal, laço e cartão manuscrito:",
+      texto: "Itens avulsos vão em embalagem simples de proteção (sem sacola de presente e sem cartão). Para receber pronto para presentear na sacola fosca translúcida com logo D, alça de couro, laço verde liso e cartão:",
       texto_botao: "Transformar em Kit Essencial"
     },
     downsell: {
@@ -61,7 +61,7 @@ let LOJA_CONFIG = {
       exibir_ao_remover_kit: true,
       badge: "✦ Opção Presente Pronto abaixo de R$ 100",
       titulo: "Prefere começar com um presente pronto mais acessível?",
-      descricao: "Leve o Kit Essencial Vela (160g + Sacola Cristal + Laço + Cartão Manuscrito) por R$ 81,90 no Pix ou o Kit Essencial Difusor por R$ 91,90 no Pix.",
+      descricao: "Leve o Kit Essencial Vela (160g + Sacola Fosca Translúcida + Laço Verde Liso + Cartão) por R$ 81,90 no Pix ou o Kit Essencial Difusor por R$ 91,90 no Pix.",
       produto_id: "kit_essencial_difusor",
       aroma_padrao: "Chá Branco Real",
       texto_botao: "+ Adicionar Kit Essencial na Sacola"
@@ -70,11 +70,11 @@ let LOJA_CONFIG = {
   whatsapp: {
     numero: "5581920047133",
     saudacao_inicial: "Olá, Dom Duarte! Gostaria de finalizar meu pedido.",
-    apresentacao_avulso: "Produto avulso (embalagem simples — sem sacola cristal e sem cartão)",
+    apresentacao_avulso: "Produto avulso (embalagem simples — sem sacola de presente e sem cartão)",
     apresentacao_kit: "Kit pronto para presentear (embalagem presenteável + cartão cortesia)",
-    rodape_embalagem_avulso: "Produto avulso (uso próprio — sem sacola cristal de presente e sem cartão)",
+    rodape_embalagem_avulso: "Produto avulso (uso próprio — sem sacola de presente e sem cartão)",
     rodape_final: "Aguardo a confirmação da disponibilidade e do valor da entrega.",
-    msg_botao_flutuante: "Olá! Gostaria de tirar uma dúvida sobre as velas e kits da Dom Duarte.",
+    msg_botao_flutuante: "Olá! Gostaria de tirar uma dúvida sobre os presentes prontos da Dom Duarte.",
     msg_entrega: "Olá! Gostaria de consultar a disponibilidade de entrega expressa para o meu bairro."
   }
 };
@@ -437,8 +437,8 @@ function upgradeAvulsoToEssentialKit(index) {
   if (!item || !isSingleAvulsoItem(item.title)) return;
   const isVela = item.title.includes("Vela");
   const newTitle = isVela
-    ? "Kit Essencial Vela (Vela 160g + Sacola Cristal + Cartão)"
-    : "Kit Essencial Difusor (Difusor 200ml + Sacola Cristal + Cartão)";
+    ? "Kit Essencial Vela (Vela 160g + Sacola Fosca Translúcida + Cartão)"
+    : "Kit Essencial Difusor (Difusor 200ml + Sacola Fosca Translúcida + Cartão)";
   const newImg = isVela
     ? "assets/produtos/kit-essencial-vela.webp"
     : "assets/produtos/kit-essencial-difusor.webp";
@@ -1001,12 +1001,12 @@ function resolveDownsellOffer() {
 
   const catalogMap = {
     kit_essencial_difusor: {
-      title: "Kit Essencial Difusor (Difusor 200ml + Sacola Cristal + Cartão)",
+      title: "Kit Essencial Difusor (Difusor 200ml + Sacola Fosca Translúcida + Cartão)",
       image: "assets/produtos/kit-essencial-difusor.webp",
       pricingKey: "Kit Essencial Difusor"
     },
     kit_essencial_vela: {
-      title: "Kit Essencial Vela (Vela 160g + Sacola Cristal + Cartão)",
+      title: "Kit Essencial Vela (Vela 160g + Sacola Fosca Translúcida + Cartão)",
       image: "assets/produtos/kit-essencial-vela.webp",
       pricingKey: "Kit Essencial Vela"
     },
@@ -1158,7 +1158,7 @@ function updateCartUI() {
       ? `<div class="cart-item-pack-badge cart-item-pack-badge--kit"><i class="fas fa-gift"></i> Presente pronto: embalagem presenteável + cartão cortesia</div>`
       : isAvulso
         ? `<div class="cart-item-pack-badge cart-item-pack-badge--avulso">
-             <span><i class="fas fa-box-open"></i> Produto avulso (sem sacola cristal e sem cartão)</span>
+             <span><i class="fas fa-box-open"></i> Produto avulso (sem sacola de presente e sem cartão)</span>
              ${!itemOos && upsellEssencialAtivo ? `<button type="button" class="btn-inline-upgrade" onclick="upgradeAvulsoToEssentialKit(${index})">${escapeHtmlSafe(upsellEssencialBtnTxt)} (+${formatDiffBRL(upgradeDelta)})</button>` : ""}
            </div>`
         : "";
@@ -1531,7 +1531,7 @@ async function proceedToWhatsApp() {
       msg += `• Produto: ${item.title}\n`;
       msg += `  Fragrância: ${item.scent}\n`;
       if (isAvulso) {
-        msg += `  Apresentação: ${wppCfg.apresentacao_avulso || "Produto avulso (embalagem simples — sem sacola cristal e sem cartão)"}\n`;
+        msg += `  Apresentação: ${wppCfg.apresentacao_avulso || "Produto avulso (embalagem simples — sem sacola de presente e sem cartão)"}\n`;
       } else if (isKitItem) {
         msg += `  Apresentação: ${wppCfg.apresentacao_kit || "Kit pronto para presentear (embalagem presenteável + cartão cortesia)"}\n`;
       }
@@ -1553,7 +1553,7 @@ async function proceedToWhatsApp() {
         msg += `• Mensagem do cartão: "${giftNote}"\n`;
       }
     } else {
-      msg += `• Embalagem: ${wppCfg.rodape_embalagem_avulso || "Produto avulso (uso próprio — sem sacola cristal de presente e sem cartão)"}\n`;
+      msg += `• Embalagem: ${wppCfg.rodape_embalagem_avulso || "Produto avulso (uso próprio — sem sacola de presente e sem cartão)"}\n`;
     }
 
     msg += `\n${wppCfg.rodape_final || "Aguardo a confirmação da disponibilidade e do valor da entrega."}`;
@@ -1742,7 +1742,7 @@ function handleAddFeaturedKit(kitType = "sacola") {
     const scent = activePill ? activePill.textContent.trim() : "Lavanda Francesa";
     const mappedImg = scentImagesMap.sacola[scent] || "assets/produtos/kit-sacola-lavanda.webp";
     addToCart(
-      "Kit Riviera (Sacola Cristal com Alça de Couro Sintético + Vela + Difusor)",
+      "Kit Riviera (Sacola Fosca Translúcida com Logo D e Alça de Couro + Vela + Difusor)",
       scent,
       169.00,
       mappedImg
@@ -1767,7 +1767,7 @@ function handleAddEssentialKit(type = "vela") {
     const activePill = box ? box.querySelector(".scent-pill.active") : null;
     const scent = activePill ? activePill.textContent.trim() : "Lavanda Francesa";
     addToCart(
-      "Kit Essencial Difusor (Difusor 200ml + Sacola Cristal + Cartão)",
+      "Kit Essencial Difusor (Difusor 200ml + Sacola Fosca Translúcida + Cartão)",
       scent,
       91.90,
       "assets/produtos/kit-essencial-difusor.webp"
@@ -1777,7 +1777,7 @@ function handleAddEssentialKit(type = "vela") {
     const activePill = box ? box.querySelector(".scent-pill.active") : null;
     const scent = activePill ? activePill.textContent.trim() : "Vanilla Bourbon";
     addToCart(
-      "Kit Essencial Vela (Vela 160g + Sacola Cristal + Cartão)",
+      "Kit Essencial Vela (Vela 160g + Sacola Fosca Translúcida + Cartão)",
       scent,
       81.90,
       "assets/produtos/kit-essencial-vela.webp"

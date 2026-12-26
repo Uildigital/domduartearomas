@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dom Duarte Atelier | Perfumaria & Presentes</title>
-  <meta name="description" content="Perfumaria artesanal, velas com pavio de madeira, difusores e kits de presentes em Recife e região.">
+  <title>Dom Duarte Atelier de Aromas | Presentes de bom gosto em Recife e Jaboatão</title>
+  <meta name="description" content="Presentes de bom gosto, sem preocupação. Prontos para presentear a partir de R$ 81,90 no Pix em Recife, Jaboatão e Reserva do Paiva.">
   <link rel="canonical" href="https://www.domduarteatelier.com.br/bio.html">
   <link rel="icon" type="image/jpeg" href="assets/logo_oficial.jpg">
 
@@ -39,8 +39,8 @@
   <style>
     :root {
       --color-primary: #2D4030;      /* Verde Oliva Profundo */
-      --color-ivory: #F2EFE6;        /* Marfim Natural */
-      --color-gold: #C4A572;         /* Dourado Fosco */
+      --color-ivory: #F9F6F0;        /* Marfim Oficial */
+      --color-gold: #C5A880;         /* Dourado Oficial */
       --color-sand: #D9CBB8;         /* Bege Natural */
       --color-dark: #1A241C;
       --font-serif: 'Cormorant Garamond', Georgia, serif;
@@ -403,31 +403,55 @@
 <body>
 
   <main class="bio-container">
-    <!-- Identidade e Logo Oficial -->
+    /* Identidade e Logo Oficial */
     <header class="brand-header">
       <div class="logo-frame">
-        <img src="assets/logo_oficial.jpg" class="logo-img" alt="Emblema Dom Duarte Atelier" width="86" height="86">
+        <img src="assets/logo_oficial.jpg" class="logo-img" alt="Emblema Dom Duarte Atelier de Aromas" width="86" height="86">
       </div>
       <h1 class="brand-title">Dom Duarte</h1>
-      <div class="brand-tagline">Atelier de Aromas · Recife</div>
+      <div class="brand-tagline">Atelier de Aromas · Recife e Jaboatão</div>
+      <p class="brand-bio" style="font-weight: 600; color: #FFFFFF; margin-bottom: 4px;">
+        Presentes de bom gosto, sem preocupação.
+      </p>
       <p class="brand-bio">
-        Velas aromáticas em cera vegetal de coco, difusores e presentes sensoriais em embalagens de alta perfumaria.
+        Prontos para presentear. Pensados para surpreender. Kits montados a partir de R$ 81,90 no Pix, com cartão para mensagem.
       </p>
       
       <div class="delivery-pill">
         <span class="dot"></span>
-        <span>Entrega Expressa · Recife e Jaboatão</span>
+        <span>Entrega grátis acima de R$ 150 · Recife, Jaboatão e Paiva</span>
       </div>
     </header>
 
     <!-- Botões de Ação com Rastreamento Meta Pixel -->
     <section class="links-list" aria-label="Links rápidos">
-      
-      <!-- BOTÃO 1: SITE OFICIAL E CATÁLOGO COMPLETO -->
-      <a href="index.html?utm_source=instagram&utm_medium=bio&utm_campaign=bio_instagram" class="bio-button btn-site" onclick="fbq('trackCustom', 'Bio_Click_Site');">
-        <span class="badge-pop">Catálogo Completo</span>
+
+      <!-- BOTÃO 1 EM DESTAQUE: WHATSAPP -->
+      <a id="bioWhatsappBtn" href="https://wa.me/5581920047133?text=Ol%C3%A1%2C%20Dom%20Duarte!%20Vim%20pelo%20Instagram%20e%20quero%20escolher%20um%20presente%20pronto." 
+         class="bio-button btn-site" 
+         target="_blank" 
+         rel="noopener noreferrer"
+         onclick="fbq('track', 'Contact', {content_name: 'WhatsApp Bio Concierge'});">
+        <span class="badge-pop">★ Nota 5,0 no Google</span>
         <div class="btn-left">
-          <div class="btn-icon-wrapper">
+          <div class="btn-icon-wrapper" style="background: rgba(37, 211, 102, 0.14); color: #169B48;">
+            <!-- Ícone WhatsApp -->
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19.01L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.34C9.36 7.34 9.09 7.4 8.87 7.65C8.65 7.89 8.02 8.48 8.02 9.7C8.02 10.92 8.91 12.1 9.03 12.26C9.16 12.42 10.74 14.99 13.23 15.96C15.31 16.76 15.73 16.6 16.18 16.56C16.62 16.52 17.62 15.96 17.82 15.37C18.03 14.79 18.03 14.3 17.97 14.19C17.91 14.08 17.75 14.02 17.5 13.9C17.25 13.77 16.03 13.17 15.8 13.09C15.58 13 15.41 12.96 15.25 13.2C15.08 13.45 14.61 14.02 14.47 14.19C14.33 14.35 14.19 14.37 13.94 14.25C13.69 14.12 12.9 13.86 11.95 13.02C11.22 12.36 10.72 11.55 10.58 11.3C10.44 11.06 10.56 10.92 10.69 10.8C10.8 10.68 10.94 10.5 11.07 10.35C11.19 10.2 11.23 10.09 11.31 9.93C11.39 9.76 11.35 9.62 11.29 9.5C11.23 9.38 10.74 8.16 10.53 7.67C10.33 7.18 10.13 7.25 9.97 7.24C9.83 7.24 9.67 7.34 9.53 7.34Z"/>
+            </svg>
+          </div>
+          <div class="btn-text">
+            <h3>Pedir Presente no WhatsApp</h3>
+            <p>Escolha o kit, informe seu bairro e receba pronto para entregar</p>
+          </div>
+        </div>
+        <div class="arrow">&rarr;</div>
+      </a>
+
+      <!-- BOTÃO 2: SITE OFICIAL E CATÁLOGO COMPLETO -->
+      <a href="index.html?utm_source=instagram&utm_medium=bio&utm_campaign=bio_instagram" class="bio-button btn-whatsapp" onclick="fbq('trackCustom', 'Bio_Click_Site');">
+        <div class="btn-left">
+          <div class="btn-icon-wrapper" style="background: rgba(197, 168, 128, 0.16); color: var(--color-gold); border: 1px solid rgba(197, 168, 128, 0.35);">
             <!-- Ícone Sacola Elegante -->
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
@@ -436,29 +460,8 @@
             </svg>
           </div>
           <div class="btn-text">
-            <h3>Visitar Site Oficial</h3>
-            <p>Monte seu carrinho, escolha as fragrâncias e parcele em até 3x</p>
-          </div>
-        </div>
-        <div class="arrow">&rarr;</div>
-      </a>
-
-      <!-- BOTÃO 2: CONCIERGE WHATSAPP -->
-      <a id="bioWhatsappBtn" href="https://wa.me/5581920047133?text=Ol%C3%A1%2C%20Dom%20Duarte!%20Vim%20pelo%20Instagram%20e%20gostaria%20de%20ajuda%20para%20escolher%20meu%20presente%2Fperfume." 
-         class="bio-button btn-whatsapp" 
-         target="_blank" 
-         rel="noopener noreferrer"
-         onclick="fbq('track', 'Contact', {content_name: 'WhatsApp Bio Concierge'});">
-        <div class="btn-left">
-          <div class="btn-icon-wrapper">
-            <!-- Ícone WhatsApp -->
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19.01L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.34C9.36 7.34 9.09 7.4 8.87 7.65C8.65 7.89 8.02 8.48 8.02 9.7C8.02 10.92 8.91 12.1 9.03 12.26C9.16 12.42 10.74 14.99 13.23 15.96C15.31 16.76 15.73 16.6 16.18 16.56C16.62 16.52 17.62 15.96 17.82 15.37C18.03 14.79 18.03 14.3 17.97 14.19C17.91 14.08 17.75 14.02 17.5 13.9C17.25 13.77 16.03 13.17 15.8 13.09C15.58 13 15.41 12.96 15.25 13.2C15.08 13.45 14.61 14.02 14.47 14.19C14.33 14.35 14.19 14.37 13.94 14.25C13.69 14.12 12.9 13.86 11.95 13.02C11.22 12.36 10.72 11.55 10.58 11.3C10.44 11.06 10.56 10.92 10.69 10.8C10.8 10.68 10.94 10.5 11.07 10.35C11.19 10.2 11.23 10.09 11.31 9.93C11.39 9.76 11.35 9.62 11.29 9.5C11.23 9.38 10.74 8.16 10.53 7.67C10.33 7.18 10.13 7.25 9.97 7.24C9.83 7.24 9.67 7.34 9.53 7.34Z"/>
-            </svg>
-          </div>
-          <div class="btn-text">
-            <h3>Atendimento via WhatsApp</h3>
-            <p>Tire dúvidas sobre aromas e consulte entrega expressa hoje</p>
+            <h3>Ver Site e Todos os Presentes</h3>
+            <p>Preços no Pix ou cartão em até 3x sem juros</p>
           </div>
         </div>
         <div class="arrow">&rarr;</div>
@@ -466,35 +469,35 @@
 
     </section>
 
-    <!-- Atalhos Visuais de Coleção -->
-    <div class="section-title">Coleções em Destaque</div>
+    <!-- Atalhos Visuais de Kits com Preço no Pix -->
+    <div class="section-title">Kits Prontos para Presentear</div>
     <div class="quick-products-row">
       <a href="index.html?utm_source=instagram&utm_medium=bio&utm_campaign=bio_instagram#kits-essenciais" class="product-pill">
-        <img src="assets/produtos/thumbs/kit-essencial-vela.webp" alt="Kit Essencial Presente" width="48" height="48" loading="lazy">
-        <span>Kits Essenciais</span>
-        <strong id="bioKitEssencialPrice">a partir R$ 81,90</strong>
+        <img src="assets/produtos/thumbs/kit-essencial-vela.webp" alt="Kit Essencial Vela pronto para presentear" width="48" height="48" loading="lazy">
+        <span>Kit Essencial Vela</span>
+        <strong id="bioKitEssVelaPrice">R$ 81,90 no Pix</strong>
+      </a>
+      <a href="index.html?utm_source=instagram&utm_medium=bio&utm_campaign=bio_instagram#kits-essenciais" class="product-pill">
+        <img src="assets/produtos/thumbs/kit-essencial-difusor.webp" alt="Kit Essencial Difusor pronto para presentear" width="48" height="48" loading="lazy">
+        <span>Kit Essencial Difusor</span>
+        <strong id="bioKitEssDifPrice">R$ 91,90 no Pix</strong>
       </a>
       <a href="index.html?utm_source=instagram&utm_medium=bio&utm_campaign=bio_instagram#kit-luxo" class="product-pill">
-        <img src="assets/produtos/thumbs/kit-sacola-lavanda.webp" alt="Kit Riviera Presente" width="48" height="48" loading="lazy">
+        <img src="assets/produtos/thumbs/kit-sacola-lavanda.webp" alt="Kit Riviera pronto para presentear" width="48" height="48" loading="lazy">
         <span>Kit Riviera</span>
-        <strong id="bioKitRivieraPrice">R$ 169,00</strong>
+        <strong id="bioKitRivieraPrice">R$ 169,00 no Pix</strong>
       </a>
-      <a href="index.html?utm_source=instagram&utm_medium=bio&utm_campaign=bio_instagram#velas" class="product-pill">
-        <img src="assets/produtos/thumbs/vela-cha-branco-1.webp" alt="Vela Artesanal" width="48" height="48" loading="lazy">
-        <span>Velas 160g</span>
-        <strong id="bioVelaPrice">R$ 69,90</strong>
-      </a>
-      <a href="index.html?utm_source=instagram&utm_medium=bio&utm_campaign=bio_instagram#difusores" class="product-pill">
-        <img src="assets/produtos/thumbs/difusor-cha-branco-1.webp" alt="Difusor de Vidro" width="48" height="48" loading="lazy">
-        <span>Difusores 200ml</span>
-        <strong id="bioDifusorPrice">R$ 79,90</strong>
+      <a href="index.html?utm_source=instagram&utm_medium=bio&utm_campaign=bio_instagram#featuredKitCaixaBox" class="product-pill">
+        <img src="assets/produtos/thumbs/kit-grand-luxo-vanilla-caixa-aberta.webp" alt="Kit Grand Luxo em caixa rígida" width="48" height="48" loading="lazy">
+        <span>Kit Grand Luxo</span>
+        <strong id="bioKitGrandLuxoPrice">R$ 219,00 no Pix</strong>
       </a>
     </div>
 
     <!-- Rodapé -->
     <footer class="brand-footer">
-      <p>Dom Duarte Atelier · CNPJ registrado</p>
-      <p>Entregas com hora marcada em <span>Recife, Jaboatão e Reserva do Paiva</span>.</p>
+      <p>Dom Duarte Atelier de Aromas · Nota 5,0 no Google</p>
+      <p>Entregas em <span>Recife, Jaboatão e Reserva do Paiva</span> · Grátis acima de R$ 150,00.</p>
     </footer>
   </main>
 
@@ -506,22 +509,20 @@
         const data = await res.json();
         const cfg = data && data.success ? data.config : null;
         if (!cfg) return;
-        const fmt = (v) => 'R$ ' + (parseFloat(v) || 0).toFixed(2).replace('.', ',');
+        const fmt = (v) => 'R$ ' + (parseFloat(v) || 0).toFixed(2).replace('.', ',') + ' no Pix';
         const byId = (id) => (cfg.produtos || []).find(p => p.id === id);
         const kVela = byId('kit_essencial_vela');
         const kDif = byId('kit_essencial_difusor');
         const kRiv = byId('kit_riviera');
-        const vela = byId('vela_160g');
-        const dif = byId('difusor_200ml');
-        const minEss = Math.min(...[kVela, kDif].filter(Boolean).map(p => parseFloat(p.preco_pix) || 81.90));
-        const elEss = document.getElementById('bioKitEssencialPrice');
-        if (elEss && Number.isFinite(minEss)) elEss.textContent = 'a partir ' + fmt(minEss);
+        const kLux = byId('kit_grand_luxo');
+        const elEssVela = document.getElementById('bioKitEssVelaPrice');
+        if (elEssVela && kVela) elEssVela.textContent = fmt(kVela.preco_pix);
+        const elEssDif = document.getElementById('bioKitEssDifPrice');
+        if (elEssDif && kDif) elEssDif.textContent = fmt(kDif.preco_pix);
         const elRiv = document.getElementById('bioKitRivieraPrice');
         if (elRiv && kRiv) elRiv.textContent = fmt(kRiv.preco_pix);
-        const elVela = document.getElementById('bioVelaPrice');
-        if (elVela && vela) elVela.textContent = fmt(vela.preco_pix);
-        const elDif = document.getElementById('bioDifusorPrice');
-        if (elDif && dif) elDif.textContent = fmt(dif.preco_pix);
+        const elLux = document.getElementById('bioKitGrandLuxoPrice');
+        if (elLux && kLux) elLux.textContent = fmt(kLux.preco_pix);
         if (cfg.whatsapp && cfg.whatsapp.numero) {
           let num = String(cfg.whatsapp.numero).replace(/\D/g, '');
           if (num.length === 10 || num.length === 11) num = '55' + num;
