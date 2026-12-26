@@ -355,6 +355,79 @@ function csvSafeCell(val) {
 // =========================================================================
 // HELPERS META CONVERSIONS API (CAPI) — WHATSAPP (CHAT) & SITE
 // =========================================================================
+let metaSignalsSchemaReady = false;
+
+export async function ensureMetaSignalsSchema(sql) {
+  if (metaSignalsSchemaReady) return;
+  await sql`ALTER TABLE pedidos ADD COLUMN IF NOT EXISTS meta_fbp TEXT;`;
+  await sql`ALTER TABLE pedidos ADD COLUMN IF NOT EXISTS meta_fbc TEXT;`;
+  await sql`ALTER TABLE pedidos ADD COLUMN IF NOT EXISTS meta_client_ip VARCHAR(100);`;
+  await sql`ALTER TABLE pedidos ADD COLUMN IF NOT EXISTS meta_user_agent TEXT;`;
+  await sql`ALTER TABLE pedidos ADD COLUMN IF NOT EXISTS meta_source_url TEXT;`;
+  metaSignalsSchemaReady = true;
+}
+
+export function getVisitorClientIp(req) {
+  const candidates = [];
+  const xff = req?.headers?.['x-forwarded-for'];
+  if (typeof xff === 'string' && xff.trim()) {
+    xff.split(',').forEach(part => {
+      const clean = part.trim();
+      if (clean) candidates.push(clean);
+    });
+  }
+  const vercelXff = req?.headers?.['x-vercel-forwarded-for'];
+  if (typeof vercelXff === 'string' && vercelXff.trim()) {
+    vercelXff.split(',').forEach(part => {
+      const clean = part.trim();
+      if (clean) candidates.push(clean);
+    });
+  }
+  const realIp = req?.headers?.['x-real-ip'];
+  if (typeof realIp === 'string' && realIp.trim()) {
+    candidates.push(realIp.trim());
+  }
+  if (req?.socket?.remoteAddress) {
+    candidates.push(String(req.socket.remoteAddress).trim());
+  }
+
+  const normalized = candidates
+    .map(ip => ip.replace(/^::ffff:/i, '').trim())
+    .filter(ip => ip && ip.length <= 100 && !/^(127\.|::1$|10\.|192\.168\.)/.test(ip));
+
+  if (normalized.length === 0) {
+    const rawFirst = candidates[0]?.replace(/^::ffff:/i, '').trim();
+    return rawFirst && rawFirst.length <= 100 ? rawFirst : null;
+  }
+
+  // Preferir IPv6 real do visitante quando presente nos cabeçalhos (recomendação oficial Meta CAPI)
+  const ipv6 = normalized.find(ip => ip.includes(':'));
+  return ipv6 || normalized[0];
+}
+
+function sanitizeMetaCookie(val, prefix, maxLen = 220) {
+  if (!val || typeof val !== 'string') return null;
+  const cleaned = val.trim().slice(0, maxLen);
+  if (!cleaned.startsWith(prefix)) return null;
+  if (!/^fb\.\d+\.\d+\.[A-Za-z0-9_.-]+$/.test(cleaned)) return null;
+  return cleaned;
+}
+
+function sanitizeMetaSourceUrl(rawUrl) {
+  const fallback = 'https://www.domduarteatelier.com.br/';
+  if (!rawUrl || typeof rawUrl !== 'string') return fallback;
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (
+      parsed.hostname === 'www.domduarteatelier.com.br' ||
+      parsed.hostname === 'domduarteatelier.com.br'
+    ) {
+      return parsed.toString().slice(0, 500);
+    }
+  } catch (e) {}
+  return fallback;
+}
+
 function sha256Meta(val) {
   if (!val || typeof val !== 'string') return null;
   const norm = val
@@ -364,6 +437,79 @@ function sha256Meta(val) {
     .trim();
   if (!norm) return null;
   return crypto.createHash('sha256').update(norm).digest('hex');
+}
+
+/**
+ * Normaliza cidade estritamente no padrão Meta CAPI (`ct`):
+ * minúsculas, sem acentos, sem espaços, sem pontuação ou números (ex: "jaboataodosguararapes").
+ */
+export function normalizeCityForMeta(rawCity) {
+  if (!rawCity || typeof rawCity !== 'string') return null;
+  const norm = rawCity
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z]/g, '');
+  return norm.length >= 2 ? norm : null;
+}
+
+/**
+ * Detecta a cidade real da cliente a partir do endereço/observações do pedido e cadastro CRM.
+ * Retorna null quando não houver informação confiável (evita enviar 'recife' falso).
+ */
+export function detectCityFromOrderContext(pedido, clienteRecord = null) {
+  const sources = [
+    pedido?.observacoes,
+    pedido?.cliente_cidade,
+    pedido?.cliente_bairro,
+    clienteRecord?.cidade,
+    clienteRecord?.bairro,
+    clienteRecord?.observacoes
+  ].filter(v => typeof v === 'string' && v.trim().length > 0);
+
+  if (sources.length === 0) return null;
+  const rawJoined = sources.join(' | ');
+  const text = rawJoined
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+
+  // 1. Cidades explícitas e bairros de Cabo de Santo Agostinho (inclui Reserva do Paiva)
+  if (/\b(cabo de santo agostinho|reserva do paiva|paiva|enseada dos corais|gaibu|suape)\b/.test(text)) {
+    return 'Cabo de Santo Agostinho';
+  }
+  // 2. Jaboatão dos Guararapes e bairros locais atendidos
+  if (/\b(jaboatao dos guararapes|jaboatao|piedade|candeias|barra de jangada|prazeres|cajueiro seco|cavaleiro|curado|muribeca|socorro|guararapes)\b/.test(text)) {
+    return 'Jaboatão dos Guararapes';
+  }
+  // 3. Olinda
+  if (/\b(olinda|casa caiada|bairro novo|rio doce|jardim atlantico|ouro preto)\b/.test(text)) {
+    return 'Olinda';
+  }
+  // 4. Paulista
+  if (/\b(paulista|janga|pau amarelo|maria farinha|maranguape)\b/.test(text)) {
+    return 'Paulista';
+  }
+  // 5. Outros municípios da RMR / PE
+  if (/\b(camaragibe|aldeia)\b/.test(text)) return 'Camaragibe';
+  if (/\bsao lourenco da mata\b/.test(text)) return 'São Lourenço da Mata';
+  if (/\bigarassu\b/.test(text)) return 'Igarassu';
+  if (/\babreu e lima\b/.test(text)) return 'Abreu e Lima';
+  if (/\bmoreno\b/.test(text)) return 'Moreno';
+  if (/\bcaruaru\b/.test(text)) return 'Caruaru';
+  if (/\bgaranhuns\b/.test(text)) return 'Garanhuns';
+  if (/\bpetrolina\b/.test(text) && !/\brua\s+petrolina\b/.test(text)) return 'Petrolina';
+  // 6. Recife e bairros do Recife
+  if (/\b(recife|boa viagem|pina|setubal|casa forte|gracas|espinheiro|parnamirim|aflitos|jaqueira|madalena|torre|derby|ilha do leite|boa vista|santo amaro|poco da panela|monteiro|santana|apipucos|casa amarela|tamarineira|rosarinho|encruzilhada|prado|cordeiro|varzea|iputinga|afogados|imbiribeira|ipsep|san martin|espinheiro|torreao|caxanga|dois irmaos|ibiribeira|recife antigo)\b/.test(text)) {
+    return 'Recife';
+  }
+
+  // 7. Se o cliente tiver cidade cadastrada diretamente no CRM (ex: outra cidade do Brasil)
+  if (clienteRecord?.cidade && typeof clienteRecord.cidade === 'string' && clienteRecord.cidade.trim().length >= 2) {
+    return clienteRecord.cidade.trim();
+  }
+
+  return null;
 }
 
 function normalizeBrPhoneForMeta(rawPhone) {
@@ -401,6 +547,105 @@ function extractEmail(raw) {
   return m ? m[0].toLowerCase().trim() : null;
 }
 
+export function buildMetaCapiPurchasePayload(pedido, valorPagoNum, clienteRecord = null) {
+  // Extrai dados reais do comprador (WhatsApp pode vir em cliente_whatsapp ou legado em cliente_nome)
+  const phoneNormalized =
+    normalizeBrPhoneForMeta(pedido.cliente_whatsapp) ||
+    normalizeBrPhoneForMeta(pedido.cliente_nome);
+  const { fn, ln } = splitFirstLastName(pedido.cliente_nome);
+  const email = extractEmail(pedido.observacoes) || extractEmail(pedido.cliente_nome) || extractEmail(clienteRecord?.email);
+
+  const isWhatsappChat = pedido.origem === 'manual_whatsapp' || pedido.origem_tipo === 'manual_whatsapp';
+
+  const fbp = !isWhatsappChat ? sanitizeMetaCookie(pedido.meta_fbp, 'fb.') : null;
+  const fbcStored = !isWhatsappChat ? sanitizeMetaCookie(pedido.meta_fbc, 'fb.') : null;
+  const fbc = fbcStored || (pedido.fbclid
+    ? `fb.1.${new Date(pedido.created_at || Date.now()).getTime()}.${pedido.fbclid}`
+    : null);
+  const clientIp = !isWhatsappChat && pedido.meta_client_ip ? String(pedido.meta_client_ip).trim().slice(0, 100) : null;
+  const clientUa = !isWhatsappChat && pedido.meta_user_agent ? String(pedido.meta_user_agent).trim().slice(0, 400) : null;
+
+  const detectedCity = detectCityFromOrderContext(pedido, clienteRecord);
+  const normalizedCity = normalizeCityForMeta(detectedCity);
+
+  const hasMatchSignal = Boolean(phoneNormalized || fn || email || fbc || fbp || (clientIp && clientUa));
+  if (!hasMatchSignal) {
+    return {
+      ok: false,
+      reason: 'sem_dados_cliente',
+      detectedCity,
+      normalizedCity,
+      eventData: null
+    };
+  }
+
+  const userData = {
+    st: [sha256Meta('pe')],
+    country: [sha256Meta('br')]
+  };
+
+  if (normalizedCity) {
+    userData.ct = [crypto.createHash('sha256').update(normalizedCity).digest('hex')];
+  }
+
+  if (phoneNormalized) {
+    userData.ph = [crypto.createHash('sha256').update(phoneNormalized).digest('hex')];
+    userData.external_id = [crypto.createHash('sha256').update(phoneNormalized).digest('hex')];
+  } else {
+    userData.external_id = [sha256Meta(pedido.codigo || String(pedido.id))];
+  }
+  if (fn) userData.fn = [sha256Meta(fn)];
+  if (ln) userData.ln = [sha256Meta(ln)];
+  if (email) userData.em = [sha256Meta(email)];
+  if (fbp) userData.fbp = fbp;
+  if (fbc) userData.fbc = fbc;
+  if (clientIp) userData.client_ip_address = clientIp;
+  if (clientUa) userData.client_user_agent = clientUa;
+
+  const itensArr = Array.isArray(pedido.itens) ? pedido.itens : [];
+  const contents = itensArr.map((it, idx) => ({
+    id: (it.title || it.nome || `item_${idx + 1}`).slice(0, 60),
+    quantity: Math.max(1, parseInt(it.quantity || it.quantidade, 10) || 1),
+    item_price: parseFloat(it.unit_price || it.preco || 0) || undefined
+  }));
+  const numItems = contents.reduce((acc, c) => acc + c.quantity, 0) || 1;
+
+  const eventData = {
+    event_name: 'Purchase',
+    event_time: Math.floor(new Date(pedido.pago_em || Date.now()).getTime() / 1000),
+    event_id: pedido.conversao_event_id || `conv_${pedido.codigo}`,
+    action_source: isWhatsappChat ? 'chat' : 'website',
+    user_data: userData,
+    custom_data: {
+      currency: pedido.moeda || 'BRL',
+      value: parseFloat(valorPagoNum),
+      order_id: pedido.codigo,
+      content_type: 'product',
+      num_items: numItems,
+      ...(contents.length > 0 ? { contents } : {})
+    }
+  };
+
+  if (!isWhatsappChat) {
+    eventData.event_source_url = sanitizeMetaSourceUrl(pedido.meta_source_url);
+  }
+
+  return {
+    ok: true,
+    detectedCity,
+    normalizedCity,
+    signals: {
+      has_fbp: Boolean(fbp),
+      has_fbc: Boolean(fbc),
+      has_ip: Boolean(clientIp),
+      has_ua: Boolean(clientUa),
+      has_phone: Boolean(phoneNormalized),
+      city: detectedCity || null
+    },
+    eventData
+  };
+}
+
 async function dispararMetaCapiPurchase(sql, pedido, valorPagoNum) {
   const metaToken = process.env.META_CONVERSIONS_TOKEN || process.env.FB_ACCESS_TOKEN;
   const pixelId = process.env.META_PIXEL_ID || '1182655650987753';
@@ -421,77 +666,37 @@ async function dispararMetaCapiPurchase(sql, pedido, valorPagoNum) {
     return { status: 'sem_token', detail: 'Variável META_CONVERSIONS_TOKEN não configurada na Vercel.' };
   }
 
-  // Extrai dados reais do comprador (WhatsApp pode vir em cliente_whatsapp ou legado em cliente_nome)
-  const phoneNormalized =
-    normalizeBrPhoneForMeta(pedido.cliente_whatsapp) ||
-    normalizeBrPhoneForMeta(pedido.cliente_nome);
-  const { fn, ln } = splitFirstLastName(pedido.cliente_nome);
-  const email = extractEmail(pedido.observacoes) || extractEmail(pedido.cliente_nome);
+  // Busca dados complementares da cliente no CRM (cidade/bairro/e-mail) quando houver WhatsApp
+  let clienteRecord = null;
+  try {
+    const wppDigits = String(pedido.cliente_whatsapp || '').replace(/\D/g, '');
+    if (wppDigits.length >= 10) {
+      const cliRows = await sql`
+        SELECT cidade, bairro, email, observacoes
+        FROM clientes
+        WHERE regexp_replace(COALESCE(whatsapp, ''), '\D', '', 'g') = ${wppDigits}
+           OR right(regexp_replace(COALESCE(whatsapp, ''), '\D', '', 'g'), 10) = ${wppDigits.slice(-10)}
+        LIMIT 1;
+      `;
+      if (cliRows.length > 0) clienteRecord = cliRows[0];
+    }
+  } catch (cliLookupErr) {
+    console.warn('Aviso: falha opcional ao buscar cidade do cliente no CRM:', cliLookupErr.message);
+  }
 
-  const fbc = pedido.fbclid
-    ? `fb.1.${new Date(pedido.created_at || Date.now()).getTime()}.${pedido.fbclid}`
-    : null;
-
-  if (!phoneNormalized && !fn && !email && !fbc) {
+  const built = buildMetaCapiPurchasePayload(pedido, valorPagoNum, clienteRecord);
+  if (!built.ok || !built.eventData) {
     await sql`
       UPDATE pedidos SET
         conversao_status = 'sem_dados_cliente',
         conversao_processado_em = NOW(),
-        conversao_resposta = 'Informe o WhatsApp ou nome real do cliente para enviar à Meta CAPI'
+        conversao_resposta = 'Informe o WhatsApp, nome real do cliente ou sinais do site para enviar à Meta CAPI'
       WHERE id = ${pedido.id};
     `;
-    return { status: 'sem_dados_cliente', detail: 'Pedido sem WhatsApp/nome do cliente para match na Meta.' };
+    return { status: 'sem_dados_cliente', detail: 'Pedido sem WhatsApp/nome ou sinais do navegador para match na Meta.' };
   }
 
-  const userData = {
-    ct: [sha256Meta('recife')],
-    st: [sha256Meta('pe')],
-    country: [sha256Meta('br')]
-  };
-
-  if (phoneNormalized) {
-    userData.ph = [crypto.createHash('sha256').update(phoneNormalized).digest('hex')];
-    userData.external_id = [crypto.createHash('sha256').update(phoneNormalized).digest('hex')];
-  } else {
-    userData.external_id = [sha256Meta(pedido.codigo || String(pedido.id))];
-  }
-  if (fn) userData.fn = [sha256Meta(fn)];
-  if (ln) userData.ln = [sha256Meta(ln)];
-  if (email) userData.em = [sha256Meta(email)];
-  if (fbc) userData.fbc = fbc;
-
-  const itensArr = Array.isArray(pedido.itens) ? pedido.itens : [];
-  const contents = itensArr.map((it, idx) => ({
-    id: (it.title || it.nome || `item_${idx + 1}`).slice(0, 60),
-    quantity: Math.max(1, parseInt(it.quantity || it.quantidade, 10) || 1),
-    item_price: parseFloat(it.unit_price || it.preco || 0) || undefined
-  }));
-  const numItems = contents.reduce((acc, c) => acc + c.quantity, 0) || 1;
-
-  // Para vendas fechadas direto no WhatsApp (Click-to-WhatsApp), action_source = 'chat' (sem IP/UA do admin)
-  const isWhatsappChat = pedido.origem === 'manual_whatsapp' || pedido.origem_tipo === 'manual_whatsapp';
-
-  const eventData = {
-    event_name: 'Purchase',
-    event_time: Math.floor(new Date(pedido.pago_em || Date.now()).getTime() / 1000),
-    event_id: pedido.conversao_event_id || `conv_${pedido.codigo}`,
-    action_source: isWhatsappChat ? 'chat' : 'website',
-    user_data: userData,
-    custom_data: {
-      currency: pedido.moeda || 'BRL',
-      value: parseFloat(valorPagoNum),
-      order_id: pedido.codigo,
-      content_type: 'product',
-      num_items: numItems,
-      ...(contents.length > 0 ? { contents } : {})
-    }
-  };
-
-  if (!isWhatsappChat) {
-    eventData.event_source_url = 'https://www.domduarteatelier.com.br/';
-  }
-
-  const payload = { data: [eventData] };
+  const payload = { data: [built.eventData] };
   if (testEventCode) payload.test_event_code = testEventCode;
 
   try {
@@ -506,14 +711,23 @@ async function dispararMetaCapiPurchase(sql, pedido, valorPagoNum) {
     const agoraIso = new Date().toISOString();
 
     if (metaRes.ok && metaJson.events_received > 0) {
+      const resumoResposta = {
+        ...metaJson,
+        _sinais: built.signals
+      };
       await sql`
         UPDATE pedidos SET
           conversao_status = 'aceito',
           conversao_processado_em = ${agoraIso},
-          conversao_resposta = ${JSON.stringify(metaJson)}
+          conversao_resposta = ${JSON.stringify(resumoResposta)}
         WHERE id = ${pedido.id};
       `;
-      return { status: 'aceito', detail: 'Evento Purchase aceito pela Meta CAPI.', response: metaJson };
+      return {
+        status: 'aceito',
+        detail: `Evento Purchase aceito pela Meta CAPI${built.detectedCity ? ` (cidade: ${built.detectedCity})` : ''}.`,
+        signals: built.signals,
+        response: metaJson
+      };
     } else {
       await sql`
         UPDATE pedidos SET
@@ -803,6 +1017,9 @@ export default async function handler(req, res) {
         atribuicao_consentida = false,
         consentimento_status = null,
         atribuicao = null,
+        meta_fbp = null,
+        meta_fbc = null,
+        meta_source_url = null,
         is_teste = false
       } = req.body || {};
 
@@ -872,6 +1089,20 @@ export default async function handler(req, res) {
         atribuicao
       });
 
+      // Garante colunas de sinais Meta CAPI no banco sem alterar pedidos antigos
+      await ensureMetaSignalsSchema(sql);
+
+      // Captura sinais do visitante SOMENTE em pedidos originados no site e sem recusa LGPD
+      // (em pedidos manuais criados pelo Admin, mantém null para nunca enviar IP/UA/cookies do operador)
+      const podeCapturarSinaisSite = origem === 'site' && consentimento_status !== 'rejected';
+      const metaFbpSafe = podeCapturarSinaisSite ? sanitizeMetaCookie(meta_fbp, 'fb.') : null;
+      const metaFbcSafe = podeCapturarSinaisSite
+        ? (sanitizeMetaCookie(meta_fbc, 'fb.') || (origemData.fbclid ? `fb.1.${Date.now()}.${origemData.fbclid}` : null))
+        : null;
+      const metaClientIpSafe = podeCapturarSinaisSite ? getVisitorClientIp(req) : null;
+      const metaUserAgentSafe = podeCapturarSinaisSite ? sanitizeTextParam(req.headers['user-agent'], 400) : null;
+      const metaSourceUrlSafe = podeCapturarSinaisSite ? sanitizeMetaSourceUrl(meta_source_url || req.headers.referer) : null;
+
       // Gera código sequencial atômico: DD-000001
       const proximo = await sql`SELECT nextval('seq_pedidos_codigo') AS num;`;
       const codigoComercial = 'DD-' + String(proximo[0].num).padStart(6, '0');
@@ -891,6 +1122,11 @@ export default async function handler(req, res) {
           gbraid,
           wbraid,
           fbclid,
+          meta_fbp,
+          meta_fbc,
+          meta_client_ip,
+          meta_user_agent,
+          meta_source_url,
           utm_source,
           utm_medium,
           utm_campaign,
@@ -930,6 +1166,11 @@ export default async function handler(req, res) {
           ${origemData.gbraid},
           ${origemData.wbraid},
           ${origemData.fbclid},
+          ${metaFbpSafe},
+          ${metaFbcSafe},
+          ${metaClientIpSafe},
+          ${metaUserAgentSafe},
+          ${metaSourceUrlSafe},
           ${origemData.utm_source},
           ${origemData.utm_medium},
           ${origemData.utm_campaign},
@@ -984,9 +1225,7 @@ export default async function handler(req, res) {
             const obsStr = String(observacoes || '');
             const bairroMatch = obsStr.match(/(Boa Viagem|Piedade|Candeias|Barra de Jangada|Reserva do Paiva|Paiva|Casa Forte|Graças|Espinheiro|Parnamirim|Aflitos|Jaqueira|Setúbal|Setubal|Pina|Madalena|Torre|Olinda)/i);
             const bairroDetectado = bairroMatch ? bairroMatch[1] : null;
-            const cidadeDetectada = bairroDetectado && /Piedade|Candeias|Barra de Jangada|Paiva/i.test(bairroDetectado)
-              ? 'Jaboatão dos Guararapes'
-              : 'Recife';
+            const cidadeDetectada = detectCityFromOrderContext({ observacoes: obsStr }) || 'Recife';
             const obsCliente = obsStr
               ? `${obsStr} | Último pedido: ${codigoComercial}`
               : `Último pedido: ${codigoComercial}`;
@@ -1129,6 +1368,7 @@ export default async function handler(req, res) {
       tipo_cancelamento,
       valor_reembolso,
       google_conversion_status,
+      pular_meta_capi = false,
       is_teste
     } = req.body || {};
 
@@ -1176,6 +1416,7 @@ export default async function handler(req, res) {
           }
         }
 
+        const pularMetaCapi = pular_meta_capi === true;
         const novoHistorico = [
           ...(pedidoAtual.historico_alteracoes || []),
           {
@@ -1187,6 +1428,7 @@ export default async function handler(req, res) {
             liquido: valorLiquidoCalculado,
             referencia: transacao_referencia,
             google_elegibilidade: googleConvStatus,
+            pular_meta_capi: pularMetaCapi,
             obs: observacoes
           }
         ];
@@ -1220,8 +1462,24 @@ export default async function handler(req, res) {
 
         // =========================================================================
         // DISPARO SEGURO DA META CONVERSIONS API (CAPI) VIA SERVIDOR (WHATSAPP + SITE)
+        // Com trava anti-duplicação quando já marcado como Pago no WhatsApp Business
         // =========================================================================
-        const metaResult = await dispararMetaCapiPurchase(sql, pedidoAtualizado[0], valorPagoNum);
+        let metaResult;
+        if (pularMetaCapi) {
+          await sql`
+            UPDATE pedidos SET
+              conversao_status = 'ignorado_wpp_business',
+              conversao_processado_em = NOW(),
+              conversao_resposta = 'Purchase não enviado via CAPI: venda já marcada como Paga no WhatsApp Business (anti-duplicação)'
+            WHERE id = ${pedidoAtualizado[0].id};
+          `;
+          metaResult = {
+            status: 'ignorado_wpp_business',
+            detail: 'Venda já marcada como Paga no WhatsApp Business — nenhum Purchase duplicado foi enviado à Meta.'
+          };
+        } else {
+          metaResult = await dispararMetaCapiPurchase(sql, pedidoAtualizado[0], valorPagoNum);
+        }
 
         return res.status(200).json({
           success: true,

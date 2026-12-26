@@ -1019,6 +1019,13 @@
           <input type="text" id="confResponsavel" value="Administrador" required class="form-control">
         </div>
 
+        <div class="form-group" style="display: flex; align-items: flex-start; gap: 10px; background: #F4EFE6; border: 1px solid #DCD4C5; padding: 11px 12px; border-radius: 8px; margin-top: 12px;">
+          <input type="checkbox" id="confMarcadoWppBusiness" style="width: 18px; height: 18px; margin-top: 2px; accent-color: var(--primary); cursor: pointer;">
+          <label for="confMarcadoWppBusiness" style="margin: 0; text-transform: none; font-size: 0.82rem; font-weight: 600; color: var(--primary); cursor: pointer; line-height: 1.4;">
+            Venda já marcada como Paga no WhatsApp Business (não duplicar Purchase na Meta)
+          </label>
+        </div>
+
         <div style="display: flex; gap: 10px; margin-top: 20px;">
           <button type="submit" class="btn-action btn-success" style="flex: 1; justify-content: center; padding: 12px;">
             <i class="fas fa-check-circle"></i> Confirmar Recebimento e Salvar Venda
@@ -1467,6 +1474,7 @@
 
       const map = {
         aceito: { cls: "badge-pago", txt: "Meta CAPI: Aceito ✓" },
+        ignorado_wpp_business: { cls: "badge-neutro", txt: "Meta: Marcado no Zap" },
         falha: { cls: "badge-cancelado", txt: "Meta CAPI: Falha ✕" },
         sem_token: { cls: "badge-aguardando", txt: "Meta: Sem Token Vercel" },
         sem_dados_cliente: { cls: "badge-aguardando", txt: "Meta: Falta WhatsApp" },
@@ -1595,6 +1603,8 @@
       document.getElementById("confValorPago").value = parseFloat(pedido.valor_total || 0).toFixed(2);
       document.getElementById("confTaxa").value = pedido.forma_pagamento === 'card' ? "8.50" : "0.00";
       document.getElementById("confReferencia").value = "";
+      const cbWpp = document.getElementById("confMarcadoWppBusiness");
+      if (cbWpp) cbWpp.checked = false;
 
       document.getElementById("modalConfirmarPagamento").style.display = "flex";
     }
@@ -1609,6 +1619,7 @@
       const taxa_financeira = parseFloat(document.getElementById("confTaxa").value) || 0;
       const transacao_referencia = document.getElementById("confReferencia").value.trim();
       const confirmado_por = document.getElementById("confResponsavel").value.trim();
+      const pular_meta_capi = Boolean(document.getElementById("confMarcadoWppBusiness")?.checked);
 
       if (!confirm("Confirma que o recebimento deste valor foi efetivamente verificado no extrato bancário ou conta Mercado Pago?")) {
         return;
@@ -1628,7 +1639,8 @@
             valor_pago,
             taxa_financeira,
             transacao_referencia,
-            confirmado_por
+            confirmado_por,
+            pular_meta_capi
           })
         });
 

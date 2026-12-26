@@ -1353,6 +1353,42 @@ function updateCartUI() {
   }
 }
 
+function getMetaBrowserSignals(attributionPayload) {
+  try {
+    if (localStorage.getItem("domduarte_cookie_consent") === "rejected") {
+      return { meta_fbp: null, meta_fbc: null, meta_source_url: null };
+    }
+  } catch (e) {}
+
+  const readCookie = (name) => {
+    try {
+      if (typeof window.ddGetCookie === "function") return window.ddGetCookie(name);
+      const m = document.cookie.match(new RegExp("(?:^|; )" + name.replace(/([.$?*|{}()[\]\\/+^])/g, "\\$1") + "=([^;]*)"));
+      return m ? decodeURIComponent(m[1]) : null;
+    } catch (e) {
+      return null;
+    }
+  };
+
+  const fbp = readCookie("_fbp");
+  let fbc = readCookie("_fbc");
+  if (!fbc) {
+    let fbclid = null;
+    try {
+      fbclid = new URLSearchParams(window.location.search).get("fbclid") || attributionPayload?.atribuicao?.fbclid || null;
+    } catch (e) {}
+    if (fbclid) {
+      fbc = `fb.1.${Date.now()}.${fbclid}`;
+    }
+  }
+
+  return {
+    meta_fbp: fbp && fbp.startsWith("fb.") ? fbp : null,
+    meta_fbc: fbc && fbc.startsWith("fb.") ? fbc : null,
+    meta_source_url: (window.location && window.location.href) ? String(window.location.href).slice(0, 500) : null
+  };
+}
+
 /* ==========================================================================
    FINALIZAÇÃO PELO WHATSAPP (SISTEMA DE GESTÃO V2.0 COM REGISTRO EM BANCO)
    ========================================================================== */
@@ -1420,9 +1456,10 @@ async function proceedToWhatsApp() {
     const noteEl = document.getElementById("giftCardNote");
     const giftNote = hasKitNow && noteEl ? noteEl.value.trim() : "";
 
-    // 1. Criação e Validação do Pedido no Banco Neon Postgres (com atribuição consentida LGPD)
+    // 1. Criação e Validação do Pedido no Banco Neon Postgres (com atribuição consentida LGPD e sinais Meta _fbp/_fbc)
     let codigoPedido = "";
     const attributionPayload = getOrderAttributionPayload();
+    const metaSignals = getMetaBrowserSignals(attributionPayload);
     try {
       const response = await fetch("/api/pedidos", {
         method: "POST",
@@ -1434,7 +1471,10 @@ async function proceedToWhatsApp() {
           origem: "site",
           atribuicao_consentida: attributionPayload.atribuicao_consentida,
           consentimento_status: attributionPayload.consentimento_status,
-          atribuicao: attributionPayload.atribuicao
+          atribuicao: attributionPayload.atribuicao,
+          meta_fbp: metaSignals.meta_fbp,
+          meta_fbc: metaSignals.meta_fbc,
+          meta_source_url: metaSignals.meta_source_url
         })
       });
 
