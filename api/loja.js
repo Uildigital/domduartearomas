@@ -146,7 +146,7 @@ export const DEFAULT_LOJA_CONFIG = {
     upsell_kit_essencial: {
       ativo: true,
       titulo: 'Vai presentear? Transforme em Kit Essencial (+R$ 12)',
-      texto: 'Itens avulsos vão em embalagem simples de proteção (sem sacola cristal e sem cartão). Para receber pronto para presente com sacola cristal, laço e cartão manuscrito:',
+      texto: 'Itens avulsos vão em embalagem simples de proteção (sem sacola de presente e sem cartão). Para receber pronto para presentear na sacola fosca translúcida com logo D, alça de couro, laço verde liso e cartão:',
       texto_botao: 'Transformar em Kit Essencial'
     },
     downsell: {
@@ -155,7 +155,7 @@ export const DEFAULT_LOJA_CONFIG = {
       exibir_ao_remover_kit: true,
       badge: '✦ Opção Presente Pronto abaixo de R$ 100',
       titulo: 'Prefere começar com um presente pronto mais acessível?',
-      descricao: 'Leve o Kit Essencial Vela (160g + Sacola Cristal + Laço + Cartão Manuscrito) por R$ 81,90 no Pix ou o Kit Essencial Difusor por R$ 91,90 no Pix.',
+      descricao: 'Leve o Kit Essencial Vela (160g + Sacola Fosca Translúcida + Laço Verde Liso + Cartão) por R$ 81,90 no Pix ou o Kit Essencial Difusor por R$ 91,90 no Pix.',
       produto_id: 'kit_essencial_difusor',
       aroma_padrao: 'Chá Branco Real',
       texto_botao: '+ Adicionar Kit Essencial na Sacola'
@@ -164,11 +164,11 @@ export const DEFAULT_LOJA_CONFIG = {
   whatsapp: {
     numero: '5581920047133',
     saudacao_inicial: 'Olá, Dom Duarte! Gostaria de finalizar meu pedido.',
-    apresentacao_avulso: 'Produto avulso (embalagem simples — sem sacola cristal e sem cartão)',
+    apresentacao_avulso: 'Produto avulso (embalagem simples — sem sacola de presente e sem cartão)',
     apresentacao_kit: 'Kit pronto para presentear (embalagem presenteável + cartão cortesia)',
-    rodape_embalagem_avulso: 'Produto avulso (uso próprio — sem sacola cristal de presente e sem cartão)',
+    rodape_embalagem_avulso: 'Produto avulso (uso próprio — sem sacola de presente e sem cartão)',
     rodape_final: 'Aguardo a confirmação da disponibilidade e do valor da entrega.',
-    msg_botao_flutuante: 'Olá! Gostaria de tirar uma dúvida sobre as velas e kits da Dom Duarte.',
+    msg_botao_flutuante: 'Olá! Gostaria de tirar uma dúvida sobre os presentes prontos da Dom Duarte.',
     msg_entrega: 'Olá! Gostaria de consultar a disponibilidade de entrega expressa para o meu bairro.'
   }
 };
