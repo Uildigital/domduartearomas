@@ -726,11 +726,11 @@
                   Restaurar Automática
                 </button>
               </div>
-              <input type="number" id="inputMaoDeObra" class="form-input" min="0" step="0.10" oninput="handleFieldEdit('maoDeObra', this.value)">
+              <input type="number" id="inputMaoDeObra" class="form-input" min="0" step="0.10" oninput="handleFieldEdit('maoDeObra', this.value)" onchange="agendarAutoSaveConfig()">
             </div>
             <div class="form-group">
               <label class="form-label">Mão de Obra Contratada / Apoio (R$):</label>
-              <input type="number" id="inputMaoDeObraContratada" class="form-input" min="0" step="0.50" oninput="handleFieldEdit('maoDeObraContratada', this.value)">
+              <input type="number" id="inputMaoDeObraContratada" class="form-input" min="0" step="0.50" oninput="handleFieldEdit('maoDeObraContratada', this.value)" onchange="agendarAutoSaveConfig()">
             </div>
           </div>
 
@@ -912,11 +912,18 @@
       <div class="card">
         <h2 class="card-title">
           <span>Módulo de Mão de Obra & Remuneração Reconciliada</span>
-          <i class="fas fa-user-clock"></i>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <button type="button" class="btn btn-gold" style="padding: 6px 14px; font-size: 0.78rem;" onclick="salvarConfiguracaoGlobalServidor('remSaveFeedback')">
+              <i class="fas fa-save"></i> Salvar Mão de Obra
+            </button>
+            <i class="fas fa-user-clock"></i>
+          </div>
         </h2>
+
+        <div id="remSaveFeedback" style="display: none; margin-bottom: 14px; padding: 10px 14px; border-radius: 6px; font-size: 0.82rem; font-weight: 500;"></div>
         
         <div class="info-card">
-          <strong>Diretriz do Motor 2.1:</strong> O <strong>Modelo A</strong> é o padrão inicial, onde a remuneração pessoal é tratada integralmente como despesa fixa mensal sem duplicação nos custos variáveis. O <strong>Modelo B</strong> realiza a reconciliação matemática exata: <em>Remuneração Total = Remuneração Incorporada nos Produtos + Remuneração Administrativa + Horas Ociosas Não Absorvidas</em>.
+          <strong>Diretriz do Motor 2.1:</strong> Todos os campos abaixo são <strong>editáveis e salvos automaticamente</strong> no banco para uso no Simulador Unitário, Planejamento Mensal e Ponto de Equilíbrio. No <strong>Modelo A</strong>, a remuneração fica 100% nas despesas fixas; no <strong>Modelo B</strong>, ela é distribuída nos produtos por tempo de produção. Você também pode digitar um valor próprio de Mão de Obra diretamente em qualquer produto/kit na tabela abaixo.
         </div>
 
         <div class="dashboard-grid">
@@ -927,79 +934,41 @@
 
             <div class="form-group">
               <label class="form-label">Remuneração Mensal Desejada (R$):</label>
-              <input type="number" id="remRemuneracaoAlvo" class="form-input" min="0" step="100.00" oninput="handleConfigEdit('remuneracaoAlvo', this.value)">
+              <input type="number" id="remRemuneracaoAlvo" class="form-input" min="0" step="100.00" oninput="handleConfigEdit('remuneracaoAlvo', this.value)" onchange="agendarAutoSaveConfig()">
             </div>
 
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label">Dias Trabalhados / Mês:</label>
-                <input type="number" id="remDiasMes" class="form-input" min="1" max="31" oninput="handleConfigEdit('diasMes', this.value)">
+                <input type="number" id="remDiasMes" class="form-input" min="1" max="31" oninput="handleConfigEdit('diasMes', this.value)" onchange="agendarAutoSaveConfig()">
               </div>
               <div class="form-group">
                 <label class="form-label">Horas Disponíveis / Dia:</label>
-                <input type="number" id="remHorasDia" class="form-input" min="1" max="24" oninput="handleConfigEdit('horasDia', this.value)">
+                <input type="number" id="remHorasDia" class="form-input" min="1" max="24" step="0.5" oninput="handleConfigEdit('horasDia', this.value)" onchange="agendarAutoSaveConfig()">
               </div>
             </div>
 
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label">Horas Produtivas / Oficina (%):</label>
-                <input type="number" id="remPercProdutivo" class="form-input" min="0" max="100" oninput="handleConfigEdit('percProdutivo', this.value)">
+                <input type="number" id="remPercProdutivo" class="form-input" min="0" max="100" oninput="handleConfigEdit('percProdutivo', this.value)" onchange="agendarAutoSaveConfig()">
               </div>
               <div class="form-group">
                 <label class="form-label">Horas Administrativas / Vendas (%):</label>
-                <input type="text" id="remPercAdm" class="form-input" readonly>
+                <input type="number" id="remPercAdm" class="form-input" min="0" max="100" oninput="handlePercAdmEdit(this.value)" onchange="agendarAutoSaveConfig()">
               </div>
             </div>
 
             <div class="section-subtitle"><i class="fas fa-cogs"></i> 2. Modelo de Apropriação Contábil</div>
             <div class="form-group">
               <label class="form-label">Modelo Ativo de Apropriação:</label>
-              <select id="remModeloAlocacao" class="form-select" onchange="handleConfigEdit('modeloAlocacao', this.value)">
+              <select id="remModeloAlocacao" class="form-select" onchange="handleConfigEdit('modeloAlocacao', this.value); agendarAutoSaveConfig();">
                 <option value="A" selected>Modelo A (Padrão): Remuneração 100% como Despesa Fixa Mensal (MO direta no produto = R$ 0)</option>
                 <option value="B">Modelo B: Mão de Obra nos produtos + Horas Administrativas e Não Absorvidas no Fixo (Reconciliado)</option>
               </select>
             </div>
-          </div>
 
-          <!-- TEMPOS ATIVOS POR PRODUTO E LOTE -->
-          <div>
-            <div class="section-subtitle"><i class="fas fa-stopwatch"></i> 3. Tempos Ativos de Produção & Montagem</div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label">Tempo Ativo Lote Velas (minutos):</label>
-                <input type="number" id="remTempoLoteVela" class="form-input" min="0" oninput="handleConfigEdit('tempoLoteVela', this.value)">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Unidades Aprovadas no Lote de Velas:</label>
-                <input type="number" id="remQtdLoteVela" class="form-input" min="1" oninput="handleConfigEdit('qtdLoteVela', this.value)">
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label">Tempo Ativo Lote Difusores (minutos):</label>
-                <input type="number" id="remTempoLoteDif" class="form-input" min="0" oninput="handleConfigEdit('tempoLoteDif', this.value)">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Unidades Aprovadas no Lote de Difusores:</label>
-                <input type="number" id="remQtdLoteDif" class="form-input" min="1" oninput="handleConfigEdit('qtdLoteDif', this.value)">
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label">Montagem Sacola Riviera (min/un):</label>
-                <input type="number" id="remTempoKitRiviera" class="form-input" min="0" oninput="handleConfigEdit('tempoKitRiviera', this.value)">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Montagem Caixa Grand Luxo (min/un):</label>
-                <input type="number" id="remTempoKitLuxo" class="form-input" min="0" oninput="handleConfigEdit('tempoKitLuxo', this.value)">
-              </div>
-            </div>
-
-            <!-- RESULTADOS E RECONCILIAÇÃO -->
+            <!-- RESULTADOS CHAVE -->
             <div class="kpi-grid" style="margin-top: 16px;">
               <div class="kpi-box">
                 <div class="kpi-box-label">Custo Econômico da Hora</div>
@@ -1010,48 +979,194 @@
                 <div id="kpiHorasProdutivas" class="kpi-box-val">0 h</div>
               </div>
             </div>
+          </div>
 
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Produto / Kit</th>
-                  <th style="text-align: right;">Tempo Unit.</th>
-                  <th style="text-align: right;">Custo MO Própria</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Vela Aromática 160g</strong></td>
-                  <td style="text-align: right;" id="moTempoVela">0,0 min</td>
-                  <td style="text-align: right; font-weight: 700; color: var(--color-primary);" id="moValorVela">R$ 0,00</td>
-                </tr>
-                <tr>
-                  <td><strong>Difusor 200ml</strong></td>
-                  <td style="text-align: right;" id="moTempoDif">0,0 min</td>
-                  <td style="text-align: right; font-weight: 700; color: var(--color-primary);" id="moValorDif">R$ 0,00</td>
-                </tr>
-                <tr>
-                  <td><strong>Kit Riviera</strong> (Vela + Dif + Montagem)</td>
-                  <td style="text-align: right;" id="moTempoRiviera">0,0 min</td>
-                  <td style="text-align: right; font-weight: 700; color: var(--color-primary);" id="moValorRiviera">R$ 0,00</td>
-                </tr>
-                <tr>
-                  <td><strong>Kit Grand Luxo</strong> (Vela + Dif + Montagem)</td>
-                  <td style="text-align: right;" id="moTempoLuxo">0,0 min</td>
-                  <td style="text-align: right; font-weight: 700; color: var(--color-primary);" id="moValorLuxo">R$ 0,00</td>
-                </tr>
-              </tbody>
-            </table>
+          <!-- TEMPOS ATIVOS POR PRODUTO E LOTE -->
+          <div>
+            <div class="section-subtitle"><i class="fas fa-stopwatch"></i> 3. Tempos Ativos de Produção & Montagem</div>
 
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Tempo Ativo Lote Velas (minutos):</label>
+                <input type="number" id="remTempoLoteVela" class="form-input" min="0" oninput="handleConfigEdit('tempoLoteVela', this.value)" onchange="agendarAutoSaveConfig()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Unidades Aprovadas no Lote de Velas:</label>
+                <input type="number" id="remQtdLoteVela" class="form-input" min="1" oninput="handleConfigEdit('qtdLoteVela', this.value)" onchange="agendarAutoSaveConfig()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Tempo Ativo Lote Difusores (minutos):</label>
+                <input type="number" id="remTempoLoteDif" class="form-input" min="0" oninput="handleConfigEdit('tempoLoteDif', this.value)" onchange="agendarAutoSaveConfig()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Unidades Aprovadas no Lote de Difusores:</label>
+                <input type="number" id="remQtdLoteDif" class="form-input" min="1" oninput="handleConfigEdit('qtdLoteDif', this.value)" onchange="agendarAutoSaveConfig()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Tempo Ativo Lote Home Spray (minutos):</label>
+                <input type="number" id="remTempoLoteSpray" class="form-input" min="0" oninput="handleConfigEdit('tempoLoteSpray', this.value)" onchange="agendarAutoSaveConfig()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Unidades no Lote de Home Spray:</label>
+                <input type="number" id="remQtdLoteSpray" class="form-input" min="1" oninput="handleConfigEdit('qtdLoteSpray', this.value)" onchange="agendarAutoSaveConfig()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Montagem Kit Essencial Vela (min/un):</label>
+                <input type="number" id="remTempoKitEssVela" class="form-input" min="0" oninput="handleConfigEdit('tempoKitEssencialVela', this.value)" onchange="agendarAutoSaveConfig()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Montagem Kit Essencial Difusor (min/un):</label>
+                <input type="number" id="remTempoKitEssDif" class="form-input" min="0" oninput="handleConfigEdit('tempoKitEssencialDifusor', this.value)" onchange="agendarAutoSaveConfig()">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Montagem Sacola Riviera (min/un):</label>
+                <input type="number" id="remTempoKitRiviera" class="form-input" min="0" oninput="handleConfigEdit('tempoKitRiviera', this.value)" onchange="agendarAutoSaveConfig()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Montagem Caixa Grand Luxo (min/un):</label>
+                <input type="number" id="remTempoKitLuxo" class="form-input" min="0" oninput="handleConfigEdit('tempoKitLuxo', this.value)" onchange="agendarAutoSaveConfig()">
+              </div>
+            </div>
           </div>
 
         </div>
 
+        <!-- TABELA EDITÁVEL DE MÃO DE OBRA POR PRODUTO / KIT -->
+        <div class="section-subtitle" style="margin-top: 20px;">
+          <i class="fas fa-edit"></i> 4. Custo de Mão de Obra por Produto / Kit (Editável e Aplicado no Orçamento)
+        </div>
+        <p style="font-size: 0.78rem; color: var(--color-text-muted); margin-bottom: 10px;">
+          Edite diretamente o valor em R$ da <strong>Mão de Obra Própria</strong> ou <strong>Mão de Obra Contratada/Apoio</strong> de cada produto. Os valores ficam salvos e são utilizados automaticamente no Simulador Unitário, DRE e Planejamento Mensal.
+        </p>
+
+        <div style="overflow-x: auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Produto / Kit</th>
+                <th style="text-align: right;">Tempo Unit.</th>
+                <th style="width: 220px;">MO Própria (R$)</th>
+                <th style="width: 170px;">MO Contratada / Apoio (R$)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Vela Aromática 160g</strong></td>
+                <td style="text-align: right;" id="moTempoVela">0,0 min</td>
+                <td>
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <input type="number" id="moInput_vela" class="form-input" style="width:92px; padding:5px 8px; font-size:0.82rem;" min="0" step="0.10" oninput="handleRemProdutoMOEdit('vela','manualMaoDeObra',this.value)" onchange="agendarAutoSaveConfig()">
+                    <button type="button" id="moReset_vela" onclick="restaurarMOProduto('vela')" title="Voltar ao cálculo automático" style="display:none; background:none; border:1px solid var(--color-border); border-radius:4px; color:var(--color-gold); font-size:0.7rem; padding:3px 6px; cursor:pointer;">↻ Auto</button>
+                  </div>
+                </td>
+                <td>
+                  <input type="number" id="moApoio_vela" class="form-input" style="width:92px; padding:5px 8px; font-size:0.82rem;" min="0" step="0.50" oninput="handleRemProdutoMOEdit('vela','maoDeObraContratada',this.value)" onchange="agendarAutoSaveConfig()">
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Difusor 200ml</strong></td>
+                <td style="text-align: right;" id="moTempoDif">0,0 min</td>
+                <td>
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <input type="number" id="moInput_difusor" class="form-input" style="width:92px; padding:5px 8px; font-size:0.82rem;" min="0" step="0.10" oninput="handleRemProdutoMOEdit('difusor','manualMaoDeObra',this.value)" onchange="agendarAutoSaveConfig()">
+                    <button type="button" id="moReset_difusor" onclick="restaurarMOProduto('difusor')" title="Voltar ao cálculo automático" style="display:none; background:none; border:1px solid var(--color-border); border-radius:4px; color:var(--color-gold); font-size:0.7rem; padding:3px 6px; cursor:pointer;">↻ Auto</button>
+                  </div>
+                </td>
+                <td>
+                  <input type="number" id="moApoio_difusor" class="form-input" style="width:92px; padding:5px 8px; font-size:0.82rem;" min="0" step="0.50" oninput="handleRemProdutoMOEdit('difusor','maoDeObraContratada',this.value)" onchange="agendarAutoSaveConfig()">
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Home Spray 115ml</strong></td>
+                <td style="text-align: right;" id="moTempoSpray">0,0 min</td>
+                <td>
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <input type="number" id="moInput_home_spray" class="form-input" style="width:92px; padding:5px 8px; font-size:0.82rem;" min="0" step="0.10" oninput="handleRemProdutoMOEdit('home_spray','manualMaoDeObra',this.value)" onchange="agendarAutoSaveConfig()">
+                    <button type="button" id="moReset_home_spray" onclick="restaurarMOProduto('home_spray')" title="Voltar ao cálculo automático" style="display:none; background:none; border:1px solid var(--color-border); border-radius:4px; color:var(--color-gold); font-size:0.7rem; padding:3px 6px; cursor:pointer;">↻ Auto</button>
+                  </div>
+                </td>
+                <td>
+                  <input type="number" id="moApoio_home_spray" class="form-input" style="width:92px; padding:5px 8px; font-size:0.82rem;" min="0" step="0.50" oninput="handleRemProdutoMOEdit('home_spray','maoDeObraContratada',this.value)" onchange="agendarAutoSaveConfig()">
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Kit Essencial Vela</strong> (Vela + Montagem)</td>
+                <td style="text-align: right;" id="moTempoEssVela">0,0 min</td>
+                <td>
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <input type="number" id="moInput_kit_essencial_vela" class="form-input" style="width:92px; padding:5px 8px; font-size:0.82rem;" min="0" step="0.10" oninput="handleRemProdutoMOEdit('kit_essencial_vela','manualMaoDeObra',this.value)" onchange="agendarAutoSaveConfig()">
+                    <button type="button" id="moReset_kit_essencial_vela" onclick="restaurarMOProduto('kit_essencial_vela')" title="Voltar ao cálculo automático" style="display:none; background:none; border:1px solid var(--color-border); border-radius:4px; color:var(--color-gold); font-size:0.7rem; padding:3px 6px; cursor:pointer;">↻ Auto</button>
+                  </div>
+                </td>
+                <td>
+                  <input type="number" id="moApoio_kit_essencial_vela" class="form-input" style="width:92px; padding:5px 8px; font-size:0.82rem;" min="0" step="0.50" oninput="handleRemProdutoMOEdit('kit_essencial_vela','maoDeObraContratada',this.value)" onchange="agendarAutoSaveConfig()">
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Kit Essencial Difusor</strong> (Difusor + Montagem)</td>
+                <td style="text-align: right;" id="moTempoEssDif">0,0 min</td>
+                <td>
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <input type="number" id="moInput_kit_essencial_difusor" class="form-input" style="width:92px; padding:5px 8px; font-size:0.82rem;" min="0" step="0.10" oninput="handleRemProdutoMOEdit('kit_essencial_difusor','manualMaoDeObra',this.value)" onchange="agendarAutoSaveConfig()">
+                    <button type="button" id="moReset_kit_essencial_difusor" onclick="restaurarMOProduto('kit_essencial_difusor')" title="Voltar ao cálculo automático" style="display:none; background:none; border:1px solid var(--color-border); border-radius:4px; color:var(--color-gold); font-size:0.7rem; padding:3px 6px; cursor:pointer;">↻ Auto</button>
+                  </div>
+                </td>
+                <td>
+                  <input type="number" id="moApoio_kit_essencial_difusor" class="form-input" style="width:92px; padding:5px 8px; font-size:0.82rem;" min="0" step="0.50" oninput="handleRemProdutoMOEdit('kit_essencial_difusor','maoDeObraContratada',this.value)" onchange="agendarAutoSaveConfig()">
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Kit Riviera</strong> (Vela + Dif + Montagem)</td>
+                <td style="text-align: right;" id="moTempoRiviera">0,0 min</td>
+                <td>
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <input type="number" id="moInput_kit_sacola" class="form-input" style="width:92px; padding:5px 8px; font-size:0.82rem;" min="0" step="0.10" oninput="handleRemProdutoMOEdit('kit_sacola','manualMaoDeObra',this.value)" onchange="agendarAutoSaveConfig()">
+                    <button type="button" id="moReset_kit_sacola" onclick="restaurarMOProduto('kit_sacola')" title="Voltar ao cálculo automático" style="display:none; background:none; border:1px solid var(--color-border); border-radius:4px; color:var(--color-gold); font-size:0.7rem; padding:3px 6px; cursor:pointer;">↻ Auto</button>
+                  </div>
+                </td>
+                <td>
+                  <input type="number" id="moApoio_kit_sacola" class="form-input" style="width:92px; padding:5px 8px; font-size:0.82rem;" min="0" step="0.50" oninput="handleRemProdutoMOEdit('kit_sacola','maoDeObraContratada',this.value)" onchange="agendarAutoSaveConfig()">
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Kit Grand Luxo</strong> (Vela + Dif + Montagem)</td>
+                <td style="text-align: right;" id="moTempoLuxo">0,0 min</td>
+                <td>
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <input type="number" id="moInput_kit_caixa" class="form-input" style="width:92px; padding:5px 8px; font-size:0.82rem;" min="0" step="0.10" oninput="handleRemProdutoMOEdit('kit_caixa','manualMaoDeObra',this.value)" onchange="agendarAutoSaveConfig()">
+                    <button type="button" id="moReset_kit_caixa" onclick="restaurarMOProduto('kit_caixa')" title="Voltar ao cálculo automático" style="display:none; background:none; border:1px solid var(--color-border); border-radius:4px; color:var(--color-gold); font-size:0.7rem; padding:3px 6px; cursor:pointer;">↻ Auto</button>
+                  </div>
+                </td>
+                <td>
+                  <input type="number" id="moApoio_kit_caixa" class="form-input" style="width:92px; padding:5px 8px; font-size:0.82rem;" min="0" step="0.50" oninput="handleRemProdutoMOEdit('kit_caixa','maoDeObraContratada',this.value)" onchange="agendarAutoSaveConfig()">
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <!-- QUADRO DE RECONCILIAÇÃO MATEMÁTICA DA REMUNERAÇÃO -->
         <div style="background: var(--color-bg-sand); padding: 18px; border-radius: var(--radius-sm); margin-top: 18px; font-size: 0.85rem;">
-          <h4 style="font-family: var(--font-serif); font-size: 1.15rem; color: var(--color-primary-dark); margin-bottom: 10px;">
-            <i class="fas fa-check-double"></i> Reconciliação Mensal de Remuneração (Planejamento Atual)
-          </h4>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+            <h4 style="font-family: var(--font-serif); font-size: 1.15rem; color: var(--color-primary-dark); margin: 0;">
+              <i class="fas fa-check-double"></i> Reconciliação Mensal de Remuneração (Planejamento Atual)
+            </h4>
+            <button type="button" class="btn btn-gold" style="padding: 7px 16px; font-size: 0.8rem;" onclick="salvarConfiguracaoGlobalServidor('remSaveFeedback')">
+              <i class="fas fa-cloud-upload-alt"></i> Salvar Valores no Banco
+            </button>
+          </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px;">
             <div><strong>Remuneração Desejada:</strong> <span id="recRemDesejada">R$ 0,00</span></div>
             <div><strong>Incorporada aos Produtos:</strong> <span id="recRemProdutos">R$ 0,00</span></div>
@@ -1201,7 +1316,7 @@
               Parcela de Remuneração no Custo Fixo (R$/mês):
               <span id="badgeModeloAtual" class="badge-mode mode-a">Modelo A</span>
             </label>
-            <input type="number" id="fixoProlaboreExibicao" class="form-input" min="0" step="100.00" oninput="handleProlaboreFixoEdit(this.value)" style="font-weight: 700; color: var(--color-primary-dark);">
+            <input type="number" id="fixoProlaboreExibicao" class="form-input" min="0" step="100.00" oninput="handleProlaboreFixoEdit(this.value)" onchange="agendarAutoSaveConfig()" style="font-weight: 700; color: var(--color-primary-dark);">
             <small id="hintProlaboreFixo" style="display: block; margin-top: 4px; font-size: 0.72rem; color: var(--color-text-muted);">
               Editável no Modelo A (aceita R$ 0,00 ou valor inicial menor). Sincronizado automaticamente com a Remuneração Alvo.
             </small>
@@ -1568,6 +1683,10 @@
       qtdLoteVela: 12,
       tempoLoteDif: 60,
       qtdLoteDif: 12,
+      tempoLoteSpray: 40,
+      qtdLoteSpray: 10,
+      tempoKitEssencialVela: 4,
+      tempoKitEssencialDifusor: 4,
       tempoKitRiviera: 8,
       tempoKitLuxo: 12,
       regimeTributario: 'mei',
@@ -1780,6 +1899,10 @@
       if (!planData.kit_essencial_difusor) {
         planData.kit_essencial_difusor = { qtd: 10, pix: 60, cac: 14.00 };
       }
+      if (globalConfig.tempoLoteSpray === undefined) globalConfig.tempoLoteSpray = 40;
+      if (globalConfig.qtdLoteSpray === undefined) globalConfig.qtdLoteSpray = 10;
+      if (globalConfig.tempoKitEssencialVela === undefined) globalConfig.tempoKitEssencialVela = 4;
+      if (globalConfig.tempoKitEssencialDifusor === undefined) globalConfig.tempoKitEssencialDifusor = 4;
       ensureExplicitKitRecipes();
     }
 
@@ -1913,29 +2036,50 @@
       const qtdLoteDif = Math.max(1, parseSafeNum(globalConfig.qtdLoteDif, 12));
       const tempoUnitDifMin = tempoLoteDif / qtdLoteDif;
 
+      const tempoLoteSpray = parseSafeNum(globalConfig.tempoLoteSpray, 40);
+      const qtdLoteSpray = Math.max(1, parseSafeNum(globalConfig.qtdLoteSpray, 10));
+      const tempoUnitSprayMin = tempoLoteSpray / qtdLoteSpray;
+
+      const tempoKitEssVelaMin = parseSafeNum(globalConfig.tempoKitEssencialVela, 4);
+      const tempoKitEssDifMin = parseSafeNum(globalConfig.tempoKitEssencialDifusor, 4);
       const tempoKitRivieraMin = parseSafeNum(globalConfig.tempoKitRiviera, 8);
       const tempoKitLuxoMin = parseSafeNum(globalConfig.tempoKitLuxo, 12);
 
+      const tempoTotalEssVelaMin = tempoUnitVelaMin + tempoKitEssVelaMin;
+      const tempoTotalEssDifMin = tempoUnitDifMin + tempoKitEssDifMin;
       const tempoTotalRivieraMin = tempoUnitVelaMin + tempoUnitDifMin + tempoKitRivieraMin;
       const tempoTotalLuxoMin = tempoUnitVelaMin + tempoUnitDifMin + tempoKitLuxoMin;
 
       const modelo = globalConfig.modeloAlocacao || 'A';
 
-      // Cálculo de mão de obra direta por produto
-      let moVelaPropria = 0, moDifPropria = 0, moRivieraPropria = 0, moLuxoPropria = 0;
+      // Cálculo automático de mão de obra direta por produto
+      let moVelaPropria = 0, moDifPropria = 0, moSprayPropria = 0, moEssVelaPropria = 0, moEssDifPropria = 0, moRivieraPropria = 0, moLuxoPropria = 0;
 
       if (modelo === 'B') {
         moVelaPropria = tempoUnitVelaMin * valorMinutoBase;
         moDifPropria = tempoUnitDifMin * valorMinutoBase;
+        moSprayPropria = tempoUnitSprayMin * valorMinutoBase;
+        moEssVelaPropria = tempoTotalEssVelaMin * valorMinutoBase;
+        moEssDifPropria = tempoTotalEssDifMin * valorMinutoBase;
         moRivieraPropria = tempoTotalRivieraMin * valorMinutoBase;
         moLuxoPropria = tempoTotalLuxoMin * valorMinutoBase;
-      } else {
-        // Modelo A (Padrão): remuneração integral é lançada no custo fixo, zero nos custos variáveis
-        moVelaPropria = 0;
-        moDifPropria = 0;
-        moRivieraPropria = 0;
-        moLuxoPropria = 0;
       }
+
+      const moAutoByProduct = {
+        vela: moVelaPropria,
+        difusor: moDifPropria,
+        home_spray: moSprayPropria,
+        kit_essencial_vela: moEssVelaPropria,
+        kit_essencial_difusor: moEssDifPropria,
+        kit_sacola: moRivieraPropria,
+        kit_caixa: moLuxoPropria
+      };
+
+      const moEfetivaByProduct = {};
+      Object.keys(moAutoByProduct).forEach(k => {
+        const manual = productParams[k]?.manualMaoDeObra;
+        moEfetivaByProduct[k] = (manual !== null && manual !== undefined) ? parseSafeNum(manual, 0) : moAutoByProduct[k];
+      });
 
       // Reconciliação com base nas quantidades planejadas
       const qVela = parseSafeNum(planData.vela.qtd, 0);
@@ -1948,9 +2092,9 @@
 
       const minutosNecessarios = (qVela * tempoUnitVelaMin) + 
                                  (qDif * tempoUnitDifMin) + 
-                                 (qSpray * tempoUnitDifMin) + 
-                                 (qEssVela * (tempoUnitVelaMin + 4)) + 
-                                 (qEssDif * (tempoUnitDifMin + 4)) + 
+                                 (qSpray * tempoUnitSprayMin) + 
+                                 (qEssVela * tempoTotalEssVelaMin) + 
+                                 (qEssDif * tempoTotalEssDifMin) + 
                                  (qRiv * tempoTotalRivieraMin) + 
                                  (qLux * tempoTotalLuxoMin);
       
@@ -1958,6 +2102,14 @@
       const percUtilizacaoCapacidade = horasProdutivasDisponiveis > 0 ? (horasProdutivasNecessarias / horasProdutivasDisponiveis) * 100 : 0;
 
       // Reconciliação dos valores em R$
+      const remProdutosEfetiva = (qVela * moEfetivaByProduct.vela) +
+                                 (qDif * moEfetivaByProduct.difusor) +
+                                 (qSpray * moEfetivaByProduct.home_spray) +
+                                 (qEssVela * moEfetivaByProduct.kit_essencial_vela) +
+                                 (qEssDif * moEfetivaByProduct.kit_essencial_difusor) +
+                                 (qRiv * moEfetivaByProduct.kit_sacola) +
+                                 (qLux * moEfetivaByProduct.kit_caixa);
+
       let remIncorporadaProdutos = 0;
       let remAdministrativa = 0;
       let remNaoAbsorvida = 0;
@@ -1965,12 +2117,12 @@
 
       if (modelo === 'A') {
         prolaboreLancarNoFixo = remuneracaoDesejada;
-        remIncorporadaProdutos = 0;
+        remIncorporadaProdutos = remProdutosEfetiva;
         remAdministrativa = 0;
         remNaoAbsorvida = 0;
       } else {
         // Modelo B:
-        remIncorporadaProdutos = (qVela * moVelaPropria) + (qDif * moDifPropria) + (qSpray * moDifPropria) + (qEssVela * moVelaPropria) + (qEssDif * moDifPropria) + (qRiv * moRivieraPropria) + (qLux * moLuxoPropria);
+        remIncorporadaProdutos = remProdutosEfetiva;
         remAdministrativa = horasAdmDisponiveis * valorHoraBase;
         const horasProdutivasNaoAbsorvidas = Math.max(0, horasProdutivasDisponiveis - horasProdutivasNecessarias);
         remNaoAbsorvida = horasProdutivasNaoAbsorvidas * valorHoraBase;
@@ -1990,12 +2142,20 @@
         custoEconomicoHoraProdutiva,
         tempoUnitVelaMin,
         tempoUnitDifMin,
+        tempoUnitSprayMin,
+        tempoTotalEssVelaMin,
+        tempoTotalEssDifMin,
         tempoTotalRivieraMin,
         tempoTotalLuxoMin,
         moVelaPropria,
         moDifPropria,
+        moSprayPropria,
+        moEssVelaPropria,
+        moEssDifPropria,
         moRivieraPropria,
         moLuxoPropria,
+        moAutoByProduct,
+        moEfetivaByProduct,
         horasProdutivasNecessarias,
         percUtilizacaoCapacidade,
         remIncorporadaProdutos,
@@ -2054,13 +2214,10 @@
 
       // Mão de Obra Própria (Automática ou Manual)
       let moPropria = 0;
-      if (pParams.manualMaoDeObra !== null) {
+      if (pParams.manualMaoDeObra !== null && pParams.manualMaoDeObra !== undefined) {
         moPropria = parseSafeNum(pParams.manualMaoDeObra, 0);
-      } else {
-        if (prodKey === 'vela' || prodKey === 'kit_essencial_vela') moPropria = labor.moVelaPropria;
-        else if (prodKey === 'difusor' || prodKey === 'home_spray' || prodKey === 'kit_essencial_difusor') moPropria = labor.moDifPropria;
-        else if (prodKey === 'kit_sacola') moPropria = labor.moRivieraPropria;
-        else if (prodKey === 'kit_caixa') moPropria = labor.moLuxoPropria;
+      } else if (labor.moAutoByProduct && labor.moAutoByProduct[prodKey] !== undefined) {
+        moPropria = labor.moAutoByProduct[prodKey];
       }
 
       const moContratada = parseSafeNum(pParams.maoDeObraContratada, 0);
@@ -2150,19 +2307,32 @@
       document.getElementById('lblRemAlvoPe').textContent = `R$ ${labor.remuneracaoDesejada.toFixed(2).replace('.', ',')}`;
 
       // 1. Atualizar Aba Mão de Obra
+      const percProdClamped = Math.max(0, Math.min(100, parseSafeNum(globalConfig.percProdutivo, 75)));
       document.getElementById('kpiValorHora').textContent = `R$ ${labor.custoEconomicoHoraProdutiva.toFixed(2).replace('.', ',')}`;
       document.getElementById('kpiHorasProdutivas').textContent = `${labor.horasProdutivasDisponiveis.toFixed(1).replace('.', ',')} h`;
-      document.getElementById('remPercAdm').value = `${(100 - parseSafeNum(globalConfig.percProdutivo, 75))}%`;
+      updateInputIfNotActive('remPercProdutivo', percProdClamped);
+      updateInputIfNotActive('remPercAdm', Math.max(0, 100 - percProdClamped));
 
-      document.getElementById('moTempoVela').textContent = `${labor.tempoUnitVelaMin.toFixed(1).replace('.', ',')} min`;
-      document.getElementById('moTempoDif').textContent = `${labor.tempoUnitDifMin.toFixed(1).replace('.', ',')} min`;
-      document.getElementById('moTempoRiviera').textContent = `${labor.tempoTotalRivieraMin.toFixed(1).replace('.', ',')} min`;
-      document.getElementById('moTempoLuxo').textContent = `${labor.tempoTotalLuxoMin.toFixed(1).replace('.', ',')} min`;
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setTxt('moTempoVela', `${labor.tempoUnitVelaMin.toFixed(1).replace('.', ',')} min`);
+      setTxt('moTempoDif', `${labor.tempoUnitDifMin.toFixed(1).replace('.', ',')} min`);
+      setTxt('moTempoSpray', `${labor.tempoUnitSprayMin.toFixed(1).replace('.', ',')} min`);
+      setTxt('moTempoEssVela', `${labor.tempoTotalEssVelaMin.toFixed(1).replace('.', ',')} min`);
+      setTxt('moTempoEssDif', `${labor.tempoTotalEssDifMin.toFixed(1).replace('.', ',')} min`);
+      setTxt('moTempoRiviera', `${labor.tempoTotalRivieraMin.toFixed(1).replace('.', ',')} min`);
+      setTxt('moTempoLuxo', `${labor.tempoTotalLuxoMin.toFixed(1).replace('.', ',')} min`);
 
-      document.getElementById('moValorVela').textContent = `R$ ${labor.moVelaPropria.toFixed(2).replace('.', ',')}`;
-      document.getElementById('moValorDif').textContent = `R$ ${labor.moDifPropria.toFixed(2).replace('.', ',')}`;
-      document.getElementById('moValorRiviera').textContent = `R$ ${labor.moRivieraPropria.toFixed(2).replace('.', ',')}`;
-      document.getElementById('moValorLuxo').textContent = `R$ ${labor.moLuxoPropria.toFixed(2).replace('.', ',')}`;
+      ['vela', 'difusor', 'home_spray', 'kit_essencial_vela', 'kit_essencial_difusor', 'kit_sacola', 'kit_caixa'].forEach(k => {
+        const pp = productParams[k] || {};
+        const moVal = labor.moEfetivaByProduct[k] || 0;
+        const apoioVal = parseSafeNum(pp.maoDeObraContratada, 0);
+        updateInputIfNotActive(`moInput_${k}`, moVal.toFixed(2));
+        updateInputIfNotActive(`moApoio_${k}`, apoioVal.toFixed(2));
+        const resetBtn = document.getElementById(`moReset_${k}`);
+        if (resetBtn) {
+          resetBtn.style.display = (pp.manualMaoDeObra !== null && pp.manualMaoDeObra !== undefined) ? 'inline-block' : 'none';
+        }
+      });
 
       // Reconciliação
       document.getElementById('recRemDesejada').textContent = `R$ ${labor.remuneracaoDesejada.toFixed(2).replace('.', ',')}`;
@@ -2564,6 +2734,36 @@
     function restaurarMaoDeObraAutomatica() {
       productParams[currentProduct].manualMaoDeObra = null;
       recalcularTudo();
+      agendarAutoSaveConfig();
+    }
+
+    function restaurarMOProduto(prodKey) {
+      if (!productParams[prodKey]) return;
+      productParams[prodKey].manualMaoDeObra = null;
+      recalcularTudo();
+      agendarAutoSaveConfig();
+    }
+
+    function handleRemProdutoMOEdit(prodKey, field, value) {
+      if (!productParams[prodKey]) return;
+      const val = Math.max(0, parseSafeNum(value, 0));
+      productParams[prodKey][field] = val;
+      recalcularTudo();
+    }
+
+    function handlePercAdmEdit(value) {
+      const adm = Math.max(0, Math.min(100, parseSafeNum(value, 25)));
+      globalConfig.percProdutivo = Math.max(0, Math.min(100, 100 - adm));
+      recalcularTudo();
+    }
+
+    let _autoSaveConfigTimer = null;
+    function agendarAutoSaveConfig() {
+      if (!sessionToken) return;
+      clearTimeout(_autoSaveConfigTimer);
+      _autoSaveConfigTimer = setTimeout(() => {
+        salvarConfiguracaoGlobalServidor('remSaveFeedback', true);
+      }, 600);
     }
 
     function handleProlaboreFixoEdit(value) {
@@ -3012,12 +3212,26 @@
       window.location.reload();
     }
 
-    async function salvarConfiguracaoGlobalServidor() {
+    async function salvarConfiguracaoGlobalServidor(localFeedbackId = null, isAutoSave = false) {
       const fb = document.getElementById('saveGlobalFeedback');
-      fb.style.display = 'block';
-      fb.style.background = '#fef3c7';
-      fb.style.color = '#92400e';
-      fb.textContent = 'Gravando todas as configurações no banco Neon com verificação de sessão...';
+      const localFb = localFeedbackId ? document.getElementById(localFeedbackId) : null;
+      const setBanner = (bg, color, text, autoHideMs = 0) => {
+        [fb, localFb].forEach(el => {
+          if (!el) return;
+          el.style.display = 'block';
+          el.style.background = bg;
+          el.style.color = color;
+          el.textContent = text;
+          if (autoHideMs > 0) {
+            clearTimeout(el._hideTimer);
+            el._hideTimer = setTimeout(() => { el.style.display = 'none'; }, autoHideMs);
+          }
+        });
+      };
+
+      setBanner('#fef3c7', '#92400e', isAutoSave
+        ? 'Salvando alterações automaticamente no banco...'
+        : 'Gravando todas as configurações no banco Neon com verificação de sessão...');
 
       const payload = {
         globalConfig,
@@ -3039,14 +3253,11 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Falha ao salvar no servidor.');
 
-        fb.style.background = '#dcfce7';
-        fb.style.color = '#166534';
-        fb.textContent = '✓ Configurações salvas e persistidas com sucesso no banco de dados!';
-        setTimeout(() => { fb.style.display = 'none'; }, 5000);
+        setBanner('#dcfce7', '#166534', isAutoSave
+          ? '✓ Valores salvos automaticamente no banco!'
+          : '✓ Configurações de Mão de Obra, Remuneração e Orçamento salvas no banco de dados!', 4500);
       } catch (err) {
-        fb.style.background = '#fee2e2';
-        fb.style.color = '#991b1b';
-        fb.textContent = `Erro ao persistir: ${err.message}`;
+        setBanner('#fee2e2', '#991b1b', `Erro ao persistir: ${err.message}`);
       }
     }
 
@@ -3065,8 +3276,18 @@
             globalConfig._kitRecipesExplicitV1 = false;
           }
           if (result.config.masterInsumos && Array.isArray(result.config.masterInsumos)) masterInsumos = result.config.masterInsumos;
-          if (result.config.productParams) Object.assign(productParams, result.config.productParams);
-          if (result.config.planData) Object.assign(planData, result.config.planData);
+          if (result.config.productParams) {
+            Object.keys(result.config.productParams).forEach(k => {
+              if (productParams[k]) Object.assign(productParams[k], result.config.productParams[k]);
+              else productParams[k] = result.config.productParams[k];
+            });
+          }
+          if (result.config.planData) {
+            Object.keys(result.config.planData).forEach(k => {
+              if (planData[k]) Object.assign(planData[k], result.config.planData[k]);
+              else planData[k] = result.config.planData[k];
+            });
+          }
           ensureHomeSprayDefaults();
 
           // Sincroniza inputs com valores carregados
@@ -3078,18 +3299,25 @@
     }
 
     function sincronizarInputsComEstado() {
-      document.getElementById('remRemuneracaoAlvo').value = globalConfig.remuneracaoAlvo;
-      document.getElementById('remDiasMes').value = globalConfig.diasMes;
-      document.getElementById('remHorasDia').value = globalConfig.horasDia;
-      document.getElementById('remPercProdutivo').value = globalConfig.percProdutivo;
-      document.getElementById('remModeloAlocacao').value = globalConfig.modeloAlocacao;
+      ensureHomeSprayDefaults();
+      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+      setVal('remRemuneracaoAlvo', globalConfig.remuneracaoAlvo);
+      setVal('remDiasMes', globalConfig.diasMes);
+      setVal('remHorasDia', globalConfig.horasDia);
+      setVal('remPercProdutivo', globalConfig.percProdutivo);
+      setVal('remPercAdm', Math.max(0, 100 - parseSafeNum(globalConfig.percProdutivo, 75)));
+      setVal('remModeloAlocacao', globalConfig.modeloAlocacao);
 
-      document.getElementById('remTempoLoteVela').value = globalConfig.tempoLoteVela;
-      document.getElementById('remQtdLoteVela').value = globalConfig.qtdLoteVela;
-      document.getElementById('remTempoLoteDif').value = globalConfig.tempoLoteDif;
-      document.getElementById('remQtdLoteDif').value = globalConfig.qtdLoteDif;
-      document.getElementById('remTempoKitRiviera').value = globalConfig.tempoKitRiviera;
-      document.getElementById('remTempoKitLuxo').value = globalConfig.tempoKitLuxo;
+      setVal('remTempoLoteVela', globalConfig.tempoLoteVela);
+      setVal('remQtdLoteVela', globalConfig.qtdLoteVela);
+      setVal('remTempoLoteDif', globalConfig.tempoLoteDif);
+      setVal('remQtdLoteDif', globalConfig.qtdLoteDif);
+      setVal('remTempoLoteSpray', globalConfig.tempoLoteSpray);
+      setVal('remQtdLoteSpray', globalConfig.qtdLoteSpray);
+      setVal('remTempoKitEssVela', globalConfig.tempoKitEssencialVela);
+      setVal('remTempoKitEssDif', globalConfig.tempoKitEssencialDifusor);
+      setVal('remTempoKitRiviera', globalConfig.tempoKitRiviera);
+      setVal('remTempoKitLuxo', globalConfig.tempoKitLuxo);
 
       document.getElementById('selectRegimeTributario').value = globalConfig.regimeTributario;
       document.getElementById('cfgAliquotaEfetiva').value = globalConfig.aliquotaEfetiva;
