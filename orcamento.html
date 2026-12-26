@@ -1507,13 +1507,9 @@
           <label class="form-label" style="margin-bottom: 4px;">
             Consumo por Produto (quantidade usada em 1 unidade — deixe 0 onde não entra):
           </label>
-          <p style="font-size: 0.72rem; color: var(--color-text-muted); margin-bottom: 8px;">
-            Ex.: se um rolo de 10m de fita custa R$ 18,00 e cada kit usa 0,6m, coloque <strong>Qtd no Lote = 10</strong>, <strong>Unidade = m</strong> e <strong>0.6</strong> nos kits abaixo.
+          <p style="font-size: 0.72rem; color: var(--color-text-muted); margin-bottom: 10px;">
+            Cada produto e cada kit tem sua própria ficha técnica independente (sem soma oculta nem duplicação). Ex.: rolo de 50m de fita custa R$ 45,00 → coloque <strong>Qtd no Lote = 50</strong>, <strong>Unidade = m</strong> e a metragem exata em cada produto/kit abaixo.
           </p>
-          <label style="display:flex; align-items:flex-start; gap:8px; font-size:0.76rem; color:var(--color-primary-dark); background:#F4EFE6; border:1px solid var(--color-border); border-radius:6px; padding:8px 10px; margin-bottom:10px; cursor:pointer;">
-            <input type="checkbox" id="orcInsNaoHerdarKits" style="margin-top:2px; accent-color:var(--color-primary);">
-            <span><strong>Item de embalagem/acabamento (não duplicar nos Kits):</strong> quando marcado, os Kits NÃO herdam este item da Vela/Difusor — você define exatamente quantas unidades/metros entram em cada Kit abaixo.</span>
-          </label>
           <div class="insumo-uso-grid">
             <div class="insumo-uso-cell">
               <label for="orcUsoVela">Vela 160g</label>
@@ -1589,22 +1585,22 @@
       reservaLucro: 1000.00
     };
 
-    // Cadastro Mestre de Insumos com suporte a categorias, fragrâncias e status ativo/inativo
+    // Cadastro Mestre de Insumos com ficha técnica explícita e independente para cada produto e kit
     let masterInsumos = [
-      { id: "copo", nome: "Copo Nadir Rocks + Tampa de Madeira", categoria: "Recipiente", fornecedor: "Mercado Livre (Média Lotes)", qtd: 32, unidade: "un", precoCompra: 218.80, frete: 35.28, perda: 0, usoVela: 1, usoDifusor: 0, ativo: true },
-      { id: "cera", nome: "Cera Vegetal de Coco Pura", categoria: "Cera", fornecedor: "Mercado Livre", qtd: 1000, unidade: "g", precoCompra: 65.00, frete: 0, perda: 2, usoVela: 144, usoDifusor: 0, ativo: true },
-      { id: "essencia_vela", nome: "Essência Concentrada (Todas Fragrâncias)", categoria: "Fragrância", fornecedor: "Atelier Essências", qtd: 100, unidade: "g", precoCompra: 36.00, frete: 0, perda: 1, usoVela: 16, usoDifusor: 0, ativo: true },
-      { id: "pavio", nome: "Pavio de Madeira + Ilhós Metálico", categoria: "Pavio", fornecedor: "Mercado Livre", qtd: 50, unidade: "un", precoCompra: 55.00, frete: 8.00, perda: 0, usoVela: 1, usoDifusor: 0, ativo: true },
-      { id: "frasco_difusor", nome: "Frasco Vidro Quadrado 250ml + Tampa", categoria: "Recipiente", fornecedor: "Mercado Livre", qtd: 12, unidade: "un", precoCompra: 145.00, frete: 12.80, perda: 0, usoVela: 0, usoDifusor: 1, ativo: true },
-      { id: "frasco_home_spray", nome: "Frasco Vidro 115ml + Válvula Spray Dourada", categoria: "Recipiente", fornecedor: "Mercado Livre", qtd: 10, unidade: "un", precoCompra: 109.90, frete: 27.68, perda: 0, usoVela: 0, usoDifusor: 0, usoHomeSpray: 1, ativo: true },
-      { id: "base_difusor", nome: "Base Pronta Aromatizador Veículo", categoria: "Base", fornecedor: "Mercado Livre", qtd: 1000, unidade: "ml", precoCompra: 30.00, frete: 0, perda: 2, usoVela: 0, usoDifusor: 180, usoHomeSpray: 98, ativo: true },
-      { id: "essencia_difusor", nome: "Essência Difusor/Spray Alta Concentração", categoria: "Fragrância", fornecedor: "Atelier Essências", qtd: 100, unidade: "ml", precoCompra: 36.90, frete: 0, perda: 2, usoVela: 0, usoDifusor: 20, usoHomeSpray: 17.25, ativo: true },
-      { id: "varetas", nome: "Kit 6 Varetas Fibra Preta Condutora", categoria: "Acessório", fornecedor: "Mercado Livre", qtd: 50, unidade: "kit", precoCompra: 125.00, frete: 0, perda: 0, usoVela: 0, usoDifusor: 1, ativo: true },
-      { id: "rotulos", nome: "Rótulos Vinil Bopp Premium (Frente+Verso)", categoria: "Rótulo", fornecedor: "Gráfica Especializada", qtd: 100, unidade: "par", precoCompra: 160.00, frete: 0, perda: 1, usoVela: 1, usoDifusor: 1, usoHomeSpray: 1, ativo: true },
-      { id: "caixa_magn", nome: "Caixa Cartonada Rígida Yushima c/ Laço", categoria: "Embalagem Kit", fornecedor: "Fabricante", qtd: 20, unidade: "un", precoCompra: 660.00, frete: 0, perda: 0, usoVela: 0, usoDifusor: 0, usoKitCaixa: 1, ativo: true },
-      { id: "sacola_couro", nome: "Sacola PVC Cristal c/ Alça de Couro Sintético", categoria: "Embalagem Kit", fornecedor: "Mercado Livre (Lote 06/12)", qtd: 30, unidade: "un", precoCompra: 303.71, frete: 0, perda: 0, usoVela: 0, usoDifusor: 0, usoKitSacola: 1, usoKitEssencialVela: 1, usoKitEssencialDifusor: 1, ativo: true },
-      { id: "cartao_dedic", nome: "Cartão Especial e Dedicatória Manuscrita", categoria: "Acessório", fornecedor: "Atelier", qtd: 100, unidade: "un", precoCompra: 120.00, frete: 0, perda: 0, usoKitCaixa: 1, usoKitSacola: 1, usoKitEssencialVela: 1, usoKitEssencialDifusor: 1, ativo: true },
-      { id: "acendedor_usb", nome: "Acendedor Elétrico de Plasma USB (Revenda/Upsell)", categoria: "Acessório", fornecedor: "Mercado Livre", qtd: 5, unidade: "un", precoCompra: 50.99, frete: 12.99, perda: 0, usoVela: 0, usoDifusor: 0, ativo: true }
+      { id: "copo", nome: "Copo Nadir Rocks + Tampa de Madeira", categoria: "Recipiente", fornecedor: "Mercado Livre (Média Lotes)", qtd: 32, unidade: "un", precoCompra: 218.80, frete: 35.28, perda: 0, usoVela: 1, usoDifusor: 0, usoHomeSpray: 0, usoKitEssencialVela: 1, usoKitEssencialDifusor: 0, usoKitSacola: 1, usoKitCaixa: 1, ativo: true },
+      { id: "cera", nome: "Cera Vegetal de Coco Pura", categoria: "Cera", fornecedor: "Mercado Livre", qtd: 1000, unidade: "g", precoCompra: 65.00, frete: 0, perda: 2, usoVela: 144, usoDifusor: 0, usoHomeSpray: 0, usoKitEssencialVela: 144, usoKitEssencialDifusor: 0, usoKitSacola: 144, usoKitCaixa: 144, ativo: true },
+      { id: "essencia_vela", nome: "Essência Concentrada (Todas Fragrâncias)", categoria: "Fragrância", fornecedor: "Atelier Essências", qtd: 100, unidade: "g", precoCompra: 36.00, frete: 0, perda: 1, usoVela: 16, usoDifusor: 0, usoHomeSpray: 0, usoKitEssencialVela: 16, usoKitEssencialDifusor: 0, usoKitSacola: 16, usoKitCaixa: 16, ativo: true },
+      { id: "pavio", nome: "Pavio de Madeira + Ilhós Metálico", categoria: "Pavio", fornecedor: "Mercado Livre", qtd: 50, unidade: "un", precoCompra: 55.00, frete: 8.00, perda: 0, usoVela: 1, usoDifusor: 0, usoHomeSpray: 0, usoKitEssencialVela: 1, usoKitEssencialDifusor: 0, usoKitSacola: 1, usoKitCaixa: 1, ativo: true },
+      { id: "frasco_difusor", nome: "Frasco Vidro Quadrado 250ml + Tampa", categoria: "Recipiente", fornecedor: "Mercado Livre", qtd: 12, unidade: "un", precoCompra: 145.00, frete: 12.80, perda: 0, usoVela: 0, usoDifusor: 1, usoHomeSpray: 0, usoKitEssencialVela: 0, usoKitEssencialDifusor: 1, usoKitSacola: 1, usoKitCaixa: 1, ativo: true },
+      { id: "frasco_home_spray", nome: "Frasco Vidro 115ml + Válvula Spray Dourada", categoria: "Recipiente", fornecedor: "Mercado Livre", qtd: 10, unidade: "un", precoCompra: 109.90, frete: 27.68, perda: 0, usoVela: 0, usoDifusor: 0, usoHomeSpray: 1, usoKitEssencialVela: 0, usoKitEssencialDifusor: 0, usoKitSacola: 0, usoKitCaixa: 0, ativo: true },
+      { id: "base_difusor", nome: "Base Pronta Aromatizador Veículo", categoria: "Base", fornecedor: "Mercado Livre", qtd: 1000, unidade: "ml", precoCompra: 30.00, frete: 0, perda: 2, usoVela: 0, usoDifusor: 180, usoHomeSpray: 98, usoKitEssencialVela: 0, usoKitEssencialDifusor: 180, usoKitSacola: 180, usoKitCaixa: 180, ativo: true },
+      { id: "essencia_difusor", nome: "Essência Difusor/Spray Alta Concentração", categoria: "Fragrância", fornecedor: "Atelier Essências", qtd: 100, unidade: "ml", precoCompra: 36.90, frete: 0, perda: 2, usoVela: 0, usoDifusor: 20, usoHomeSpray: 17.25, usoKitEssencialVela: 0, usoKitEssencialDifusor: 20, usoKitSacola: 20, usoKitCaixa: 20, ativo: true },
+      { id: "varetas", nome: "Kit 6 Varetas Fibra Preta Condutora", categoria: "Acessório", fornecedor: "Mercado Livre", qtd: 50, unidade: "kit", precoCompra: 125.00, frete: 0, perda: 0, usoVela: 0, usoDifusor: 1, usoHomeSpray: 0, usoKitEssencialVela: 0, usoKitEssencialDifusor: 1, usoKitSacola: 1, usoKitCaixa: 1, ativo: true },
+      { id: "rotulos", nome: "Rótulos Vinil Bopp Premium (Frente+Verso)", categoria: "Rótulo", fornecedor: "Gráfica Especializada", qtd: 100, unidade: "par", precoCompra: 160.00, frete: 0, perda: 1, usoVela: 1, usoDifusor: 1, usoHomeSpray: 1, usoKitEssencialVela: 1, usoKitEssencialDifusor: 1, usoKitSacola: 2, usoKitCaixa: 2, ativo: true },
+      { id: "caixa_magn", nome: "Caixa Cartonada Rígida Yushima c/ Laço", categoria: "Embalagem Kit", fornecedor: "Fabricante", qtd: 20, unidade: "un", precoCompra: 660.00, frete: 0, perda: 0, usoVela: 0, usoDifusor: 0, usoHomeSpray: 0, usoKitEssencialVela: 0, usoKitEssencialDifusor: 0, usoKitSacola: 0, usoKitCaixa: 1, ativo: true },
+      { id: "sacola_couro", nome: "Sacola PVC Cristal c/ Alça de Couro Sintético", categoria: "Embalagem Kit", fornecedor: "Mercado Livre (Lote 06/12)", qtd: 30, unidade: "un", precoCompra: 303.71, frete: 0, perda: 0, usoVela: 0, usoDifusor: 0, usoHomeSpray: 0, usoKitEssencialVela: 1, usoKitEssencialDifusor: 1, usoKitSacola: 1, usoKitCaixa: 0, ativo: true },
+      { id: "cartao_dedic", nome: "Cartão Especial e Dedicatória Manuscrita", categoria: "Acessório", fornecedor: "Atelier", qtd: 100, unidade: "un", precoCompra: 120.00, frete: 0, perda: 0, usoVela: 0, usoDifusor: 0, usoHomeSpray: 0, usoKitEssencialVela: 1, usoKitEssencialDifusor: 1, usoKitSacola: 1, usoKitCaixa: 1, ativo: true },
+      { id: "acendedor_usb", nome: "Acendedor Elétrico de Plasma USB (Revenda/Upsell)", categoria: "Acessório", fornecedor: "Mercado Livre", qtd: 5, unidade: "un", precoCompra: 50.99, frete: 12.99, perda: 0, usoVela: 0, usoDifusor: 0, usoHomeSpray: 0, usoKitEssencialVela: 0, usoKitEssencialDifusor: 0, usoKitSacola: 0, usoKitCaixa: 0, ativo: true }
     ];
 
     // Preços Oficiais da Dom Duarte (sincronizados com data/catalogo.json)
@@ -1784,6 +1780,40 @@
       if (!planData.kit_essencial_difusor) {
         planData.kit_essencial_difusor = { qtd: 10, pix: 60, cac: 14.00 };
       }
+      ensureExplicitKitRecipes();
+    }
+
+    // Migração única e segura para configurações antigas salvas no Neon:
+    // expande os itens base (copo, cera, frasco, essência, etc.) para cada Kit sem duplicar sacolas/fitas
+    function ensureExplicitKitRecipes() {
+      if (globalConfig._kitRecipesExplicitV1 === true) return;
+      const alreadyHasExplicitKits = masterInsumos.some(item =>
+        item && !isPackagingOrFinishItem(item) && (
+          parseSafeNum(item.usoKitSacola, 0) > 0 ||
+          parseSafeNum(item.usoKitEssencialVela, 0) > 0 ||
+          parseSafeNum(item.usoKitEssencialDifusor, 0) > 0 ||
+          parseSafeNum(item.usoKitCaixa, 0) > 0
+        )
+      );
+      if (!alreadyHasExplicitKits) {
+        masterInsumos.forEach(item => {
+          if (!item || isPackagingOrFinishItem(item)) return;
+          const uV = parseSafeNum(item.usoVela, 0);
+          const uD = parseSafeNum(item.usoDifusor, 0);
+          if (uV > 0 && !parseSafeNum(item.usoKitEssencialVela, 0)) {
+            item.usoKitEssencialVela = uV;
+          }
+          if (uD > 0 && !parseSafeNum(item.usoKitEssencialDifusor, 0)) {
+            item.usoKitEssencialDifusor = uD;
+          }
+          if (uV > 0 || uD > 0) {
+            const kitQtd = Number((uV + uD).toFixed(4));
+            if (!parseSafeNum(item.usoKitSacola, 0)) item.usoKitSacola = kitQtd;
+            if (!parseSafeNum(item.usoKitCaixa, 0)) item.usoKitCaixa = kitQtd;
+          }
+        });
+      }
+      globalConfig._kitRecipesExplicitV1 = true;
     }
 
     // Estado da Interface
@@ -1829,49 +1859,28 @@
       if (item.naoHerdarEmKits === false) return false;
       const cat = String(item.categoria || '').toLowerCase();
       const nome = String(item.nome || '').toLowerCase();
+      if (item.id === 'rotulos' || /\br[oó]tulo/.test(nome)) return false;
       if (cat.includes('embalagem') || cat.includes('acabamento') || cat.includes('fita')) return true;
       if (/\b(sacola|caixa|caixinha|fita|la[cç]o|cartao|cart[aã]o|palha|tag|saco)\b/.test(nome)) return true;
       return false;
     }
 
-    function sumInsumosByField(fieldName, excludePackaging = false) {
+    function sumInsumosByField(fieldName) {
       let total = 0;
       masterInsumos.forEach(item => {
         const uso = parseSafeNum(item?.[fieldName], 0);
         if (item && item.ativo !== false && uso > 0) {
-          if (excludePackaging && isPackagingOrFinishItem(item)) return;
           total += getUnitCost(item) * uso;
         }
       });
       return total;
     }
 
-    // Produto base SEM embalagem/fita/sacola avulsa (usado na composição dos Kits para nunca duplicar sacola ou fita!)
-    function calculateProductBaseCMV(prodKey) {
-      if (prodKey === 'vela') return sumInsumosByField('usoVela', true);
-      if (prodKey === 'difusor') return sumInsumosByField('usoDifusor', true);
-      if (prodKey === 'home_spray') return sumInsumosByField('usoHomeSpray', true);
-      return 0;
-    }
-
-    // Custo CMV estrito de insumos dos componentes (100% dinâmico e sem duplicação de sacola/fita nos kits)
+    // Custo CMV 100% explícito: cada produto e cada kit soma exclusivamente os itens listados em sua ficha técnica
     function calculateProductCMV(prodKey) {
-      if (prodKey === 'vela') return sumInsumosByField('usoVela', false);
-      if (prodKey === 'difusor') return sumInsumosByField('usoDifusor', false);
-      if (prodKey === 'home_spray') return sumInsumosByField('usoHomeSpray', false);
-      if (prodKey === 'kit_essencial_vela') {
-        return calculateProductBaseCMV('vela') + sumInsumosByField('usoKitEssencialVela', false);
-      }
-      if (prodKey === 'kit_essencial_difusor') {
-        return calculateProductBaseCMV('difusor') + sumInsumosByField('usoKitEssencialDifusor', false);
-      }
-      if (prodKey === 'kit_sacola') {
-        return calculateProductBaseCMV('vela') + calculateProductBaseCMV('difusor') + sumInsumosByField('usoKitSacola', false);
-      }
-      if (prodKey === 'kit_caixa') {
-        return calculateProductBaseCMV('vela') + calculateProductBaseCMV('difusor') + sumInsumosByField('usoKitCaixa', false);
-      }
-      return 0;
+      const field = PROD_USAGE_FIELD_MAP[prodKey];
+      if (!field) return 0;
+      return sumInsumosByField(field);
     }
 
     // Motor de Mão de Obra e Reconciliação Rigorosa 2.1
@@ -2669,49 +2678,26 @@
       const usoField = PROD_USAGE_FIELD_MAP[prodKey];
       let html = "";
 
-      // Para kits, mostra primeiro os produtos-base puros (sem sacola/caixinha/fita de venda avulsa)
-      if (prodKey === 'kit_essencial_vela' || prodKey === 'kit_sacola' || prodKey === 'kit_caixa') {
-        const cmvVelaBase = calculateProductBaseCMV('vela');
-        html += `
-          <div class="insumo-sim-row" style="background: #F4EFE6;">
-            <div class="insumo-sim-meta">
-              <strong>Vela Aromática 160g (Produto Base)</strong>
-              <small>Copo, cera, essência, pavio e rótulo — sem embalagem/laço duplicado</small>
-            </div>
-            <div class="insumo-sim-cost">R$ ${cmvVelaBase.toFixed(2).replace('.', ',')}</div>
-          </div>
-        `;
-      }
-      if (prodKey === 'kit_essencial_difusor' || prodKey === 'kit_sacola' || prodKey === 'kit_caixa') {
-        const cmvDifBase = calculateProductBaseCMV('difusor');
-        html += `
-          <div class="insumo-sim-row" style="background: #F4EFE6;">
-            <div class="insumo-sim-meta">
-              <strong>Difusor de Ambientes 200ml (Produto Base)</strong>
-              <small>Frasco, base, essência, varetas e rótulo — sem embalagem/laço duplicado</small>
-            </div>
-            <div class="insumo-sim-cost">R$ ${cmvDifBase.toFixed(2).replace('.', ',')}</div>
-          </div>
-        `;
-      }
-
-      // Lista todos os insumos ativos aplicados diretamente a este produto (incluindo fita, laço, palha, tag, etc.)
+      // Lista TODOS os insumos aplicados a este produto/kit com edição direta de quantidade na linha
       let directCount = 0;
       masterInsumos.forEach((item, idx) => {
         const uso = parseSafeNum(item?.[usoField], 0);
         if (!item || item.ativo === false || uso <= 0) return;
         directCount++;
         const cost = getUnitCost(item) * uso;
-        const qtdFmt = Number.isInteger(uso) ? String(uso) : uso.toFixed(2).replace('.', ',');
         html += `
           <div class="insumo-sim-row">
             <div class="insumo-sim-meta">
               <strong>${escapeHtml(item.nome)}</strong>
-              <small>${qtdFmt} ${escapeHtml(item.unidade || 'un')} × R$ ${getUnitCost(item).toFixed(4).replace('.', ',')} (${escapeHtml(item.categoria || 'Geral')})</small>
+              <small>R$ ${getUnitCost(item).toFixed(4).replace('.', ',')}/${escapeHtml(item.unidade || 'un')} • ${escapeHtml(item.categoria || 'Geral')}</small>
             </div>
-            <div class="insumo-sim-cost">R$ ${cost.toFixed(2).replace('.', ',')}</div>
+            <div style="display:flex; align-items:center; gap:5px;">
+              <input type="number" class="form-input" style="width: 68px; padding: 4px 6px; font-size: 0.78rem; text-align: center; background: var(--color-white);" min="0" step="any" value="${uso}" title="Quantidade usada neste produto" oninput="atualizarQtdInsumoNoProduto(${idx}, '${prodKey}', this.value, this)" onchange="if(sessionToken) salvarConfiguracaoGlobalServidor()">
+              <span style="font-size:0.72rem; color:var(--color-text-muted); min-width:22px;">${escapeHtml(item.unidade || 'un')}</span>
+            </div>
+            <div class="insumo-sim-cost" id="simInsCost_${prodKey}_${idx}">R$ ${cost.toFixed(2).replace('.', ',')}</div>
             <div style="display:flex; gap:4px;">
-              <button type="button" onclick="abrirModalEditarInsumo(${idx})" title="Editar custo ou quantidade" style="background:none; border:1px solid var(--color-border); border-radius:6px; color:var(--color-primary); cursor:pointer; padding:4px 7px; font-size:0.74rem;">
+              <button type="button" onclick="abrirModalEditarInsumo(${idx})" title="Editar custo do lote ou ficha" style="background:none; border:1px solid var(--color-border); border-radius:6px; color:var(--color-primary); cursor:pointer; padding:4px 7px; font-size:0.74rem;">
                 <i class="fas fa-edit"></i>
               </button>
               <button type="button" onclick="removerInsumoDoProdutoAtual(${idx}, '${prodKey}')" title="Retirar deste produto (mantém no cadastro mestre)" style="background:none; border:1px solid var(--color-border); border-radius:6px; color:#dc2626; cursor:pointer; padding:4px 7px; font-size:0.74rem;">
@@ -2722,12 +2708,24 @@
         `;
       });
 
-      if (directCount === 0 && !html) {
+      if (directCount === 0) {
         html = `<p style="font-size:0.8rem; color:var(--color-text-muted); margin-bottom:10px;">Nenhum insumo vinculado ainda. Clique em "+ Novo item" ou vincule um item já cadastrado abaixo.</p>`;
       }
 
       container.innerHTML = html;
       popularQuickLinkInsumosSelect(prodKey);
+    }
+
+    function atualizarQtdInsumoNoProduto(idx, prodKey, val) {
+      const usoField = PROD_USAGE_FIELD_MAP[prodKey];
+      if (!usoField || !masterInsumos[idx]) return;
+      const num = Math.max(0, parseSafeNum(val, 0));
+      masterInsumos[idx][usoField] = num;
+      const costEl = document.getElementById(`simInsCost_${prodKey}_${idx}`);
+      if (costEl) {
+        costEl.textContent = `R$ ${(getUnitCost(masterInsumos[idx]) * num).toFixed(2).replace('.', ',')}`;
+      }
+      recalcularTudo();
     }
 
     function popularQuickLinkInsumosSelect(prodKey) {
@@ -2887,7 +2885,6 @@
       document.getElementById('orcUsoKitEssDif').value = preselectProdKey === 'kit_essencial_difusor' ? '1' : '0';
       document.getElementById('orcUsoKitSacola').value = preselectProdKey === 'kit_sacola' ? '1' : '0';
       document.getElementById('orcUsoKitCaixa').value = preselectProdKey === 'kit_caixa' ? '1' : '0';
-      document.getElementById('orcInsNaoHerdarKits').checked = true;
 
       atualizarPreviewCustoInsumoModal();
       document.getElementById('modalInsumoOrcamento').style.display = 'flex';
@@ -2919,7 +2916,6 @@
       document.getElementById('orcUsoKitEssDif').value = parseSafeNum(item.usoKitEssencialDifusor, 0);
       document.getElementById('orcUsoKitSacola').value = parseSafeNum(item.usoKitSacola, 0);
       document.getElementById('orcUsoKitCaixa').value = parseSafeNum(item.usoKitCaixa, 0);
-      document.getElementById('orcInsNaoHerdarKits').checked = isPackagingOrFinishItem(item);
 
       atualizarPreviewCustoInsumoModal();
       document.getElementById('modalInsumoOrcamento').style.display = 'flex';
@@ -2952,7 +2948,6 @@
         usoKitEssencialDifusor: Math.max(0, parseSafeNum(document.getElementById('orcUsoKitEssDif').value, 0)),
         usoKitSacola: Math.max(0, parseSafeNum(document.getElementById('orcUsoKitSacola').value, 0)),
         usoKitCaixa: Math.max(0, parseSafeNum(document.getElementById('orcUsoKitCaixa').value, 0)),
-        naoHerdarEmKits: Boolean(document.getElementById('orcInsNaoHerdarKits')?.checked),
         ativo: (idx >= 0 && masterInsumos[idx]) ? (masterInsumos[idx].ativo !== false) : true
       };
 
@@ -3063,7 +3058,12 @@
         if (!res.ok) return;
         const result = await res.json();
         if (result.config) {
-          if (result.config.globalConfig) Object.assign(globalConfig, result.config.globalConfig);
+          if (result.config.globalConfig) {
+            Object.assign(globalConfig, result.config.globalConfig);
+            globalConfig._kitRecipesExplicitV1 = Boolean(result.config.globalConfig._kitRecipesExplicitV1);
+          } else {
+            globalConfig._kitRecipesExplicitV1 = false;
+          }
           if (result.config.masterInsumos && Array.isArray(result.config.masterInsumos)) masterInsumos = result.config.masterInsumos;
           if (result.config.productParams) Object.assign(productParams, result.config.productParams);
           if (result.config.planData) Object.assign(planData, result.config.planData);
@@ -3298,10 +3298,16 @@
       if (!confirm(`Deseja restaurar todos os parâmetros da simulação "${item.titulo}"?`)) return;
 
       const snap = item.dados_json;
-      if (snap.globalConfig) Object.assign(globalConfig, snap.globalConfig);
+      if (snap.globalConfig) {
+        Object.assign(globalConfig, snap.globalConfig);
+        globalConfig._kitRecipesExplicitV1 = Boolean(snap.globalConfig._kitRecipesExplicitV1);
+      } else {
+        globalConfig._kitRecipesExplicitV1 = false;
+      }
       if (snap.productParams) Object.assign(productParams, snap.productParams);
       if (snap.planData) Object.assign(planData, snap.planData);
       if (snap.masterInsumosSnapshot) masterInsumos = snap.masterInsumosSnapshot;
+      ensureHomeSprayDefaults();
 
       if (item.tipo_produto) switchProduct(item.tipo_produto);
       sincronizarInputsComEstado();
