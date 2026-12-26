@@ -132,6 +132,12 @@ export const DEFAULT_LOJA_CONFIG = {
     home_spray: { cha_branco: 0, bamboo: 0, lavanda: 0, vanilla: 0, capim_limao: 0 },
     acendedor: 5
   },
+  estoque_minimo_produtos_prontos: {
+    velas: { cha_branco: 4, bamboo: 3, lavanda: 2, vanilla: 2, capim_limao: 1 },
+    difusores: { cha_branco: 4, bamboo: 3, lavanda: 2, vanilla: 2, capim_limao: 1 },
+    home_spray: { cha_branco: 0, bamboo: 0, lavanda: 0, vanilla: 0, capim_limao: 0 },
+    acendedor: 2
+  },
   ofertas: {
     upsell_acendedor: {
       ativo: true,
@@ -248,6 +254,22 @@ export function normalizeLojaConfig(raw) {
     }
     if (raw.estoque_produtos_prontos.acendedor !== undefined) {
       base.estoque_produtos_prontos.acendedor = sanitizeInt(raw.estoque_produtos_prontos.acendedor, 0, 9999, base.estoque_produtos_prontos.acendedor);
+    }
+  }
+
+  // Estoque mínimo de alerta para produtos prontos por aroma
+  if (raw.estoque_minimo_produtos_prontos && typeof raw.estoque_minimo_produtos_prontos === 'object') {
+    for (const grp of ['velas', 'difusores', 'home_spray']) {
+      if (raw.estoque_minimo_produtos_prontos[grp] && typeof raw.estoque_minimo_produtos_prontos[grp] === 'object') {
+        for (const a of aromas) {
+          if (raw.estoque_minimo_produtos_prontos[grp][a] !== undefined) {
+            base.estoque_minimo_produtos_prontos[grp][a] = sanitizeInt(raw.estoque_minimo_produtos_prontos[grp][a], 0, 9999, base.estoque_minimo_produtos_prontos[grp][a]);
+          }
+        }
+      }
+    }
+    if (raw.estoque_minimo_produtos_prontos.acendedor !== undefined) {
+      base.estoque_minimo_produtos_prontos.acendedor = sanitizeInt(raw.estoque_minimo_produtos_prontos.acendedor, 0, 9999, base.estoque_minimo_produtos_prontos.acendedor);
     }
   }
 

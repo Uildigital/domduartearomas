@@ -5,27 +5,27 @@ let estoqueSchemaReady = false;
 
 // Insumos críticos iniciais da Dom Duarte (populados apenas se a tabela estiver vazia)
 const DEFAULT_INSUMOS = [
-  { nome: 'Copo Nadir Rocks + Tampa Madeira', categoria: 'Recipiente', unidade: 'un', quantidade_atual: 22, estoque_minimo: 10, observacoes: 'Base das Velas 160g (32 comprados - 10 Kits Riviera)' },
-  { nome: 'Frasco Vidro Quadrado Difusor 250ml + Tampa', categoria: 'Recipiente', unidade: 'un', quantidade_atual: 24, estoque_minimo: 10, observacoes: 'Base dos Difusores 200ml (36 comprados - 12 vendidos)' },
+  { nome: 'Copo Nadir Rocks + Tampa Madeira', categoria: 'Recipiente', unidade: 'un', quantidade_atual: 22, estoque_minimo: 15, observacoes: 'Base das Velas 160g — compra online (pedir ao chegar em 15)' },
+  { nome: 'Frasco Vidro Quadrado Difusor 250ml + Tampa', categoria: 'Recipiente', unidade: 'un', quantidade_atual: 24, estoque_minimo: 15, observacoes: 'Base dos Difusores 200ml — compra online (pedir ao chegar em 15)' },
   { nome: 'Frasco Home Spray 115ml Vidro c/ Válvula Dourada', categoria: 'Recipiente', unidade: 'un', quantidade_atual: 10, estoque_minimo: 5, observacoes: 'Lote ML 07/12 (R$ 13,76/un rateado c/ frete+3x)' },
-  { nome: 'Cera Vegetal de Coco Pura', categoria: 'Matéria-prima', unidade: 'g', quantidade_atual: 3500, estoque_minimo: 1500, observacoes: '144g por vela (mínimo ~10 velas)' },
-  { nome: 'Base Veículo para Difusor', categoria: 'Matéria-prima', unidade: 'ml', quantidade_atual: 2000, estoque_minimo: 1000, observacoes: '180ml por difusor / 98ml por home spray 115ml' },
-  { nome: 'Pavio de Madeira + Ilhós', categoria: 'Insumo Vela', unidade: 'un', quantidade_atual: 20, estoque_minimo: 15, observacoes: '1 por vela (30 comprados - 10 Kits Riviera)' },
-  { nome: 'Kit 6 Varetas Fibra Preta', categoria: 'Insumo Difusor', unidade: 'kit', quantidade_atual: 25, estoque_minimo: 10, observacoes: '1 kit por difusor' },
-  { nome: 'Sacola PVC Cristal c/ Alça Couro Sintético', categoria: 'Embalagem', unidade: 'un', quantidade_atual: 28, estoque_minimo: 10, observacoes: '40 compradas (30 lote 06/12 a R$ 10,12/un) - vendas' },
-  { nome: 'Caixa Rígida Magnética Preta Yushima', categoria: 'Embalagem', unidade: 'un', quantidade_atual: 5, estoque_minimo: 4, observacoes: 'Kit Grand Luxo (22x17x9cm + 1 grande)' },
-  { nome: 'Cartão Personalizado Cortesia', categoria: 'Embalagem', unidade: 'un', quantidade_atual: 50, estoque_minimo: 20, observacoes: 'Acompanha todos os presentes' },
-  { nome: 'Acendedor Elétrico de Plasma USB', categoria: 'Acessório', unidade: 'un', quantidade_atual: 5, estoque_minimo: 3, observacoes: 'Upsell / avulso (custo R$ 12,80)' },
-  { nome: 'Essência Lipossolúvel (Velas) — Chá Branco', categoria: 'Fragrância Vela', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 50, observacoes: '16g/ml por vela' },
-  { nome: 'Essência Lipossolúvel (Velas) — Bamboo', categoria: 'Fragrância Vela', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 50, observacoes: '16g/ml por vela' },
-  { nome: 'Essência Lipossolúvel (Velas) — Lavanda Francesa', categoria: 'Fragrância Vela', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 50, observacoes: '16g/ml por vela (lote Baobá 100ml)' },
-  { nome: 'Essência Lipossolúvel (Velas) — Vanilla Bourbon', categoria: 'Fragrância Vela', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 50, observacoes: '16g/ml por vela (lote Baobá 100ml)' },
-  { nome: 'Essência Lipossolúvel (Velas) — Capim-Limão', categoria: 'Fragrância Vela', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 50, observacoes: '16g/ml por vela (lote Baobá 100ml)' },
-  { nome: 'Essência Hidrossolúvel (Difusor) — Chá Branco', categoria: 'Fragrância Difusor', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 60, observacoes: '20ml por difusor / 17,25ml por home spray' },
-  { nome: 'Essência Hidrossolúvel (Difusor) — Bamboo', categoria: 'Fragrância Difusor', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 60, observacoes: '20ml por difusor / 17,25ml por home spray' },
-  { nome: 'Essência Hidrossolúvel (Difusor) — Lavanda Francesa', categoria: 'Fragrância Difusor', unidade: 'ml', quantidade_atual: 80, estoque_minimo: 60, observacoes: '20ml por difusor / 17,25ml por home spray (-1 venda Cláudia)' },
-  { nome: 'Essência Hidrossolúvel (Difusor) — Vanilla Bourbon', categoria: 'Fragrância Difusor', unidade: 'ml', quantidade_atual: 80, estoque_minimo: 60, observacoes: '20ml por difusor / 17,25ml por home spray (-1 venda Cláudia)' },
-  { nome: 'Essência Hidrossolúvel (Difusor) — Capim-Limão', categoria: 'Fragrância Difusor', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 60, observacoes: '20ml por difusor / 17,25ml por home spray' }
+  { nome: 'Cera Vegetal de Coco Pura', categoria: 'Matéria-prima', unidade: 'g', quantidade_atual: 3500, estoque_minimo: 2000, observacoes: '144g por vela (mínimo 2kg = ~13 velas)' },
+  { nome: 'Base Veículo para Difusor', categoria: 'Matéria-prima', unidade: 'ml', quantidade_atual: 2000, estoque_minimo: 2000, observacoes: '180ml por difusor (mínimo 2L = ~11 difusores)' },
+  { nome: 'Pavio de Madeira + Ilhós', categoria: 'Insumo Vela', unidade: 'un', quantidade_atual: 20, estoque_minimo: 30, observacoes: '1 por vela — compra online (gatilho 30 un)' },
+  { nome: 'Kit 6 Varetas Fibra Preta', categoria: 'Insumo Difusor', unidade: 'kit', quantidade_atual: 25, estoque_minimo: 15, observacoes: '1 kit por difusor (mínimo 15 kits)' },
+  { nome: 'Sacola Fosca 20x10x25cm c/ Alça', categoria: 'Embalagem', unidade: 'un', quantidade_atual: 10, estoque_minimo: 12, observacoes: 'Sacola oficial dos Kits Essenciais e Riviera (gatilho 12 un)' },
+  { nome: 'Caixa Rígida Magnética Preta Yushima', categoria: 'Embalagem', unidade: 'un', quantidade_atual: 5, estoque_minimo: 2, observacoes: 'Kit Grand Luxo (mínimo 2 un)' },
+  { nome: 'Cartão Personalizado Cortesia', categoria: 'Embalagem', unidade: 'un', quantidade_atual: 50, estoque_minimo: 20, observacoes: 'Cartão em branco incluso em todos os kits' },
+  { nome: 'Acendedor Elétrico de Plasma USB', categoria: 'Acessório', unidade: 'un', quantidade_atual: 5, estoque_minimo: 2, observacoes: 'Upsell / avulso (mínimo 2 un)' },
+  { nome: 'Essência Lipossolúvel (Velas) — Chá Branco', categoria: 'Fragrância Vela', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 100, observacoes: 'Curva A — 16g/ml por vela (gatilho 100ml)' },
+  { nome: 'Essência Lipossolúvel (Velas) — Bamboo', categoria: 'Fragrância Vela', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 100, observacoes: 'Curva A — 16g/ml por vela (gatilho 100ml)' },
+  { nome: 'Essência Lipossolúvel (Velas) — Lavanda Francesa', categoria: 'Fragrância Vela', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 50, observacoes: 'Curva B — 16g/ml por vela' },
+  { nome: 'Essência Lipossolúvel (Velas) — Vanilla Bourbon', categoria: 'Fragrância Vela', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 50, observacoes: 'Curva B — 16g/ml por vela' },
+  { nome: 'Essência Lipossolúvel (Velas) — Capim-Limão', categoria: 'Fragrância Vela', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 50, observacoes: 'Curva C — 16g/ml por vela' },
+  { nome: 'Essência Hidrossolúvel (Difusor) — Chá Branco', categoria: 'Fragrância Difusor', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 100, observacoes: 'Curva A — 20ml por difusor (gatilho 100ml)' },
+  { nome: 'Essência Hidrossolúvel (Difusor) — Bamboo', categoria: 'Fragrância Difusor', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 100, observacoes: 'Curva A — 20ml por difusor (gatilho 100ml)' },
+  { nome: 'Essência Hidrossolúvel (Difusor) — Lavanda Francesa', categoria: 'Fragrância Difusor', unidade: 'ml', quantidade_atual: 80, estoque_minimo: 50, observacoes: 'Curva B — 20ml por difusor' },
+  { nome: 'Essência Hidrossolúvel (Difusor) — Vanilla Bourbon', categoria: 'Fragrância Difusor', unidade: 'ml', quantidade_atual: 80, estoque_minimo: 50, observacoes: 'Curva B — 20ml por difusor' },
+  { nome: 'Essência Hidrossolúvel (Difusor) — Capim-Limão', categoria: 'Fragrância Difusor', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 50, observacoes: 'Curva C — 20ml por difusor' }
 ];
 
 export default async function handler(req, res) {
@@ -97,10 +97,10 @@ export default async function handler(req, res) {
           estoque_minimo::numeric AS estoque_minimo,
           observacoes,
           updated_at,
-          (quantidade_atual <= estoque_minimo) AS em_alerta,
-          (quantidade_atual <= 0) AS zerado
+          (estoque_minimo > 0 AND quantidade_atual <= estoque_minimo) AS em_alerta,
+          (estoque_minimo > 0 AND quantidade_atual <= 0) AS zerado
         FROM estoque_insumos
-        ORDER BY (quantidade_atual <= estoque_minimo) DESC, categoria ASC, nome ASC;
+        ORDER BY (estoque_minimo > 0 AND quantidade_atual <= estoque_minimo) DESC, categoria ASC, nome ASC;
       `;
 
       const emAlerta = itens.filter(i => i.em_alerta).length;

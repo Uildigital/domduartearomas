@@ -517,9 +517,10 @@
 
         <!-- SUB-ABA 2: ESTOQUE DE PRODUTOS PRONTOS & FRAGRÂNCIAS -->
         <div id="lojaSubEstoquePronto" style="display: none;">
+          <div id="lojaEstoqueProntoAlertBanner" class="alert-box alert-warning" style="display: none; margin-bottom: 12px;"></div>
           <div class="alert-box alert-warning" style="margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
             <span>
-              <i class="fas fa-info-circle"></i> <strong>Bloqueio automático na vitrine:</strong> quando uma fragrância fica com <strong>0</strong> unidades, ela é bloqueada na hora nos produtos correspondentes (ex: Vela Chá Branco = 0 bloqueia Vela + Kit Essencial Vela + Kit Riviera + Kit Grand Luxo em Chá Branco). Ao repor (&gt; 0) e salvar, volta a vender na hora!
+              <i class="fas fa-info-circle"></i> <strong>Bloqueio e alertas de estoque mínimo:</strong> com <strong>0</strong> unidades o aroma é bloqueado no site na hora; quando atingir ou ficar abaixo do <strong>Mínimo</strong>, aparece o alerta amarelo <strong>Repor</strong>. Ao ajustar e salvar, atualiza imediatamente!
             </span>
             <button type="button" class="btn-action btn-outline" onclick="switchTab('estoque')"><i class="fas fa-warehouse"></i> Ir para Estoque de Insumos</button>
           </div>
@@ -2583,7 +2584,9 @@
       tbody.innerHTML = filtrados.map(i => {
         const idNum = Number(i.id) || 0;
         const step = (i.unidade === "g" || i.unidade === "ml") ? 50 : 1;
-        let badge = `<span class="badge badge-pago">OK</span>`;
+        let badge = parseFloat(i.estoque_minimo) <= 0
+          ? `<span class="badge badge-neutro">Sem alerta</span>`
+          : `<span class="badge badge-pago">OK</span>`;
         if (i.zerado) badge = `<span class="badge badge-cancelado">Zerado</span>`;
         else if (i.em_alerta) badge = `<span class="badge badge-aguardando">Repor</span>`;
 
@@ -2746,18 +2749,83 @@
       }
     }
 
+    function getDefaultMinEstoquePronto() {
+      return {
+        velas: { cha_branco: 4, bamboo: 3, lavanda: 2, vanilla: 2, capim_limao: 1 },
+        difusores: { cha_branco: 4, bamboo: 3, lavanda: 2, vanilla: 2, capim_limao: 1 },
+        home_spray: { cha_branco: 0, bamboo: 0, lavanda: 0, vanilla: 0, capim_limao: 0 },
+        acendedor: 2
+      };
+    }
+
+    function ensureLojaMinEstoqueObj() {
+      if (!lojaConfigState) return getDefaultMinEstoquePronto();
+      const def = getDefaultMinEstoquePronto();
+      if (!lojaConfigState.estoque_minimo_produtos_prontos) {
+        lojaConfigState.estoque_minimo_produtos_prontos = def;
+      } else {
+        ["velas", "difusores", "home_spray"].forEach(g => {
+          if (!lojaConfigState.estoque_minimo_produtos_prontos[g]) {
+            lojaConfigState.estoque_minimo_produtos_prontos[g] = { ...def[g] };
+          }
+        });
+        if (lojaConfigState.estoque_minimo_produtos_prontos.acendedor === undefined) {
+          lojaConfigState.estoque_minimo_produtos_prontos.acendedor = def.acendedor;
+        }
+      }
+      return lojaConfigState.estoque_minimo_produtos_prontos;
+    }
+
     function updateLojaOosBadge() {
       const badge = document.getElementById("tabLojaOosBadge");
-      if (!badge || !lojaConfigState) return;
+      const banner = document.getElementById("lojaEstoqueProntoAlertBanner");
+      if (!lojaConfigState) return;
       const est = lojaConfigState.estoque_produtos_prontos || {};
-      let oosCount = 0;
+      const mins = ensureLojaMinEstoqueObj();
+      let oosList = [];
+      let lowList = [];
+
       AROMAS_META.forEach(a => {
-        if (Number(est.velas?.[a.key] ?? 0) <= 0) oosCount++;
-        if (Number(est.difusores?.[a.key] ?? 0) <= 0) oosCount++;
+        const qV = Number(est.velas?.[a.key] ?? 0);
+        const mV = Number(mins.velas?.[a.key] ?? 0);
+        if (qV <= 0) oosList.push(`Vela ${a.label}`);
+        else if (mV > 0 && qV <= mV) lowList.push(`Vela ${a.label} (${qV}/${mV})`);
+
+        const qD = Number(est.difusores?.[a.key] ?? 0);
+        const mD = Number(mins.difusores?.[a.key] ?? 0);
+        if (qD <= 0) oosList.push(`Difusor ${a.label}`);
+        else if (mD > 0 && qD <= mD) lowList.push(`Difusor ${a.label} (${qD}/${mD})`);
       });
-      if (Number(est.acendedor ?? 0) <= 0) oosCount++;
-      badge.textContent = `${oosCount} esgotado${oosCount === 1 ? "" : "s"}`;
-      badge.style.display = oosCount > 0 ? "inline-block" : "none";
+
+      const qA = Number(est.acendedor ?? 0);
+      const mA = Number(mins.acendedor ?? 0);
+      if (qA <= 0) oosList.push("Acendedor USB");
+      else if (mA > 0 && qA <= mA) lowList.push(`Acendedor USB (${qA}/${mA})`);
+
+      if (badge) {
+        const parts = [];
+        if (oosList.length > 0) parts.push(`${oosList.length} esgotado${oosList.length === 1 ? "" : "s"}`);
+        if (lowList.length > 0) parts.push(`${lowList.length} repor`);
+        badge.textContent = parts.join(" • ");
+        badge.style.display = parts.length > 0 ? "inline-block" : "none";
+        badge.style.background = oosList.length > 0 ? "#D32F2F" : "#C98A1A";
+      }
+
+      if (banner) {
+        if (oosList.length === 0 && lowList.length === 0) {
+          banner.style.display = "none";
+        } else {
+          const lines = [];
+          if (oosList.length > 0) {
+            lines.push(`<strong style="color:#B91C1C;"><i class="fas fa-ban"></i> Esgotado (${oosList.length}):</strong> ${oosList.map(escapeHtml).join(", ")}`);
+          }
+          if (lowList.length > 0) {
+            lines.push(`<strong style="color:#92400E;"><i class="fas fa-exclamation-triangle"></i> Abaixo/no mínimo (${lowList.length}):</strong> ${lowList.map(escapeHtml).join(", ")}`);
+          }
+          banner.innerHTML = lines.join("<br>");
+          banner.style.display = "block";
+        }
+      }
     }
 
     function renderLojaAll() {
@@ -2929,29 +2997,41 @@
       const grid = document.getElementById("lojaEstoqueProntoGrid");
       if (!grid || !lojaConfigState) return;
       const est = lojaConfigState.estoque_produtos_prontos || {};
+      const mins = ensureLojaMinEstoqueObj();
 
       const renderGroupCard = (groupKey, title, icon, subtitle) => {
         const grp = est[groupKey] || {};
+        const minGrp = mins[groupKey] || {};
         const rows = AROMAS_META.map(a => {
           const qty = parseInt(grp[a.key] ?? 0, 10) || 0;
-          const badge = qty <= 0
+          const minQty = parseInt(minGrp[a.key] ?? 0, 10) || 0;
+          const isOos = qty <= 0 && (groupKey !== "home_spray" || minQty > 0);
+          const isLow = !isOos && minQty > 0 && qty <= minQty;
+          const rowBg = isOos ? "background:#FFF5F5;" : isLow ? "background:#FFFDF0;" : "";
+          const badge = isOos
             ? `<span class="badge badge-cancelado">Esgotado (Bloqueado)</span>`
-            : qty <= 2
-              ? `<span class="badge badge-aguardando">Baixo (${qty})</span>`
-              : `<span class="badge badge-pago">Disponível</span>`;
+            : isLow
+              ? `<span class="badge badge-aguardando">Repor (mín: ${minQty})</span>`
+              : groupKey === "home_spray" && qty <= 0
+                ? `<span class="badge badge-neutro">Interno (0)</span>`
+                : `<span class="badge badge-pago">Disponível${minQty > 0 ? ` (mín: ${minQty})` : ""}</span>`;
           return `
-            <div class="stock-matrix-row">
+            <div class="stock-matrix-row" style="${rowBg} padding:8px 6px; border-radius:6px;">
               <div>
                 <strong style="font-size:0.84rem;">${escapeHtml(a.label)}</strong>
                 <div style="margin-top:2px;">${badge}</div>
               </div>
-              <div class="stock-ctrl-group">
+              <div class="stock-ctrl-group" style="flex-wrap:wrap; justify-content:flex-end;">
                 <button type="button" class="btn-action btn-outline" style="padding:4px 8px;" onclick="alterarEstoquePronto('${groupKey}', '${a.key}', ${Math.max(0, qty - 1)})">−</button>
-                <input type="number" min="0" class="stock-qty-input" value="${qty}" onchange="alterarEstoquePronto('${groupKey}', '${a.key}', this.value)">
+                <input type="number" min="0" class="stock-qty-input" value="${qty}" title="Quantidade atual pronta" onchange="alterarEstoquePronto('${groupKey}', '${a.key}', this.value)">
                 <button type="button" class="btn-action btn-outline" style="padding:4px 8px; color:var(--success);" onclick="alterarEstoquePronto('${groupKey}', '${a.key}', ${qty + 1})">+</button>
+                <label style="display:inline-flex; align-items:center; gap:3px; font-size:0.7rem; color:var(--text-muted); margin-left:4px;" title="Estoque mínimo para alerta de reposição">
+                  Mín:
+                  <input type="number" min="0" style="width:44px; padding:3px 4px; text-align:center; border:1px solid var(--border); border-radius:4px; font-size:0.75rem;" value="${minQty}" onchange="alterarMinEstoquePronto('${groupKey}', '${a.key}', this.value)">
+                </label>
                 ${qty > 0
                   ? `<button type="button" class="btn-action btn-outline" style="padding:4px 7px; font-size:0.7rem; color:#D32F2F;" title="Zerar e suspender no site" onclick="alterarEstoquePronto('${groupKey}', '${a.key}', 0)">Zerar</button>`
-                  : `<button type="button" class="btn-action btn-success" style="padding:4px 7px; font-size:0.7rem;" title="Repor 5 unidades e liberar no site" onclick="alterarEstoquePronto('${groupKey}', '${a.key}', 5)">+5</button>`
+                  : `<button type="button" class="btn-action btn-success" style="padding:4px 7px; font-size:0.7rem;" title="Repor ${Math.max(4, minQty * 2)} unidades e liberar no site" onclick="alterarEstoquePronto('${groupKey}', '${a.key}', ${Math.max(4, minQty * 2)})">+${Math.max(4, minQty * 2)}</button>`
                 }
               </div>
             </div>
@@ -2970,21 +3050,34 @@
       };
 
       const acendQty = parseInt(est.acendedor ?? 0, 10) || 0;
+      const acendMin = parseInt(mins.acendedor ?? 2, 10) || 0;
+      const acendOos = acendQty <= 0;
+      const acendLow = !acendOos && acendMin > 0 && acendQty <= acendMin;
+      const acendBadge = acendOos
+        ? `<span class="badge badge-cancelado">Esgotado (Bloqueado)</span>`
+        : acendLow
+          ? `<span class="badge badge-aguardando">Repor (mín: ${acendMin})</span>`
+          : `<span class="badge badge-pago">Disponível (mín: ${acendMin})</span>`;
+
       const acendCard = `
         <div class="loja-panel">
           <div class="loja-panel-title">
             <span><i class="fas fa-bolt" style="color:var(--gold);"></i> Acessórios (Acendedor USB)</span>
           </div>
           <div style="font-size:0.74rem; color:var(--text-muted); margin-bottom:10px;">Controla a venda avulsa e o Upsell 1 dentro da sacola.</div>
-          <div class="stock-matrix-row">
+          <div class="stock-matrix-row" style="${acendOos ? "background:#FFF5F5;" : acendLow ? "background:#FFFDF0;" : ""} padding:8px 6px; border-radius:6px;">
             <div>
               <strong style="font-size:0.84rem;">Acendedor Elétrico de Plasma USB</strong>
-              <div style="margin-top:2px;">${acendQty <= 0 ? `<span class="badge badge-cancelado">Esgotado (Bloqueado)</span>` : `<span class="badge badge-pago">Disponível</span>`}</div>
+              <div style="margin-top:2px;">${acendBadge}</div>
             </div>
-            <div class="stock-ctrl-group">
+            <div class="stock-ctrl-group" style="flex-wrap:wrap; justify-content:flex-end;">
               <button type="button" class="btn-action btn-outline" style="padding:4px 8px;" onclick="alterarEstoqueAcendedor(${Math.max(0, acendQty - 1)})">−</button>
               <input type="number" min="0" class="stock-qty-input" value="${acendQty}" onchange="alterarEstoqueAcendedor(this.value)">
               <button type="button" class="btn-action btn-outline" style="padding:4px 8px; color:var(--success);" onclick="alterarEstoqueAcendedor(${acendQty + 1})">+</button>
+              <label style="display:inline-flex; align-items:center; gap:3px; font-size:0.7rem; color:var(--text-muted); margin-left:4px;" title="Estoque mínimo para alerta">
+                Mín:
+                <input type="number" min="0" style="width:44px; padding:3px 4px; text-align:center; border:1px solid var(--border); border-radius:4px; font-size:0.75rem;" value="${acendMin}" onchange="alterarMinEstoqueAcendedor(this.value)">
+              </label>
             </div>
           </div>
         </div>
@@ -3007,9 +3100,27 @@
       markLojaDirty(true);
     }
 
+    function alterarMinEstoquePronto(groupKey, aromaKey, newVal) {
+      if (!lojaConfigState) return;
+      const mins = ensureLojaMinEstoqueObj();
+      mins[groupKey][aromaKey] = Math.max(0, parseInt(newVal, 10) || 0);
+      renderLojaEstoquePronto();
+      updateLojaOosBadge();
+      markLojaDirty(true);
+    }
+
     function alterarEstoqueAcendedor(newVal) {
       if (!lojaConfigState) return;
       lojaConfigState.estoque_produtos_prontos.acendedor = Math.max(0, parseInt(newVal, 10) || 0);
+      renderLojaEstoquePronto();
+      updateLojaOosBadge();
+      markLojaDirty(true);
+    }
+
+    function alterarMinEstoqueAcendedor(newVal) {
+      if (!lojaConfigState) return;
+      const mins = ensureLojaMinEstoqueObj();
+      mins.acendedor = Math.max(0, parseInt(newVal, 10) || 0);
       renderLojaEstoquePronto();
       updateLojaOosBadge();
       markLojaDirty(true);
