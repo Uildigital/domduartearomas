@@ -1548,9 +1548,9 @@ async function proceedToWhatsApp() {
     msg += `• Data desejada:\n`;
     msg += `• Forma de pagamento (Pix / Cartão):\n`;
     if (hasKitNow) {
-      msg += `• Cartão personalizado de presente (cortesia do kit): ${giftNote ? "Sim" : "Sim/Não"}\n`;
+      msg += `• Cartão de presente (cortesia do kit): Incluso em branco para você escrever sua mensagem\n`;
       if (giftNote) {
-        msg += `• Mensagem do cartão: "${giftNote}"\n`;
+        msg += `• Observação do cartão: "${giftNote}"\n`;
       }
     } else {
       msg += `• Embalagem: ${wppCfg.rodape_embalagem_avulso || "Produto avulso (uso próprio — sem sacola de presente e sem cartão)"}\n`;
