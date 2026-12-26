@@ -464,6 +464,95 @@
         padding: 5px 4px;
         font-size: 0.76rem;
       }
+      .insumo-uso-grid,
+      .insumo-lote-grid {
+        grid-template-columns: 1fr 1fr !important;
+      }
+    }
+
+    .insumo-lote-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr 0.9fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    /* Modal de Cadastro/Edição de Insumo */
+    .orc-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 45, 32, 0.72);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100000;
+      padding: 16px;
+    }
+    .orc-modal-box {
+      background: var(--color-white);
+      border-radius: var(--radius-md);
+      max-width: 660px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--color-border);
+    }
+    .orc-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    .insumo-uso-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: var(--color-bg-ivory);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+    .insumo-uso-cell label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--color-primary-dark);
+      margin-bottom: 4px;
+    }
+    .insumo-sim-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--color-bg-ivory);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+    }
+    .insumo-sim-meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .insumo-sim-meta strong {
+      color: var(--color-primary-dark);
+      display: block;
+      font-size: 0.84rem;
+    }
+    .insumo-sim-meta small {
+      color: var(--color-text-muted);
+      font-size: 0.72rem;
+    }
+    .insumo-sim-cost {
+      font-weight: 700;
+      color: var(--color-primary-dark);
+      white-space: nowrap;
     }
   </style>
 </head>
@@ -601,8 +690,11 @@
           </div>
 
           <!-- Insumos Alimentados pelo Cadastro Mestre -->
-          <div class="section-subtitle">
-            <i class="fas fa-layer-group"></i> 1. Matérias-Primas & Insumos Diretos (CMV)
+          <div class="section-subtitle" style="justify-content: space-between; flex-wrap: wrap;">
+            <span><i class="fas fa-layer-group"></i> 1. Matérias-Primas & Insumos Diretos (CMV)</span>
+            <button type="button" class="btn btn-outline" style="padding: 4px 10px; font-size: 0.74rem; text-transform: none; letter-spacing: 0;" onclick="abrirModalNovoInsumo(currentProduct)">
+              <i class="fas fa-plus"></i> Incluir item (fita, laço, tag...)
+            </button>
           </div>
           <div id="containerInsumosDinamicos">
             <!-- Alimentado dinamicamente -->
@@ -1328,6 +1420,128 @@
 
   </div>
 
+  <!-- MODAL: INCLUIR / EDITAR INSUMO (FITA, LAÇO, TAG, PALHA, FRASCO, ETC.) -->
+  <div class="orc-modal-overlay" id="modalInsumoOrcamento" onclick="if(event.target===this) fecharModalInsumoOrcamento()">
+    <div class="orc-modal-box">
+      <div class="orc-modal-header">
+        <h3 id="modalInsumoOrcTitulo" style="font-family: var(--font-serif); font-size: 1.55rem; color: var(--color-primary-dark); margin: 0;">
+          <i class="fas fa-plus-circle" style="color: var(--color-gold);"></i> Novo Item / Insumo
+        </h3>
+        <button type="button" onclick="fecharModalInsumoOrcamento()" style="background:none; border:none; font-size:1.4rem; cursor:pointer; color:var(--color-text-muted);">&times;</button>
+      </div>
+
+      <form id="formInsumoOrcamento" onsubmit="salvarInsumoModalOrcamento(event)">
+        <input type="hidden" id="orcInsIdx" value="-1">
+
+        <div class="form-group">
+          <label class="form-label">Nome do Item / Insumo *</label>
+          <input type="text" id="orcInsNome" class="form-input" required maxlength="140" placeholder="Ex: Fita de Cetim Verde-Oliva 22mm, Palha de Madeira, Tag Personalizada...">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Categoria</label>
+            <select id="orcInsCategoria" class="form-select">
+              <option value="Acabamento / Fita">Acabamento / Fita</option>
+              <option value="Embalagem Kit">Embalagem Kit</option>
+              <option value="Recipiente">Recipiente</option>
+              <option value="Cera">Cera</option>
+              <option value="Fragrância">Fragrância</option>
+              <option value="Base">Base</option>
+              <option value="Pavio">Pavio</option>
+              <option value="Rótulo">Rótulo</option>
+              <option value="Acessório">Acessório</option>
+              <option value="Geral">Geral</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Fornecedor (Opcional)</label>
+            <input type="text" id="orcInsFornecedor" class="form-input" maxlength="100" placeholder="Ex: Irmãos Haluli, Mercado Livre, Armarinho...">
+          </div>
+        </div>
+
+        <div class="insumo-lote-grid">
+          <div>
+            <label class="form-label" style="font-size:0.74rem;">Qtd no Lote *</label>
+            <input type="number" id="orcInsQtd" class="form-input" style="padding:8px 10px;" min="0.0001" step="any" required value="10" oninput="atualizarPreviewCustoInsumoModal()">
+          </div>
+          <div>
+            <label class="form-label" style="font-size:0.74rem;">Unidade *</label>
+            <select id="orcInsUnidade" class="form-select" style="padding:8px 8px;" onchange="atualizarPreviewCustoInsumoModal()">
+              <option value="un">un</option>
+              <option value="m">m (metros)</option>
+              <option value="cm">cm</option>
+              <option value="g">g (gramas)</option>
+              <option value="ml">ml</option>
+              <option value="kit">kit</option>
+              <option value="par">par</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" style="font-size:0.74rem;">Compra (R$) *</label>
+            <input type="number" id="orcInsPreco" class="form-input" style="padding:8px 10px;" min="0" step="0.01" required value="15.00" oninput="atualizarPreviewCustoInsumoModal()">
+          </div>
+          <div>
+            <label class="form-label" style="font-size:0.74rem;">Frete (R$)</label>
+            <input type="number" id="orcInsFrete" class="form-input" style="padding:8px 10px;" min="0" step="0.01" value="0.00" oninput="atualizarPreviewCustoInsumoModal()">
+          </div>
+          <div>
+            <label class="form-label" style="font-size:0.74rem;">Perda (%)</label>
+            <input type="number" id="orcInsPerda" class="form-input" style="padding:8px 10px;" min="0" step="0.5" value="0" oninput="atualizarPreviewCustoInsumoModal()">
+          </div>
+        </div>
+
+        <div id="orcInsPreviewCusto" style="background: var(--color-bg-sand); border-radius: var(--radius-sm); padding: 9px 12px; font-size: 0.8rem; color: var(--color-primary-dark); margin-bottom: 16px;"></div>
+
+        <div class="form-group">
+          <label class="form-label" style="margin-bottom: 4px;">
+            Consumo por Produto (quantidade usada em 1 unidade — deixe 0 onde não entra):
+          </label>
+          <p style="font-size: 0.72rem; color: var(--color-text-muted); margin-bottom: 8px;">
+            Ex.: se um rolo de 10m de fita custa R$ 18,00 e cada kit usa 0,6m, coloque <strong>Qtd no Lote = 10</strong>, <strong>Unidade = m</strong> e <strong>0.6</strong> nos kits abaixo. Itens da Vela/Difusor já entram automaticamente nos Kits.
+          </p>
+          <div class="insumo-uso-grid">
+            <div class="insumo-uso-cell">
+              <label for="orcUsoVela">Vela 160g</label>
+              <input type="number" id="orcUsoVela" class="form-input" style="padding:6px 8px;" min="0" step="any" value="0">
+            </div>
+            <div class="insumo-uso-cell">
+              <label for="orcUsoDifusor">Difusor 200ml</label>
+              <input type="number" id="orcUsoDifusor" class="form-input" style="padding:6px 8px;" min="0" step="any" value="0">
+            </div>
+            <div class="insumo-uso-cell">
+              <label for="orcUsoHomeSpray">Home Spray 115ml</label>
+              <input type="number" id="orcUsoHomeSpray" class="form-input" style="padding:6px 8px;" min="0" step="any" value="0">
+            </div>
+            <div class="insumo-uso-cell">
+              <label for="orcUsoKitEssVela">Kit Essencial Vela</label>
+              <input type="number" id="orcUsoKitEssVela" class="form-input" style="padding:6px 8px;" min="0" step="any" value="0">
+            </div>
+            <div class="insumo-uso-cell">
+              <label for="orcUsoKitEssDif">Kit Essencial Difusor</label>
+              <input type="number" id="orcUsoKitEssDif" class="form-input" style="padding:6px 8px;" min="0" step="any" value="0">
+            </div>
+            <div class="insumo-uso-cell">
+              <label for="orcUsoKitSacola">Kit Riviera (Sacola)</label>
+              <input type="number" id="orcUsoKitSacola" class="form-input" style="padding:6px 8px;" min="0" step="any" value="0">
+            </div>
+            <div class="insumo-uso-cell">
+              <label for="orcUsoKitCaixa">Kit Grand Luxo (Caixa)</label>
+              <input type="number" id="orcUsoKitCaixa" class="form-input" style="padding:6px 8px;" min="0" step="any" value="0">
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 18px;">
+          <button type="button" class="btn btn-outline" onclick="fecharModalInsumoOrcamento()">Cancelar</button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-check"></i> Salvar Item e Recalcular DRE
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // 1. CONFIGURAÇÕES CENTRAIS E ESTADO GLOBAL DO SISTEMA 2.1
@@ -1374,8 +1588,8 @@
       { id: "varetas", nome: "Kit 6 Varetas Fibra Preta Condutora", categoria: "Acessório", fornecedor: "Mercado Livre", qtd: 50, unidade: "kit", precoCompra: 125.00, frete: 0, perda: 0, usoVela: 0, usoDifusor: 1, ativo: true },
       { id: "rotulos", nome: "Rótulos Vinil Bopp Premium (Frente+Verso)", categoria: "Rótulo", fornecedor: "Gráfica Especializada", qtd: 100, unidade: "par", precoCompra: 160.00, frete: 0, perda: 1, usoVela: 1, usoDifusor: 1, usoHomeSpray: 1, ativo: true },
       { id: "caixa_magn", nome: "Caixa Cartonada Rígida Yushima c/ Laço", categoria: "Embalagem Kit", fornecedor: "Fabricante", qtd: 20, unidade: "un", precoCompra: 660.00, frete: 0, perda: 0, usoVela: 0, usoDifusor: 0, usoKitCaixa: 1, ativo: true },
-      { id: "sacola_couro", nome: "Sacola PVC Cristal c/ Alça de Couro Sintético", categoria: "Embalagem Kit", fornecedor: "Mercado Livre (Lote 06/12)", qtd: 30, unidade: "un", precoCompra: 303.71, frete: 0, perda: 0, usoVela: 0, usoDifusor: 0, usoKitSacola: 1, ativo: true },
-      { id: "cartao_dedic", nome: "Cartão Especial e Dedicatória Manuscrita", categoria: "Acessório", fornecedor: "Atelier", qtd: 100, unidade: "un", precoCompra: 120.00, frete: 0, perda: 0, usoKitCaixa: 1, usoKitSacola: 1, ativo: true },
+      { id: "sacola_couro", nome: "Sacola PVC Cristal c/ Alça de Couro Sintético", categoria: "Embalagem Kit", fornecedor: "Mercado Livre (Lote 06/12)", qtd: 30, unidade: "un", precoCompra: 303.71, frete: 0, perda: 0, usoVela: 0, usoDifusor: 0, usoKitSacola: 1, usoKitEssencialVela: 1, usoKitEssencialDifusor: 1, ativo: true },
+      { id: "cartao_dedic", nome: "Cartão Especial e Dedicatória Manuscrita", categoria: "Acessório", fornecedor: "Atelier", qtd: 100, unidade: "un", precoCompra: 120.00, frete: 0, perda: 0, usoKitCaixa: 1, usoKitSacola: 1, usoKitEssencialVela: 1, usoKitEssencialDifusor: 1, ativo: true },
       { id: "acendedor_usb", nome: "Acendedor Elétrico de Plasma USB (Revenda/Upsell)", categoria: "Acessório", fornecedor: "Mercado Livre", qtd: 5, unidade: "un", precoCompra: 50.99, frete: 12.99, perda: 0, usoVela: 0, usoDifusor: 0, ativo: true }
     ];
 
@@ -1516,6 +1730,16 @@
       if (ess && !ess.usoHomeSpray) ess.usoHomeSpray = 17.25;
       const rot = masterInsumos.find(i => i.id === 'rotulos');
       if (rot && !rot.usoHomeSpray) rot.usoHomeSpray = 1;
+      const sacola = masterInsumos.find(i => i.id === 'sacola_couro');
+      if (sacola) {
+        if (sacola.usoKitEssencialVela === undefined) sacola.usoKitEssencialVela = 1;
+        if (sacola.usoKitEssencialDifusor === undefined) sacola.usoKitEssencialDifusor = 1;
+      }
+      const cartao = masterInsumos.find(i => i.id === 'cartao_dedic');
+      if (cartao) {
+        if (cartao.usoKitEssencialVela === undefined) cartao.usoKitEssencialVela = 1;
+        if (cartao.usoKitEssencialDifusor === undefined) cartao.usoKitEssencialDifusor = 1;
+      }
       if (!productParams.home_spray) {
         productParams.home_spray = {
           customPricePix: null, customPriceCard: null, manualMaoDeObra: null,
@@ -1575,60 +1799,43 @@
       return baseCost * (1 + (perda / 100));
     }
 
-    // Custo CMV estrito de insumos dos componentes
+    const PROD_USAGE_FIELD_MAP = {
+      vela: 'usoVela',
+      difusor: 'usoDifusor',
+      home_spray: 'usoHomeSpray',
+      kit_essencial_vela: 'usoKitEssencialVela',
+      kit_essencial_difusor: 'usoKitEssencialDifusor',
+      kit_sacola: 'usoKitSacola',
+      kit_caixa: 'usoKitCaixa'
+    };
+
+    function sumInsumosByField(fieldName) {
+      let total = 0;
+      masterInsumos.forEach(item => {
+        const uso = parseSafeNum(item?.[fieldName], 0);
+        if (item && item.ativo !== false && uso > 0) {
+          total += getUnitCost(item) * uso;
+        }
+      });
+      return total;
+    }
+
+    // Custo CMV estrito de insumos dos componentes (100% dinâmico para qualquer item novo: fita, laço, palha, tag, etc.)
     function calculateProductCMV(prodKey) {
-      if (prodKey === 'vela') {
-        let cmv = 0;
-        masterInsumos.forEach(item => {
-          if (item.ativo !== false && item.usoVela) {
-            cmv += getUnitCost(item) * item.usoVela;
-          }
-        });
-        return cmv;
-      }
-      if (prodKey === 'difusor') {
-        let cmv = 0;
-        masterInsumos.forEach(item => {
-          if (item.ativo !== false && item.usoDifusor) {
-            cmv += getUnitCost(item) * item.usoDifusor;
-          }
-        });
-        return cmv;
-      }
-      if (prodKey === 'home_spray') {
-        let cmv = 0;
-        masterInsumos.forEach(item => {
-          if (item.ativo !== false && item.usoHomeSpray) {
-            cmv += getUnitCost(item) * item.usoHomeSpray;
-          }
-        });
-        return cmv;
-      }
+      if (prodKey === 'vela') return sumInsumosByField('usoVela');
+      if (prodKey === 'difusor') return sumInsumosByField('usoDifusor');
+      if (prodKey === 'home_spray') return sumInsumosByField('usoHomeSpray');
       if (prodKey === 'kit_essencial_vela') {
-        const cmvVela = calculateProductCMV('vela');
-        const sacola = masterInsumos.find(i => i.id === 'sacola_couro');
-        const cartao = masterInsumos.find(i => i.id === 'cartao_dedic');
-        return cmvVela + getUnitCost(sacola) + getUnitCost(cartao);
+        return calculateProductCMV('vela') + sumInsumosByField('usoKitEssencialVela');
       }
       if (prodKey === 'kit_essencial_difusor') {
-        const cmvDif = calculateProductCMV('difusor');
-        const sacola = masterInsumos.find(i => i.id === 'sacola_couro');
-        const cartao = masterInsumos.find(i => i.id === 'cartao_dedic');
-        return cmvDif + getUnitCost(sacola) + getUnitCost(cartao);
+        return calculateProductCMV('difusor') + sumInsumosByField('usoKitEssencialDifusor');
       }
       if (prodKey === 'kit_sacola') {
-        const cmvVela = calculateProductCMV('vela');
-        const cmvDif = calculateProductCMV('difusor');
-        const sacola = masterInsumos.find(i => i.id === 'sacola_couro');
-        const cartao = masterInsumos.find(i => i.id === 'cartao_dedic');
-        return cmvVela + cmvDif + getUnitCost(sacola) + getUnitCost(cartao);
+        return calculateProductCMV('vela') + calculateProductCMV('difusor') + sumInsumosByField('usoKitSacola');
       }
       if (prodKey === 'kit_caixa') {
-        const cmvVela = calculateProductCMV('vela');
-        const cmvDif = calculateProductCMV('difusor');
-        const caixa = masterInsumos.find(i => i.id === 'caixa_magn');
-        const cartao = masterInsumos.find(i => i.id === 'cartao_dedic');
-        return cmvVela + cmvDif + getUnitCost(caixa) + getUnitCost(cartao);
+        return calculateProductCMV('vela') + calculateProductCMV('difusor') + sumInsumosByField('usoKitCaixa');
       }
       return 0;
     }
@@ -2422,149 +2629,81 @@
     }
 
     function renderDynamicInsumosList(prodKey) {
+      ensureHomeSprayDefaults();
       const container = document.getElementById('containerInsumosDinamicos');
-      container.innerHTML = "";
+      if (!container) return;
+      const usoField = PROD_USAGE_FIELD_MAP[prodKey];
+      let html = "";
 
-      if (prodKey === 'vela') {
-        const copo = masterInsumos.find(i => i.id === 'copo');
-        const cera = masterInsumos.find(i => i.id === 'cera');
-        const ess = masterInsumos.find(i => i.id === 'essencia_vela');
-        const pav = masterInsumos.find(i => i.id === 'pavio');
-        const rot = masterInsumos.find(i => i.id === 'rotulos');
-
-        container.innerHTML = `
-          <div class="form-group">
-            <label class="form-label">${escapeHtml(copo.nome)}:</label>
-            <input type="text" class="form-input" readonly value="R$ ${getUnitCost(copo).toFixed(2).replace('.', ',')}">
-          </div>
-          <div class="form-group">
-            <label class="form-label">${escapeHtml(cera.nome)} (144g):</label>
-            <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(cera) * 144).toFixed(2).replace('.', ',')}">
-          </div>
-          <div class="form-group">
-            <label class="form-label">${escapeHtml(ess.nome)} (16g):</label>
-            <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(ess) * 16).toFixed(2).replace('.', ',')}">
-          </div>
-          <div class="form-group">
-            <label class="form-label">${escapeHtml(pav.nome)} + ${escapeHtml(rot.nome)}:</label>
-            <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(pav) + getUnitCost(rot)).toFixed(2).replace('.', ',')}">
-          </div>
-        `;
-      } else if (prodKey === 'difusor') {
-        const frasco = masterInsumos.find(i => i.id === 'frasco_difusor');
-        const base = masterInsumos.find(i => i.id === 'base_difusor');
-        const ess = masterInsumos.find(i => i.id === 'essencia_difusor');
-        const varas = masterInsumos.find(i => i.id === 'varetas');
-        const rot = masterInsumos.find(i => i.id === 'rotulos');
-
-        container.innerHTML = `
-          <div class="form-group">
-            <label class="form-label">${escapeHtml(frasco.nome)}:</label>
-            <input type="text" class="form-input" readonly value="R$ ${getUnitCost(frasco).toFixed(2).replace('.', ',')}">
-          </div>
-          <div class="form-group">
-            <label class="form-label">${escapeHtml(base.nome)} (180ml) + ${escapeHtml(ess.nome)} (20ml):</label>
-            <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(base) * 180 + getUnitCost(ess) * 20).toFixed(2).replace('.', ',')}">
-          </div>
-          <div class="form-group">
-            <label class="form-label">${escapeHtml(varas.nome)} + ${escapeHtml(rot.nome)}:</label>
-            <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(varas) + getUnitCost(rot)).toFixed(2).replace('.', ',')}">
-          </div>
-        `;
-      } else if (prodKey === 'home_spray') {
-        ensureHomeSprayDefaults();
-        const frasco = masterInsumos.find(i => i.id === 'frasco_home_spray');
-        const base = masterInsumos.find(i => i.id === 'base_difusor');
-        const ess = masterInsumos.find(i => i.id === 'essencia_difusor');
-        const rot = masterInsumos.find(i => i.id === 'rotulos');
-        const qtdBase = base?.usoHomeSpray || 98;
-        const qtdEss = ess?.usoHomeSpray || 17.25;
-
-        container.innerHTML = `
-          <div class="form-group">
-            <label class="form-label">${escapeHtml(frasco.nome)}:</label>
-            <input type="text" class="form-input" readonly value="R$ ${getUnitCost(frasco).toFixed(2).replace('.', ',')}">
-          </div>
-          <div class="form-group">
-            <label class="form-label">${escapeHtml(base.nome)} (${qtdBase}ml) + ${escapeHtml(ess.nome)} (${qtdEss}ml):</label>
-            <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(base) * qtdBase + getUnitCost(ess) * qtdEss).toFixed(2).replace('.', ',')}">
-          </div>
-          <div class="form-group">
-            <label class="form-label">${escapeHtml(rot.nome)}:</label>
-            <input type="text" class="form-input" readonly value="R$ ${getUnitCost(rot).toFixed(2).replace('.', ',')}">
-          </div>
-        `;
-      } else if (prodKey === 'kit_essencial_vela') {
+      // Para kits, mostra primeiro os produtos-base já calculados automaticamente
+      if (prodKey === 'kit_essencial_vela' || prodKey === 'kit_sacola' || prodKey === 'kit_caixa') {
         const cmvVela = calculateProductCMV('vela');
-        const sacola = masterInsumos.find(i => i.id === 'sacola_couro');
-        const cartao = masterInsumos.find(i => i.id === 'cartao_dedic');
-
-        container.innerHTML = `
-          <div class="form-group">
-            <label class="form-label">Vela 160g Pronta (Alimentação Automática):</label>
-            <input type="text" class="form-input" readonly value="R$ ${cmvVela.toFixed(2).replace('.', ',')}">
-          </div>
-          <div class="form-group">
-            <label class="form-label">${escapeHtml(sacola.nome)} + ${escapeHtml(cartao.nome)}:</label>
-            <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(sacola) + getUnitCost(cartao)).toFixed(2).replace('.', ',')}">
-          </div>
-        `;
-      } else if (prodKey === 'kit_essencial_difusor') {
-        const cmvDif = calculateProductCMV('difusor');
-        const sacola = masterInsumos.find(i => i.id === 'sacola_couro');
-        const cartao = masterInsumos.find(i => i.id === 'cartao_dedic');
-
-        container.innerHTML = `
-          <div class="form-group">
-            <label class="form-label">Difusor 200ml Pronto (Alimentação Automática):</label>
-            <input type="text" class="form-input" readonly value="R$ ${cmvDif.toFixed(2).replace('.', ',')}">
-          </div>
-          <div class="form-group">
-            <label class="form-label">${escapeHtml(sacola.nome)} + ${escapeHtml(cartao.nome)}:</label>
-            <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(sacola) + getUnitCost(cartao)).toFixed(2).replace('.', ',')}">
-          </div>
-        `;
-      } else if (prodKey === 'kit_sacola') {
-        const cmvVela = calculateProductCMV('vela');
-        const cmvDif = calculateProductCMV('difusor');
-        const sacola = masterInsumos.find(i => i.id === 'sacola_couro');
-        const cartao = masterInsumos.find(i => i.id === 'cartao_dedic');
-
-        container.innerHTML = `
-          <div class="form-group">
-            <label class="form-label">Vela 160g Pronta (Alimentação Automática):</label>
-            <input type="text" class="form-input" readonly value="R$ ${cmvVela.toFixed(2).replace('.', ',')}">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Difusor 200ml Pronto (Alimentação Automática):</label>
-            <input type="text" class="form-input" readonly value="R$ ${cmvDif.toFixed(2).replace('.', ',')}">
-          </div>
-          <div class="form-group">
-            <label class="form-label">${escapeHtml(sacola.nome)} + ${escapeHtml(cartao.nome)}:</label>
-            <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(sacola) + getUnitCost(cartao)).toFixed(2).replace('.', ',')}">
-          </div>
-        `;
-      } else if (prodKey === 'kit_caixa') {
-        const cmvVela = calculateProductCMV('vela');
-        const cmvDif = calculateProductCMV('difusor');
-        const caixa = masterInsumos.find(i => i.id === 'caixa_magn');
-        const cartao = masterInsumos.find(i => i.id === 'cartao_dedic');
-
-        container.innerHTML = `
-          <div class="form-group">
-            <label class="form-label">Vela 160g Pronta (Alimentação Automática):</label>
-            <input type="text" class="form-input" readonly value="R$ ${cmvVela.toFixed(2).replace('.', ',')}">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Difusor 200ml Pronto (Alimentação Automática):</label>
-            <input type="text" class="form-input" readonly value="R$ ${cmvDif.toFixed(2).replace('.', ',')}">
-          </div>
-          <div class="form-group">
-            <label class="form-label">${escapeHtml(caixa.nome)} + ${escapeHtml(cartao.nome)}:</label>
-            <input type="text" class="form-input" readonly value="R$ ${(getUnitCost(caixa) + getUnitCost(cartao)).toFixed(2).replace('.', ',')}">
+        html += `
+          <div class="insumo-sim-row" style="background: #F4EFE6;">
+            <div class="insumo-sim-meta">
+              <strong>Vela Aromática 160g Pronta</strong>
+              <small>Soma automática dos insumos da Vela</small>
+            </div>
+            <div class="insumo-sim-cost">R$ ${cmvVela.toFixed(2).replace('.', ',')}</div>
           </div>
         `;
       }
+      if (prodKey === 'kit_essencial_difusor' || prodKey === 'kit_sacola' || prodKey === 'kit_caixa') {
+        const cmvDif = calculateProductCMV('difusor');
+        html += `
+          <div class="insumo-sim-row" style="background: #F4EFE6;">
+            <div class="insumo-sim-meta">
+              <strong>Difusor de Ambientes 200ml Pronto</strong>
+              <small>Soma automática dos insumos do Difusor</small>
+            </div>
+            <div class="insumo-sim-cost">R$ ${cmvDif.toFixed(2).replace('.', ',')}</div>
+          </div>
+        `;
+      }
+
+      // Lista todos os insumos ativos aplicados diretamente a este produto (incluindo fita, laço, palha, tag, etc.)
+      let directCount = 0;
+      masterInsumos.forEach((item, idx) => {
+        const uso = parseSafeNum(item?.[usoField], 0);
+        if (!item || item.ativo === false || uso <= 0) return;
+        directCount++;
+        const cost = getUnitCost(item) * uso;
+        const qtdFmt = Number.isInteger(uso) ? String(uso) : uso.toFixed(2).replace('.', ',');
+        html += `
+          <div class="insumo-sim-row">
+            <div class="insumo-sim-meta">
+              <strong>${escapeHtml(item.nome)}</strong>
+              <small>${qtdFmt} ${escapeHtml(item.unidade || 'un')} × R$ ${getUnitCost(item).toFixed(4).replace('.', ',')} (${escapeHtml(item.categoria || 'Geral')})</small>
+            </div>
+            <div class="insumo-sim-cost">R$ ${cost.toFixed(2).replace('.', ',')}</div>
+            <div style="display:flex; gap:4px;">
+              <button type="button" onclick="abrirModalEditarInsumo(${idx})" title="Editar custo ou quantidade" style="background:none; border:1px solid var(--color-border); border-radius:6px; color:var(--color-primary); cursor:pointer; padding:4px 7px; font-size:0.74rem;">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button type="button" onclick="removerInsumoDoProdutoAtual(${idx}, '${prodKey}')" title="Retirar deste produto (mantém no cadastro mestre)" style="background:none; border:1px solid var(--color-border); border-radius:6px; color:#dc2626; cursor:pointer; padding:4px 7px; font-size:0.74rem;">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      });
+
+      if (directCount === 0 && !html) {
+        html = `<p style="font-size:0.8rem; color:var(--color-text-muted); margin-bottom:10px;">Nenhum insumo vinculado ainda. Clique em "+ Incluir item" acima.</p>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function removerInsumoDoProdutoAtual(idx, prodKey) {
+      const usoField = PROD_USAGE_FIELD_MAP[prodKey];
+      if (!usoField || !masterInsumos[idx]) return;
+      if (!confirm(`Retirar "${masterInsumos[idx].nome}" deste produto? (Ele continua salvo no Cadastro Mestre de Insumos.)`)) return;
+      masterInsumos[idx][usoField] = 0;
+      renderDynamicInsumosList(currentProduct);
+      renderMasterInsumosTable();
+      recalcularTudo();
+      if (sessionToken) salvarConfiguracaoGlobalServidor();
     }
 
     // =========================================================================
@@ -2572,16 +2711,19 @@
     // =========================================================================
 
     function renderMasterInsumosTable() {
+      ensureHomeSprayDefaults();
       const tbody = document.getElementById('tbodyInsumos');
       tbody.innerHTML = masterInsumos.map((item, idx) => {
         const unitCost = getUnitCost(item);
         let appParts = [];
-        if (item.usoVela) appParts.push(`Vela (${item.usoVela} ${item.unidade})`);
-        if (item.usoDifusor) appParts.push(`Difusor (${item.usoDifusor} ${item.unidade})`);
-        if (item.usoHomeSpray) appParts.push(`Spray 115ml (${item.usoHomeSpray} ${item.unidade})`);
-        if (item.usoKitCaixa) appParts.push("Kit Grand Luxo");
-        if (item.usoKitSacola) appParts.push("Kit Riviera");
-        let appTxt = appParts.length > 0 ? appParts.join(" • ") : "-";
+        if (parseSafeNum(item.usoVela, 0) > 0) appParts.push(`Vela (${item.usoVela} ${item.unidade})`);
+        if (parseSafeNum(item.usoDifusor, 0) > 0) appParts.push(`Difusor (${item.usoDifusor} ${item.unidade})`);
+        if (parseSafeNum(item.usoHomeSpray, 0) > 0) appParts.push(`Spray 115ml (${item.usoHomeSpray} ${item.unidade})`);
+        if (parseSafeNum(item.usoKitEssencialVela, 0) > 0) appParts.push(`Kit Ess. Vela (${item.usoKitEssencialVela} ${item.unidade})`);
+        if (parseSafeNum(item.usoKitEssencialDifusor, 0) > 0) appParts.push(`Kit Ess. Dif. (${item.usoKitEssencialDifusor} ${item.unidade})`);
+        if (parseSafeNum(item.usoKitSacola, 0) > 0) appParts.push(`Kit Riviera (${item.usoKitSacola} ${item.unidade})`);
+        if (parseSafeNum(item.usoKitCaixa, 0) > 0) appParts.push(`Kit Grand Luxo (${item.usoKitCaixa} ${item.unidade})`);
+        let appTxt = appParts.length > 0 ? appParts.join(" • ") : "Não vinculado (clique Editar)";
 
         const isAtivo = item.ativo !== false;
 
@@ -2608,8 +2750,11 @@
             </td>
             <td style="text-align: right; font-weight: 700; color: var(--color-primary-dark);">R$ ${unitCost.toFixed(4).replace('.', ',')}</td>
             <td><span style="font-size: 0.78rem; color: var(--color-primary);">${escapeHtml(appTxt)}</span></td>
-            <td style="text-align: center;">
-              <button onclick="removerInsumo(${idx})" style="background: none; border: none; color: #dc2626; cursor: pointer; padding: 4px;" title="Remover Insumo">
+            <td style="text-align: center; white-space: nowrap;">
+              <button onclick="abrirModalEditarInsumo(${idx})" style="background: none; border: none; color: var(--color-primary); cursor: pointer; padding: 4px 6px;" title="Editar Insumo e Aplicação nos Produtos">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button onclick="removerInsumo(${idx})" style="background: none; border: none; color: #dc2626; cursor: pointer; padding: 4px 6px;" title="Remover Insumo">
                 <i class="fas fa-trash"></i>
               </button>
             </td>
@@ -2620,11 +2765,13 @@
 
     function updateInsumoField(index, field, value) {
       masterInsumos[index][field] = parseSafeNum(value, 0);
+      renderDynamicInsumosList(currentProduct);
       recalcularTudo();
     }
 
     function toggleInsumoAtivo(index, checked) {
       masterInsumos[index].ativo = checked;
+      renderDynamicInsumosList(currentProduct);
       renderMasterInsumosTable();
       recalcularTudo();
     }
@@ -2632,34 +2779,123 @@
     function removerInsumo(index) {
       if (!confirm(`Deseja remover o insumo "${masterInsumos[index].nome}"?`)) return;
       masterInsumos.splice(index, 1);
+      renderDynamicInsumosList(currentProduct);
       renderMasterInsumosTable();
       recalcularTudo();
+      if (sessionToken) salvarConfiguracaoGlobalServidor();
     }
 
-    function abrirModalNovoInsumo() {
-      const nome = prompt("Nome do novo insumo / fragrância:");
+    function atualizarPreviewCustoInsumoModal() {
+      const qtd = Math.max(0.0001, parseSafeNum(document.getElementById('orcInsQtd')?.value, 1));
+      const preco = parseSafeNum(document.getElementById('orcInsPreco')?.value, 0);
+      const frete = parseSafeNum(document.getElementById('orcInsFrete')?.value, 0);
+      const perda = parseSafeNum(document.getElementById('orcInsPerda')?.value, 0);
+      const un = document.getElementById('orcInsUnidade')?.value || 'un';
+      const unitCost = ((preco + frete) / qtd) * (1 + perda / 100);
+      const el = document.getElementById('orcInsPreviewCusto');
+      if (el) {
+        el.innerHTML = `Custo Unitário Efetivo: <strong>R$ ${unitCost.toFixed(4).replace('.', ',')} / ${escapeHtml(un)}</strong> (Lote total com frete: R$ ${(preco + frete).toFixed(2).replace('.', ',')})`;
+      }
+    }
+
+    function abrirModalNovoInsumo(preselectProdKey = null) {
+      document.getElementById('orcInsIdx').value = '-1';
+      document.getElementById('modalInsumoOrcTitulo').innerHTML = `<i class="fas fa-plus-circle" style="color: var(--color-gold);"></i> Novo Item / Insumo`;
+      document.getElementById('orcInsNome').value = '';
+      document.getElementById('orcInsCategoria').value = 'Acabamento / Fita';
+      document.getElementById('orcInsFornecedor').value = '';
+      document.getElementById('orcInsQtd').value = '10';
+      document.getElementById('orcInsUnidade').value = 'un';
+      document.getElementById('orcInsPreco').value = '15.00';
+      document.getElementById('orcInsFrete').value = '0.00';
+      document.getElementById('orcInsPerda').value = '0';
+
+      document.getElementById('orcUsoVela').value = preselectProdKey === 'vela' ? '1' : '0';
+      document.getElementById('orcUsoDifusor').value = preselectProdKey === 'difusor' ? '1' : '0';
+      document.getElementById('orcUsoHomeSpray').value = preselectProdKey === 'home_spray' ? '1' : '0';
+      document.getElementById('orcUsoKitEssVela').value = preselectProdKey === 'kit_essencial_vela' ? '1' : '0';
+      document.getElementById('orcUsoKitEssDif').value = preselectProdKey === 'kit_essencial_difusor' ? '1' : '0';
+      document.getElementById('orcUsoKitSacola').value = preselectProdKey === 'kit_sacola' ? '1' : '0';
+      document.getElementById('orcUsoKitCaixa').value = preselectProdKey === 'kit_caixa' ? '1' : '0';
+
+      atualizarPreviewCustoInsumoModal();
+      document.getElementById('modalInsumoOrcamento').style.display = 'flex';
+      setTimeout(() => document.getElementById('orcInsNome')?.focus(), 50);
+    }
+
+    function abrirModalEditarInsumo(idx) {
+      const item = masterInsumos[idx];
+      if (!item) return;
+      document.getElementById('orcInsIdx').value = String(idx);
+      document.getElementById('modalInsumoOrcTitulo').innerHTML = `<i class="fas fa-edit" style="color: var(--color-gold);"></i> Editar Item / Insumo`;
+      document.getElementById('orcInsNome').value = item.nome || '';
+      const catSel = document.getElementById('orcInsCategoria');
+      const hasCatOpt = Array.from(catSel.options).some(o => o.value === item.categoria);
+      catSel.value = hasCatOpt ? item.categoria : 'Geral';
+      document.getElementById('orcInsFornecedor').value = item.fornecedor || '';
+      document.getElementById('orcInsQtd').value = parseSafeNum(item.qtd, 1);
+      const unSel = document.getElementById('orcInsUnidade');
+      const hasUnOpt = Array.from(unSel.options).some(o => o.value === item.unidade);
+      unSel.value = hasUnOpt ? item.unidade : 'un';
+      document.getElementById('orcInsPreco').value = parseSafeNum(item.precoCompra, 0).toFixed(2);
+      document.getElementById('orcInsFrete').value = parseSafeNum(item.frete, 0).toFixed(2);
+      document.getElementById('orcInsPerda').value = parseSafeNum(item.perda, 0);
+
+      document.getElementById('orcUsoVela').value = parseSafeNum(item.usoVela, 0);
+      document.getElementById('orcUsoDifusor').value = parseSafeNum(item.usoDifusor, 0);
+      document.getElementById('orcUsoHomeSpray').value = parseSafeNum(item.usoHomeSpray, 0);
+      document.getElementById('orcUsoKitEssVela').value = parseSafeNum(item.usoKitEssencialVela, 0);
+      document.getElementById('orcUsoKitEssDif').value = parseSafeNum(item.usoKitEssencialDifusor, 0);
+      document.getElementById('orcUsoKitSacola').value = parseSafeNum(item.usoKitSacola, 0);
+      document.getElementById('orcUsoKitCaixa').value = parseSafeNum(item.usoKitCaixa, 0);
+
+      atualizarPreviewCustoInsumoModal();
+      document.getElementById('modalInsumoOrcamento').style.display = 'flex';
+    }
+
+    function fecharModalInsumoOrcamento() {
+      document.getElementById('modalInsumoOrcamento').style.display = 'none';
+    }
+
+    function salvarInsumoModalOrcamento(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('orcInsIdx').value, 10);
+      const nome = document.getElementById('orcInsNome').value.trim();
       if (!nome) return;
-      const categoria = prompt("Categoria (Recipiente, Cera, Fragrância, Pavio, Embalagem, Acessório):") || "Geral";
-      const fornecedor = prompt("Fornecedor:") || "Atelier";
-      const precoCompra = parseSafeNum(prompt("Preço de Compra do Lote (R$):", "50.00"), 50);
-      const qtd = parseSafeNum(prompt("Quantidade Adquirida no Lote:", "10"), 10);
-      const unidade = prompt("Unidade de Medida (un, g, ml, kit):", "un") || "un";
 
-      masterInsumos.push({
-        id: "insumo_" + Date.now(),
+      const obj = {
+        id: (idx >= 0 && masterInsumos[idx]?.id) ? masterInsumos[idx].id : ("insumo_" + Date.now()),
         nome,
-        categoria,
-        fornecedor,
-        qtd,
-        unidade,
-        precoCompra,
-        frete: 0,
-        perda: 0,
-        ativo: true
-      });
+        categoria: document.getElementById('orcInsCategoria').value || 'Geral',
+        fornecedor: document.getElementById('orcInsFornecedor').value.trim() || 'Atelier',
+        qtd: Math.max(0.0001, parseSafeNum(document.getElementById('orcInsQtd').value, 1)),
+        unidade: document.getElementById('orcInsUnidade').value || 'un',
+        precoCompra: Math.max(0, parseSafeNum(document.getElementById('orcInsPreco').value, 0)),
+        frete: Math.max(0, parseSafeNum(document.getElementById('orcInsFrete').value, 0)),
+        perda: Math.max(0, parseSafeNum(document.getElementById('orcInsPerda').value, 0)),
+        usoVela: Math.max(0, parseSafeNum(document.getElementById('orcUsoVela').value, 0)),
+        usoDifusor: Math.max(0, parseSafeNum(document.getElementById('orcUsoDifusor').value, 0)),
+        usoHomeSpray: Math.max(0, parseSafeNum(document.getElementById('orcUsoHomeSpray').value, 0)),
+        usoKitEssencialVela: Math.max(0, parseSafeNum(document.getElementById('orcUsoKitEssVela').value, 0)),
+        usoKitEssencialDifusor: Math.max(0, parseSafeNum(document.getElementById('orcUsoKitEssDif').value, 0)),
+        usoKitSacola: Math.max(0, parseSafeNum(document.getElementById('orcUsoKitSacola').value, 0)),
+        usoKitCaixa: Math.max(0, parseSafeNum(document.getElementById('orcUsoKitCaixa').value, 0)),
+        ativo: (idx >= 0 && masterInsumos[idx]) ? (masterInsumos[idx].ativo !== false) : true
+      };
 
+      if (idx >= 0 && masterInsumos[idx]) {
+        masterInsumos[idx] = obj;
+      } else {
+        masterInsumos.push(obj);
+      }
+
+      fecharModalInsumoOrcamento();
+      renderDynamicInsumosList(currentProduct);
       renderMasterInsumosTable();
       recalcularTudo();
+      if (sessionToken) {
+        salvarConfiguracaoGlobalServidor();
+      }
     }
 
     // =========================================================================
