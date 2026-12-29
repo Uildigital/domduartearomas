@@ -232,6 +232,125 @@
       .wpp-preview-shell { position: static; }
       .loja-new-prod-grid { grid-template-columns: 1fr 1fr; }
     }
+
+    /* PAINEL DE MÉTRICAS DE CONVERSAS (MOBILE-FIRST) */
+    .met-filter-bar {
+      display: flex; flex-direction: column; gap: 10px;
+      background: #FAF8F3; border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; margin-bottom: 16px;
+    }
+    .met-period-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .met-pill-btn {
+      min-height: 40px; padding: 8px 6px; border: 1px solid var(--border); background: #FFF;
+      color: var(--text); border-radius: 8px; font-family: inherit; font-size: 0.78rem;
+      font-weight: 600; cursor: pointer; transition: 0.15s; text-align: center;
+    }
+    .met-pill-btn.active { background: var(--primary); color: #FFF; border-color: var(--primary); }
+    .met-filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .met-context-pill {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      background: rgba(45, 64, 48, 0.06); border-left: 3px solid var(--gold);
+      padding: 9px 12px; border-radius: 6px; font-size: 0.78rem; color: var(--primary-dark);
+      margin-bottom: 16px;
+    }
+    .met-two-col { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 20px; }
+    @media (min-width: 960px) {
+      .met-two-col { grid-template-columns: 1.35fr 1fr; align-items: start; }
+      .met-period-pills { display: flex; flex-wrap: wrap; }
+      .met-pill-btn { padding: 8px 14px; }
+    }
+    .met-box {
+      background: #FAF8F3; border: 1px solid var(--border); border-radius: 10px; padding: 16px;
+    }
+    .met-box-title {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 700;
+      color: var(--primary); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .met-chip-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .met-chip {
+      min-height: 36px; padding: 6px 11px; border: 1px solid var(--border); background: #FFF;
+      color: var(--text); border-radius: 18px; font-family: inherit; font-size: 0.76rem;
+      font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .met-chip.active { background: var(--primary); color: #FFF; border-color: var(--primary); }
+    .met-chip.active-success { background: var(--success); color: #FFF; border-color: var(--success); }
+    .met-chip.active-warn { background: var(--warning); color: #FFF; border-color: var(--warning); }
+    .met-chip.active-danger { background: var(--danger); color: #FFF; border-color: var(--danger); }
+    .met-yn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .met-yn-btn {
+      min-height: 46px; border: 2px solid var(--border); background: #FFF; color: var(--text);
+      border-radius: 8px; font-family: inherit; font-size: 0.88rem; font-weight: 700;
+      cursor: pointer; transition: 0.15s; display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .met-yn-btn.active-sim { background: #E6F9EE; border-color: var(--success); color: #127B3B; }
+    .met-yn-btn.active-nao { background: #FDEDEC; border-color: var(--danger); color: #A62121; }
+    .met-form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 600px) {
+      .met-form-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .met-kpi-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px;
+    }
+    @media (min-width: 768px) {
+      .met-kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    }
+    @media (min-width: 1120px) {
+      .met-kpi-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+    .met-kpi-card {
+      background: #FFF; border: 1px solid var(--border); border-radius: 10px;
+      padding: 13px 12px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .met-kpi-label {
+      font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--text-muted); font-weight: 700; line-height: 1.3;
+    }
+    .met-kpi-val {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 700;
+      color: var(--primary); margin-top: 4px; line-height: 1.15;
+    }
+    .met-kpi-sub { font-size: 0.68rem; color: var(--text-muted); margin-top: 4px; }
+    .met-empty {
+      text-align: center; padding: 26px 16px; background: #FAF8F3; border: 1px dashed var(--border);
+      border-radius: 10px; color: var(--text-muted); font-size: 0.84rem; line-height: 1.5;
+    }
+    .met-chart-wrap {
+      background: #FFF; border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 20px;
+    }
+    .met-chart-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.74rem; color: var(--text-muted); margin-bottom: 12px; }
+    .met-legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+    .met-chart-scroll { overflow-x: auto; padding-bottom: 6px; }
+    .met-bars-canvas {
+      display: flex; align-items: flex-end; gap: 10px; min-height: 168px;
+      padding: 20px 6px 4px; border-bottom: 1px solid var(--border); width: max-content; min-width: 100%;
+    }
+    .met-day-col {
+      display: flex; flex-direction: column; align-items: center; flex: 1 0 46px; max-width: 72px;
+    }
+    .met-day-bars {
+      display: flex; align-items: flex-end; gap: 3px; height: 120px; width: 100%; justify-content: center;
+    }
+    .met-bar {
+      width: 11px; border-radius: 3px 3px 0 0; position: relative; min-height: 2px; transition: height 0.2s;
+    }
+    .met-bar-val {
+      position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+      font-size: 0.62rem; font-weight: 700; color: var(--text); white-space: nowrap;
+    }
+    .met-day-label { font-size: 0.66rem; color: var(--text-muted); margin-top: 6px; font-weight: 600; }
+    .met-conv-list { display: flex; flex-direction: column; gap: 10px; }
+    .met-conv-card {
+      background: #FFF; border: 1px solid var(--border); border-radius: 10px; padding: 13px 14px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .met-conv-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+    .met-conv-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding-top: 6px; border-top: 1px dashed var(--border); }
+    .met-quick-btn {
+      min-height: 34px; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border);
+      background: #FAF8F3; font-family: inherit; font-size: 0.72rem; font-weight: 600; cursor: pointer;
+    }
+    .met-quick-btn:hover { background: #EFE9DC; }
+    .met-quick-btn-buy { background: #E6F9EE; border-color: rgba(30,190,93,0.4); color: #127B3B; }
   </style>
 </head>
 <body>
@@ -326,6 +445,7 @@
         <button class="tab-btn" data-tab="clientes" onclick="switchTab('clientes', this)"><i class="fas fa-users"></i> Clientes & CRM <span id="tabRecompraBadge" class="badge badge-aguardando" style="display:none; margin-left:4px;">0</span></button>
         <button class="tab-btn" data-tab="estoque" onclick="switchTab('estoque', this)"><i class="fas fa-warehouse"></i> Estoque Mínimo <span id="tabEstoqueAlertaBadge" class="badge badge-cancelado" style="display:none; margin-left:4px;">0</span></button>
         <button class="tab-btn" data-tab="orcamento" onclick="switchTab('orcamento', this)"><i class="fas fa-calculator"></i> Orçamento & DRE</button>
+        <button class="tab-btn" data-tab="metricas" onclick="switchTab('metricas', this)"><i class="fas fa-chart-bar"></i> Métricas</button>
       </div>
 
       <!-- ABA 1: GESTÃO DE PEDIDOS -->
@@ -812,6 +932,256 @@
         </div>
       </div>
 
+      <!-- ABA 5: MÉTRICAS DE CONVERSAS & MÍDIA (MOBILE-FIRST) -->
+      <div id="tabContentMetricas" class="card" style="display: none;">
+        <div class="card-title">
+          <span><i class="fas fa-chart-bar"></i> Métricas de Conversas &amp; Funil WhatsApp</span>
+          <button type="button" class="btn-action btn-outline" onclick="carregarMetricas()"><i class="fas fa-sync-alt"></i> Atualizar</button>
+        </div>
+
+        <div id="metFeedbackBanner" class="alert-box alert-success" style="display: none;"></div>
+
+        <!-- FILTROS DE PERÍODO E ORIGEM -->
+        <div class="met-filter-bar">
+          <div class="met-period-pills" role="group" aria-label="Filtro rápido de período">
+            <button type="button" class="met-pill-btn" data-met-period="hoje" onclick="setMetPeriodoPreset('hoje')">Hoje</button>
+            <button type="button" class="met-pill-btn active" data-met-period="7d" onclick="setMetPeriodoPreset('7d')">7 dias</button>
+            <button type="button" class="met-pill-btn" data-met-period="30d" onclick="setMetPeriodoPreset('30d')">30 dias</button>
+            <button type="button" class="met-pill-btn" data-met-period="custom" onclick="setMetPeriodoPreset('custom')">Personalizado</button>
+          </div>
+          <div class="met-filter-row">
+            <div id="metCustomDatesWrap" style="display: none; gap: 6px; flex-wrap: wrap; align-items: center; width: 100%;">
+              <input type="date" id="metFiltroInicio" class="form-control" style="flex: 1; min-width: 135px;">
+              <span style="font-size: 0.78rem; color: var(--text-muted);">até</span>
+              <input type="date" id="metFiltroFim" class="form-control" style="flex: 1; min-width: 135px;">
+              <button type="button" class="btn-action btn-primary" onclick="carregarMetricas()">Aplicar</button>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center; width: 100%; flex-wrap: wrap;">
+              <label for="metFiltroOrigem" style="font-size: 0.75rem; font-weight: 700; color: var(--primary); text-transform: uppercase;">Origem:</label>
+              <select id="metFiltroOrigem" class="form-control" style="flex: 1; min-width: 180px;" onchange="carregarMetricas()">
+                <option value="todas">Todas as origens</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTEXTO SEMPRE VISÍVEL (PERÍODO + ORIGEM CONSIDERADOS) -->
+        <div id="metContextBar" class="met-context-pill">
+          <span><i class="fas fa-calendar-alt" style="color: var(--gold-dark); margin-right: 6px;"></i><strong id="metContextTexto">Carregando período...</strong></span>
+          <span style="font-size: 0.72rem; color: var(--text-muted);">Qualificada = marcada no registro • Compra = desfecho "comprou" com valor &gt; R$ 0</span>
+        </div>
+
+        <!-- FORMULÁRIOS RÁPIDOS (CONVERSA EM <15s + GASTO DO DIA) -->
+        <div class="met-two-col">
+          <!-- REGISTRO RÁPIDO DE CONVERSA -->
+          <form id="formMetConversa" class="met-box" onsubmit="salvarConversaMetrica(event)">
+            <div class="met-box-title">
+              <span><i class="fas fa-bolt" style="color: var(--gold-dark);"></i> Registrar Conversa (Rápido)</span>
+              <button type="button" class="btn-action btn-outline" style="padding: 4px 10px; font-size: 0.72rem;" onclick="resetFormConversaMetrica()">Limpar</button>
+            </div>
+
+            <div class="form-group">
+              <label>Origem / Criativo *</label>
+              <div class="met-chip-group" id="metOrigemChips">
+                <button type="button" class="met-chip active" onclick="selecionarOrigemRapida('AD 08 Compra', this)">AD 08 Compra</button>
+                <button type="button" class="met-chip" onclick="selecionarOrigemRapida('AD 07', this)">AD 07</button>
+                <button type="button" class="met-chip" onclick="selecionarOrigemRapida('Carrossel Premium', this)">Carrossel Premium</button>
+                <button type="button" class="met-chip" onclick="selecionarOrigemRapida('Hook Indecisa', this)">Hook Indecisa</button>
+                <button type="button" class="met-chip" onclick="selecionarOrigemRapida('Orgânico', this)">Orgânico</button>
+                <button type="button" class="met-chip" onclick="selecionarOrigemRapida('Outro', this)">Outro</button>
+              </div>
+              <input type="text" id="metConvOrigem" list="metOrigensDatalist" required maxlength="120" value="AD 08 Compra" placeholder="Ou digite outro criativo...">
+              <datalist id="metOrigensDatalist"></datalist>
+            </div>
+
+            <div class="met-form-grid">
+              <div class="form-group">
+                <label>Respondeu após 1ª msg? *</label>
+                <div class="met-yn-grid">
+                  <button type="button" id="btnMetRespSim" class="met-yn-btn" onclick="setMetBool('respondeu', true)"><i class="fas fa-check"></i> Sim</button>
+                  <button type="button" id="btnMetRespNao" class="met-yn-btn active-nao" onclick="setMetBool('respondeu', false)"><i class="fas fa-times"></i> Não</button>
+                </div>
+                <input type="hidden" id="metConvRespondeu" value="false">
+              </div>
+
+              <div class="form-group">
+                <label>Qualificada? (bairro, ocasião ou data) *</label>
+                <div class="met-yn-grid">
+                  <button type="button" id="btnMetQualSim" class="met-yn-btn" onclick="setMetBool('qualificada', true)"><i class="fas fa-check"></i> Sim</button>
+                  <button type="button" id="btnMetQualNao" class="met-yn-btn active-nao" onclick="setMetBool('qualificada', false)"><i class="fas fa-times"></i> Não</button>
+                </div>
+                <input type="hidden" id="metConvQualificada" value="false">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Desfecho *</label>
+              <div class="met-chip-group" id="metDesfechoChips">
+                <button type="button" class="met-chip active" data-desf="em conversa" onclick="selecionarDesfechoRapido('em conversa', this)">Em conversa</button>
+                <button type="button" class="met-chip" data-desf="silêncio" onclick="selecionarDesfechoRapido('silêncio', this)">Silêncio</button>
+                <button type="button" class="met-chip" data-desf="preço travou" onclick="selecionarDesfechoRapido('preço travou', this)">Preço travou</button>
+                <button type="button" class="met-chip" data-desf="vai decidir" onclick="selecionarDesfechoRapido('vai decidir', this)">Vai decidir</button>
+                <button type="button" class="met-chip" data-desf="comprou" onclick="selecionarDesfechoRapido('comprou', this)">Comprou</button>
+                <button type="button" class="met-chip" data-desf="recusou" onclick="selecionarDesfechoRapido('recusou', this)">Recusou</button>
+              </div>
+              <input type="hidden" id="metConvDesfecho" value="em conversa">
+            </div>
+
+            <!-- Campos exibidos quando Desfecho = Comprou -->
+            <div id="metConvCompraBox" class="met-form-grid" style="display: none; background: #E6F9EE; border: 1px solid rgba(30,190,93,0.35); border-radius: 8px; padding: 10px; margin-bottom: 12px;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label>Valor da Compra (R$) *</label>
+                <input type="number" id="metConvValor" step="0.01" min="0.01" placeholder="Ex: 169.00">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label>Forma de Pagamento</label>
+                <select id="metConvPagamento">
+                  <option value="Pix">Pix</option>
+                  <option value="cartão">Cartão</option>
+                  <option value="outro">Outro</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="met-form-grid">
+              <div class="form-group">
+                <label>Produto de Interesse</label>
+                <select id="metConvProduto">
+                  <option value="Kit Riviera">Kit Riviera</option>
+                  <option value="Kit Essencial Vela">Kit Essencial Vela</option>
+                  <option value="Kit Essencial Difusor">Kit Essencial Difusor</option>
+                  <option value="Kit Grand Luxo">Kit Grand Luxo</option>
+                  <option value="vela avulsa">Vela avulsa</option>
+                  <option value="difusor avulso">Difusor avulso</option>
+                  <option value="outro" selected>Outro / Não definiu</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Ocasião</label>
+                <select id="metConvOcasiao">
+                  <option value="não informou" selected>Não informou</option>
+                  <option value="aniversário">Aniversário</option>
+                  <option value="agradecimento">Agradecimento</option>
+                  <option value="corporativo">Corporativo</option>
+                  <option value="uso próprio">Uso próprio</option>
+                  <option value="outra">Outra</option>
+                </select>
+              </div>
+            </div>
+
+            <details style="margin-bottom: 12px;">
+              <summary style="font-size: 0.78rem; font-weight: 600; color: var(--primary); cursor: pointer; padding: 4px 0;">
+                + Detalhes opcionais (apelido, bairro, data/hora, observação)
+              </summary>
+              <div class="met-form-grid" style="margin-top: 10px;">
+                <div class="form-group">
+                  <label>Nome ou Apelido (opcional)</label>
+                  <input type="text" id="metConvApelido" maxlength="120" placeholder="Ex: Carla / Maria">
+                </div>
+                <div class="form-group">
+                  <label>Bairro (opcional)</label>
+                  <input type="text" id="metConvBairro" maxlength="120" placeholder="Ex: Boa Viagem, Piedade">
+                </div>
+                <div class="form-group">
+                  <label>Data e Hora da Conversa</label>
+                  <input type="datetime-local" id="metConvDataHora">
+                </div>
+                <div class="form-group">
+                  <label>Observação curta (opcional)</label>
+                  <input type="text" id="metConvObs" maxlength="400" placeholder="Ex: Pediu foto do Bamboo">
+                </div>
+              </div>
+            </details>
+
+            <button type="submit" id="btnMetSalvarConversa" class="btn-action btn-primary" style="width: 100%; justify-content: center; min-height: 46px; font-size: 0.92rem;">
+              <i class="fas fa-save"></i> Salvar Conversa
+            </button>
+          </form>
+
+          <!-- LANÇAMENTO RÁPIDO DE GASTO DIÁRIO -->
+          <div class="met-box">
+            <div class="met-box-title">
+              <span><i class="fas fa-wallet" style="color: var(--gold-dark);"></i> Gasto Diário de Mídia</span>
+              <span style="font-size: 0.7rem; font-family: 'Montserrat', sans-serif; color: var(--text-muted); font-weight: 500;">1 por dia/criativo</span>
+            </div>
+
+            <form id="formMetGasto" onsubmit="salvarGastoMetrica(event)">
+              <input type="hidden" id="metGastoId" value="">
+              <div class="met-form-grid">
+                <div class="form-group">
+                  <label>Data *</label>
+                  <input type="date" id="metGastoData" required>
+                </div>
+                <div class="form-group">
+                  <label>Valor Gasto (R$) *</label>
+                  <input type="number" id="metGastoValor" step="0.01" min="0" required placeholder="Ex: 35.00">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Campanha / Criativo *</label>
+                <input type="text" id="metGastoOrigem" list="metOrigensDatalist" required maxlength="120" placeholder="Ex: AD 08 Compra">
+              </div>
+              <div class="form-group">
+                <label>Observações (opcional)</label>
+                <input type="text" id="metGastoObs" maxlength="400" placeholder="Ex: Orçamento Meta do dia">
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button type="submit" id="btnMetSalvarGasto" class="btn-action btn-gold" style="flex: 1; justify-content: center; min-height: 44px;">
+                  <i class="fas fa-save"></i> Salvar Gasto do Dia
+                </button>
+                <button type="button" id="btnMetCancelEditGasto" class="btn-action btn-outline" style="display: none;" onclick="resetFormGastoMetrica()">Cancelar</button>
+              </div>
+            </form>
+
+            <details id="metGastosListaDetails" style="margin-top: 14px;" open>
+              <summary style="font-size: 0.78rem; font-weight: 700; color: var(--primary); cursor: pointer;">
+                Gastos lançados no período (<span id="metGastosCount">0</span>)
+              </summary>
+              <div id="metGastosListaContainer" style="margin-top: 10px; max-height: 220px; overflow-y: auto;"></div>
+            </details>
+          </div>
+        </div>
+
+        <!-- CARTÕES DE MÉTRICAS DO PERÍODO -->
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;">
+          <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--primary);">Resumo do Funil &amp; Custos</h3>
+          <span id="metKpiContextLabel" style="font-size: 0.74rem; color: var(--text-muted); font-weight: 600;"></span>
+        </div>
+        <div id="metKpisContainer"></div>
+
+        <!-- GRÁFICO SIMPLES DE BARRAS POR DIA -->
+        <div class="met-chart-wrap">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;">
+            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--primary);">Evolução Diária</h3>
+            <span id="metChartContextLabel" style="font-size: 0.74rem; color: var(--text-muted); font-weight: 600;"></span>
+          </div>
+          <div class="met-chart-legend">
+            <span><span class="met-legend-dot" style="background: var(--primary);"></span>Conversas</span>
+            <span><span class="met-legend-dot" style="background: var(--gold);"></span>Qualificadas</span>
+            <span><span class="met-legend-dot" style="background: var(--success);"></span>Compras</span>
+          </div>
+          <div id="metChartContainer"></div>
+        </div>
+
+        <!-- TABELA COMPARATIVA POR ORIGEM / CRIATIVO -->
+        <div style="margin-bottom: 24px;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;">
+            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--primary);">Comparativo por Origem / Criativo</h3>
+            <span id="metOrigemTableContextLabel" style="font-size: 0.74rem; color: var(--text-muted); font-weight: 600;"></span>
+          </div>
+          <div id="metOrigemTableContainer"></div>
+        </div>
+
+        <!-- LISTA DE CONVERSAS RECENTES -->
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;">
+            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--primary);">Conversas Recentes (<span id="metConversasCount">0</span>)</h3>
+            <span id="metListaContextLabel" style="font-size: 0.74rem; color: var(--text-muted); font-weight: 600;"></span>
+          </div>
+          <div id="metConversasListaContainer" class="met-conv-list"></div>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -1235,6 +1605,113 @@
     </div>
   </div>
 
+  <!-- MODAL: EDITAR CONVERSA (ABA MÉTRICAS) -->
+  <div id="modalEditarConversaMetrica" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fas fa-comments"></i> Editar Conversa</h3>
+        <button class="modal-close" onclick="fecharModal('modalEditarConversaMetrica')">&times;</button>
+      </div>
+      <form id="formEditarConversaMetrica" onsubmit="salvarEdicaoConversaMetrica(event)">
+        <input type="hidden" id="editMetId">
+        <div class="met-form-grid">
+          <div class="form-group">
+            <label>Data e Hora *</label>
+            <input type="datetime-local" id="editMetDataHora" required>
+          </div>
+          <div class="form-group">
+            <label>Origem / Criativo *</label>
+            <input type="text" id="editMetOrigem" list="metOrigensDatalist" required maxlength="120">
+          </div>
+          <div class="form-group">
+            <label>Nome / Apelido (opcional)</label>
+            <input type="text" id="editMetApelido" maxlength="120">
+          </div>
+          <div class="form-group">
+            <label>Bairro (opcional)</label>
+            <input type="text" id="editMetBairro" maxlength="120">
+          </div>
+          <div class="form-group">
+            <label>Respondeu após 1ª msg?</label>
+            <select id="editMetRespondeu">
+              <option value="true">Sim</option>
+              <option value="false">Não</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Qualificada? (bairro, ocasião ou data)</label>
+            <select id="editMetQualificada">
+              <option value="true">Sim</option>
+              <option value="false">Não</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Ocasião</label>
+            <select id="editMetOcasiao">
+              <option value="não informou">Não informou</option>
+              <option value="aniversário">Aniversário</option>
+              <option value="agradecimento">Agradecimento</option>
+              <option value="corporativo">Corporativo</option>
+              <option value="uso próprio">Uso próprio</option>
+              <option value="outra">Outra</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Produto de Interesse</label>
+            <select id="editMetProduto">
+              <option value="Kit Riviera">Kit Riviera</option>
+              <option value="Kit Essencial Vela">Kit Essencial Vela</option>
+              <option value="Kit Essencial Difusor">Kit Essencial Difusor</option>
+              <option value="Kit Grand Luxo">Kit Grand Luxo</option>
+              <option value="vela avulsa">Vela avulsa</option>
+              <option value="difusor avulso">Difusor avulso</option>
+              <option value="outro">Outro</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Desfecho *</label>
+          <select id="editMetDesfecho" onchange="toggleEditMetCompraFields()">
+            <option value="em conversa">Em conversa</option>
+            <option value="silêncio">Silêncio</option>
+            <option value="preço travou">Preço travou</option>
+            <option value="vai decidir">Vai decidir</option>
+            <option value="comprou">Comprou</option>
+            <option value="recusou">Recusou</option>
+          </select>
+        </div>
+
+        <div id="editMetCompraBox" class="met-form-grid" style="display: none; background: #E6F9EE; border: 1px solid rgba(30,190,93,0.35); border-radius: 8px; padding: 10px; margin-bottom: 12px;">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label>Valor da Compra (R$) *</label>
+            <input type="number" id="editMetValor" step="0.01" min="0.01" placeholder="Ex: 169.00">
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label>Forma de Pagamento</label>
+            <select id="editMetPagamento">
+              <option value="Pix">Pix</option>
+              <option value="cartão">Cartão</option>
+              <option value="outro">Outro</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Observação curta</label>
+          <textarea id="editMetObs" rows="2" maxlength="400"></textarea>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 16px;">
+          <button type="submit" id="btnEditMetSalvar" class="btn-action btn-primary" style="flex: 1; justify-content: center; min-height: 44px;">
+            <i class="fas fa-save"></i> Salvar Alterações
+          </button>
+          <button type="button" class="btn-action btn-outline" onclick="fecharModal('modalEditarConversaMetrica')">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
     let pedidosCache = [];
 
@@ -1313,6 +1790,7 @@
       document.getElementById("tabContentClientes").style.display = tab === "clientes" ? "block" : "none";
       document.getElementById("tabContentEstoque").style.display = tab === "estoque" ? "block" : "none";
       document.getElementById("tabContentOrcamento").style.display = tab === "orcamento" ? "block" : "none";
+      document.getElementById("tabContentMetricas").style.display = tab === "metricas" ? "block" : "none";
 
       if (tab === "loja" && !lojaConfigState) {
         carregarLojaConfig();
@@ -1323,6 +1801,10 @@
       if (tab === "orcamento") {
         const iframe = document.getElementById("orcamentoFrame");
         if (iframe.src === "about:blank") iframe.src = "orcamento.html?v=20261226d";
+      }
+      if (tab === "metricas") {
+        initMetricasTabIfNeeded();
+        carregarMetricas();
       }
     }
 
@@ -3305,6 +3787,708 @@
           btn.disabled = false;
           btn.innerHTML = `<i class="fas fa-cloud-upload-alt"></i> Salvar e Publicar na Loja`;
         }
+      }
+    }
+
+    // =========================================================================
+    // MÓDULO: PAINEL DE MÉTRICAS DE CONVERSAS & MÍDIA (ABA MÉTRICAS)
+    // =========================================================================
+    const MET_ORIGENS_PADRAO = ["AD 08 Compra", "AD 07", "Carrossel Premium", "Hook Indecisa", "Orgânico", "Outro"];
+    let metricasInicializado = false;
+    let metricasPresetAtual = "7d";
+    let metricasDataCache = null;
+
+    function getMetTodayIso() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function shiftMetIsoDate(isoDate, deltaDays) {
+      const [y, m, d] = isoDate.split("-").map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
+      return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}-${String(dt.getUTCDate()).padStart(2, "0")}`;
+    }
+
+    function getMetNowDateTimeLocal() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function toMetDateTimeLocal(isoStr) {
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return getMetNowDateTimeLocal();
+      const pad = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function fmtMetDateBR(isoDate) {
+      if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return "—";
+      const [y, m, d] = isoDate.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function fmtMetShortDayBR(isoDate) {
+      if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return "—";
+      const [, m, d] = isoDate.split("-");
+      return `${d}/${m}`;
+    }
+
+    function fmtMetMoneyOrDash(val) {
+      if (val === null || val === undefined || !Number.isFinite(Number(val))) return "—";
+      return fmtBRL(Number(val));
+    }
+
+    function fmtMetPctOrDash(val) {
+      if (val === null || val === undefined || !Number.isFinite(Number(val))) return "—";
+      return `${Number(val).toFixed(1).replace(".", ",")}%`;
+    }
+
+    function showMetFeedback(msg, isError = false) {
+      const el = document.getElementById("metFeedbackBanner");
+      if (!el) return;
+      el.className = isError ? "alert-box alert-warning" : "alert-box alert-success";
+      el.innerHTML = isError
+        ? `<i class="fas fa-exclamation-triangle"></i> ${escapeHtml(msg)}`
+        : `<i class="fas fa-check-circle"></i> ${escapeHtml(msg)}`;
+      el.style.display = "block";
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => { el.style.display = "none"; }, 4500);
+    }
+
+    function initMetricasTabIfNeeded() {
+      if (metricasInicializado) return;
+      metricasInicializado = true;
+      const hoje = getMetTodayIso();
+      document.getElementById("metFiltroInicio").value = shiftMetIsoDate(hoje, -6);
+      document.getElementById("metFiltroFim").value = hoje;
+      document.getElementById("metGastoData").value = hoje;
+      document.getElementById("metConvDataHora").value = getMetNowDateTimeLocal();
+      popularMetOrigensSelect(MET_ORIGENS_PADRAO);
+    }
+
+    function popularMetOrigensSelect(origensList) {
+      const sel = document.getElementById("metFiltroOrigem");
+      const dl = document.getElementById("metOrigensDatalist");
+      const lista = Array.from(new Set([...MET_ORIGENS_PADRAO, ...(origensList || [])]));
+      if (dl) {
+        dl.innerHTML = lista.map(o => `<option value="${escapeHtml(o)}"></option>`).join("");
+      }
+      if (sel) {
+        const current = sel.value || "todas";
+        sel.innerHTML = `<option value="todas">Todas as origens</option>` +
+          lista.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join("");
+        if ([...sel.options].some(opt => opt.value === current)) {
+          sel.value = current;
+        }
+      }
+    }
+
+    function setMetPeriodoPreset(preset) {
+      metricasPresetAtual = preset;
+      document.querySelectorAll(".met-pill-btn[data-met-period]").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-met-period") === preset);
+      });
+      const customWrap = document.getElementById("metCustomDatesWrap");
+      const hoje = getMetTodayIso();
+      if (preset === "custom") {
+        if (customWrap) customWrap.style.display = "flex";
+        return;
+      }
+      if (customWrap) customWrap.style.display = "none";
+      const iniEl = document.getElementById("metFiltroInicio");
+      const fimEl = document.getElementById("metFiltroFim");
+      if (preset === "hoje") {
+        iniEl.value = hoje;
+        fimEl.value = hoje;
+      } else if (preset === "7d") {
+        iniEl.value = shiftMetIsoDate(hoje, -6);
+        fimEl.value = hoje;
+      } else if (preset === "30d") {
+        iniEl.value = shiftMetIsoDate(hoje, -29);
+        fimEl.value = hoje;
+      }
+      carregarMetricas();
+    }
+
+    function selecionarOrigemRapida(nome, btnEl) {
+      document.querySelectorAll("#metOrigemChips .met-chip").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      const input = document.getElementById("metConvOrigem");
+      if (input) {
+        input.value = nome;
+        if (nome === "Outro") input.focus();
+      }
+    }
+
+    function setMetBool(field, val) {
+      if (field === "respondeu") {
+        document.getElementById("metConvRespondeu").value = val ? "true" : "false";
+        document.getElementById("btnMetRespSim").className = val ? "met-yn-btn active-sim" : "met-yn-btn";
+        document.getElementById("btnMetRespNao").className = !val ? "met-yn-btn active-nao" : "met-yn-btn";
+      } else if (field === "qualificada") {
+        document.getElementById("metConvQualificada").value = val ? "true" : "false";
+        document.getElementById("btnMetQualSim").className = val ? "met-yn-btn active-sim" : "met-yn-btn";
+        document.getElementById("btnMetQualNao").className = !val ? "met-yn-btn active-nao" : "met-yn-btn";
+      }
+    }
+
+    function selecionarDesfechoRapido(desfecho, btnEl) {
+      document.getElementById("metConvDesfecho").value = desfecho;
+      document.querySelectorAll("#metDesfechoChips .met-chip").forEach(b => {
+        b.classList.remove("active", "active-success", "active-warn", "active-danger");
+      });
+      if (btnEl) {
+        if (desfecho === "comprou") btnEl.classList.add("active-success");
+        else if (desfecho === "recusou" || desfecho === "silêncio") btnEl.classList.add("active-danger");
+        else if (desfecho === "preço travou" || desfecho === "vai decidir") btnEl.classList.add("active-warn");
+        else btnEl.classList.add("active");
+      }
+      const compraBox = document.getElementById("metConvCompraBox");
+      if (compraBox) compraBox.style.display = desfecho === "comprou" ? "grid" : "none";
+      if (desfecho === "comprou") {
+        setMetBool("respondeu", true);
+        const valInput = document.getElementById("metConvValor");
+        if (valInput) valInput.focus();
+      }
+    }
+
+    function resetFormConversaMetrica() {
+      const form = document.getElementById("formMetConversa");
+      if (form) form.reset();
+      document.getElementById("metConvOrigem").value = "AD 08 Compra";
+      document.querySelectorAll("#metOrigemChips .met-chip").forEach((b, idx) => b.classList.toggle("active", idx === 0));
+      setMetBool("respondeu", false);
+      setMetBool("qualificada", false);
+      const firstDesf = document.querySelector("#metDesfechoChips .met-chip[data-desf='em conversa']");
+      selecionarDesfechoRapido("em conversa", firstDesf);
+      document.getElementById("metConvProduto").value = "outro";
+      document.getElementById("metConvOcasiao").value = "não informou";
+      document.getElementById("metConvDataHora").value = getMetNowDateTimeLocal();
+    }
+
+    function resetFormGastoMetrica() {
+      document.getElementById("metGastoId").value = "";
+      document.getElementById("metGastoData").value = getMetTodayIso();
+      document.getElementById("metGastoValor").value = "";
+      document.getElementById("metGastoOrigem").value = "";
+      document.getElementById("metGastoObs").value = "";
+      document.getElementById("btnMetSalvarGasto").innerHTML = `<i class="fas fa-save"></i> Salvar Gasto do Dia`;
+      document.getElementById("btnMetCancelEditGasto").style.display = "none";
+    }
+
+    async function carregarMetricas() {
+      initMetricasTabIfNeeded();
+      const token = sessionStorage.getItem("domduarte_session_token");
+      if (!token) return;
+
+      const inicio = document.getElementById("metFiltroInicio").value || getMetTodayIso();
+      const fim = document.getElementById("metFiltroFim").value || getMetTodayIso();
+      const origem = document.getElementById("metFiltroOrigem").value || "todas";
+
+      if (inicio > fim) {
+        showMetFeedback("A data inicial não pode ser maior que a data final.", true);
+        return;
+      }
+
+      try {
+        const qs = new URLSearchParams({ tipo: "resumo", inicio, fim, origem });
+        const res = await fetch(`/api/metricas?${qs.toString()}`, {
+          headers: { "X-Session-Token": token }
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          showMetFeedback(data.error || "Não foi possível carregar as métricas.", true);
+          return;
+        }
+        metricasDataCache = data;
+        popularMetOrigensSelect(data.origens_disponiveis || []);
+        renderMetricasUI(data);
+      } catch (err) {
+        showMetFeedback("Erro de conexão ao carregar métricas.", true);
+      }
+    }
+
+    function renderMetricasUI(data) {
+      const inicioBR = fmtMetDateBR(data.periodo?.inicio);
+      const fimBR = fmtMetDateBR(data.periodo?.fim);
+      const origemTxt = (!data.periodo?.origem || data.periodo.origem === "todas") ? "Todas as origens" : data.periodo.origem;
+      const periodoLabel = inicioBR === fimBR ? inicioBR : `${inicioBR} a ${fimBR}`;
+      const ctxFull = `Período: ${periodoLabel} • Origem: ${origemTxt}`;
+
+      document.getElementById("metContextTexto").textContent = ctxFull;
+      document.getElementById("metKpiContextLabel").textContent = ctxFull;
+      document.getElementById("metChartContextLabel").textContent = ctxFull;
+      document.getElementById("metOrigemTableContextLabel").textContent = ctxFull;
+      document.getElementById("metListaContextLabel").textContent = ctxFull;
+
+      renderMetKpis(data.resumo, ctxFull);
+      renderMetChart(data.serie_diaria || []);
+      renderMetTabelaOrigens(data.por_origem || [], ctxFull);
+      renderMetListaConversas(data.conversas || []);
+      renderMetListaGastos(data.gastos || []);
+    }
+
+    function renderMetKpis(r, ctxFull) {
+      const container = document.getElementById("metKpisContainer");
+      if (!container) return;
+      const semDados = !r || (r.conversas_iniciadas === 0 && r.gasto_midia === 0);
+      if (semDados) {
+        container.innerHTML = `
+          <div class="met-empty" style="margin-bottom: 20px;">
+            <i class="fas fa-inbox" style="font-size: 1.5rem; color: var(--gold-dark); margin-bottom: 6px; display: block;"></i>
+            <strong>Ainda não há conversas nem gastos registrados neste filtro.</strong><br>
+            <span>${escapeHtml(ctxFull)}</span><br>
+            Registre uma conversa ou lance o gasto do dia acima para começar a acompanhar o funil.
+          </div>
+        `;
+        return;
+      }
+
+      const cards = [
+        { label: "Conversas Iniciadas", val: String(r.conversas_iniciadas), sub: "Total no filtro" },
+        { label: "Taxa Resposta Inicial", val: fmtMetPctOrDash(r.taxa_resposta_inicial), sub: `${r.responderam} responderam` },
+        { label: "Conversas Qualificadas", val: String(r.conversas_qualificadas), sub: `Taxa: ${fmtMetPctOrDash(r.taxa_qualificacao)}` },
+        { label: "Compras", val: String(r.compras), sub: 'Desfecho "comprou" > R$ 0', color: "var(--success)" },
+        { label: "Fechamento / Iniciadas", val: fmtMetPctOrDash(r.taxa_fechamento_iniciadas), sub: "Compras ÷ Iniciadas" },
+        { label: "Fechamento / Qualificadas", val: fmtMetPctOrDash(r.taxa_fechamento_qualificadas), sub: "Compras ÷ Qualificadas" },
+        { label: "Receita", val: fmtBRL(r.receita), sub: "Soma das compras", color: "var(--success)" },
+        { label: "Ticket Médio", val: fmtMetMoneyOrDash(r.ticket_medio), sub: "Receita ÷ Compras" },
+        { label: "Gasto de Mídia", val: fmtBRL(r.gasto_midia), sub: "Mídia no mesmo filtro", color: "var(--warning)" },
+        { label: "Custo / Conversa", val: fmtMetMoneyOrDash(r.custo_por_conversa), sub: "Gasto ÷ Iniciadas" },
+        { label: "Custo / Respondeu", val: fmtMetMoneyOrDash(r.custo_por_respondeu), sub: "Gasto ÷ Responderam" },
+        { label: "Custo / Qualificada", val: fmtMetMoneyOrDash(r.custo_por_qualificada), sub: "Gasto ÷ Qualificadas" },
+        { label: "Custo / Compra", val: fmtMetMoneyOrDash(r.custo_por_compra), sub: "Gasto ÷ Compras", color: "var(--primary-dark)" }
+      ];
+
+      container.innerHTML = `<div class="met-kpi-grid">${cards.map(c => `
+        <div class="met-kpi-card">
+          <div class="met-kpi-label">${escapeHtml(c.label)}</div>
+          <div class="met-kpi-val" style="${c.color ? `color:${c.color};` : ""}">${escapeHtml(c.val)}</div>
+          <div class="met-kpi-sub">${escapeHtml(c.sub)}</div>
+        </div>
+      `).join("")}</div>`;
+    }
+
+    function renderMetChart(serie) {
+      const container = document.getElementById("metChartContainer");
+      if (!container) return;
+      const totalMov = serie.reduce((acc, d) => acc + d.conversas + d.qualificadas + d.compras, 0);
+      if (!serie.length || totalMov === 0) {
+        container.innerHTML = `<div class="met-empty">Sem conversas registradas nos dias deste período para exibir o gráfico.</div>`;
+        return;
+      }
+
+      const maxVal = Math.max(1, ...serie.map(d => Math.max(d.conversas, d.qualificadas, d.compras)));
+      const barH = v => (v > 0 ? Math.max(8, Math.round((v / maxVal) * 108)) : 2);
+
+      container.innerHTML = `
+        <div class="met-chart-scroll">
+          <div class="met-bars-canvas">
+            ${serie.map(d => `
+              <div class="met-day-col" title="${escapeHtml(fmtMetDateBR(d.data))}: ${d.conversas} conv. • ${d.qualificadas} qualif. • ${d.compras} compra(s)">
+                <div class="met-day-bars">
+                  <div class="met-bar" style="height:${barH(d.conversas)}px; background:var(--primary); opacity:${d.conversas > 0 ? 1 : 0.15};">
+                    ${d.conversas > 0 ? `<span class="met-bar-val">${d.conversas}</span>` : ""}
+                  </div>
+                  <div class="met-bar" style="height:${barH(d.qualificadas)}px; background:var(--gold); opacity:${d.qualificadas > 0 ? 1 : 0.15};">
+                    ${d.qualificadas > 0 ? `<span class="met-bar-val">${d.qualificadas}</span>` : ""}
+                  </div>
+                  <div class="met-bar" style="height:${barH(d.compras)}px; background:var(--success); opacity:${d.compras > 0 ? 1 : 0.15};">
+                    ${d.compras > 0 ? `<span class="met-bar-val">${d.compras}</span>` : ""}
+                  </div>
+                </div>
+                <div class="met-day-label">${escapeHtml(fmtMetShortDayBR(d.data))}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMetTabelaOrigens(rows, ctxFull) {
+      const container = document.getElementById("metOrigemTableContainer");
+      if (!container) return;
+      if (!rows || rows.length === 0) {
+        container.innerHTML = `<div class="met-empty">Nenhuma origem com conversas ou gasto de mídia neste filtro (${escapeHtml(ctxFull)}).</div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Origem / Criativo</th>
+                <th>Conv.</th>
+                <th>Taxa Resp.</th>
+                <th>Qualif.</th>
+                <th>Compras</th>
+                <th>Fech./Inic.</th>
+                <th>Fech./Qual.</th>
+                <th>Receita</th>
+                <th>Ticket Méd.</th>
+                <th>Gasto Mídia</th>
+                <th>C/ Conv.</th>
+                <th>C/ Resp.</th>
+                <th>C/ Qualif.</th>
+                <th>C/ Compra</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(r => `
+                <tr>
+                  <td><strong>${escapeHtml(r.origem)}</strong></td>
+                  <td>${r.conversas_iniciadas}</td>
+                  <td>${fmtMetPctOrDash(r.taxa_resposta_inicial)} <small style="color:var(--text-muted);">(${r.responderam})</small></td>
+                  <td><strong>${r.conversas_qualificadas}</strong></td>
+                  <td><strong style="color:${r.compras > 0 ? "var(--success)" : "var(--text-muted)"};">${r.compras}</strong></td>
+                  <td>${fmtMetPctOrDash(r.taxa_fechamento_iniciadas)}</td>
+                  <td>${fmtMetPctOrDash(r.taxa_fechamento_qualificadas)}</td>
+                  <td><strong style="color:var(--primary);">${fmtBRL(r.receita)}</strong></td>
+                  <td>${fmtMetMoneyOrDash(r.ticket_medio)}</td>
+                  <td>${fmtBRL(r.gasto_midia)}</td>
+                  <td>${fmtMetMoneyOrDash(r.custo_por_conversa)}</td>
+                  <td>${fmtMetMoneyOrDash(r.custo_por_respondeu)}</td>
+                  <td>${fmtMetMoneyOrDash(r.custo_por_qualificada)}</td>
+                  <td><strong>${fmtMetMoneyOrDash(r.custo_por_compra)}</strong></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function getMetDesfechoBadge(desfecho) {
+      if (desfecho === "comprou") return `<span class="badge badge-pago">Comprou</span>`;
+      if (desfecho === "silêncio" || desfecho === "recusou") return `<span class="badge badge-cancelado">${escapeHtml(desfecho)}</span>`;
+      if (desfecho === "preço travou" || desfecho === "vai decidir") return `<span class="badge badge-aguardando">${escapeHtml(desfecho)}</span>`;
+      return `<span class="badge badge-conferencia">${escapeHtml(desfecho || "em conversa")}</span>`;
+    }
+
+    function renderMetListaConversas(conversas) {
+      const container = document.getElementById("metConversasListaContainer");
+      const countEl = document.getElementById("metConversasCount");
+      if (countEl) countEl.textContent = String(conversas.length);
+      if (!container) return;
+
+      if (!conversas || conversas.length === 0) {
+        container.innerHTML = `<div class="met-empty">Nenhuma conversa registrada neste período e origem.</div>`;
+        return;
+      }
+
+      container.innerHTML = conversas.map(c => {
+        const dtFmt = new Date(c.data_hora).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+        const valorNum = Number(c.valor_compra) || 0;
+        return `
+          <div class="met-conv-card">
+            <div class="met-conv-top">
+              <div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                  <span class="badge badge-meta">${escapeHtml(c.origem)}</span>
+                  ${getMetDesfechoBadge(c.desfecho)}
+                  ${c.respondeu ? `<span class="badge badge-pago">Respondeu</span>` : `<span class="badge badge-neutro">Sem resposta</span>`}
+                  ${c.qualificada ? `<span class="badge badge-google">Qualificada</span>` : ""}
+                </div>
+                <div style="font-size:0.84rem; margin-top:6px;">
+                  <strong>${escapeHtml(c.nome_apelido || "Cliente sem apelido")}</strong>
+                  ${c.bairro ? ` • ${escapeHtml(c.bairro)}` : ""}
+                  • <span style="color:var(--text-muted);">${escapeHtml(c.produto_interesse)} (${escapeHtml(c.ocasiao)})</span>
+                </div>
+                ${c.observacao ? `<div style="font-size:0.76rem; color:var(--text-muted); margin-top:3px;">Obs.: ${escapeHtml(c.observacao)}</div>` : ""}
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(dtFmt)}</div>
+                ${c.desfecho === "comprou" && valorNum > 0
+                  ? `<div style="font-weight:700; color:var(--success); font-size:0.95rem; margin-top:2px;">${fmtBRL(valorNum)} <small style="color:var(--text-muted);">(${escapeHtml(c.forma_pagamento || "Pix")})</small></div>`
+                  : ""}
+              </div>
+            </div>
+            <div class="met-conv-actions">
+              <span style="font-size:0.7rem; color:var(--text-muted); font-weight:600;">Desfecho rápido:</span>
+              <button type="button" class="met-quick-btn met-quick-btn-buy" onclick="abrirModalEditarConversaMetrica(${c.id}, 'comprou')">✓ Comprou</button>
+              <button type="button" class="met-quick-btn" onclick="atualizarDesfechoRapidoConversa(${c.id}, 'vai decidir')">Vai decidir</button>
+              <button type="button" class="met-quick-btn" onclick="atualizarDesfechoRapidoConversa(${c.id}, 'preço travou')">Preço travou</button>
+              <button type="button" class="met-quick-btn" onclick="atualizarDesfechoRapidoConversa(${c.id}, 'silêncio')">Silêncio</button>
+              <button type="button" class="met-quick-btn" onclick="abrirModalEditarConversaMetrica(${c.id})"><i class="fas fa-edit"></i> Editar</button>
+              <button type="button" class="met-quick-btn" style="color:#D32F2F;" onclick="excluirConversaMetrica(${c.id})"><i class="fas fa-trash-alt"></i></button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderMetListaGastos(gastos) {
+      const container = document.getElementById("metGastosListaContainer");
+      const countEl = document.getElementById("metGastosCount");
+      if (countEl) countEl.textContent = String(gastos.length);
+      if (!container) return;
+
+      if (!gastos || gastos.length === 0) {
+        container.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted); padding:8px 0;">Nenhum gasto de mídia lançado neste período.</div>`;
+        return;
+      }
+
+      container.innerHTML = gastos.map(g => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 8px; background:#FFF; border:1px solid var(--border); border-radius:6px; margin-bottom:6px; font-size:0.78rem;">
+          <div>
+            <strong>${escapeHtml(fmtMetDateBR(g.data_dia))}</strong> • ${escapeHtml(g.origem)}
+            ${g.observacoes ? `<div style="font-size:0.7rem; color:var(--text-muted);">${escapeHtml(g.observacoes)}</div>` : ""}
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <strong style="color:var(--primary);">${fmtBRL(Number(g.valor_gasto) || 0)}</strong>
+            <button type="button" class="met-quick-btn" style="min-height:28px; padding:3px 7px;" title="Editar gasto" onclick="carregarGastoParaEdicao(${g.id})"><i class="fas fa-edit"></i></button>
+            <button type="button" class="met-quick-btn" style="min-height:28px; padding:3px 7px; color:#D32F2F;" title="Excluir gasto" onclick="excluirGastoMetrica(${g.id})"><i class="fas fa-trash-alt"></i></button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function salvarConversaMetrica(e) {
+      e.preventDefault();
+      const token = sessionStorage.getItem("domduarte_session_token");
+      const btn = document.getElementById("btnMetSalvarConversa");
+      const desfecho = document.getElementById("metConvDesfecho").value;
+      const valor = parseFloat(document.getElementById("metConvValor").value || "0") || 0;
+
+      if (desfecho === "comprou" && valor <= 0) {
+        showMetFeedback('Informe um valor de compra maior que zero quando o desfecho for "comprou".', true);
+        document.getElementById("metConvValor").focus();
+        return;
+      }
+
+      const payload = {
+        recurso: "conversa",
+        data_hora: document.getElementById("metConvDataHora").value || getMetNowDateTimeLocal(),
+        nome_apelido: document.getElementById("metConvApelido").value.trim(),
+        origem: document.getElementById("metConvOrigem").value.trim(),
+        respondeu: document.getElementById("metConvRespondeu").value === "true",
+        qualificada: document.getElementById("metConvQualificada").value === "true",
+        bairro: document.getElementById("metConvBairro").value.trim(),
+        ocasiao: document.getElementById("metConvOcasiao").value,
+        produto_interesse: document.getElementById("metConvProduto").value,
+        desfecho,
+        valor_compra: desfecho === "comprou" ? valor : 0,
+        forma_pagamento: desfecho === "comprou" ? document.getElementById("metConvPagamento").value : null,
+        observacao: document.getElementById("metConvObs").value.trim()
+      };
+
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Salvando...`;
+      try {
+        const res = await fetch("/api/metricas", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Session-Token": token },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          showMetFeedback(data.error || "Erro ao salvar conversa.", true);
+          return;
+        }
+        resetFormConversaMetrica();
+        showMetFeedback("Conversa registrada com sucesso!");
+        await carregarMetricas();
+      } catch (err) {
+        showMetFeedback("Erro de conexão ao salvar conversa.", true);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fas fa-save"></i> Salvar Conversa`;
+      }
+    }
+
+    async function atualizarDesfechoRapidoConversa(id, novoDesfecho) {
+      const token = sessionStorage.getItem("domduarte_session_token");
+      try {
+        const res = await fetch("/api/metricas", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json", "X-Session-Token": token },
+          body: JSON.stringify({ recurso: "conversa", id, desfecho: novoDesfecho, valor_compra: 0, forma_pagamento: null })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          showMetFeedback(data.error || "Erro ao atualizar desfecho.", true);
+          return;
+        }
+        showMetFeedback(`Desfecho atualizado para "${novoDesfecho}".`);
+        await carregarMetricas();
+      } catch (err) {
+        showMetFeedback("Erro de conexão ao atualizar desfecho.", true);
+      }
+    }
+
+    function toggleEditMetCompraFields() {
+      const desf = document.getElementById("editMetDesfecho").value;
+      const box = document.getElementById("editMetCompraBox");
+      if (box) box.style.display = desf === "comprou" ? "grid" : "none";
+    }
+
+    function abrirModalEditarConversaMetrica(id, forcarDesfecho = null) {
+      const conv = (metricasDataCache?.conversas || []).find(c => Number(c.id) === Number(id));
+      if (!conv) return;
+      document.getElementById("editMetId").value = conv.id;
+      document.getElementById("editMetDataHora").value = toMetDateTimeLocal(conv.data_hora);
+      document.getElementById("editMetOrigem").value = conv.origem || "";
+      document.getElementById("editMetApelido").value = conv.nome_apelido || "";
+      document.getElementById("editMetBairro").value = conv.bairro || "";
+      document.getElementById("editMetRespondeu").value = (forcarDesfecho === "comprou" ? true : Boolean(conv.respondeu)) ? "true" : "false";
+      document.getElementById("editMetQualificada").value = Boolean(conv.qualificada) ? "true" : "false";
+      document.getElementById("editMetOcasiao").value = conv.ocasiao || "não informou";
+      document.getElementById("editMetProduto").value = conv.produto_interesse || "outro";
+      document.getElementById("editMetDesfecho").value = forcarDesfecho || conv.desfecho || "em conversa";
+      document.getElementById("editMetValor").value = Number(conv.valor_compra) > 0 ? Number(conv.valor_compra).toFixed(2) : "";
+      document.getElementById("editMetPagamento").value = conv.forma_pagamento || "Pix";
+      document.getElementById("editMetObs").value = conv.observacao || "";
+      toggleEditMetCompraFields();
+      document.getElementById("modalEditarConversaMetrica").style.display = "flex";
+      if (forcarDesfecho === "comprou") {
+        setTimeout(() => document.getElementById("editMetValor")?.focus(), 80);
+      }
+    }
+
+    async function salvarEdicaoConversaMetrica(e) {
+      e.preventDefault();
+      const token = sessionStorage.getItem("domduarte_session_token");
+      const id = parseInt(document.getElementById("editMetId").value, 10);
+      const desfecho = document.getElementById("editMetDesfecho").value;
+      const valor = parseFloat(document.getElementById("editMetValor").value || "0") || 0;
+
+      if (desfecho === "comprou" && valor <= 0) {
+        alert('Informe o valor da compra maior que zero quando o desfecho for "comprou".');
+        document.getElementById("editMetValor").focus();
+        return;
+      }
+
+      const payload = {
+        recurso: "conversa",
+        id,
+        data_hora: document.getElementById("editMetDataHora").value,
+        origem: document.getElementById("editMetOrigem").value.trim(),
+        nome_apelido: document.getElementById("editMetApelido").value.trim(),
+        bairro: document.getElementById("editMetBairro").value.trim(),
+        respondeu: document.getElementById("editMetRespondeu").value === "true",
+        qualificada: document.getElementById("editMetQualificada").value === "true",
+        ocasiao: document.getElementById("editMetOcasiao").value,
+        produto_interesse: document.getElementById("editMetProduto").value,
+        desfecho,
+        valor_compra: desfecho === "comprou" ? valor : 0,
+        forma_pagamento: desfecho === "comprou" ? document.getElementById("editMetPagamento").value : null,
+        observacao: document.getElementById("editMetObs").value.trim()
+      };
+
+      const btn = document.getElementById("btnEditMetSalvar");
+      btn.disabled = true;
+      try {
+        const res = await fetch("/api/metricas", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json", "X-Session-Token": token },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          alert(data.error || "Erro ao salvar alterações.");
+          return;
+        }
+        fecharModal("modalEditarConversaMetrica");
+        showMetFeedback("Conversa atualizada com sucesso!");
+        await carregarMetricas();
+      } catch (err) {
+        alert("Erro de conexão ao salvar edição.");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function excluirConversaMetrica(id) {
+      if (!confirm("Excluir este registro de conversa?")) return;
+      const token = sessionStorage.getItem("domduarte_session_token");
+      try {
+        const res = await fetch(`/api/metricas?recurso=conversa&id=${encodeURIComponent(id)}`, {
+          method: "DELETE",
+          headers: { "X-Session-Token": token }
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          showMetFeedback(data.error || "Erro ao excluir conversa.", true);
+          return;
+        }
+        showMetFeedback("Conversa excluída.");
+        await carregarMetricas();
+      } catch (err) {
+        showMetFeedback("Erro de conexão ao excluir conversa.", true);
+      }
+    }
+
+    function carregarGastoParaEdicao(id) {
+      const gasto = (metricasDataCache?.gastos || []).find(g => Number(g.id) === Number(id));
+      if (!gasto) return;
+      document.getElementById("metGastoId").value = gasto.id;
+      document.getElementById("metGastoData").value = gasto.data_dia;
+      document.getElementById("metGastoValor").value = Number(gasto.valor_gasto).toFixed(2);
+      document.getElementById("metGastoOrigem").value = gasto.origem;
+      document.getElementById("metGastoObs").value = gasto.observacoes || "";
+      document.getElementById("btnMetSalvarGasto").innerHTML = `<i class="fas fa-save"></i> Atualizar Gasto`;
+      document.getElementById("btnMetCancelEditGasto").style.display = "inline-flex";
+      document.getElementById("metGastoValor").focus();
+    }
+
+    async function salvarGastoMetrica(e) {
+      e.preventDefault();
+      const token = sessionStorage.getItem("domduarte_session_token");
+      const editId = document.getElementById("metGastoId").value;
+      const payload = {
+        recurso: "gasto",
+        data_dia: document.getElementById("metGastoData").value,
+        origem: document.getElementById("metGastoOrigem").value.trim(),
+        valor_gasto: parseFloat(document.getElementById("metGastoValor").value || "0"),
+        observacoes: document.getElementById("metGastoObs").value.trim()
+      };
+      if (editId) payload.id = parseInt(editId, 10);
+
+      const btn = document.getElementById("btnMetSalvarGasto");
+      btn.disabled = true;
+      try {
+        const res = await fetch("/api/metricas", {
+          method: editId ? "PATCH" : "POST",
+          headers: { "Content-Type": "application/json", "X-Session-Token": token },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          showMetFeedback(data.error || "Erro ao salvar gasto diário.", true);
+          return;
+        }
+        resetFormGastoMetrica();
+        showMetFeedback(editId ? "Gasto diário atualizado!" : "Gasto diário salvo!");
+        await carregarMetricas();
+      } catch (err) {
+        showMetFeedback("Erro de conexão ao salvar gasto diário.", true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function excluirGastoMetrica(id) {
+      if (!confirm("Excluir este lançamento de gasto diário?")) return;
+      const token = sessionStorage.getItem("domduarte_session_token");
+      try {
+        const res = await fetch(`/api/metricas?recurso=gasto&id=${encodeURIComponent(id)}`, {
+          method: "DELETE",
+          headers: { "X-Session-Token": token }
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          showMetFeedback(data.error || "Erro ao excluir gasto.", true);
+          return;
+        }
+        showMetFeedback("Gasto diário excluído.");
+        await carregarMetricas();
+      } catch (err) {
+        showMetFeedback("Erro de conexão ao excluir gasto.", true);
       }
     }
 
