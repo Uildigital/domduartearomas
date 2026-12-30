@@ -5,9 +5,9 @@ let metricasSchemaReady = false;
 
 export const ORIGENS_SUGERIDAS = [
   'AD 08 Compra',
+  'AD 09 Carrossel',
+  'AD 10 Aniversário',
   'AD 07',
-  'Carrossel Premium',
-  'Hook Indecisa',
   'Orgânico',
   'Outro'
 ];
@@ -92,6 +92,61 @@ function shiftIsoDate(isoDate, deltaDays) {
   const mm = String(dt.getUTCMonth() + 1).padStart(2, '0');
   const dd = String(dt.getUTCDate()).padStart(2, '0');
   return `${yy}-${mm}-${dd}`;
+}
+
+function getLastDayOfMonth(year, month1To12) {
+  return new Date(Date.UTC(year, month1To12, 0)).getUTCDate();
+}
+
+export function isFullMonthRange(inicio, fim) {
+  if (!isValidIsoDate(inicio) || !isValidIsoDate(fim)) return false;
+  const [y1, m1, d1] = inicio.split('-').map(Number);
+  const [y2, m2, d2] = fim.split('-').map(Number);
+  return y1 === y2 && m1 === m2 && d1 === 1 && d2 === getLastDayOfMonth(y1, m1);
+}
+
+export function calcularPeriodoAnterior(inicio, fim, modo = null) {
+  if (!isValidIsoDate(inicio) || !isValidIsoDate(fim) || inicio > fim) {
+    return { inicio: null, fim: null };
+  }
+  if (modo === 'mes' || isFullMonthRange(inicio, fim)) {
+    const [y, m] = inicio.split('-').map(Number);
+    const prevY = m === 1 ? y - 1 : y;
+    const prevM = m === 1 ? 12 : m - 1;
+    const lastDay = getLastDayOfMonth(prevY, prevM);
+    const mm = String(prevM).padStart(2, '0');
+    return {
+      inicio: `${prevY}-${mm}-01`,
+      fim: `${prevY}-${mm}-${String(lastDay).padStart(2, '0')}`
+    };
+  }
+  const [y1, m1, d1] = inicio.split('-').map(Number);
+  const [y2, m2, d2] = fim.split('-').map(Number);
+  const daysCount = Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000) + 1;
+  return {
+    inicio: shiftIsoDate(inicio, -daysCount),
+    fim: shiftIsoDate(inicio, -1)
+  };
+}
+
+function safePctDelta(atual, anterior) {
+  if (atual === null || atual === undefined || anterior === null || anterior === undefined) return null;
+  const a = Number(atual);
+  const b = Number(anterior);
+  if (!Number.isFinite(a) || !Number.isFinite(b) || b <= 0) return null;
+  return Number((((a - b) / b) * 100).toFixed(1));
+}
+
+export function calcularComparacaoPeriodo(resumoAtual, resumoAnterior) {
+  if (!resumoAtual || !resumoAnterior) {
+    return { gasto_midia: null, compras: null, custo_por_compra: null, receita: null };
+  }
+  return {
+    gasto_midia: safePctDelta(resumoAtual.gasto_midia, resumoAnterior.gasto_midia),
+    compras: safePctDelta(resumoAtual.compras, resumoAnterior.compras),
+    custo_por_compra: safePctDelta(resumoAtual.custo_por_compra, resumoAnterior.custo_por_compra),
+    receita: safePctDelta(resumoAtual.receita, resumoAnterior.receita)
+  };
 }
 
 export function validateConversaPayload(body = {}) {
@@ -296,15 +351,21 @@ export function calcularResumoMetricas(conversas = [], gastos = [], { inicio = n
       a.origem.localeCompare(b.origem, 'pt-BR')
     );
 
-  // Série diária para gráfico de barras: conversas, qualificadas e compras
+  // Série diária para gráfico de barras: conversas, qualificadas, compras e gasto diário
   const diaMap = new Map();
   for (const c of conversasFiltradas) {
     const dia = c.data_dia_local || getRecifeDateStr(new Date(c.data_hora));
-    if (!diaMap.has(dia)) diaMap.set(dia, { data: dia, conversas: 0, qualificadas: 0, compras: 0 });
+    if (!diaMap.has(dia)) diaMap.set(dia, { data: dia, conversas: 0, qualificadas: 0, compras: 0, gasto: 0 });
     const entry = diaMap.get(dia);
     entry.conversas += 1;
     if (c.qualificada === true) entry.qualificadas += 1;
     if (c.desfecho === 'comprou' && (Number(c.valor_compra) || 0) > 0) entry.compras += 1;
+  }
+  for (const g of gastosFiltrados) {
+    const dia = String(g.data_dia || '').slice(0, 10);
+    if (!isValidIsoDate(dia)) continue;
+    if (!diaMap.has(dia)) diaMap.set(dia, { data: dia, conversas: 0, qualificadas: 0, compras: 0, gasto: 0 });
+    diaMap.get(dia).gasto = Number((diaMap.get(dia).gasto + (Number(g.valor_gasto) || 0)).toFixed(2));
   }
 
   let serie_diaria = [];
@@ -315,7 +376,7 @@ export function calcularResumoMetricas(conversas = [], gastos = [], { inicio = n
     if (diffDays <= 31) {
       for (let i = 0; i <= diffDays; i++) {
         const dStr = shiftIsoDate(inicio, i);
-        serie_diaria.push(diaMap.get(dStr) || { data: dStr, conversas: 0, qualificadas: 0, compras: 0 });
+        serie_diaria.push(diaMap.get(dStr) || { data: dStr, conversas: 0, qualificadas: 0, compras: 0, gasto: 0 });
       }
     } else {
       serie_diaria = [...diaMap.values()].sort((a, b) => a.data.localeCompare(b.data));
@@ -434,36 +495,53 @@ export default async function handler(req, res) {
 
       const origemParam = sanitizeText(query.origem, 120);
       const origemFiltro = origemParam && origemParam.toLowerCase() !== 'todas' ? origemParam : null;
+      const modoPeriodo = sanitizeText(query.modo, 20).toLowerCase() || null;
+      const buscaApelido = sanitizeText(query.busca, 120);
+      const desfechoParam = sanitizeText(query.desfecho, 40);
+      const desfechoFiltro = desfechoParam && desfechoParam !== 'todos' && DESFECHOS_PERMITIDOS.has(desfechoParam)
+        ? desfechoParam
+        : null;
+      const ignorarPeriodo = String(query.ignorar_periodo || '').toLowerCase() === 'true';
+      const limiteReq = parseInt(query.limite, 10);
+      const limite = Number.isFinite(limiteReq) ? Math.min(100, Math.max(1, limiteReq)) : 20;
+      const offsetReq = parseInt(query.offset, 10);
+      const offset = Number.isFinite(offsetReq) && offsetReq >= 0 ? offsetReq : 0;
 
       if (tipo === 'conversas') {
-        const conversas = origemFiltro
-          ? await sql`
-              SELECT id, data_hora,
-                     TO_CHAR((data_hora AT TIME ZONE 'America/Recife')::date, 'YYYY-MM-DD') AS data_dia_local,
-                     nome_apelido, origem, respondeu, qualificada, bairro, ocasiao,
-                     produto_interesse, desfecho, valor_compra::numeric AS valor_compra,
-                     forma_pagamento, observacao, criado_em, atualizado_em
-              FROM metricas_conversas
-              WHERE (data_hora AT TIME ZONE 'America/Recife')::date BETWEEN ${inicio}::date AND ${fim}::date
-                AND origem = ${origemFiltro}
-              ORDER BY data_hora DESC, id DESC
-              LIMIT 500;
-            `
-          : await sql`
-              SELECT id, data_hora,
-                     TO_CHAR((data_hora AT TIME ZONE 'America/Recife')::date, 'YYYY-MM-DD') AS data_dia_local,
-                     nome_apelido, origem, respondeu, qualificada, bairro, ocasiao,
-                     produto_interesse, desfecho, valor_compra::numeric AS valor_compra,
-                     forma_pagamento, observacao, criado_em, atualizado_em
-              FROM metricas_conversas
-              WHERE (data_hora AT TIME ZONE 'America/Recife')::date BETWEEN ${inicio}::date AND ${fim}::date
-              ORDER BY data_hora DESC, id DESC
-              LIMIT 500;
-            `;
+        const buscaPattern = buscaApelido ? `%${buscaApelido}%` : null;
+        const [conversas, totalRows] = await Promise.all([
+          sql`
+            SELECT id, data_hora,
+                   TO_CHAR((data_hora AT TIME ZONE 'America/Recife')::date, 'YYYY-MM-DD') AS data_dia_local,
+                   nome_apelido, origem, respondeu, qualificada, bairro, ocasiao,
+                   produto_interesse, desfecho, valor_compra::numeric AS valor_compra,
+                   forma_pagamento, observacao, criado_em, atualizado_em
+            FROM metricas_conversas
+            WHERE (${ignorarPeriodo}::boolean OR (data_hora AT TIME ZONE 'America/Recife')::date BETWEEN ${inicio}::date AND ${fim}::date)
+              AND (${origemFiltro}::text IS NULL OR origem = ${origemFiltro})
+              AND (${desfechoFiltro}::text IS NULL OR desfecho = ${desfechoFiltro})
+              AND (${buscaPattern}::text IS NULL OR COALESCE(nome_apelido, '') ILIKE ${buscaPattern})
+            ORDER BY data_hora DESC, id DESC
+            LIMIT ${limite} OFFSET ${offset};
+          `,
+          sql`
+            SELECT COUNT(*)::int AS total
+            FROM metricas_conversas
+            WHERE (${ignorarPeriodo}::boolean OR (data_hora AT TIME ZONE 'America/Recife')::date BETWEEN ${inicio}::date AND ${fim}::date)
+              AND (${origemFiltro}::text IS NULL OR origem = ${origemFiltro})
+              AND (${desfechoFiltro}::text IS NULL OR desfecho = ${desfechoFiltro})
+              AND (${buscaPattern}::text IS NULL OR COALESCE(nome_apelido, '') ILIKE ${buscaPattern});
+          `
+        ]);
+        const total = Number(totalRows[0]?.total || 0);
         return res.status(200).json({
           success: true,
-          periodo: { inicio, fim, origem: origemFiltro || 'todas' },
-          conversas
+          periodo: { inicio: ignorarPeriodo ? null : inicio, fim: ignorarPeriodo ? null : fim, origem: origemFiltro || 'todas' },
+          conversas,
+          total,
+          limite,
+          offset,
+          tem_mais: offset + conversas.length < total
         });
       }
 
@@ -491,67 +569,96 @@ export default async function handler(req, res) {
         });
       }
 
-      // Default: resumo completo (métricas + tabela por origem + série diária + listas filtradas + origens disponíveis)
-      const [conversas, gastos, origensConv, origensGast] = await Promise.all([
-        origemFiltro
-          ? sql`
-              SELECT id, data_hora,
-                     TO_CHAR((data_hora AT TIME ZONE 'America/Recife')::date, 'YYYY-MM-DD') AS data_dia_local,
-                     nome_apelido, origem, respondeu, qualificada, bairro, ocasiao,
-                     produto_interesse, desfecho, valor_compra::numeric AS valor_compra,
-                     forma_pagamento, observacao, criado_em, atualizado_em
-              FROM metricas_conversas
-              WHERE (data_hora AT TIME ZONE 'America/Recife')::date BETWEEN ${inicio}::date AND ${fim}::date
-                AND origem = ${origemFiltro}
-              ORDER BY data_hora DESC, id DESC
-              LIMIT 500;
-            `
-          : sql`
-              SELECT id, data_hora,
-                     TO_CHAR((data_hora AT TIME ZONE 'America/Recife')::date, 'YYYY-MM-DD') AS data_dia_local,
-                     nome_apelido, origem, respondeu, qualificada, bairro, ocasiao,
-                     produto_interesse, desfecho, valor_compra::numeric AS valor_compra,
-                     forma_pagamento, observacao, criado_em, atualizado_em
-              FROM metricas_conversas
-              WHERE (data_hora AT TIME ZONE 'America/Recife')::date BETWEEN ${inicio}::date AND ${fim}::date
-              ORDER BY data_hora DESC, id DESC
-              LIMIT 500;
-            `,
-        origemFiltro
-          ? sql`
-              SELECT id, TO_CHAR(data_dia, 'YYYY-MM-DD') AS data_dia, origem,
-                     valor_gasto::numeric AS valor_gasto, observacoes, criado_em, atualizado_em
-              FROM metricas_gastos_midia
-              WHERE data_dia BETWEEN ${inicio}::date AND ${fim}::date
-                AND origem = ${origemFiltro}
-              ORDER BY data_dia DESC, origem ASC;
-            `
-          : sql`
-              SELECT id, TO_CHAR(data_dia, 'YYYY-MM-DD') AS data_dia, origem,
-                     valor_gasto::numeric AS valor_gasto, observacoes, criado_em, atualizado_em
-              FROM metricas_gastos_midia
-              WHERE data_dia BETWEEN ${inicio}::date AND ${fim}::date
-              ORDER BY data_dia DESC, origem ASC;
-            `,
+      // Default: resumo completo (período atual + período anterior equivalente + 1ª página de 20 conversas)
+      const periodoAnterior = calcularPeriodoAnterior(inicio, fim, modoPeriodo);
+      const buscaPattern = buscaApelido ? `%${buscaApelido}%` : null;
+
+      const [conversasPeriodo, gastos, conversasAnt, gastosAnt, origensConv, origensGast, conversasPagina, conversasTotalRows] = await Promise.all([
+        sql`
+          SELECT id, data_hora,
+                 TO_CHAR((data_hora AT TIME ZONE 'America/Recife')::date, 'YYYY-MM-DD') AS data_dia_local,
+                 origem, respondeu, qualificada, desfecho, valor_compra::numeric AS valor_compra
+          FROM metricas_conversas
+          WHERE (data_hora AT TIME ZONE 'America/Recife')::date BETWEEN ${inicio}::date AND ${fim}::date
+            AND (${origemFiltro}::text IS NULL OR origem = ${origemFiltro})
+          ORDER BY data_hora DESC, id DESC;
+        `,
+        sql`
+          SELECT id, TO_CHAR(data_dia, 'YYYY-MM-DD') AS data_dia, origem,
+                 valor_gasto::numeric AS valor_gasto, observacoes, criado_em, atualizado_em
+          FROM metricas_gastos_midia
+          WHERE data_dia BETWEEN ${inicio}::date AND ${fim}::date
+            AND (${origemFiltro}::text IS NULL OR origem = ${origemFiltro})
+          ORDER BY data_dia DESC, origem ASC;
+        `,
+        sql`
+          SELECT id, data_hora,
+                 TO_CHAR((data_hora AT TIME ZONE 'America/Recife')::date, 'YYYY-MM-DD') AS data_dia_local,
+                 origem, respondeu, qualificada, desfecho, valor_compra::numeric AS valor_compra
+          FROM metricas_conversas
+          WHERE (data_hora AT TIME ZONE 'America/Recife')::date BETWEEN ${periodoAnterior.inicio}::date AND ${periodoAnterior.fim}::date
+            AND (${origemFiltro}::text IS NULL OR origem = ${origemFiltro});
+        `,
+        sql`
+          SELECT id, TO_CHAR(data_dia, 'YYYY-MM-DD') AS data_dia, origem,
+                 valor_gasto::numeric AS valor_gasto
+          FROM metricas_gastos_midia
+          WHERE data_dia BETWEEN ${periodoAnterior.inicio}::date AND ${periodoAnterior.fim}::date
+            AND (${origemFiltro}::text IS NULL OR origem = ${origemFiltro});
+        `,
         sql`SELECT DISTINCT origem FROM metricas_conversas ORDER BY origem ASC;`,
-        sql`SELECT DISTINCT origem FROM metricas_gastos_midia ORDER BY origem ASC;`
+        sql`SELECT DISTINCT origem FROM metricas_gastos_midia ORDER BY origem ASC;`,
+        sql`
+          SELECT id, data_hora,
+                 TO_CHAR((data_hora AT TIME ZONE 'America/Recife')::date, 'YYYY-MM-DD') AS data_dia_local,
+                 nome_apelido, origem, respondeu, qualificada, bairro, ocasiao,
+                 produto_interesse, desfecho, valor_compra::numeric AS valor_compra,
+                 forma_pagamento, observacao, criado_em, atualizado_em
+          FROM metricas_conversas
+          WHERE (${ignorarPeriodo}::boolean OR (data_hora AT TIME ZONE 'America/Recife')::date BETWEEN ${inicio}::date AND ${fim}::date)
+            AND (${origemFiltro}::text IS NULL OR origem = ${origemFiltro})
+            AND (${desfechoFiltro}::text IS NULL OR desfecho = ${desfechoFiltro})
+            AND (${buscaPattern}::text IS NULL OR COALESCE(nome_apelido, '') ILIKE ${buscaPattern})
+          ORDER BY data_hora DESC, id DESC
+          LIMIT ${limite} OFFSET ${offset};
+        `,
+        sql`
+          SELECT COUNT(*)::int AS total
+          FROM metricas_conversas
+          WHERE (${ignorarPeriodo}::boolean OR (data_hora AT TIME ZONE 'America/Recife')::date BETWEEN ${inicio}::date AND ${fim}::date)
+            AND (${origemFiltro}::text IS NULL OR origem = ${origemFiltro})
+            AND (${desfechoFiltro}::text IS NULL OR desfecho = ${desfechoFiltro})
+            AND (${buscaPattern}::text IS NULL OR COALESCE(nome_apelido, '') ILIKE ${buscaPattern});
+        `
       ]);
 
       const origensSet = new Set(ORIGENS_SUGERIDAS);
       for (const r of origensConv) if (r.origem) origensSet.add(r.origem);
       for (const r of origensGast) if (r.origem) origensSet.add(r.origem);
 
-      const calculado = calcularResumoMetricas(conversas, gastos, {
+      const calculado = calcularResumoMetricas(conversasPeriodo, gastos, {
         inicio,
         fim,
         origem: origemFiltro || 'todas'
       });
+      const calculadoAnterior = calcularResumoMetricas(conversasAnt, gastosAnt, {
+        inicio: periodoAnterior.inicio,
+        fim: periodoAnterior.fim,
+        origem: origemFiltro || 'todas'
+      });
+      const comparacao = calcularComparacaoPeriodo(calculado.resumo, calculadoAnterior.resumo);
+      const conversasTotal = Number(conversasTotalRows[0]?.total || 0);
 
       return res.status(200).json({
         success: true,
         ...calculado,
+        periodo_anterior: periodoAnterior,
+        resumo_anterior: calculadoAnterior.resumo,
+        comparacao,
         origens_disponiveis: [...origensSet],
-        conversas,
+        conversas: conversasPagina,
+        conversas_total: conversasTotal,
+        conversas_tem_mais: offset + conversasPagina.length < conversasTotal,
         gastos
       });
     }
