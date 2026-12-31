@@ -1102,10 +1102,11 @@
             <div class="form-group">
               <label>Origem / Criativo *</label>
               <div class="met-chip-group" id="metOrigemChips">
+                <button type="button" class="met-chip" onclick="selecionarOrigemRapida('AD 07', this)">AD 07</button>
                 <button type="button" class="met-chip active" onclick="selecionarOrigemRapida('AD 08 Compra', this)">AD 08 Compra</button>
                 <button type="button" class="met-chip" onclick="selecionarOrigemRapida('AD 09 Carrossel', this)">AD 09 Carrossel</button>
                 <button type="button" class="met-chip" onclick="selecionarOrigemRapida('AD 10 Aniversário', this)">AD 10 Aniversário</button>
-                <button type="button" class="met-chip" onclick="selecionarOrigemRapida('AD 07', this)">AD 07</button>
+                <button type="button" class="met-chip" onclick="selecionarOrigemRapida('AD 11 Emocional', this)">AD 11 Emocional</button>
                 <button type="button" class="met-chip" onclick="selecionarOrigemRapida('Orgânico', this)">Orgânico</button>
                 <button type="button" class="met-chip" onclick="selecionarOrigemRapida('Outro', this)">Outro</button>
               </div>
@@ -1241,10 +1242,11 @@
               <div class="form-group">
                 <label>Campanha / Criativo *</label>
                 <div class="met-chip-group" id="metGastoOrigemChips">
+                  <button type="button" class="met-chip" onclick="selecionarOrigemGasto('AD 07')">AD 07</button>
                   <button type="button" class="met-chip" onclick="selecionarOrigemGasto('AD 08 Compra')">AD 08 Compra</button>
                   <button type="button" class="met-chip" onclick="selecionarOrigemGasto('AD 09 Carrossel')">AD 09 Carrossel</button>
                   <button type="button" class="met-chip" onclick="selecionarOrigemGasto('AD 10 Aniversário')">AD 10 Aniversário</button>
-                  <button type="button" class="met-chip" onclick="selecionarOrigemGasto('AD 07')">AD 07</button>
+                  <button type="button" class="met-chip" onclick="selecionarOrigemGasto('AD 11 Emocional')">AD 11 Emocional</button>
                   <button type="button" class="met-chip" onclick="selecionarOrigemGasto('Orgânico')">Orgânico</button>
                   <button type="button" class="met-chip" onclick="selecionarOrigemGasto('Outro')">Outro</button>
                 </div>
@@ -3948,7 +3950,7 @@
     // =========================================================================
     // MÓDULO: PAINEL DE MÉTRICAS DE CONVERSAS & MÍDIA (ABA MÉTRICAS)
     // =========================================================================
-    const MET_ORIGENS_PADRAO = ["AD 08 Compra", "AD 09 Carrossel", "AD 10 Aniversário", "AD 07", "Orgânico", "Outro"];
+    const MET_ORIGENS_PADRAO = ["AD 07", "AD 08 Compra", "AD 09 Carrossel", "AD 10 Aniversário", "AD 11 Emocional", "Orgânico", "Outro"];
     const MET_MESES_PT = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
     const MET_PAGE_SIZE = 20;
 
@@ -4207,7 +4209,7 @@
       const form = document.getElementById("formMetConversa");
       if (form) form.reset();
       document.getElementById("metConvOrigem").value = "AD 08 Compra";
-      document.querySelectorAll("#metOrigemChips .met-chip").forEach((b, idx) => b.classList.toggle("active", idx === 0));
+      document.querySelectorAll("#metOrigemChips .met-chip").forEach(b => b.classList.toggle("active", b.textContent.trim() === "AD 08 Compra"));
       setMetBool("respondeu", false);
       setMetBool("qualificada", false);
       const firstDesf = document.querySelector("#metDesfechoChips .met-chip[data-desf='em conversa']");
