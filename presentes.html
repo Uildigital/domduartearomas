@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Presentes de bom gosto em Recife e Jaboatão | Dom Duarte Atelier de Aromas</title>
+  <title>Presente pronto em Recife e Jaboatão | Kits a partir de R$ 81,90 no Pix | Dom Duarte</title>
   <meta name="description"
-    content="Presenteie quem você ama com presentes de bom gosto prontos para entregar em Recife, Jaboatão e Reserva do Paiva. Kits a partir de R$ 81,90 no Pix com cartão em branco de cortesia. Entrega hoje para pedidos confirmados até 14h.">
+    content="Presenteie quem você ama com kits prontos de bom gosto a partir de R$ 81,90 no Pix em Recife, Jaboatão e Reserva do Paiva. Sacola fosca com laço, cartão em branco de cortesia e entrega hoje para pedidos confirmados até 14h em dias de atendimento.">
   <link rel="canonical" href="https://www.domduarteatelier.com.br/presentes.html">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/jpeg" href="assets/logo_oficial.jpg">
@@ -16,28 +16,25 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.domduarteatelier.com.br/presentes.html">
   <meta property="og:site_name" content="Dom Duarte Atelier de Aromas">
-  <meta property="og:title" content="Presenteie quem você ama | Dom Duarte Atelier de Aromas">
+  <meta property="og:title" content="Presenteie quem você ama | Presente pronto em Recife e Jaboatão">
   <meta property="og:description"
     content="Um presente que encanta corações e surpreende quem recebe. Kits prontos a partir de R$ 81,90 no Pix em Recife, Jaboatão e Reserva do Paiva.">
   <meta property="og:image" content="https://www.domduarteatelier.com.br/assets/produtos/kit-sacola-lavanda.jpg">
-  <meta property="og:image:alt" content="Kit Riviera Dom Duarte pronto para presentear em Recife e Jaboatão">
+  <meta property="og:image:alt" content="Kit Riviera Dom Duarte pronto para presentear na sacola fosca com laço em Recife e Jaboatão">
 
-  <!-- Fontes Oficiais da Marca -->
+  <!-- Preload da foto principal do topo para carregamento rápido no 4G -->
+  <link rel="preload" as="image" href="assets/produtos/kit-sacola-lavanda.webp" type="image/webp" fetchpriority="high">
+
+  <!-- Fontes Oficiais da Marca (com display=swap) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700&display=swap"
     rel="stylesheet">
 
-  <!-- MEDIÇÃO: META PIXEL + CAPI DESDUPLICADO + GOOGLE DATALAYER / GTAG (SEM INVENTAR ID) -->
+  <!-- MEDIÇÃO: META PIXEL + CAPI DESDUPLICADO + GOOGLE ADS (AW-16580489867) + EVENTOS SECUNDÁRIOS DE LEITURA -->
   <script>
     (function () {
-      // =========================================================================
-      // PONTO DE INTEGRAÇÃO GOOGLE ADS / GA4
-      // Preencher após criar a tag/conversão no Google Ads (não inventar ID):
-      //   GOOGLE_TAG_ID: ex. "AW-123456789" ou "G-XXXXXXXXXX"
-      //   GOOGLE_ADS_CONVERSION_SEND_TO: ex. "AW-123456789/AbCdEfGhIjKlMnOpQrSt"
-      // =========================================================================
       var GOOGLE_TAG_ID = "AW-16580489867";
       var GOOGLE_ADS_CONVERSION_SEND_TO = "AW-16580489867/YGrCCPOUu9kdEIvlmOI9";
 
@@ -106,6 +103,14 @@
         return prefix + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
       }
 
+      function appendUtms(targetObj) {
+        for (var i = 0; i < UTM_KEYS.length; i++) {
+          var k = UTM_KEYS[i];
+          if (attributionParams[k]) targetObj[k] = attributionParams[k];
+        }
+        return targetObj;
+      }
+
       // Disparo Meta Pixel + CAPI (/api/meta-event) desduplicado pelo mesmo event_id
       window.ddTrackMetaEvent = function (eventName, customData, fixedEventId) {
         // Segurança: jamais disparar Purchase pelo navegador
@@ -139,7 +144,6 @@
             custom_data: customData || undefined
           });
 
-          // Usa sendBeacon quando disponível em cliques de saída; fallback para fetch keepalive
           var sentByBeacon = false;
           if (eventName === 'Contact' && typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
             try {
@@ -159,7 +163,7 @@
         return eventId;
       };
 
-      // Disparo Google (gtag ou dataLayer) sem duplicação
+      // Disparo Google (conversão primária: clique no WhatsApp, sem duplicação)
       function trackGoogleWhatsApp(payload) {
         try {
           if (localStorage.getItem('domduarte_cookie_consent') === 'rejected') return;
@@ -176,9 +180,29 @@
             });
           }
         } else {
-          // Sem gtag.js carregado: registra exatamente 1 evento estruturado no dataLayer (pronto para GTM/auditoria)
           window.dataLayer.push(Object.assign({ event: 'clique_whatsapp' }, payload));
         }
+      }
+
+      // Eventos secundários de leitura (NUNCA disparam conversão Google Ads nem Meta Purchase/Contact)
+      var secondaryFired = {};
+      function trackReadingEvent(eventName, details, onceKey) {
+        try {
+          if (localStorage.getItem('domduarte_cookie_consent') === 'rejected') return false;
+        } catch (e) {}
+        if (onceKey && secondaryFired[onceKey]) return false;
+        if (onceKey) secondaryFired[onceKey] = true;
+
+        var payload = appendUtms(Object.assign({
+          page_path: '/presentes.html'
+        }, details || {}));
+
+        if (window.__ddGoogleTagActive && typeof window.gtag === 'function') {
+          window.gtag('event', eventName, payload);
+        } else {
+          window.dataLayer.push(Object.assign({ event: eventName }, payload));
+        }
+        return true;
       }
 
       // Trava anti-duplo-clique (800ms) para garantir 1 único disparo por ação
@@ -200,33 +224,25 @@
         var hasPrice = Number.isFinite(rawPrice) && rawPrice > 0;
         var eventId = generateEventId('contact');
 
-        var metaPayload = {
+        var metaPayload = appendUtms({
           content_name: kitName,
           content_category: 'Presentes',
           currency: 'BRL'
-        };
+        });
         if (hasPrice) metaPayload.value = Number(rawPrice.toFixed(2));
-        for (var i = 0; i < UTM_KEYS.length; i++) {
-          var k = UTM_KEYS[i];
-          if (attributionParams[k]) metaPayload[k] = attributionParams[k];
-        }
 
         // 1) Meta Pixel + CAPI (Contact, nunca Purchase)
         window.ddTrackMetaEvent('Contact', metaPayload, eventId);
 
-        // 2) Google (clique_whatsapp via gtag ou dataLayer, uma única vez)
-        var googlePayload = {
+        // 2) Google (clique_whatsapp + conversion primária, uma única vez)
+        var googlePayload = appendUtms({
           event_id: eventId,
           kit: kitName,
           cta_location: location,
           currency: 'BRL',
           page_path: '/presentes.html'
-        };
+        });
         if (hasPrice) googlePayload.value = Number(rawPrice.toFixed(2));
-        for (var j = 0; j < UTM_KEYS.length; j++) {
-          var uk = UTM_KEYS[j];
-          if (attributionParams[uk]) googlePayload[uk] = attributionParams[uk];
-        }
         trackGoogleWhatsApp(googlePayload);
 
         return { deduplicated: false, event_id: eventId, kit: kitName, google: googlePayload, meta: metaPayload };
@@ -243,7 +259,8 @@
         getUtms: function () {
           return Object.assign({}, attributionParams);
         },
-        trackWhatsAppClick: trackWhatsAppClick
+        trackWhatsAppClick: trackWhatsAppClick,
+        trackReadingEvent: trackReadingEvent
       };
 
       // PageView inicial
@@ -266,21 +283,21 @@
   <style>
     :root {
       --olive: #2D4030;
-      --olive-dark: #1F2E22;
+      --olive-dark: #1E2C20;
       --gold: #C5A880;
-      --gold-dark: #8F7248;
+      --gold-text: #74582F;       /* Contraste WCAG AA (>= 5.6:1) sobre marfim e branco */
       --ivory: #F9F6F0;
       --sand: #EFE9DD;
       --surface: #FFFFFF;
-      --text: #1E261F;
-      --text-muted: #545F55;
-      --border: #E5DEC9;
-      --whatsapp: #1E9E52;
-      --whatsapp-dark: #167D40;
+      --text: #1B231C;
+      --text-muted: #4C574D;
+      --border: #E2DAC7;
+      --whatsapp: #1A8F4A;        /* Contraste >= 4.5:1 com texto branco */
+      --whatsapp-dark: #137039;
       --font-serif: 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
       --radius: 16px;
-      --shadow-soft: 0 10px 28px rgba(31, 46, 34, 0.07);
+      --shadow-soft: 0 10px 26px rgba(30, 44, 32, 0.07);
     }
 
     * {
@@ -298,7 +315,7 @@
       background-color: var(--ivory);
       color: var(--text);
       font-family: var(--font-sans);
-      line-height: 1.55;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       padding-bottom: 84px; /* Espaço seguro para o botão fixo no celular */
     }
@@ -313,37 +330,43 @@
       text-decoration: none;
     }
 
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
     .container {
       width: 100%;
       max-width: 1040px;
       margin: 0 auto;
-      padding: 0 18px;
+      padding: 0 16px;
     }
 
-    /* TOPBAR MINIMALISTA */
+    /* TOPBAR COMPACTA (SEM REPETIR NOTA) */
     .topbar {
       background: var(--olive);
       color: var(--ivory);
-      border-bottom: 1px solid rgba(197, 168, 128, 0.28);
-      padding: 12px 0;
+      border-bottom: 1px solid rgba(197, 168, 128, 0.25);
+      padding: 10px 0;
     }
 
     .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand-mark {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
 
     .brand-logo {
-      width: 34px;
-      height: 34px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       object-fit: cover;
       border: 1px solid var(--gold);
@@ -353,122 +376,102 @@
     .brand-name {
       display: flex;
       flex-direction: column;
-      line-height: 1.1;
+      line-height: 1.08;
     }
 
     .brand-name strong {
       font-family: var(--font-serif);
-      font-size: 1.18rem;
+      font-size: 1.12rem;
       font-weight: 600;
       letter-spacing: 0.06em;
       color: #FFFFFF;
     }
 
     .brand-name span {
-      font-size: 0.62rem;
-      letter-spacing: 0.18em;
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--gold);
     }
 
-    .topbar-rating {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(197, 168, 128, 0.38);
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--ivory);
+    .topbar-city {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: rgba(249, 246, 240, 0.85);
       white-space: nowrap;
     }
 
-    .star-icon {
-      color: #E8B95B;
-      width: 13px;
-      height: 13px;
-      flex-shrink: 0;
-    }
-
-    /* 1. HERO / TOPO */
+    /* 1. TOPO DE DECISÃO (CABE SEM ROLAR NO CELULAR) */
     .hero {
       background: linear-gradient(180deg, var(--olive) 0%, var(--olive-dark) 100%);
       color: var(--ivory);
-      padding: 26px 0 30px;
-      text-align: center;
+      padding: 18px 0 24px;
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      text-align: left;
     }
 
     .hero-eyebrow {
       display: inline-block;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 600;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
 
     .hero h1 {
       font-family: var(--font-serif);
-      font-size: clamp(2.15rem, 8vw, 3.3rem);
+      font-size: clamp(2.05rem, 8.2vw, 3.25rem);
       font-weight: 600;
-      line-height: 1.08;
+      line-height: 1.04;
       color: #FFFFFF;
-      margin-bottom: 10px;
+      margin-bottom: 7px;
     }
 
     .hero-sub {
-      font-size: clamp(0.95rem, 3.6vw, 1.12rem);
-      color: rgba(249, 246, 240, 0.92);
-      max-width: 560px;
-      margin: 0 auto 18px;
+      font-size: clamp(0.95rem, 3.8vw, 1.12rem);
+      color: rgba(249, 246, 240, 0.95);
+      margin-bottom: 12px;
       font-weight: 400;
     }
 
-    .hero-proof-row {
+    .hero-fact {
+      background: rgba(249, 246, 240, 0.09);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--ivory);
+      margin-bottom: 10px;
+    }
+
+    .hero-fact strong {
+      color: #FFFFFF;
+    }
+
+    .hero-occasions {
+      font-size: 0.8rem;
+      color: var(--gold);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .hero-cta-wrap {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      max-width: 620px;
-      margin: 0 auto 20px;
-    }
-
-    .hero-google-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(197, 168, 128, 0.16);
-      border: 1px solid rgba(197, 168, 128, 0.45);
-      color: #FFFFFF;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    .hero-delivery-banner {
-      width: 100%;
-      background: rgba(249, 246, 240, 0.08);
-      border: 1px solid rgba(197, 168, 128, 0.34);
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 0.84rem;
-      color: var(--ivory);
-      line-height: 1.45;
-    }
-
-    .hero-delivery-banner strong {
-      color: var(--gold);
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
+      align-items: stretch;
+      gap: 9px;
     }
 
     .btn-wa {
@@ -482,13 +485,14 @@
       background: var(--whatsapp);
       color: #FFFFFF;
       font-family: var(--font-sans);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 600;
       letter-spacing: 0.01em;
       border: none;
       cursor: pointer;
       transition: background 0.2s ease, transform 0.15s ease;
-      box-shadow: 0 6px 18px rgba(30, 158, 82, 0.25);
+      box-shadow: 0 6px 18px rgba(19, 112, 57, 0.3);
+      text-align: center;
     }
 
     .btn-wa:hover {
@@ -499,68 +503,112 @@
       transform: scale(0.985);
     }
 
-    .btn-ghost-gold {
+    .hero-secondary-link {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-height: 48px;
-      padding: 12px 18px;
-      border-radius: 12px;
-      background: transparent;
-      color: var(--ivory);
-      border: 1px solid rgba(197, 168, 128, 0.55);
-      font-size: 0.85rem;
+      gap: 6px;
+      font-size: 0.82rem;
       font-weight: 600;
-      transition: background 0.2s ease;
+      color: rgba(249, 246, 240, 0.9);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      padding: 4px 0;
     }
 
-    .btn-ghost-gold:hover {
-      background: rgba(197, 168, 128, 0.12);
+    .hero-secondary-link:hover {
+      color: var(--gold);
+    }
+
+    .hero-media {
+      background: #F4EFE6;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(197, 168, 128, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+      max-width: 340px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* 2. BARRA DE CONFIANÇA CURTA */
+    .trust-strip {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+
+    .trust-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 14px;
+      list-style: none;
+    }
+
+    .trust-strip-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--olive);
+      line-height: 1.3;
+    }
+
+    .trust-dot {
+      color: var(--gold-text);
+      font-weight: 700;
+      flex-shrink: 0;
     }
 
     /* SEÇÕES */
     .section {
-      padding: 36px 0;
+      padding: 34px 0;
     }
 
     .section-sand {
       background: var(--sand);
-      border-top: 1px solid rgba(45, 64, 48, 0.07);
-      border-bottom: 1px solid rgba(45, 64, 48, 0.07);
+      border-top: 1px solid rgba(45, 64, 48, 0.08);
+      border-bottom: 1px solid rgba(45, 64, 48, 0.08);
     }
 
     .section-head {
       text-align: center;
       max-width: 660px;
-      margin: 0 auto 24px;
+      margin: 0 auto 22px;
     }
 
     .section-tag {
       display: inline-block;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--gold-dark);
-      margin-bottom: 6px;
+      color: var(--gold-text);
+      margin-bottom: 5px;
     }
 
     .section-title {
       font-family: var(--font-serif);
-      font-size: clamp(1.75rem, 6vw, 2.4rem);
+      font-size: clamp(1.75rem, 6.2vw, 2.4rem);
       font-weight: 600;
       color: var(--olive);
-      line-height: 1.15;
-      margin-bottom: 8px;
+      line-height: 1.14;
+      margin-bottom: 7px;
     }
 
     .section-desc {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
     }
 
-    /* 2. CARDS DOS KITS */
+    /* 3. KITS COMO ESCADA DE DECISÃO */
     .kits-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -582,7 +630,6 @@
     }
 
     .kit-media {
-      position: relative;
       background: #F4EFE6;
     }
 
@@ -592,58 +639,62 @@
       display: block;
     }
 
-    .kit-badge {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(45, 64, 48, 0.92);
-      color: #FFFFFF;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(197, 168, 128, 0.5);
-    }
-
-    .kit-badge-free {
-      background: var(--olive-dark);
-      color: var(--gold);
-    }
-
     .kit-body {
       padding: 18px 18px 20px;
       display: flex;
       flex-direction: column;
       flex: 1;
-      gap: 12px;
+      gap: 11px;
+    }
+
+    .kit-head-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .kit-for-who {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--gold-text);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .kit-pill-free {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #14532D;
+      background: #E6F6EC;
+      border: 1px solid #BCE3CA;
+      padding: 3px 9px;
+      border-radius: 999px;
     }
 
     .kit-name {
       font-family: var(--font-serif);
-      font-size: 1.7rem;
+      font-size: 1.72rem;
       font-weight: 600;
       color: var(--olive);
-      line-height: 1.1;
+      line-height: 1.08;
     }
 
     .kit-summary {
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       color: var(--text);
       line-height: 1.5;
     }
 
     .kit-scent-rec {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.78rem;
+      font-size: 0.79rem;
       color: var(--olive);
-      background: #F5F1E8;
-      border: 1px solid #E5DEC9;
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-weight: 500;
+      background: #F6F2EA;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 11px;
+      line-height: 1.45;
     }
 
     .kit-pricing {
@@ -672,8 +723,8 @@
     .kit-pix-tag {
       font-size: 0.74rem;
       font-weight: 700;
-      color: #166534;
-      background: #E7F6EC;
+      color: #14532D;
+      background: #E6F6EC;
       padding: 3px 8px;
       border-radius: 6px;
       text-transform: uppercase;
@@ -685,14 +736,16 @@
       color: var(--text-muted);
     }
 
-    .kit-free-shipping {
-      margin-top: 4px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .kit-shipping-note {
+      margin-top: 3px;
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--olive);
+    }
+
+    .kit-shipping-note.is-fee {
+      font-weight: 500;
+      color: var(--text-muted);
     }
 
     .kit-cta {
@@ -700,31 +753,31 @@
       margin-top: auto;
     }
 
-    /* 3. COMO FUNCIONA EM 3 PASSOS */
+    /* 4. COMO FUNCIONA EM 3 PASSOS */
     .steps-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 12px;
     }
 
     .step-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px;
+      padding: 16px 18px;
       display: flex;
       align-items: flex-start;
       gap: 14px;
     }
 
     .step-num {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       background: var(--olive);
       color: var(--gold);
       font-family: var(--font-serif);
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -734,18 +787,18 @@
 
     .step-card h3 {
       font-family: var(--font-serif);
-      font-size: 1.28rem;
+      font-size: 1.26rem;
       color: var(--olive);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       line-height: 1.2;
     }
 
     .step-card p {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
     }
 
-    /* 4. FRAGRÂNCIAS */
+    /* 5. FRAGRÂNCIAS COMO AJUDA DE ESCOLHA */
     .scents-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -756,10 +809,10 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
+      padding: 15px 16px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .scent-card.scent-champion {
@@ -777,7 +830,7 @@
 
     .scent-name {
       font-family: var(--font-serif);
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 600;
       color: var(--olive);
     }
@@ -786,10 +839,10 @@
       font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--olive-dark);
-      background: rgba(197, 168, 128, 0.35);
-      border: 1px solid rgba(143, 114, 72, 0.35);
+      background: rgba(197, 168, 128, 0.36);
+      border: 1px solid rgba(116, 88, 47, 0.35);
       border-radius: 999px;
       padding: 3px 9px;
     }
@@ -799,94 +852,176 @@
       color: var(--text-muted);
     }
 
-    /* 5. PROVA E CONFIANÇA */
-    .trust-grid {
+    /* 6. PROVA REAL PERTO DO BOTÃO */
+    .proof-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .proof-score {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--olive);
+      background: #F6F2EA;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      margin-bottom: 10px;
+    }
+
+    .proof-title {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      color: var(--olive);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .proof-text {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .proof-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 0.83rem;
+      color: var(--text);
+    }
+
+    .proof-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    /* 7. OBJEÇÕES CURTAS */
+    .faq-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 12px;
     }
 
-    .trust-card {
+    .faq-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px 18px;
+      padding: 15px 17px;
     }
 
-    .trust-card strong {
-      display: block;
+    .faq-card h3 {
       font-family: var(--font-serif);
-      font-size: 1.25rem;
+      font-size: 1.24rem;
       color: var(--olive);
       margin-bottom: 4px;
     }
 
-    .trust-card p {
+    .faq-card p {
       font-size: 0.84rem;
       color: var(--text-muted);
+      line-height: 1.5;
     }
 
-    /* 6. RODAPÉ CURTO */
-    .footer {
-      background: var(--olive-dark);
+    /* 8. FECHO EMOCIONAL COM CTA */
+    .closing-cta {
+      background: linear-gradient(180deg, var(--olive) 0%, var(--olive-dark) 100%);
       color: var(--ivory);
-      padding: 28px 0 34px;
+      padding: 40px 0;
       text-align: center;
+    }
+
+    .closing-cta h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 7vw, 2.75rem);
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.12;
+      margin-bottom: 10px;
+    }
+
+    .closing-cta p {
+      font-size: 0.9rem;
+      color: rgba(249, 246, 240, 0.88);
+      max-width: 540px;
+      margin: 0 auto 20px;
+    }
+
+    /* RODAPÉ CURTO */
+    .footer {
+      background: #172219;
+      color: var(--ivory);
+      padding: 24px 0 30px;
+      text-align: center;
+      border-top: 1px solid rgba(197, 168, 128, 0.2);
     }
 
     .footer-brand {
       font-family: var(--font-serif);
-      font-size: 1.4rem;
+      font-size: 1.32rem;
       font-weight: 600;
       color: #FFFFFF;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .footer-tagline {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--gold);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .footer-links {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .footer-link-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 9px 14px;
+      padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid rgba(197, 168, 128, 0.42);
       background: rgba(255, 255, 255, 0.05);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 500;
       color: var(--ivory);
     }
 
     .footer-copy {
       font-size: 0.72rem;
-      color: rgba(249, 246, 240, 0.65);
+      color: rgba(249, 246, 240, 0.68);
     }
 
-    /* BARRA FIXA DE WHATSAPP NO CELULAR */
+    /* BOTÃO FIXO NO CELULAR (NÃO COBRE PREÇO NEM RODAPÉ) */
     .sticky-wa-bar {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       z-index: 900;
-      background: rgba(249, 246, 240, 0.96);
+      background: rgba(249, 246, 240, 0.97);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
       padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
-      box-shadow: 0 -6px 24px rgba(31, 46, 34, 0.12);
+      box-shadow: 0 -6px 24px rgba(30, 44, 32, 0.12);
     }
 
     .sticky-wa-inner {
@@ -902,6 +1037,22 @@
 
     /* RESPONSIVO TABLET / DESKTOP */
     @media (min-width: 720px) {
+      .hero-layout {
+        grid-template-columns: 1.25fr 0.85fr;
+        gap: 28px;
+      }
+
+      .hero-cta-wrap {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .trust-strip-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
       .kits-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 24px;
@@ -915,7 +1066,7 @@
         grid-template-columns: repeat(2, 1fr);
       }
 
-      .trust-grid {
+      .faq-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
@@ -926,15 +1077,11 @@
       }
 
       .hero {
-        padding: 40px 0 44px;
+        padding: 36px 0 42px;
       }
 
       .section {
-        padding: 52px 0;
-      }
-
-      .trust-grid {
-        grid-template-columns: repeat(4, 1fr);
+        padding: 48px 0;
       }
 
       .sticky-wa-bar {
@@ -952,75 +1099,93 @@
         width: auto;
         padding: 13px 20px;
         border-radius: 999px;
-        box-shadow: 0 10px 26px rgba(22, 125, 64, 0.34);
+        box-shadow: 0 10px 26px rgba(19, 112, 57, 0.34);
       }
     }
   </style>
 </head>
 
 <body>
-  <!-- TOPBAR -->
+  <!-- TOPBAR COMPACTA -->
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand-mark">
-        <img src="assets/logo_oficial.jpg" alt="Dom Duarte Atelier de Aromas" class="brand-logo" width="34" height="34">
+        <img src="assets/logo_oficial.jpg" alt="Dom Duarte Atelier de Aromas" class="brand-logo" width="30" height="30">
         <div class="brand-name">
           <strong>DOM DUARTE</strong>
           <span>Atelier de Aromas</span>
         </div>
       </div>
-      <div class="topbar-rating" aria-label="Nota 5,0 no Google">
-        <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-        </svg>
-        <span>5,0 no Google</span>
-      </div>
+      <div class="topbar-city">Recife • Jaboatão • Paiva</div>
     </div>
   </header>
 
   <main>
-    <!-- 1. TOPO -->
+    <!-- 1. TOPO DE DECISÃO (PRIMEIRO BLOCO DO CELULAR) -->
     <section class="hero">
       <div class="container">
-        <span class="hero-eyebrow">Presentes de bom gosto, sem preocupação</span>
-        <h1>Presenteie quem você ama</h1>
-        <p class="hero-sub">Um presente que encanta corações e surpreende quem recebe.</p>
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <span class="hero-eyebrow">Presentes de bom gosto em Recife e Jaboatão</span>
+            <h1>Presenteie quem você ama</h1>
+            <p class="hero-sub">Um presente que encanta corações e surpreende quem recebe.</p>
 
-        <div class="hero-proof-row">
-          <div class="hero-google-pill">
-            <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-            </svg>
-            <span>Nota 5,0 no Google • Prontos para presentear</span>
-          </div>
-          <div class="hero-delivery-banner">
-            <strong>Entrega hoje</strong> em Recife, Jaboatão e Reserva do Paiva para pedidos confirmados até 14h.
-          </div>
-        </div>
+            <p class="hero-fact">
+              <strong>Kits prontos a partir de R$ 81,90 no Pix.</strong> Nota 5,0 no Google.
+              Entrega hoje em Recife, Jaboatão e Reserva do Paiva para pedidos confirmados até 14h em dias de atendimento.
+            </p>
 
-        <div class="hero-actions">
-          <a href="#kits" class="btn-ghost-gold">Ver kits e preços</a>
-          <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Vi%20os%20kits%20de%20presente%20da%20Dom%20Duarte%20e%20quero%20presentear.%20Meu%20bairro%20%C3%A9%3A"
-            target="_blank" rel="noopener noreferrer" class="btn-wa js-wa-link" data-wa-kit="Atendimento Geral Presentes"
-            data-wa-location="hero_topo">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 01-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.89 7c0 5.45-4.44 9.87-9.9 9.87zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
-            </svg>
-            <span>Escolher no WhatsApp</span>
-          </a>
+            <p class="hero-occasions">
+              Aniversário hoje, presente para mãe, namorada ou casa nova — sem embrulhar nada.
+            </p>
+
+            <div class="hero-cta-wrap">
+              <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Quero%20escolher%20um%20kit%20de%20presente%20pronto%20da%20Dom%20Duarte.%20A%20ocasi%C3%A3o%20%C3%A9%3A%20___%20%7C%20Meu%20bairro%20%C3%A9%3A"
+                target="_blank" rel="noopener noreferrer" class="btn-wa js-wa-link"
+                data-wa-kit="Atendimento Geral Presentes" data-wa-location="hero_topo">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 01-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.89 7c0 5.45-4.44 9.87-9.9 9.87zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+                </svg>
+                <span>Escolher meu presente no WhatsApp</span>
+              </a>
+              <a href="#kits" class="hero-secondary-link js-ver-kits-link">Ver kits e preços ↓</a>
+            </div>
+          </div>
+
+          <!-- Foto real inteira do Kit Riviera (sem corte nem texto sobreposto) -->
+          <div class="hero-media">
+            <picture>
+              <source srcset="assets/produtos/kit-sacola-lavanda.webp" type="image/webp">
+              <img src="assets/produtos/kit-sacola-lavanda.jpg"
+                alt="Kit Riviera completo na sacola fosca com alça de couro, laço verde liso, vela 160g e difusor 200ml"
+                width="600" height="600" fetchpriority="high">
+            </picture>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. KITS NA FRENTE (ORDEM EXATA) -->
+    <!-- 2. BARRA DE CONFIANÇA CURTA -->
+    <section class="trust-strip" aria-label="Garantias do presente">
+      <div class="container">
+        <ul class="trust-strip-grid">
+          <li class="trust-strip-item"><span class="trust-dot" aria-hidden="true">★</span><span>Nota 5,0 no Google</span></li>
+          <li class="trust-strip-item"><span class="trust-dot" aria-hidden="true">✓</span><span>Cartão em branco de cortesia</span></li>
+          <li class="trust-strip-item"><span class="trust-dot" aria-hidden="true">✓</span><span>Pix ou cartão em até 3x</span></li>
+          <li class="trust-strip-item"><span class="trust-dot" aria-hidden="true">✓</span><span>Entrega grátis acima de R$ 150,00</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. KITS COMO ESCADA DE DECISÃO -->
     <section id="kits" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">Kits Prontos para Entregar</span>
-          <h2 class="section-title">Escolha o seu presente</h2>
+          <span class="section-tag">Escolha pela Ocasião</span>
+          <h2 class="section-title">Kits prontos para entregar</h2>
           <p class="section-desc">
-            Todos os kits já vão montados com laço e cartão em branco de cortesia — você não precisa embrulhar nada.
+            Todos já vão montados na embalagem de presente com laço e cartão em branco de cortesia.
           </p>
         </div>
 
@@ -1031,19 +1196,22 @@
               <picture>
                 <source srcset="assets/produtos/kit-sacola-lavanda.webp" type="image/webp">
                 <img src="assets/produtos/kit-sacola-lavanda.jpg"
-                  alt="Kit Riviera com vela 160g e difusor 200ml na sacola fosca com laço e cartão em branco — Dom Duarte Atelier de Aromas"
-                  width="600" height="600" fetchpriority="high">
+                  alt="Kit Riviera com vela 160g e difusor 200ml na sacola fosca com laço verde liso"
+                  width="600" height="600" loading="lazy">
               </picture>
-              <span class="kit-badge kit-badge-free">Entrega grátis neste kit</span>
             </div>
             <div class="kit-body">
+              <div class="kit-head-meta">
+                <span class="kit-for-who">Para impressionar sem errar</span>
+                <span class="kit-pill-free">Entrega grátis</span>
+              </div>
               <h3 class="kit-name">Kit Riviera</h3>
               <p class="kit-summary">
-                Vela aromática 160g + difusor de ambientes 200ml na mesma fragrância, montados na sacola com laço e
-                cartão em branco de cortesia.
+                Vela aromática 160g + difusor de ambientes 200ml na mesma fragrância, montados na sacola fosca com laço
+                e cartão em branco de cortesia.
               </p>
               <div class="kit-scent-rec">
-                <span>Fragrância recomendada: <strong>Chá Branco Real</strong> ou <strong>Bamboo</strong></span>
+                <strong>Recomendado:</strong> Chá Branco Real para presente seguro; Bamboo para casa fresca.
               </div>
               <div class="kit-pricing">
                 <div class="kit-price-pix">
@@ -1051,9 +1219,9 @@
                   <span class="kit-pix-tag">no Pix</span>
                 </div>
                 <div class="kit-price-card">ou R$ 179,00 no cartão em até 3x</div>
-                <div class="kit-free-shipping">✓ Entrega grátis neste kit</div>
+                <div class="kit-shipping-note">✓ Entrega grátis neste kit</div>
               </div>
-              <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Vi%20o%20Kit%20Riviera%20por%20R%24%20169%2C00%20no%20Pix%20e%20quero%20presentear.%20Meu%20bairro%20%C3%A9%3A"
+              <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Quero%20o%20Kit%20Riviera%20de%20R%24%20169%2C00%20no%20Pix%20para%20presentear.%20A%20ocasi%C3%A3o%20%C3%A9%3A%20___%20%7C%20Meu%20bairro%20%C3%A9%3A"
                 target="_blank" rel="noopener noreferrer" class="btn-wa kit-cta js-wa-link" data-wa-kit="Kit Riviera"
                 data-wa-price="169.00" data-wa-location="card_kit_riviera">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -1071,19 +1239,21 @@
               <picture>
                 <source srcset="assets/produtos/kit-essencial-vela.webp" type="image/webp">
                 <img src="assets/produtos/kit-essencial-vela.jpg"
-                  alt="Kit Essencial Vela 160g na sacola fosca com laço e cartão em branco — Dom Duarte Atelier de Aromas"
+                  alt="Kit Essencial Vela 160g na sacola fosca com laço verde liso e cartão em branco"
                   width="800" height="840" loading="lazy">
               </picture>
-              <span class="kit-badge">Presente pronto até R$ 100</span>
             </div>
             <div class="kit-body">
+              <div class="kit-head-meta">
+                <span class="kit-for-who">Até R$ 100 para aniversário e agradecimento</span>
+              </div>
               <h3 class="kit-name">Kit Essencial Vela</h3>
               <p class="kit-summary">
-                Vela aromática artesanal 160g em cera vegetal de coco, pronta na sacola com laço e cartão em branco de
-                cortesia.
+                Vela aromática artesanal 160g em cera vegetal de coco, pronta na sacola fosca com laço e cartão em
+                branco de cortesia.
               </p>
               <div class="kit-scent-rec">
-                <span>Fragrância recomendada: <strong>Chá Branco Real</strong> ou <strong>Bamboo</strong></span>
+                <strong>Dica:</strong> Chá Branco Real para acertar de primeira ou Vanilla Bourbon para um clima acolhedor.
               </div>
               <div class="kit-pricing">
                 <div class="kit-price-pix">
@@ -1091,8 +1261,9 @@
                   <span class="kit-pix-tag">no Pix</span>
                 </div>
                 <div class="kit-price-card">ou R$ 86,90 no cartão em até 3x</div>
+                <div class="kit-shipping-note is-fee">Taxa por bairro — fechamos o total no WhatsApp antes do pagamento.</div>
               </div>
-              <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Vi%20o%20Kit%20Essencial%20Vela%20por%20R%24%2081%2C90%20no%20Pix%20e%20quero%20presentear.%20Meu%20bairro%20%C3%A9%3A"
+              <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Quero%20o%20Kit%20Essencial%20Vela%20de%20R%24%2081%2C90%20no%20Pix%20para%20presentear.%20A%20ocasi%C3%A3o%20%C3%A9%3A%20___%20%7C%20Meu%20bairro%20%C3%A9%3A"
                 target="_blank" rel="noopener noreferrer" class="btn-wa kit-cta js-wa-link"
                 data-wa-kit="Kit Essencial Vela" data-wa-price="81.90" data-wa-location="card_kit_essencial_vela">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -1110,19 +1281,21 @@
               <picture>
                 <source srcset="assets/produtos/kit-essencial-difusor.webp" type="image/webp">
                 <img src="assets/produtos/kit-essencial-difusor.jpg"
-                  alt="Kit Essencial Difusor 200ml na sacola fosca com laço e cartão em branco — Dom Duarte Atelier de Aromas"
+                  alt="Kit Essencial Difusor 200ml na sacola fosca com laço verde liso e cartão em branco"
                   width="800" height="840" loading="lazy">
               </picture>
-              <span class="kit-badge">Presente pronto até R$ 100</span>
             </div>
             <div class="kit-body">
+              <div class="kit-head-meta">
+                <span class="kit-for-who">Para casa nova e quem ama casa perfumada</span>
+              </div>
               <h3 class="kit-name">Kit Essencial Difusor</h3>
               <p class="kit-summary">
-                Difusor de ambientes 200ml em vidro com 6 varetas pretas, pronto na sacola com laço e cartão em branco
-                de cortesia.
+                Difusor de ambientes 200ml em vidro com 6 varetas pretas, pronto na sacola fosca com laço e cartão em
+                branco de cortesia.
               </p>
               <div class="kit-scent-rec">
-                <span>Fragrância recomendada: <strong>Chá Branco Real</strong> ou <strong>Bamboo</strong></span>
+                <strong>Dica:</strong> Bamboo para sensação de casa fresca o dia todo ou Chá Branco Real para sala e lavabo.
               </div>
               <div class="kit-pricing">
                 <div class="kit-price-pix">
@@ -1130,8 +1303,9 @@
                   <span class="kit-pix-tag">no Pix</span>
                 </div>
                 <div class="kit-price-card">ou R$ 96,90 no cartão em até 3x</div>
+                <div class="kit-shipping-note is-fee">Taxa por bairro — fechamos o total no WhatsApp antes do pagamento.</div>
               </div>
-              <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Vi%20o%20Kit%20Essencial%20Difusor%20por%20R%24%2091%2C90%20no%20Pix%20e%20quero%20presentear.%20Meu%20bairro%20%C3%A9%3A"
+              <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Quero%20o%20Kit%20Essencial%20Difusor%20de%20R%24%2091%2C90%20no%20Pix%20para%20presentear.%20A%20ocasi%C3%A3o%20%C3%A9%3A%20___%20%7C%20Meu%20bairro%20%C3%A9%3A"
                 target="_blank" rel="noopener noreferrer" class="btn-wa kit-cta js-wa-link"
                 data-wa-kit="Kit Essencial Difusor" data-wa-price="91.90"
                 data-wa-location="card_kit_essencial_difusor">
@@ -1150,19 +1324,22 @@
               <picture>
                 <source srcset="assets/produtos/kit-grand-luxo-vanilla-caixa-aberta.webp" type="image/webp">
                 <img src="assets/produtos/kit-grand-luxo-vanilla-caixa-aberta.jpg"
-                  alt="Kit Grand Luxo com vela 160g e difusor 200ml em caixa rígida magnética com laço e cartão em branco — Dom Duarte Atelier de Aromas"
+                  alt="Kit Grand Luxo com vela 160g e difusor 200ml em caixa rígida magnética com laço de cetim"
                   width="600" height="600" loading="lazy">
               </picture>
-              <span class="kit-badge kit-badge-free">Entrega grátis neste kit</span>
             </div>
             <div class="kit-body">
+              <div class="kit-head-meta">
+                <span class="kit-for-who">Para mãe, esposa e ocasião especial</span>
+                <span class="kit-pill-free">Entrega grátis</span>
+              </div>
               <h3 class="kit-name">Kit Grand Luxo</h3>
               <p class="kit-summary">
                 Vela aromática 160g + difusor de ambientes 200ml em caixa rígida magnética com laço de cetim e cartão
                 em branco de cortesia.
               </p>
               <div class="kit-scent-rec">
-                <span>Fragrância recomendada: <strong>Chá Branco Real</strong> ou <strong>Bamboo</strong></span>
+                <strong>Dica:</strong> Chá Branco Real para presença elegante ou Lavanda Francesa para um presente clássico.
               </div>
               <div class="kit-pricing">
                 <div class="kit-price-pix">
@@ -1170,9 +1347,9 @@
                   <span class="kit-pix-tag">no Pix</span>
                 </div>
                 <div class="kit-price-card">ou R$ 229,00 no cartão em até 3x</div>
-                <div class="kit-free-shipping">✓ Entrega grátis neste kit</div>
+                <div class="kit-shipping-note">✓ Entrega grátis neste kit</div>
               </div>
-              <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Vi%20o%20Kit%20Grand%20Luxo%20por%20R%24%20219%2C00%20no%20Pix%20e%20quero%20presentear.%20Meu%20bairro%20%C3%A9%3A"
+              <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Quero%20o%20Kit%20Grand%20Luxo%20de%20R%24%20219%2C00%20no%20Pix%20para%20presentear.%20A%20ocasi%C3%A3o%20%C3%A9%3A%20___%20%7C%20Meu%20bairro%20%C3%A9%3A"
                 target="_blank" rel="noopener noreferrer" class="btn-wa kit-cta js-wa-link" data-wa-kit="Kit Grand Luxo"
                 data-wa-price="219.00" data-wa-location="card_kit_grand_luxo">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -1187,11 +1364,11 @@
       </div>
     </section>
 
-    <!-- 3. COMO FUNCIONA EM 3 PASSOS -->
+    <!-- 4. COMO FUNCIONA EM 3 PASSOS -->
     <section class="section section-sand">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">Simples e Rápido</span>
+          <span class="section-tag">Sem Complicação</span>
           <h2 class="section-title">Como funciona em 3 passos</h2>
         </div>
 
@@ -1200,36 +1377,35 @@
             <div class="step-num">1</div>
             <div>
               <h3>Escolhe o kit</h3>
-              <p>Veja o kit ideal para a ocasião acima — todos vão prontos com embalagem, laço e cartão em branco.</p>
+              <p>Selecione acima o kit que combina com a ocasião e a faixa de valor que você procura.</p>
             </div>
           </div>
           <div class="step-card">
             <div class="step-num">2</div>
             <div>
-              <h3>Chama no WhatsApp e diz o bairro</h3>
-              <p>Confirmamos a fragrância disponível, o pagamento no Pix ou cartão e a rota de entrega na conversa.</p>
+              <h3>Chama no WhatsApp e diz bairro e ocasião</h3>
+              <p>Confirmamos a fragrância disponível na conversa, o total fechado e o pagamento (Pix ou cartão até 3x).</p>
             </div>
           </div>
           <div class="step-card">
             <div class="step-num">3</div>
             <div>
-              <h3>Recebe hoje pronto para presentear</h3>
-              <p>Pedidos confirmados até 14h saem no mesmo dia em Recife, Jaboatão e Reserva do Paiva.</p>
+              <h3>Recebe pronto para presentear</h3>
+              <p>Hoje para pedidos confirmados até 14h em dias de atendimento (Recife, Jaboatão e Reserva do Paiva), já com laço e cartão em branco.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. FRAGRÂNCIAS -->
+    <!-- 5. FRAGRÂNCIAS COMO AJUDA DE ESCOLHA -->
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">Menu Olfativo</span>
-          <h2 class="section-title">Nossas 5 fragrâncias</h2>
+          <span class="section-tag">Ajuda para Escolher</span>
+          <h2 class="section-title">Qual fragrância escolher?</h2>
           <p class="section-desc">
-            Em dúvida sobre qual aroma escolher para presentear? <strong>Chá Branco Real</strong> e
-            <strong>Bamboo</strong> são as campeãs de bom gosto e agradam com facilidade.
+            A fragrância é confirmada direto no WhatsApp. Comece pelas duas campeãs se quiser acertar sem dúvida:
           </p>
         </div>
 
@@ -1239,7 +1415,7 @@
               <h3 class="scent-name">Chá Branco Real</h3>
               <span class="scent-champ-badge">★ Campeã para presente</span>
             </div>
-            <p class="scent-note">Floral cítrico leve e elegante, inspirado em hotéis boutique. Escolha segura para quem quer acertar.</p>
+            <p class="scent-note"><strong>Acerta para:</strong> quem você não conhece o gosto exato — floral cítrico leve e elegante, agrada com facilidade.</p>
           </div>
 
           <div class="scent-card scent-champion">
@@ -1247,14 +1423,14 @@
               <h3 class="scent-name">Bamboo</h3>
               <span class="scent-champ-badge">★ Campeã para presente</span>
             </div>
-            <p class="scent-note">Fresco, verde e limpo, com sensação de casa arrumada e acolhedora o dia inteiro.</p>
+            <p class="scent-note"><strong>Acerta para:</strong> casa nova e quem gosta de ambiente fresco, verde e com sensação de casa arrumada.</p>
           </div>
 
           <div class="scent-card">
             <div class="scent-head">
               <h3 class="scent-name">Lavanda Francesa</h3>
             </div>
-            <p class="scent-note">Floral suave e clássico, delicado para quartos, salas e momentos de descanso.</p>
+            <p class="scent-note">Floral suave e clássico, delicado para quartos e salas acolhedoras.</p>
           </div>
 
           <div class="scent-card">
@@ -1268,49 +1444,92 @@
             <div class="scent-head">
               <h3 class="scent-name">Capim-Limão</h3>
             </div>
-            <p class="scent-note">Cítrico fresco e vibrante, leve e natural para deixar o ambiente convidativo.</p>
+            <p class="scent-note">Cítrico fresco e vibrante, leve e natural para ambientes claros.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. PROVA E CONFIANÇA -->
+    <!-- 6. PROVA REAL PERTO DO BOTÃO -->
     <section class="section section-sand">
       <div class="container">
+        <div class="proof-box">
+          <div>
+            <!-- Quando número de avaliações e frase autorizada de cliente forem confirmados, atualizar aqui -->
+            <div class="proof-score">
+              <span aria-hidden="true">★★★★★</span>
+              <span>Nota 5,0 no Google • Dom Duarte Atelier de Aromas</span>
+            </div>
+            <h2 class="proof-title">Atendimento direto do atelier, sem surpresas</h2>
+            <p class="proof-text">
+              Cada kit é preparado artesanalmente em Piedade, Jaboatão dos Guararapes, conferido antes de sair e entregue pronto para você presentear com bom gosto.
+            </p>
+            <ul class="proof-list">
+              <li><span class="trust-dot" aria-hidden="true">✓</span><span>Fotos reais dos nossos kits na sacola fosca translúcida com alça de couro ou na caixa rígida magnética.</span></li>
+              <li><span class="trust-dot" aria-hidden="true">✓</span><span>Envio direto ao presenteado sem valores visíveis na embalagem.</span></li>
+              <li><span class="trust-dot" aria-hidden="true">✓</span><span>Recife, Jaboatão dos Guararapes e Reserva do Paiva com confirmação de rota antes do pagamento.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. OBJEÇÕES CURTAS -->
+    <section class="section">
+      <div class="container">
         <div class="section-head">
-          <span class="section-tag">Compra Segura</span>
-          <h2 class="section-title">Por que escolher a Dom Duarte</h2>
+          <span class="section-tag">Tudo Claro Antes do Pix</span>
+          <h2 class="section-title">Dúvidas rápidas</h2>
         </div>
 
-        <div class="trust-grid">
-          <div class="trust-card">
-            <strong>★ Nota 5,0 no Google</strong>
-            <p>Avaliação máxima no Perfil da Empresa no Google, com atendimento direto do atelier.</p>
+        <div class="faq-grid">
+          <div class="faq-card">
+            <h3>Quando vale a entrega hoje?</h3>
+            <p>Entrega hoje vale em <strong>dias de atendimento</strong> para pedidos confirmados até as 14h (segunda a sexta das 8h às 21h; sábado das 8h às 16h; domingos e feriados fechados). Fora desse horário, agendamos o próximo dia de atendimento.</p>
           </div>
-          <div class="trust-card">
-            <strong>Pix ou cartão em até 3x</strong>
-            <p>Desconto no pagamento via Pix ou parcelamento em até 3x no cartão de crédito.</p>
+          <div class="faq-card">
+            <h3>Qual é a taxa abaixo de R$ 150,00?</h3>
+            <p>Acima de R$ 150,00 a entrega é grátis (Kit Riviera e Kit Grand Luxo). Abaixo de R$ 150,00, a taxa varia por bairro e o total fecha com você no WhatsApp antes do Pix ou cartão.</p>
           </div>
-          <div class="trust-card">
-            <strong>Entrega grátis acima de R$ 150,00</strong>
-            <p>Condição vigente para compras acima de R$ 150,00 — já incluída no Kit Riviera e no Kit Grand Luxo.</p>
+          <div class="faq-card">
+            <h3>Como vem o cartão de presente?</h3>
+            <p>Todos os kits acompanham <strong>cartão em branco</strong> de cortesia para você escrever a sua própria dedicatória.</p>
           </div>
-          <div class="trust-card">
-            <strong>Área de entrega local</strong>
-            <p>Recife, Jaboatão dos Guararapes e Reserva do Paiva, com saída no mesmo dia para pedidos confirmados até 14h.</p>
+          <div class="faq-card">
+            <h3>E se a fragrância escolhida acabar?</h3>
+            <p>Confirmamos o lote disponível na conversa do WhatsApp. Se a fragrância acabar no dia, recomendamos outra na mesma linha antes de você confirmar o pedido.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 8. FECHO EMOCIONAL COM CTA -->
+    <section class="closing-cta">
+      <div class="container">
+        <h2>Ela merece mais que um presente qualquer.</h2>
+        <p>
+          Chame no WhatsApp, diga o bairro e a ocasião — montamos seu presente de bom gosto pronto para entregar (hoje para pedidos confirmados até 14h em dias de atendimento).
+        </p>
+        <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Quero%20escolher%20um%20kit%20de%20presente%20pronto%20da%20Dom%20Duarte.%20A%20ocasi%C3%A3o%20%C3%A9%3A%20___%20%7C%20Meu%20bairro%20%C3%A9%3A"
+          target="_blank" rel="noopener noreferrer" class="btn-wa js-wa-link"
+          data-wa-kit="Atendimento Geral Presentes" data-wa-location="fecho_emocional">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 01-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.89 7c0 5.45-4.44 9.87-9.9 9.87zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+          </svg>
+          <span>Escolher meu presente no WhatsApp</span>
+        </a>
       </div>
     </section>
   </main>
 
-  <!-- 6. RODAPÉ CURTO -->
+  <!-- RODAPÉ CURTO -->
   <footer class="footer">
     <div class="container">
       <div class="footer-brand">Dom Duarte Atelier de Aromas</div>
       <div class="footer-tagline">Presentes de bom gosto, sem preocupação.</div>
       <div class="footer-links">
-        <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Vi%20os%20kits%20de%20presente%20da%20Dom%20Duarte%20e%20quero%20presentear.%20Meu%20bairro%20%C3%A9%3A"
+        <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Quero%20escolher%20um%20kit%20de%20presente%20pronto%20da%20Dom%20Duarte.%20A%20ocasi%C3%A3o%20%C3%A9%3A%20___%20%7C%20Meu%20bairro%20%C3%A9%3A"
           target="_blank" rel="noopener noreferrer" class="footer-link-pill js-wa-link"
           data-wa-kit="Atendimento Geral Presentes" data-wa-location="rodape">
           <span>WhatsApp (81) 92004-7133</span>
@@ -1324,10 +1543,10 @@
     </div>
   </footer>
 
-  <!-- BOTÃO FIXO DE WHATSAPP NO CELULAR (VISÍVEL SEM ROLAR ATÉ O FIM) -->
+  <!-- BOTÃO FIXO DE WHATSAPP NO CELULAR (SEMPRE CLICÁVEL, SEM COBRIR PREÇO NEM RODAPÉ) -->
   <div class="sticky-wa-bar" role="region" aria-label="Atendimento rápido pelo WhatsApp">
     <div class="sticky-wa-inner">
-      <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Vi%20os%20kits%20de%20presente%20da%20Dom%20Duarte%20e%20quero%20presentear.%20Meu%20bairro%20%C3%A9%3A"
+      <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Quero%20escolher%20um%20kit%20de%20presente%20pronto%20da%20Dom%20Duarte.%20A%20ocasi%C3%A3o%20%C3%A9%3A%20___%20%7C%20Meu%20bairro%20%C3%A9%3A"
         target="_blank" rel="noopener noreferrer" class="btn-wa sticky-wa-btn js-wa-link"
         data-wa-kit="Atendimento Geral Presentes" data-wa-location="botao_fixo_celular">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -1339,7 +1558,7 @@
     </div>
   </div>
 
-  <!-- LIGAÇÃO ÚNICA DE EVENTOS EM TODOS OS BOTÕES DE WHATSAPP -->
+  <!-- LIGAÇÃO ÚNICA DE EVENTOS (WHATSAPP + LEITURA SECUNDÁRIA SEM VIRAR CONVERSÃO PRIMÁRIA) -->
   <script>
     (function () {
       var links = document.querySelectorAll('.js-wa-link');
@@ -1353,6 +1572,33 @@
             });
           }
         });
+      }
+
+      // Evento secundário de leitura: clique no link discreto "Ver kits e preços"
+      var verKitsLinks = document.querySelectorAll('.js-ver-kits-link');
+      for (var j = 0; j < verKitsLinks.length; j++) {
+        verKitsLinks[j].addEventListener('click', function () {
+          if (window.ddPresentesTracking && typeof window.ddPresentesTracking.trackReadingEvent === 'function') {
+            window.ddPresentesTracking.trackReadingEvent('presentes_ver_kits', { cta_location: 'hero_link_kits' });
+          }
+        });
+      }
+
+      // Evento secundário de leitura: rolagem até a seção de kits (dispara 1x por sessão da página)
+      var kitsSection = document.getElementById('kits');
+      if (kitsSection && typeof IntersectionObserver === 'function') {
+        var obs = new IntersectionObserver(function (entries) {
+          for (var k = 0; k < entries.length; k++) {
+            if (entries[k].isIntersecting) {
+              if (window.ddPresentesTracking && typeof window.ddPresentesTracking.trackReadingEvent === 'function') {
+                window.ddPresentesTracking.trackReadingEvent('presentes_scroll_kits', { section: 'kits' }, 'scroll_kits');
+              }
+              obs.disconnect();
+              break;
+            }
+          }
+        }, { threshold: 0.2 });
+        obs.observe(kitsSection);
       }
     })();
   </script>
