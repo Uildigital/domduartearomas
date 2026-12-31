@@ -19,7 +19,7 @@ export const DEFAULT_LOJA_CONFIG = {
       usa_vela: true,
       usa_difusor: false,
       estoque_por_aroma: {
-        cha_branco: 0,
+        cha_branco: 8,
         bamboo: 8,
         lavanda: 8,
         vanilla: 8,
@@ -127,7 +127,7 @@ export const DEFAULT_LOJA_CONFIG = {
     }
   ],
   estoque_produtos_prontos: {
-    velas: { cha_branco: 0, bamboo: 8, lavanda: 8, vanilla: 8, capim_limao: 8 },
+    velas: { cha_branco: 8, bamboo: 8, lavanda: 8, vanilla: 8, capim_limao: 8 },
     difusores: { cha_branco: 10, bamboo: 10, lavanda: 10, vanilla: 8, capim_limao: 8 },
     home_spray: { cha_branco: 0, bamboo: 0, lavanda: 0, vanilla: 0, capim_limao: 0 },
     acendedor: 5
