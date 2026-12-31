@@ -4,10 +4,11 @@ import { verifySessionToken, extractSessionToken, applySecureCors } from './auth
 let metricasSchemaReady = false;
 
 export const ORIGENS_SUGERIDAS = [
+  'AD 07',
   'AD 08 Compra',
   'AD 09 Carrossel',
   'AD 10 Aniversário',
-  'AD 07',
+  'AD 11 Emocional',
   'Orgânico',
   'Outro'
 ];
