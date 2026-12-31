@@ -14,7 +14,7 @@ const DEFAULT_INSUMOS = [
   { nome: 'Kit 6 Varetas Fibra Preta', categoria: 'Insumo Difusor', unidade: 'kit', quantidade_atual: 25, estoque_minimo: 15, observacoes: '1 kit por difusor (mínimo 15 kits)' },
   { nome: 'Sacola Fosca 20x10x25cm c/ Alça', categoria: 'Embalagem', unidade: 'un', quantidade_atual: 10, estoque_minimo: 12, observacoes: 'Sacola oficial dos Kits Essenciais e Riviera (gatilho 12 un)' },
   { nome: 'Caixa Rígida Magnética Preta Yushima', categoria: 'Embalagem', unidade: 'un', quantidade_atual: 5, estoque_minimo: 2, observacoes: 'Kit Grand Luxo (mínimo 2 un)' },
-  { nome: 'Cartão Personalizado Cortesia', categoria: 'Embalagem', unidade: 'un', quantidade_atual: 50, estoque_minimo: 20, observacoes: 'Cartão em branco incluso em todos os kits' },
+  { nome: 'Cartão em Branco Cortesia', categoria: 'Embalagem', unidade: 'un', quantidade_atual: 50, estoque_minimo: 20, observacoes: 'Cartão em branco incluso em todos os kits' },
   { nome: 'Acendedor Elétrico de Plasma USB', categoria: 'Acessório', unidade: 'un', quantidade_atual: 5, estoque_minimo: 2, observacoes: 'Upsell / avulso (mínimo 2 un)' },
   { nome: 'Essência Lipossolúvel (Velas) — Chá Branco', categoria: 'Fragrância Vela', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 100, observacoes: 'Curva A — 16g/ml por vela (gatilho 100ml)' },
   { nome: 'Essência Lipossolúvel (Velas) — Bamboo', categoria: 'Fragrância Vela', unidade: 'ml', quantidade_atual: 100, estoque_minimo: 100, observacoes: 'Curva A — 16g/ml por vela (gatilho 100ml)' },

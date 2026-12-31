@@ -3,28 +3,28 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.domduarteatelier.com.br/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://www.domduarteatelier.com.br/assets/produtos/kit-essencial-vela.jpg</image:loc>
-      <image:title>Kit Essencial Vela na Sacola Cristal com Cartão Dom Duarte</image:title>
-      <image:caption>Vela aromática artesanal 160g pronta para presentear na sacola cristal com laço e cartão</image:caption>
+      <image:title>Kit Essencial Vela na Sacola Fosca Translúcida com Cartão Dom Duarte</image:title>
+      <image:caption>Vela aromática artesanal 160g pronta para presentear na sacola fosca translúcida com laço verde liso e cartão em branco</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.domduarteatelier.com.br/assets/produtos/kit-essencial-difusor.jpg</image:loc>
-      <image:title>Kit Essencial Difusor 200ml na Sacola Cristal com Cartão Dom Duarte</image:title>
-      <image:caption>Difusor de ambientes 200ml pronto para presentear na sacola cristal com laço e cartão</image:caption>
+      <image:title>Kit Essencial Difusor 200ml na Sacola Fosca Translúcida com Cartão Dom Duarte</image:title>
+      <image:caption>Difusor de ambientes 200ml pronto para presentear na sacola fosca translúcida com laço verde liso e cartão em branco</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.domduarteatelier.com.br/assets/produtos/kit-caixa-lavanda.jpg</image:loc>
       <image:title>Kit Grand Luxo Caixa Magnética Dom Duarte</image:title>
-      <image:caption>Vela Botânica 160g e Difusor de Ambientes 200ml em Caixa Cartonada com Laço</image:caption>
+      <image:caption>Vela Aromática 160g e Difusor de Ambientes 200ml em Caixa Rígida Magnética com Laço e Cartão em Branco</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.domduarteatelier.com.br/assets/produtos/kit-sacola-lavanda.jpg</image:loc>
-      <image:title>Kit Riviera Sacola Transparente com Alça de Couro Sintético</image:title>
-      <image:caption>Apresentação estilo boutique europeia para presentes especiais</image:caption>
+      <image:title>Kit Riviera na Sacola Fosca Translúcida com Alça de Couro Dom Duarte</image:title>
+      <image:caption>Presente de bom gosto pronto para entregar em Recife, Jaboatão e região</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.domduarteatelier.com.br/assets/produtos/vela-lavanda.jpg</image:loc>
@@ -43,26 +43,32 @@
     </image:image>
   </url>
   <url>
+    <loc>https://www.domduarteatelier.com.br/presentes.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://www.domduarteatelier.com.br/bio.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.domduarteatelier.com.br/termos-de-entrega.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.domduarteatelier.com.br/trocas-e-devolucoes.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.domduarteatelier.com.br/politica-de-privacidade.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>

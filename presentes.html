@@ -499,6 +499,39 @@
       transform: scale(0.985);
     }
 
+    .btn-wa.btn-wa-disabled {
+      background: #8B948C;
+      color: #F4F5F4;
+      box-shadow: none;
+      cursor: not-allowed;
+      pointer-events: auto;
+      opacity: 0.92;
+    }
+
+    .btn-wa.btn-wa-disabled:hover {
+      background: #8B948C;
+    }
+
+    .kit-card--oos {
+      opacity: 0.88;
+    }
+
+    .kit-badge-oos {
+      background: #7A2E2E;
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .scent-status-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #7A2E2E;
+      background: #FDF2F2;
+      border: 1px solid #F1C9C9;
+      border-radius: 999px;
+      padding: 2px 9px;
+    }
+
     .btn-ghost-gold {
       display: inline-flex;
       align-items: center;
@@ -1026,7 +1059,7 @@
 
         <div class="kits-grid">
           <!-- 1. KIT RIVIERA -->
-          <article class="kit-card kit-featured">
+          <article class="kit-card kit-featured" data-kit-id="kit_riviera">
             <div class="kit-media">
               <picture>
                 <source srcset="assets/produtos/kit-sacola-lavanda.webp" type="image/webp">
@@ -1034,7 +1067,7 @@
                   alt="Kit Riviera com vela 160g e difusor 200ml na sacola fosca com laço e cartão em branco — Dom Duarte Atelier de Aromas"
                   width="600" height="600" fetchpriority="high">
               </picture>
-              <span class="kit-badge kit-badge-free">Entrega grátis neste kit</span>
+              <span class="kit-badge kit-badge-free" data-kit-badge data-default-badge="Entrega grátis neste kit">Entrega grátis neste kit</span>
             </div>
             <div class="kit-body">
               <h3 class="kit-name">Kit Riviera</h3>
@@ -1042,8 +1075,8 @@
                 Vela aromática 160g + difusor de ambientes 200ml na mesma fragrância, montados na sacola com laço e
                 cartão em branco de cortesia.
               </p>
-              <div class="kit-scent-rec">
-                <span>Fragrância recomendada: <strong>Chá Branco Real</strong> ou <strong>Bamboo</strong></span>
+              <div class="kit-scent-rec" data-kit-scent-rec>
+                <span>Verificando fragrâncias disponíveis...</span>
               </div>
               <div class="kit-pricing">
                 <div class="kit-price-pix">
@@ -1054,19 +1087,20 @@
                 <div class="kit-free-shipping">✓ Entrega grátis neste kit</div>
               </div>
               <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Vi%20o%20Kit%20Riviera%20por%20R%24%20169%2C00%20no%20Pix%20e%20quero%20presentear.%20Meu%20bairro%20%C3%A9%3A"
-                target="_blank" rel="noopener noreferrer" class="btn-wa kit-cta js-wa-link" data-wa-kit="Kit Riviera"
-                data-wa-price="169.00" data-wa-location="card_kit_riviera">
+                target="_blank" rel="noopener noreferrer" class="btn-wa kit-cta js-wa-link btn-wa-disabled"
+                data-wa-kit="Kit Riviera" data-wa-price="169.00" data-wa-location="card_kit_riviera"
+                data-kit-cta data-default-label="Pedir Kit Riviera no WhatsApp" data-wa-blocked="true" aria-disabled="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path
                     d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 01-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.89 7c0 5.45-4.44 9.87-9.9 9.87zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
                 </svg>
-                <span>Pedir Kit Riviera no WhatsApp</span>
+                <span data-cta-label>Verificando estoque...</span>
               </a>
             </div>
           </article>
 
           <!-- 2. KIT ESSENCIAL VELA -->
-          <article class="kit-card">
+          <article class="kit-card" data-kit-id="kit_essencial_vela">
             <div class="kit-media">
               <picture>
                 <source srcset="assets/produtos/kit-essencial-vela.webp" type="image/webp">
@@ -1074,7 +1108,7 @@
                   alt="Kit Essencial Vela 160g na sacola fosca com laço e cartão em branco — Dom Duarte Atelier de Aromas"
                   width="800" height="840" loading="lazy">
               </picture>
-              <span class="kit-badge">Presente pronto até R$ 100</span>
+              <span class="kit-badge" data-kit-badge data-default-badge="Presente pronto até R$ 100">Presente pronto até R$ 100</span>
             </div>
             <div class="kit-body">
               <h3 class="kit-name">Kit Essencial Vela</h3>
@@ -1082,8 +1116,8 @@
                 Vela aromática artesanal 160g em cera vegetal de coco, pronta na sacola com laço e cartão em branco de
                 cortesia.
               </p>
-              <div class="kit-scent-rec">
-                <span>Fragrância recomendada: <strong>Chá Branco Real</strong> ou <strong>Bamboo</strong></span>
+              <div class="kit-scent-rec" data-kit-scent-rec>
+                <span>Verificando fragrâncias disponíveis...</span>
               </div>
               <div class="kit-pricing">
                 <div class="kit-price-pix">
@@ -1093,19 +1127,20 @@
                 <div class="kit-price-card">ou R$ 86,90 no cartão em até 3x</div>
               </div>
               <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Vi%20o%20Kit%20Essencial%20Vela%20por%20R%24%2081%2C90%20no%20Pix%20e%20quero%20presentear.%20Meu%20bairro%20%C3%A9%3A"
-                target="_blank" rel="noopener noreferrer" class="btn-wa kit-cta js-wa-link"
-                data-wa-kit="Kit Essencial Vela" data-wa-price="81.90" data-wa-location="card_kit_essencial_vela">
+                target="_blank" rel="noopener noreferrer" class="btn-wa kit-cta js-wa-link btn-wa-disabled"
+                data-wa-kit="Kit Essencial Vela" data-wa-price="81.90" data-wa-location="card_kit_essencial_vela"
+                data-kit-cta data-default-label="Pedir Kit Essencial Vela no WhatsApp" data-wa-blocked="true" aria-disabled="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path
                     d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 01-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.89 7c0 5.45-4.44 9.87-9.9 9.87zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
                 </svg>
-                <span>Pedir Kit Essencial Vela no WhatsApp</span>
+                <span data-cta-label>Verificando estoque...</span>
               </a>
             </div>
           </article>
 
           <!-- 3. KIT ESSENCIAL DIFUSOR -->
-          <article class="kit-card">
+          <article class="kit-card" data-kit-id="kit_essencial_difusor">
             <div class="kit-media">
               <picture>
                 <source srcset="assets/produtos/kit-essencial-difusor.webp" type="image/webp">
@@ -1113,7 +1148,7 @@
                   alt="Kit Essencial Difusor 200ml na sacola fosca com laço e cartão em branco — Dom Duarte Atelier de Aromas"
                   width="800" height="840" loading="lazy">
               </picture>
-              <span class="kit-badge">Presente pronto até R$ 100</span>
+              <span class="kit-badge" data-kit-badge data-default-badge="Presente pronto até R$ 100">Presente pronto até R$ 100</span>
             </div>
             <div class="kit-body">
               <h3 class="kit-name">Kit Essencial Difusor</h3>
@@ -1121,8 +1156,8 @@
                 Difusor de ambientes 200ml em vidro com 6 varetas pretas, pronto na sacola com laço e cartão em branco
                 de cortesia.
               </p>
-              <div class="kit-scent-rec">
-                <span>Fragrância recomendada: <strong>Chá Branco Real</strong> ou <strong>Bamboo</strong></span>
+              <div class="kit-scent-rec" data-kit-scent-rec>
+                <span>Verificando fragrâncias disponíveis...</span>
               </div>
               <div class="kit-pricing">
                 <div class="kit-price-pix">
@@ -1132,20 +1167,21 @@
                 <div class="kit-price-card">ou R$ 96,90 no cartão em até 3x</div>
               </div>
               <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Vi%20o%20Kit%20Essencial%20Difusor%20por%20R%24%2091%2C90%20no%20Pix%20e%20quero%20presentear.%20Meu%20bairro%20%C3%A9%3A"
-                target="_blank" rel="noopener noreferrer" class="btn-wa kit-cta js-wa-link"
+                target="_blank" rel="noopener noreferrer" class="btn-wa kit-cta js-wa-link btn-wa-disabled"
                 data-wa-kit="Kit Essencial Difusor" data-wa-price="91.90"
-                data-wa-location="card_kit_essencial_difusor">
+                data-wa-location="card_kit_essencial_difusor"
+                data-kit-cta data-default-label="Pedir Kit Essencial Difusor no WhatsApp" data-wa-blocked="true" aria-disabled="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path
                     d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 01-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.89 7c0 5.45-4.44 9.87-9.9 9.87zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
                 </svg>
-                <span>Pedir Kit Essencial Difusor no WhatsApp</span>
+                <span data-cta-label>Verificando estoque...</span>
               </a>
             </div>
           </article>
 
           <!-- 4. KIT GRAND LUXO -->
-          <article class="kit-card kit-featured">
+          <article class="kit-card kit-featured" data-kit-id="kit_grand_luxo">
             <div class="kit-media">
               <picture>
                 <source srcset="assets/produtos/kit-grand-luxo-vanilla-caixa-aberta.webp" type="image/webp">
@@ -1153,7 +1189,7 @@
                   alt="Kit Grand Luxo com vela 160g e difusor 200ml em caixa rígida magnética com laço e cartão em branco — Dom Duarte Atelier de Aromas"
                   width="600" height="600" loading="lazy">
               </picture>
-              <span class="kit-badge kit-badge-free">Entrega grátis neste kit</span>
+              <span class="kit-badge kit-badge-free" data-kit-badge data-default-badge="Entrega grátis neste kit">Entrega grátis neste kit</span>
             </div>
             <div class="kit-body">
               <h3 class="kit-name">Kit Grand Luxo</h3>
@@ -1161,8 +1197,8 @@
                 Vela aromática 160g + difusor de ambientes 200ml em caixa rígida magnética com laço de cetim e cartão
                 em branco de cortesia.
               </p>
-              <div class="kit-scent-rec">
-                <span>Fragrância recomendada: <strong>Chá Branco Real</strong> ou <strong>Bamboo</strong></span>
+              <div class="kit-scent-rec" data-kit-scent-rec>
+                <span>Verificando fragrâncias disponíveis...</span>
               </div>
               <div class="kit-pricing">
                 <div class="kit-price-pix">
@@ -1173,13 +1209,14 @@
                 <div class="kit-free-shipping">✓ Entrega grátis neste kit</div>
               </div>
               <a href="https://wa.me/5581920047133?text=Ol%C3%A1!%20Vi%20o%20Kit%20Grand%20Luxo%20por%20R%24%20219%2C00%20no%20Pix%20e%20quero%20presentear.%20Meu%20bairro%20%C3%A9%3A"
-                target="_blank" rel="noopener noreferrer" class="btn-wa kit-cta js-wa-link" data-wa-kit="Kit Grand Luxo"
-                data-wa-price="219.00" data-wa-location="card_kit_grand_luxo">
+                target="_blank" rel="noopener noreferrer" class="btn-wa kit-cta js-wa-link btn-wa-disabled"
+                data-wa-kit="Kit Grand Luxo" data-wa-price="219.00" data-wa-location="card_kit_grand_luxo"
+                data-kit-cta data-default-label="Pedir Kit Grand Luxo no WhatsApp" data-wa-blocked="true" aria-disabled="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path
                     d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 01-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.89 7c0 5.45-4.44 9.87-9.9 9.87zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
                 </svg>
-                <span>Pedir Kit Grand Luxo no WhatsApp</span>
+                <span data-cta-label>Verificando estoque...</span>
               </a>
             </div>
           </article>
@@ -1234,39 +1271,42 @@
         </div>
 
         <div class="scents-grid">
-          <div class="scent-card scent-champion">
+          <div class="scent-card scent-champion" data-scent-key="cha_branco">
             <div class="scent-head">
               <h3 class="scent-name">Chá Branco Real</h3>
-              <span class="scent-champ-badge">★ Campeã para presente</span>
+              <span class="scent-champ-badge" data-scent-badge>★ Campeã para presente</span>
             </div>
             <p class="scent-note">Floral cítrico leve e elegante, inspirado em hotéis boutique. Escolha segura para quem quer acertar.</p>
           </div>
 
-          <div class="scent-card scent-champion">
+          <div class="scent-card scent-champion" data-scent-key="bamboo">
             <div class="scent-head">
               <h3 class="scent-name">Bamboo</h3>
-              <span class="scent-champ-badge">★ Campeã para presente</span>
+              <span class="scent-champ-badge" data-scent-badge>★ Campeã para presente</span>
             </div>
             <p class="scent-note">Fresco, verde e limpo, com sensação de casa arrumada e acolhedora o dia inteiro.</p>
           </div>
 
-          <div class="scent-card">
+          <div class="scent-card" data-scent-key="lavanda">
             <div class="scent-head">
               <h3 class="scent-name">Lavanda Francesa</h3>
+              <span class="scent-status-tag" data-scent-badge style="display:none;"></span>
             </div>
             <p class="scent-note">Floral suave e clássico, delicado para quartos, salas e momentos de descanso.</p>
           </div>
 
-          <div class="scent-card">
+          <div class="scent-card" data-scent-key="vanilla">
             <div class="scent-head">
               <h3 class="scent-name">Vanilla Bourbon</h3>
+              <span class="scent-status-tag" data-scent-badge style="display:none;"></span>
             </div>
             <p class="scent-note">Adocicado na medida certa, quente e envolvente — presença marcante sem pesar.</p>
           </div>
 
-          <div class="scent-card">
+          <div class="scent-card" data-scent-key="capim_limao">
             <div class="scent-head">
               <h3 class="scent-name">Capim-Limão</h3>
+              <span class="scent-status-tag" data-scent-badge style="display:none;"></span>
             </div>
             <p class="scent-note">Cítrico fresco e vibrante, leve e natural para deixar o ambiente convidativo.</p>
           </div>
@@ -1339,12 +1379,179 @@
     </div>
   </div>
 
-  <!-- LIGAÇÃO ÚNICA DE EVENTOS EM TODOS OS BOTÕES DE WHATSAPP -->
+  <!-- LIGAÇÃO ÚNICA DE EVENTOS + SINCRONIZAÇÃO DE ESTOQUE VIA /api/loja (FONTE ÚNICA NEON) -->
   <script>
     (function () {
+      var SCENT_ORDER = [
+        { key: 'cha_branco', label: 'Chá Branco Real' },
+        { key: 'bamboo', label: 'Bamboo' },
+        { key: 'lavanda', label: 'Lavanda Francesa' },
+        { key: 'vanilla', label: 'Vanilla Bourbon' },
+        { key: 'capim_limao', label: 'Capim-Limão' }
+      ];
+
+      var stockStatus = 'loading'; // 'loading' | 'synced' | 'error'
+
+      function setKitSyncFallback(isError) {
+        stockStatus = isError ? 'error' : 'loading';
+        var cards = document.querySelectorAll('.kit-card[data-kit-id]');
+        for (var i = 0; i < cards.length; i++) {
+          var card = cards[i];
+          var recEl = card.querySelector('[data-kit-scent-rec]');
+          var ctaEl = card.querySelector('[data-kit-cta]');
+          var labelEl = ctaEl ? ctaEl.querySelector('[data-cta-label]') : null;
+          if (recEl) {
+            recEl.innerHTML = isError
+              ? '<span>Estoque indisponível para sincronização no momento — consulte pelo WhatsApp.</span>'
+              : '<span>Verificando fragrâncias disponíveis...</span>';
+          }
+          if (ctaEl) {
+            ctaEl.classList.add('btn-wa-disabled');
+            ctaEl.setAttribute('data-wa-blocked', 'true');
+            ctaEl.setAttribute('aria-disabled', 'true');
+          }
+          if (labelEl) {
+            labelEl.textContent = isError ? 'Estoque indisponível no momento' : 'Verificando estoque...';
+          }
+        }
+      }
+
+      function applyPresentesStockFromApi(apiPayload) {
+        var isSynced = Boolean(
+          apiPayload &&
+          apiPayload.success &&
+          apiPayload.config &&
+          apiPayload.source === 'database' &&
+          apiPayload.estoque_sincronizado !== false
+        );
+        if (!isSynced) {
+          setKitSyncFallback(true);
+          return { synced: false };
+        }
+
+        stockStatus = 'synced';
+        var cfg = apiPayload.config;
+        var est = cfg.estoque_produtos_prontos || {};
+        var velas = est.velas || {};
+        var difusores = est.difusores || {};
+        var produtos = Array.isArray(cfg.produtos) ? cfg.produtos : [];
+        var byId = {};
+        for (var p = 0; p < produtos.length; p++) {
+          if (produtos[p] && produtos[p].id) byId[produtos[p].id] = produtos[p];
+        }
+
+        var cards = document.querySelectorAll('.kit-card[data-kit-id]');
+        for (var i = 0; i < cards.length; i++) {
+          var card = cards[i];
+          var kitId = card.getAttribute('data-kit-id');
+          var prod = byId[kitId] || {};
+          var isPaused = prod.ativo === false;
+          var needsCandle = kitId === 'kit_riviera' || kitId === 'kit_grand_luxo' || kitId === 'kit_essencial_vela';
+          var needsDifusor = kitId === 'kit_riviera' || kitId === 'kit_grand_luxo' || kitId === 'kit_essencial_difusor';
+
+          var available = [];
+          for (var s = 0; s < SCENT_ORDER.length; s++) {
+            var scent = SCENT_ORDER[s];
+            var okCandle = !needsCandle || Number(velas[scent.key] || 0) > 0;
+            var okDifusor = !needsDifusor || Number(difusores[scent.key] || 0) > 0;
+            if (okCandle && okDifusor) available.push(scent.label);
+          }
+
+          var isOos = isPaused || available.length === 0;
+          var badgeEl = card.querySelector('[data-kit-badge]');
+          var recEl = card.querySelector('[data-kit-scent-rec]');
+          var ctaEl = card.querySelector('[data-kit-cta]');
+          var labelEl = ctaEl ? ctaEl.querySelector('[data-cta-label]') : null;
+
+          card.classList.toggle('kit-card--oos', isOos);
+          if (badgeEl) {
+            badgeEl.classList.toggle('kit-badge-oos', isOos);
+            badgeEl.textContent = isOos
+              ? (isPaused ? 'Indisponível' : 'Esgotado temporariamente')
+              : (badgeEl.getAttribute('data-default-badge') || badgeEl.textContent);
+          }
+
+          if (recEl) {
+            if (isOos) {
+              recEl.innerHTML = '<span><strong>Esgotado temporariamente</strong> no estoque atual.</span>';
+            } else {
+              var top2 = available.slice(0, 2).map(function (name) { return '<strong>' + name + '</strong>'; }).join(' ou ');
+              recEl.innerHTML = '<span>Fragrância disponível recomendada: ' + top2 + '</span>';
+            }
+          }
+
+          if (ctaEl) {
+            ctaEl.classList.toggle('btn-wa-disabled', isOos);
+            ctaEl.setAttribute('data-wa-blocked', isOos ? 'true' : 'false');
+            ctaEl.setAttribute('aria-disabled', isOos ? 'true' : 'false');
+          }
+          if (labelEl) {
+            labelEl.textContent = isOos
+              ? (isPaused ? 'Indisponível no momento' : 'Esgotado temporariamente')
+              : (ctaEl.getAttribute('data-default-label') || 'Pedir no WhatsApp');
+          }
+        }
+
+        // Atualiza status na seção de fragrâncias conforme estoque real do banco
+        var scentCards = document.querySelectorAll('.scent-card[data-scent-key]');
+        for (var j = 0; j < scentCards.length; j++) {
+          var sCard = scentCards[j];
+          var key = sCard.getAttribute('data-scent-key');
+          var badge = sCard.querySelector('[data-scent-badge]');
+          var vQtd = Number(velas[key] || 0);
+          var dQtd = Number(difusores[key] || 0);
+          if (!badge) continue;
+          if (vQtd <= 0 && dQtd <= 0) {
+            badge.className = 'scent-status-tag';
+            badge.textContent = 'Esgotada temporariamente';
+            badge.style.display = 'inline-block';
+          } else if (vQtd <= 0 && dQtd > 0) {
+            badge.className = 'scent-status-tag';
+            badge.textContent = 'Disponível no difusor (vela em reposição)';
+            badge.style.display = 'inline-block';
+          } else if (vQtd > 0 && dQtd <= 0) {
+            badge.className = 'scent-status-tag';
+            badge.textContent = 'Disponível na vela (difusor em reposição)';
+            badge.style.display = 'inline-block';
+          } else if (key === 'cha_branco' || key === 'bamboo') {
+            badge.className = 'scent-champ-badge';
+            badge.textContent = '★ Campeã para presente';
+            badge.style.display = 'inline-block';
+          } else {
+            badge.style.display = 'none';
+          }
+        }
+
+        return { synced: true };
+      }
+
+      function syncPresentesStockNow() {
+        setKitSyncFallback(false);
+        if (typeof fetch !== 'function') {
+          setKitSyncFallback(true);
+          return Promise.resolve({ synced: false });
+        }
+        return fetch('/api/loja', { cache: 'no-store' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            return applyPresentesStockFromApi(data);
+          })
+          .catch(function () {
+            setKitSyncFallback(true);
+            return { synced: false };
+          });
+      }
+
       var links = document.querySelectorAll('.js-wa-link');
       for (var i = 0; i < links.length; i++) {
-        links[i].addEventListener('click', function () {
+        links[i].addEventListener('click', function (ev) {
+          if (this.getAttribute('data-wa-blocked') === 'true') {
+            if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+            return;
+          }
           if (window.ddPresentesTracking && typeof window.ddPresentesTracking.trackWhatsAppClick === 'function') {
             window.ddPresentesTracking.trackWhatsAppClick({
               kit: this.getAttribute('data-wa-kit'),
@@ -1354,6 +1561,14 @@
           }
         });
       }
+
+      window.ddPresentesStock = {
+        getStatus: function () { return stockStatus; },
+        applyFromApiResponse: applyPresentesStockFromApi,
+        syncNow: syncPresentesStockNow
+      };
+
+      syncPresentesStockNow();
     })();
   </script>
 </body>

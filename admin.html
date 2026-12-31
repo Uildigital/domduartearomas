@@ -1631,8 +1631,8 @@
         </div>
 
         <div class="form-group">
-          <label>Mensagem do Cartão Personalizado (Cortesia):</label>
-          <textarea id="manDedicatoria" class="form-control" rows="2" placeholder="Deixe em branco se não houver"></textarea>
+          <label>Observação do Cartão em Branco (Cortesia):</label>
+          <textarea id="manDedicatoria" class="form-control" rows="2" placeholder="Cartão segue em branco para o cliente escrever; preencha só se houver observação"></textarea>
         </div>
 
         <div class="form-group">
@@ -3886,7 +3886,7 @@
 
       let text = `${w.saudacao_inicial || ""}\n\n*Pedido:* DD-000099\n\n*Meu pedido:*\n`;
       if (isKit) {
-        text += `• Produto: Kit Riviera (Sacola Cristal com Alça de Couro Sintético + Vela + Difusor)\n`;
+        text += `• Produto: Kit Riviera (Sacola Fosca Translúcida com Alça de Couro + Vela + Difusor)\n`;
         text += `  Fragrância: Lavanda Francesa\n`;
         text += `  Apresentação: ${w.apresentacao_kit || ""}\n`;
       } else {
@@ -3900,7 +3900,7 @@
       text += `• Total no cartão: ${fmtBRL(card)} (em até ${parc}x sem juros de ${fmtBRL(card / parc)})\n\n`;
       text += `*Informações para entrega:*\n• Bairro:\n• Data desejada:\n• Forma de pagamento (Pix / Cartão):\n`;
       if (isKit) {
-        text += `• Cartão personalizado de presente (cortesia do kit): Sim\n• Mensagem do cartão: "Feliz aniversário!"\n`;
+        text += `• Cartão de presente (cortesia do kit): Incluso em branco para você escrever sua mensagem\n`;
       } else {
         text += `• Embalagem: ${w.rodape_embalagem_avulso || ""}\n`;
       }
