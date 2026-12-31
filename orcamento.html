@@ -659,7 +659,7 @@
         <button class="btn-preset" id="tabProd_home_spray" onclick="switchProduct('home_spray')">Home Spray 115ml</button>
         <button class="btn-preset" id="tabProd_kit_essencial_vela" onclick="switchProduct('kit_essencial_vela')">Kit Essencial Vela</button>
         <button class="btn-preset" id="tabProd_kit_essencial_difusor" onclick="switchProduct('kit_essencial_difusor')">Kit Essencial Difusor</button>
-        <button class="btn-preset" id="tabProd_kit_sacola" onclick="switchProduct('kit_sacola')">Kit Riviera (Sacola Cristal)</button>
+        <button class="btn-preset" id="tabProd_kit_sacola" onclick="switchProduct('kit_sacola')">Kit Riviera (Sacola Fosca)</button>
         <button class="btn-preset" id="tabProd_kit_caixa" onclick="switchProduct('kit_caixa')">Kit Grand Luxo (Caixa Rígida)</button>
       </div>
 
@@ -1493,7 +1493,7 @@
                 <td style="text-align: right; color: var(--color-success); font-weight: 700;" id="planMC_essencial_difusor">R$ 0,00</td>
               </tr>
               <tr>
-                <td><strong>Kit Riviera (Sacola Cristal)</strong></td>
+                <td><strong>Kit Riviera (Sacola Fosca)</strong></td>
                 <td style="text-align: right;" id="planPm_riviera">R$ 0,00</td>
                 <td><input type="number" id="planQtd_riviera" class="form-input" style="width: 80px; text-align: center;" min="0" oninput="handlePlanEdit('kit_sacola', 'qtd', this.value)"></td>
                 <td><input type="number" id="planPix_riviera" class="form-input" style="width: 80px; text-align: center;" min="0" max="100" oninput="handlePlanEdit('kit_sacola', 'pix', this.value)"></td>
@@ -1717,8 +1717,8 @@
       { id: "varetas", nome: "Kit 6 Varetas Fibra Preta Condutora", categoria: "Acessório", fornecedor: "Mercado Livre", qtd: 50, unidade: "kit", precoCompra: 125.00, frete: 0, perda: 0, usoVela: 0, usoDifusor: 1, usoHomeSpray: 0, usoKitEssencialVela: 0, usoKitEssencialDifusor: 1, usoKitSacola: 1, usoKitCaixa: 1, ativo: true },
       { id: "rotulos", nome: "Rótulos Vinil Bopp Premium (Frente+Verso)", categoria: "Rótulo", fornecedor: "Gráfica Especializada", qtd: 100, unidade: "par", precoCompra: 160.00, frete: 0, perda: 1, usoVela: 1, usoDifusor: 1, usoHomeSpray: 1, usoKitEssencialVela: 1, usoKitEssencialDifusor: 1, usoKitSacola: 2, usoKitCaixa: 2, ativo: true },
       { id: "caixa_magn", nome: "Caixa Cartonada Rígida Yushima c/ Laço", categoria: "Embalagem Kit", fornecedor: "Fabricante", qtd: 20, unidade: "un", precoCompra: 660.00, frete: 0, perda: 0, usoVela: 0, usoDifusor: 0, usoHomeSpray: 0, usoKitEssencialVela: 0, usoKitEssencialDifusor: 0, usoKitSacola: 0, usoKitCaixa: 1, ativo: true },
-      { id: "sacola_couro", nome: "Sacola PVC Cristal c/ Alça de Couro Sintético", categoria: "Embalagem Kit", fornecedor: "Mercado Livre (Lote 06/12)", qtd: 30, unidade: "un", precoCompra: 303.71, frete: 0, perda: 0, usoVela: 0, usoDifusor: 0, usoHomeSpray: 0, usoKitEssencialVela: 1, usoKitEssencialDifusor: 1, usoKitSacola: 1, usoKitCaixa: 0, ativo: true },
-      { id: "cartao_dedic", nome: "Cartão Especial e Dedicatória Manuscrita", categoria: "Acessório", fornecedor: "Atelier", qtd: 100, unidade: "un", precoCompra: 120.00, frete: 0, perda: 0, usoVela: 0, usoDifusor: 0, usoHomeSpray: 0, usoKitEssencialVela: 1, usoKitEssencialDifusor: 1, usoKitSacola: 1, usoKitCaixa: 1, ativo: true },
+      { id: "sacola_couro", nome: "Sacola Fosca Translúcida c/ Alça de Couro", categoria: "Embalagem Kit", fornecedor: "Mercado Livre (Lote 06/12)", qtd: 30, unidade: "un", precoCompra: 303.71, frete: 0, perda: 0, usoVela: 0, usoDifusor: 0, usoHomeSpray: 0, usoKitEssencialVela: 1, usoKitEssencialDifusor: 1, usoKitSacola: 1, usoKitCaixa: 0, ativo: true },
+      { id: "cartao_dedic", nome: "Cartão em Branco para Mensagem (Cortesia)", categoria: "Acessório", fornecedor: "Atelier", qtd: 100, unidade: "un", precoCompra: 120.00, frete: 0, perda: 0, usoVela: 0, usoDifusor: 0, usoHomeSpray: 0, usoKitEssencialVela: 1, usoKitEssencialDifusor: 1, usoKitSacola: 1, usoKitCaixa: 1, ativo: true },
       { id: "acendedor_usb", nome: "Acendedor Elétrico de Plasma USB (Revenda/Upsell)", categoria: "Acessório", fornecedor: "Mercado Livre", qtd: 5, unidade: "un", precoCompra: 50.99, frete: 12.99, perda: 0, usoVela: 0, usoDifusor: 0, usoHomeSpray: 0, usoKitEssencialVela: 0, usoKitEssencialDifusor: 0, usoKitSacola: 0, usoKitCaixa: 0, ativo: true }
     ];
 
@@ -2815,9 +2815,9 @@
         vela: "Parâmetros da Vela Aromática 160g",
         difusor: "Parâmetros do Difusor de Ambientes 200ml",
         home_spray: "Parâmetros do Home Spray 115ml (Vidro c/ Válvula Dourada)",
-        kit_essencial_vela: "Parâmetros do Kit Essencial Vela (Sacola Cristal + Cartão)",
-        kit_essencial_difusor: "Parâmetros do Kit Essencial Difusor (Sacola Cristal + Cartão)",
-        kit_sacola: "Parâmetros do Kit Riviera (Sacola Cristal)",
+        kit_essencial_vela: "Parâmetros do Kit Essencial Vela (Sacola Fosca + Cartão)",
+        kit_essencial_difusor: "Parâmetros do Kit Essencial Difusor (Sacola Fosca + Cartão)",
+        kit_sacola: "Parâmetros do Kit Riviera (Sacola Fosca)",
         kit_caixa: "Parâmetros do Kit Grand Luxo (Caixa Rígida)"
       };
       document.getElementById('titleParametros').textContent = titles[prodKey];
@@ -3616,7 +3616,7 @@
           { key: 'home_spray', nome: 'Home Spray 115ml' },
           { key: 'kit_essencial_vela', nome: 'Kit Essencial Vela' },
           { key: 'kit_essencial_difusor', nome: 'Kit Essencial Difusor' },
-          { key: 'kit_sacola', nome: 'Kit Riviera (Sacola Cristal)' },
+          { key: 'kit_sacola', nome: 'Kit Riviera (Sacola Fosca)' },
           { key: 'kit_caixa', nome: 'Kit Grand Luxo (Caixa Rigida)' }
         ];
 
@@ -3667,7 +3667,7 @@
           { k: 'home_spray', n: 'Home Spray 115ml' },
           { k: 'kit_essencial_vela', n: 'Kit Essencial Vela' },
           { k: 'kit_essencial_difusor', n: 'Kit Essencial Difusor' },
-          { k: 'kit_sacola', n: 'Kit Riviera (Sacola Cristal)' },
+          { k: 'kit_sacola', n: 'Kit Riviera (Sacola Fosca)' },
           { k: 'kit_caixa', n: 'Kit Grand Luxo (Caixa Rigida)' }
         ];
         keys.forEach(item => {
