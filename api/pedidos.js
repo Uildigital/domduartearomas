@@ -1027,18 +1027,28 @@ export default async function handler(req, res) {
         return res.status(400).json({ success: false, error: 'A lista de produtos é obrigatória.' });
       }
 
-      // Carrega configuração dinâmica da loja (preços Pix/Cartão + estoque pronto) com fallback seguro
+      // Carrega configuração dinâmica da loja (fonte única de verdade: loja_config no Neon)
       let liveLojaConfig = DEFAULT_LOJA_CONFIG;
+      let estoqueSincronizado = false;
       try {
         const loaded = await loadLojaConfigFromDb(sql);
-        if (loaded && loaded.config) liveLojaConfig = loaded.config;
+        if (loaded && loaded.config) {
+          liveLojaConfig = loaded.config;
+          estoqueSincronizado = loaded.estoque_sincronizado === true;
+        }
       } catch (lojaErr) {
-        console.warn('Aviso: usando configuração padrão da loja no pedido:', lojaErr.message);
+        console.warn('Aviso: falha ao carregar loja_config do Neon no pedido:', lojaErr.message);
       }
       const dynamicPricing = buildDynamicPricingTable(liveLojaConfig);
 
-      // Bloqueio dinâmico de itens esgotados/pausados em pedidos públicos do site
+      // Bloqueio fail-closed em pedidos públicos do site: nunca libera venda sem estoque confirmado no banco
       if (origem !== 'manual_whatsapp') {
+        if (!estoqueSincronizado) {
+          return res.status(503).json({
+            success: false,
+            error: 'Estoque indisponível para confirmação no momento. Tente novamente ou consulte pelo WhatsApp.'
+          });
+        }
         for (const item of itens) {
           const erroDisp = checkItemAvailabilityServer(item, liveLojaConfig);
           if (erroDisp) {

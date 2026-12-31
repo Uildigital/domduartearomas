@@ -19,11 +19,11 @@ export const DEFAULT_LOJA_CONFIG = {
       usa_vela: true,
       usa_difusor: false,
       estoque_por_aroma: {
-        cha_branco: 8,
-        bamboo: 8,
-        lavanda: 8,
-        vanilla: 8,
-        capim_limao: 8
+        cha_branco: 0,
+        bamboo: 0,
+        lavanda: 0,
+        vanilla: 0,
+        capim_limao: 0
       }
     },
     {
@@ -38,11 +38,11 @@ export const DEFAULT_LOJA_CONFIG = {
       usa_vela: false,
       usa_difusor: true,
       estoque_por_aroma: {
-        cha_branco: 10,
-        bamboo: 10,
-        lavanda: 10,
-        vanilla: 8,
-        capim_limao: 8
+        cha_branco: 0,
+        bamboo: 0,
+        lavanda: 0,
+        vanilla: 0,
+        capim_limao: 0
       }
     },
     {
@@ -123,14 +123,15 @@ export const DEFAULT_LOJA_CONFIG = {
       ativo: true,
       usa_vela: false,
       usa_difusor: false,
-      estoque_geral: 5
+      estoque_geral: 0
     }
   ],
+  // Padrão de emergência neutro e seguro: estoque 0 até confirmação do banco Neon (loja_config)
   estoque_produtos_prontos: {
-    velas: { cha_branco: 8, bamboo: 8, lavanda: 8, vanilla: 8, capim_limao: 8 },
-    difusores: { cha_branco: 10, bamboo: 10, lavanda: 10, vanilla: 8, capim_limao: 8 },
+    velas: { cha_branco: 0, bamboo: 0, lavanda: 0, vanilla: 0, capim_limao: 0 },
+    difusores: { cha_branco: 0, bamboo: 0, lavanda: 0, vanilla: 0, capim_limao: 0 },
     home_spray: { cha_branco: 0, bamboo: 0, lavanda: 0, vanilla: 0, capim_limao: 0 },
-    acendedor: 5
+    acendedor: 0
   },
   estoque_minimo_produtos_prontos: {
     velas: { cha_branco: 4, bamboo: 3, lavanda: 2, vanilla: 2, capim_limao: 1 },
@@ -351,12 +352,18 @@ export async function loadLojaConfigFromDb(sql) {
   await ensureLojaSchema(sql);
   const rows = await sql`SELECT dados, updated_at FROM loja_config WHERE id = 'storefront_v1' LIMIT 1;`;
   if (rows.length === 0) {
-    return { config: DEFAULT_LOJA_CONFIG, updated_at: null, source: 'default' };
+    return {
+      config: DEFAULT_LOJA_CONFIG,
+      updated_at: null,
+      source: 'default',
+      estoque_sincronizado: false
+    };
   }
   return {
     config: normalizeLojaConfig(rows[0].dados),
     updated_at: rows[0].updated_at,
-    source: 'database'
+    source: 'database',
+    estoque_sincronizado: true
   };
 }
 
@@ -374,7 +381,14 @@ export default async function handler(req, res) {
 
   if (!databaseUrl) {
     if (req.method === 'GET') {
-      return res.status(200).json({ success: true, config: DEFAULT_LOJA_CONFIG, source: 'fallback_no_db' });
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+      return res.status(503).json({
+        success: false,
+        source: 'fallback_no_db',
+        estoque_sincronizado: false,
+        error: 'Estoque indisponível no momento (banco de dados não configurado).',
+        config: DEFAULT_LOJA_CONFIG
+      });
     }
     return res.status(500).json({ success: false, error: 'Configuração de banco de dados indisponível no servidor.' });
   }
@@ -385,10 +399,11 @@ export default async function handler(req, res) {
     // GET público para a vitrine carregar preços, disponibilidade, upsell/downsell e textos WhatsApp
     if (req.method === 'GET') {
       res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
-      const { config, updated_at, source } = await loadLojaConfigFromDb(sql);
+      const { config, updated_at, source, estoque_sincronizado } = await loadLojaConfigFromDb(sql);
       return res.status(200).json({
         success: true,
         source,
+        estoque_sincronizado,
         updated_at,
         config
       });

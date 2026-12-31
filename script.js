@@ -32,11 +32,12 @@ let LOJA_CONFIG = {
     { id: "kit_grand_luxo", chave: "Kit Grand Luxo", nome: "Kit Grand Luxo", preco_pix: 219.00, preco_cartao: 229.00, parcelas: 3, ativo: true },
     { id: "acendedor_usb", chave: "Acendedor Elétrico de Plasma", nome: "Acendedor Elétrico de Plasma USB", preco_pix: 39.90, preco_cartao: 44.90, parcelas: 3, ativo: true }
   ],
+  // Padrão de emergência neutro e seguro: estoque 0 até confirmação do banco Neon (/api/loja)
   estoque_produtos_prontos: {
-    velas: { cha_branco: 8, bamboo: 8, lavanda: 8, vanilla: 8, capim_limao: 8 },
-    difusores: { cha_branco: 10, bamboo: 10, lavanda: 10, vanilla: 8, capim_limao: 8 },
+    velas: { cha_branco: 0, bamboo: 0, lavanda: 0, vanilla: 0, capim_limao: 0 },
+    difusores: { cha_branco: 0, bamboo: 0, lavanda: 0, vanilla: 0, capim_limao: 0 },
     home_spray: { cha_branco: 0, bamboo: 0, lavanda: 0, vanilla: 0, capim_limao: 0 },
-    acendedor: 5
+    acendedor: 0
   },
   ofertas: {
     upsell_acendedor: {
@@ -79,10 +80,12 @@ let LOJA_CONFIG = {
   }
 };
 
-// Controles dinâmicos de estoque e pausa sincronizados pelo /api/loja
-const OUT_OF_STOCK_CANDLE_SCENTS = new Set();
-const OUT_OF_STOCK_DIFUSOR_SCENTS = new Set();
-let OUT_OF_STOCK_ACENDEDOR = false;
+// Controles dinâmicos de estoque e pausa sincronizados exclusivamente pelo /api/loja (Neon)
+// Fail-closed: inicia em "loading" (sem liberar venda com número inventado até confirmar no banco)
+let ESTOQUE_SYNC_STATUS = "loading"; // "loading" | "synced" | "error"
+const OUT_OF_STOCK_CANDLE_SCENTS = new Set(["cha_branco", "bamboo", "lavanda", "vanilla", "capim_limao"]);
+const OUT_OF_STOCK_DIFUSOR_SCENTS = new Set(["cha_branco", "bamboo", "lavanda", "vanilla", "capim_limao"]);
+let OUT_OF_STOCK_ACENDEDOR = true;
 const PAUSED_PRODUCT_IDS = new Set(["home_spray_115ml"]);
 let recentlyRemovedKit = false;
 
@@ -153,6 +156,9 @@ function getKitProductIdFromType(kitType) {
 }
 
 function isProductOutOfStock(title, scent) {
+  if (ESTOQUE_SYNC_STATUS !== "synced") {
+    return true;
+  }
   const t = String(title || "");
   const sKey = getScentKeyFromName(String(scent || t));
 
@@ -183,16 +189,97 @@ function isProductOutOfStock(title, scent) {
   return false;
 }
 
+function applyStockSyncFallbackState(mode) {
+  ESTOQUE_SYNC_STATUS = mode === "error" ? "error" : "loading";
+  const isError = ESTOQUE_SYNC_STATUS === "error";
+  const btnText = isError ? "Estoque indisponível no momento" : "Verificando estoque...";
+  const alertText = isError
+    ? `<i class="fas fa-exclamation-triangle"></i> <strong>Estoque indisponível para sincronização no momento.</strong> Fale conosco pelo WhatsApp para confirmar disponibilidade.`
+    : "";
+
+  document.querySelectorAll("[data-product-box][data-kit-type]").forEach(box => {
+    const addBtn = box.querySelector("button.btn-primary");
+    if (addBtn) {
+      if (!addBtn.dataset.originalHtml) addBtn.dataset.originalHtml = addBtn.innerHTML;
+      addBtn.disabled = true;
+      addBtn.classList.add("btn-disabled-oos");
+      addBtn.setAttribute("aria-disabled", "true");
+      addBtn.innerHTML = `<i class="fas ${isError ? "fa-exclamation-circle" : "fa-spinner fa-spin"}"></i> <span>${btnText}</span>`;
+    }
+    const selectorGroup = box.querySelector(".scent-selector-group");
+    let alertBox = box.querySelector(".scent-oos-alert");
+    if (isError) {
+      if (!alertBox && selectorGroup) {
+        alertBox = document.createElement("div");
+        alertBox.className = "scent-oos-alert";
+        alertBox.setAttribute("role", "alert");
+        selectorGroup.appendChild(alertBox);
+      }
+      if (alertBox) {
+        alertBox.innerHTML = alertText;
+        alertBox.style.display = "block";
+      }
+    } else if (alertBox) {
+      alertBox.style.display = "none";
+    }
+  });
+
+  document.querySelectorAll("#mainCatalogGrid .product-card[data-product-id]").forEach(card => {
+    const btn = card.querySelector(".btn-card-add");
+    if (btn) {
+      btn.disabled = true;
+      btn.classList.add("btn-disabled-oos");
+      btn.setAttribute("aria-disabled", "true");
+      btn.innerHTML = `<i class="fas ${isError ? "fa-exclamation-circle" : "fa-spinner fa-spin"}"></i> <span>${isError ? "Indisponível" : "Verificando..."}</span>`;
+    }
+    const badge = card.querySelector(".product-badge");
+    if (badge) {
+      if (!badge.dataset.defaultText) {
+        badge.dataset.defaultText = card.getAttribute("data-default-badge") || badge.textContent.trim();
+      }
+      badge.classList.toggle("product-badge--oos", isError);
+      badge.textContent = isError ? "Aguardando sincronização" : badge.dataset.defaultText;
+    }
+  });
+
+  const checkoutBtn = document.getElementById("checkoutWhatsappBtn");
+  if (checkoutBtn) {
+    checkoutBtn.disabled = true;
+    checkoutBtn.classList.add("btn-disabled-oos");
+    const labelSpan = checkoutBtn.querySelector("span");
+    if (labelSpan) {
+      labelSpan.textContent = isError ? "Estoque indisponível — fale no WhatsApp" : "Verificando estoque...";
+    }
+  }
+
+  updateCartUI();
+}
+
 async function loadLiveLojaConfig() {
+  applyStockSyncFallbackState("loading");
   try {
     const res = await fetch("/api/loja", { cache: "no-store" });
-    if (!res.ok) return;
+    if (!res.ok) {
+      applyStockSyncFallbackState("error");
+      return;
+    }
     const data = await res.json();
-    if (data && data.success && data.config) {
+    const isSynced = Boolean(
+      data &&
+      data.success &&
+      data.config &&
+      data.source === "database" &&
+      data.estoque_sincronizado !== false
+    );
+    if (isSynced) {
+      ESTOQUE_SYNC_STATUS = "synced";
       applyLojaConfigToStorefront(data.config);
+    } else {
+      applyStockSyncFallbackState("error");
     }
   } catch (err) {
-    // Contingência silenciosa: mantém tabela padrão embutida
+    // Fail-closed: falha de /api/loja nunca libera venda com estoque inventado
+    applyStockSyncFallbackState("error");
   }
 }
 
@@ -912,6 +999,14 @@ function getItemPricing(title) {
 }
 
 function addToCart(title, scent, price, image) {
+  if (ESTOQUE_SYNC_STATUS !== "synced") {
+    alert(
+      ESTOQUE_SYNC_STATUS === "error"
+        ? "Estoque indisponível para sincronização no momento. Fale conosco pelo WhatsApp para confirmar disponibilidade."
+        : "Aguarde um instante enquanto confirmamos o estoque em tempo real."
+    );
+    return;
+  }
   if (isProductOutOfStock(title, scent)) {
     alert(`O item "${title}" na fragrância ${scent} está temporariamente indisponível/esgotado. Escolha outra fragrância disponível na coleção.`);
     return;
@@ -996,6 +1091,7 @@ function removeFromCart(index) {
 }
 
 function resolveDownsellOffer() {
+  if (ESTOQUE_SYNC_STATUS !== "synced") return null;
   const ds = LOJA_CONFIG.ofertas?.downsell;
   if (!ds || !ds.ativo) return null;
 
@@ -1338,17 +1434,24 @@ function updateCartUI() {
       : `<i class="fas fa-gift"></i> ${btnTxt} (+${formatPriceBRL(totalUpgradeDelta)})`;
   }
 
-  // Bloqueia o botão de finalizar caso exista algum item esgotado salvo anteriormente na sacola
+  // Bloqueia o botão de finalizar caso o estoque não esteja sincronizado ou exista item esgotado na sacola
   const checkoutBtn = document.getElementById("checkoutWhatsappBtn");
-  const hasOosInCart = cart.some(item => isProductOutOfStock(item.title, item.scent));
+  const stockNotSynced = ESTOQUE_SYNC_STATUS !== "synced";
+  const hasOosInCart = stockNotSynced || cart.some(item => isProductOutOfStock(item.title, item.scent));
   if (checkoutBtn) {
     checkoutBtn.disabled = hasOosInCart;
     checkoutBtn.classList.toggle("btn-disabled-oos", hasOosInCart);
     const labelSpan = checkoutBtn.querySelector("span");
     if (labelSpan) {
-      labelSpan.textContent = hasOosInCart
-        ? "Remova o item esgotado para finalizar"
-        : "Finalizar Pedido no WhatsApp";
+      if (ESTOQUE_SYNC_STATUS === "loading") {
+        labelSpan.textContent = "Verificando estoque...";
+      } else if (ESTOQUE_SYNC_STATUS === "error") {
+        labelSpan.textContent = "Estoque indisponível — fale no WhatsApp";
+      } else {
+        labelSpan.textContent = hasOosInCart
+          ? "Remova o item esgotado para finalizar"
+          : "Finalizar Pedido no WhatsApp";
+      }
     }
   }
 }
@@ -1395,6 +1498,10 @@ function getMetaBrowserSignals(attributionPayload) {
 let isSubmittingOrder = false;
 
 async function proceedToWhatsApp() {
+  if (ESTOQUE_SYNC_STATUS !== "synced") {
+    alert("Estoque indisponível para confirmação no momento. Tente novamente ou fale conosco pelo WhatsApp.");
+    return;
+  }
   if (cart.length === 0) {
     alert("Adicione um produto à sua sacola antes de finalizar o pedido.");
     return;
@@ -1594,6 +1701,18 @@ async function proceedToWhatsApp() {
    ========================================================================== */
 function applyKitAvailabilityState(container, kitType, scentKey) {
   if (!container) return;
+  if (ESTOQUE_SYNC_STATUS !== "synced") {
+    const isError = ESTOQUE_SYNC_STATUS === "error";
+    const addBtn = container.querySelector("button.btn-primary");
+    if (addBtn) {
+      if (!addBtn.dataset.originalHtml) addBtn.dataset.originalHtml = addBtn.innerHTML;
+      addBtn.disabled = true;
+      addBtn.classList.add("btn-disabled-oos");
+      addBtn.setAttribute("aria-disabled", "true");
+      addBtn.innerHTML = `<i class="fas ${isError ? "fa-exclamation-circle" : "fa-spinner fa-spin"}"></i> <span>${isError ? "Estoque indisponível no momento" : "Verificando estoque..."}</span>`;
+    }
+    return;
+  }
   const prodId = container.getAttribute("data-product-id") || getKitProductIdFromType(kitType);
   const isPaused = prodId && PAUSED_PRODUCT_IDS.has(prodId);
   const candleOos = isKitTypeWithCandle(kitType) && OUT_OF_STOCK_CANDLE_SCENTS.has(scentKey);
