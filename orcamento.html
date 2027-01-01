@@ -262,6 +262,93 @@
       color: var(--color-text-muted);
       margin-bottom: 4px;
     }
+
+    /* Simulador de Preço por Margem de Lucro */
+    .margin-sim-box {
+      background: var(--color-bg-sand);
+      border: 1px solid var(--color-gold);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin: 4px 0 18px;
+    }
+    .margin-sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .margin-sim-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .margin-sim-chips {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .margin-chip {
+      border: 1px solid var(--color-border);
+      background: var(--color-white);
+      color: var(--color-primary-dark);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .margin-chip:hover { border-color: var(--color-primary); }
+    .margin-chip.active {
+      background: var(--color-primary);
+      color: var(--color-white);
+      border-color: var(--color-primary);
+    }
+    .margin-sim-results {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 600px) {
+      .margin-sim-results { grid-template-columns: 1fr; }
+    }
+    .margin-sim-card {
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+    .margin-sim-card.active-pay {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 1px rgba(45, 64, 48, 0.15);
+    }
+    .margin-sim-card-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      letter-spacing: 0.05em;
+    }
+    .margin-sim-card-val {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--color-primary-dark);
+      line-height: 1.2;
+      margin: 2px 0;
+    }
+    .margin-sim-card-sub {
+      font-size: 0.72rem;
+      color: var(--color-text-muted);
+    }
     .kpi-box-val {
       font-family: var(--font-serif);
       font-size: 1.55rem;
@@ -680,13 +767,54 @@
 
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">Preço de Venda Praticado (R$):</label>
+              <label class="form-label" style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+                <span>Preço de Venda Praticado (R$):</span>
+                <button type="button" id="btnRestaurarPrecoOficial" onclick="restaurarPrecoOficialProduto()" style="display: none; border: none; background: transparent; color: var(--color-primary); font-size: 0.72rem; font-weight: 600; cursor: pointer; text-decoration: underline; padding: 0;">↺ Preço oficial</button>
+              </label>
               <input type="number" id="inputPrecoVenda" class="form-input" min="0" step="0.50" oninput="handleFieldEdit('precoVenda', this.value)">
             </div>
             <div class="form-group">
               <label class="form-label">Preço Mínimo Viável (<span id="lblMargemMinimaViável">15</span>% MC):</label>
               <input type="text" id="kpiPrecoMinimo" class="form-input" readonly>
             </div>
+          </div>
+
+          <!-- Simulador de Preço por Margem de Lucro Desejada -->
+          <div class="margin-sim-box">
+            <div class="margin-sim-header">
+              <span class="margin-sim-title"><i class="fas fa-calculator" style="color: var(--color-gold);"></i> Simular Preço por Margem de Lucro</span>
+              <div class="margin-sim-chips">
+                <button type="button" class="margin-chip" data-margin-preset="15" onclick="setMargemLucroPreset(15)">15%</button>
+                <button type="button" class="margin-chip" data-margin-preset="20" onclick="setMargemLucroPreset(20)">20%</button>
+                <button type="button" class="margin-chip" data-margin-preset="25" onclick="setMargemLucroPreset(25)">25%</button>
+                <button type="button" class="margin-chip" data-margin-preset="30" onclick="setMargemLucroPreset(30)">30%</button>
+                <button type="button" class="margin-chip" data-margin-preset="40" onclick="setMargemLucroPreset(40)">40%</button>
+              </div>
+            </div>
+            <div class="form-row" style="align-items: end; gap: 12px;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="inputMargemLucroDesejada">Margem de Lucro Desejada (%):</label>
+                <input type="number" id="inputMargemLucroDesejada" class="form-input" style="background: var(--color-white);" min="0" max="95" step="0.5" oninput="handleMargemLucroDesejadaEdit(this.value)" onchange="agendarAutoSaveConfig()">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <button type="button" id="btnAplicarPrecoMargem" class="btn btn-primary" style="width: 100%; padding: 10px 12px; font-size: 0.78rem;" onclick="aplicarPrecoSimuladoMargem()">
+                  <i class="fas fa-check-circle"></i> Aplicar preço no simulador
+                </button>
+              </div>
+            </div>
+            <div class="margin-sim-results">
+              <div class="margin-sim-card" id="simMargemCardPix">
+                <div class="margin-sim-card-label">Valor Simulado no PIX</div>
+                <div class="margin-sim-card-val" id="simMargemPrecoPix">R$ 0,00</div>
+                <div class="margin-sim-card-sub" id="simMargemDetalhePix">Lucro: R$ 0,00 • CAC: R$ 0,00</div>
+              </div>
+              <div class="margin-sim-card" id="simMargemCardCartao">
+                <div class="margin-sim-card-label">Valor Simulado no Cartão</div>
+                <div class="margin-sim-card-val" id="simMargemPrecoCard">R$ 0,00</div>
+                <div class="margin-sim-card-sub" id="simMargemDetalheCard">Lucro: R$ 0,00 • CAC: R$ 0,00</div>
+              </div>
+            </div>
+            <div id="simMargemAviso" style="display: none; margin-top: 8px; padding: 8px 10px; border-radius: 6px; background: #fee2e2; color: #991b1b; font-size: 0.75rem; line-height: 1.4;"></div>
           </div>
 
           <!-- Insumos Alimentados pelo Cadastro Mestre -->
@@ -2445,6 +2573,72 @@
 
       // Atualiza valores dos inputs do simulador apenas se não estiverem focados (para evitar sobrescrever digitação)
       updateInputIfNotActive('inputPrecoVenda', unitData.precoVenda.toFixed(2));
+      const btnRestaurarPreco = document.getElementById('btnRestaurarPrecoOficial');
+      if (btnRestaurarPreco) {
+        const hasCustomPrice = currentPayment === 'pix'
+          ? (pParams.customPricePix !== null && pParams.customPricePix !== undefined)
+          : (pParams.customPriceCard !== null && pParams.customPriceCard !== undefined);
+        btnRestaurarPreco.style.display = hasCustomPrice ? 'inline' : 'none';
+      }
+
+      // Simulador de Preço por Margem de Lucro Desejada (PIX e Cartão)
+      const margemAlvoAtual = Math.max(0, Math.min(95, parseSafeNum(globalConfig.margemAlvo, 40)));
+      updateInputIfNotActive('inputMargemLucroDesejada', Number.isInteger(margemAlvoAtual) ? String(margemAlvoAtual) : margemAlvoAtual.toFixed(1));
+      updateInputIfNotActive('cfgMargemAlvo', margemAlvoAtual);
+      document.querySelectorAll('.margin-chip[data-margin-preset]').forEach(btn => {
+        const presetVal = parseSafeNum(btn.getAttribute('data-margin-preset'), -1);
+        btn.classList.toggle('active', Math.abs(presetVal - margemAlvoAtual) < 0.01);
+      });
+
+      const simPixData = currentPayment === 'pix' ? unitData : calculateProductUnit(currentProduct, 'pix', labor, fixedExp);
+      const simCardData = currentPayment === 'cartao' ? unitData : calculateProductUnit(currentProduct, 'cartao', labor, fixedExp);
+
+      const renderMarginSimCard = (dataObj, cardId, valId, subId, isCurrentPay) => {
+        const cardEl = document.getElementById(cardId);
+        const valEl = document.getElementById(valId);
+        const subEl = document.getElementById(subId);
+        if (cardEl) cardEl.classList.toggle('active-pay', isCurrentPay);
+        if (!valEl || !subEl) return;
+        if (dataObj.precoSugeridoAlvo !== null) {
+          const precoSim = dataObj.precoSugeridoAlvo;
+          const lucroSim = (precoSim * margemAlvoAtual) / 100;
+          const cacSim = dataObj.isManualCac ? dataObj.cac : ((precoSim * dataObj.cacPercRef) / 100);
+          valEl.textContent = `R$ ${precoSim.toFixed(2).replace('.', ',')}`;
+          valEl.style.color = 'var(--color-primary-dark)';
+          subEl.textContent = `Lucro: R$ ${lucroSim.toFixed(2).replace('.', ',')} • CAC: R$ ${cacSim.toFixed(2).replace('.', ',')}`;
+        } else {
+          valEl.textContent = 'Inviável';
+          valEl.style.color = 'var(--color-danger)';
+          const somaPerc = dataObj.taxaCartaoPerc + dataObj.impostoPerc + (dataObj.isManualCac ? 0 : dataObj.cacPercRef) + margemAlvoAtual;
+          subEl.textContent = `Deduções + Margem = ${somaPerc.toFixed(1).replace('.', ',')}% (≥ 100%)`;
+        }
+      };
+
+      renderMarginSimCard(simPixData, 'simMargemCardPix', 'simMargemPrecoPix', 'simMargemDetalhePix', currentPayment === 'pix');
+      renderMarginSimCard(simCardData, 'simMargemCardCartao', 'simMargemPrecoCard', 'simMargemDetalheCard', currentPayment === 'cartao');
+
+      const btnAplicarMargem = document.getElementById('btnAplicarPrecoMargem');
+      if (btnAplicarMargem) {
+        const canApply = unitData.precoSugeridoAlvo !== null && unitData.precoSugeridoAlvo > 0;
+        btnAplicarMargem.disabled = !canApply;
+        btnAplicarMargem.style.opacity = canApply ? '1' : '0.5';
+        btnAplicarMargem.style.cursor = canApply ? 'pointer' : 'not-allowed';
+      }
+
+      const simMargemAviso = document.getElementById('simMargemAviso');
+      if (simMargemAviso) {
+        if (simPixData.precoSugeridoAlvo === null || simCardData.precoSugeridoAlvo === null) {
+          const percCacAtivo = unitData.isManualCac ? 0 : unitData.cacPercRef;
+          const maxMargemPix = Math.max(0, 100 - (simPixData.taxaCartaoPerc + simPixData.impostoPerc + percCacAtivo) - 0.1);
+          const maxMargemCard = Math.max(0, 100 - (simCardData.taxaCartaoPerc + simCardData.impostoPerc + percCacAtivo) - 0.1);
+          simMargemAviso.style.display = 'block';
+          simMargemAviso.textContent = `A soma de CAC (${percCacAtivo.toFixed(0)}%), taxa, imposto e margem desejada atingiu ou passou de 100%. Com os parâmetros atuais, a margem máxima simulável é até ${maxMargemPix.toFixed(1).replace('.', ',')}% no PIX e ${maxMargemCard.toFixed(1).replace('.', ',')}% no Cartão.`;
+        } else {
+          simMargemAviso.style.display = 'none';
+          simMargemAviso.textContent = '';
+        }
+      }
+
       document.getElementById('kpiPrecoMinimo').value = unitData.precoMinimo !== null
         ? `R$ ${unitData.precoMinimo.toFixed(2).replace('.', ',')}`
         : 'Inviável (soma ≥ 100%)';
@@ -2842,6 +3036,36 @@
 
     function handleCACPercRefEdit(value) {
       globalConfig.cacPercReferencia = Math.max(0, Math.min(95, parseSafeNum(value, DEFAULT_CAC_PERCENT)));
+      recalcularTudo();
+    }
+
+    function handleMargemLucroDesejadaEdit(value) {
+      globalConfig.margemAlvo = Math.max(0, Math.min(95, parseSafeNum(value, 0)));
+      recalcularTudo();
+    }
+
+    function setMargemLucroPreset(perc) {
+      globalConfig.margemAlvo = Math.max(0, Math.min(95, parseSafeNum(perc, 20)));
+      const inputEl = document.getElementById('inputMargemLucroDesejada');
+      if (inputEl) inputEl.value = String(globalConfig.margemAlvo);
+      recalcularTudo();
+      agendarAutoSaveConfig();
+    }
+
+    function aplicarPrecoSimuladoMargem() {
+      const labor = calculateLaborEngine();
+      const fixedExp = calculateFixedExpenses(labor);
+      const unitData = calculateProductUnit(currentProduct, currentPayment, labor, fixedExp);
+      if (unitData.precoSugeridoAlvo === null || unitData.precoSugeridoAlvo <= 0) return;
+      const precoArredondado = Number(unitData.precoSugeridoAlvo.toFixed(2));
+      handleFieldEdit('precoVenda', precoArredondado);
+    }
+
+    function restaurarPrecoOficialProduto() {
+      const pParams = productParams[currentProduct];
+      if (!pParams) return;
+      if (currentPayment === 'pix') pParams.customPricePix = null;
+      else pParams.customPriceCard = null;
       recalcularTudo();
     }
 
@@ -3457,6 +3681,7 @@
       document.getElementById('cfgTaxaCartao').value = globalConfig.taxaCartao;
       document.getElementById('cfgMargemMinima').value = globalConfig.margemMinima;
       document.getElementById('cfgMargemAlvo').value = globalConfig.margemAlvo;
+      setVal('inputMargemLucroDesejada', globalConfig.margemAlvo);
       setVal('inputCACPercRef', getCacPercentRef().toFixed(1));
 
       document.getElementById('fixoHospedagem').value = globalConfig.fixoHospedagem;
