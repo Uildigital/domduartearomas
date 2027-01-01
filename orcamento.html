@@ -761,9 +761,21 @@
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">CAC por Unidade Vendida (R$):</label>
-              <input type="number" id="inputCAC" class="form-input" min="0" step="1.00" oninput="handleFieldEdit('cac', this.value)">
+              <label class="form-label">Referência de CAC (% do Preço):</label>
+              <input type="number" id="inputCACPercRef" class="form-input" min="0" max="95" step="1" oninput="handleCACPercRefEdit(this.value)" onchange="agendarAutoSaveConfig()">
+              <small style="display: block; margin-top: 4px; font-size: 0.72rem; color: var(--color-text-muted);">
+                Padrão: 40% do preço de venda na composição de preços e no DRE.
+              </small>
             </div>
+            <div class="form-group">
+              <label class="form-label" style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+                <span>CAC por Unidade Vendida (R$): <small id="hintCAC" style="font-weight: 500; color: var(--color-text-muted);">(40% do preço)</small></span>
+                <button type="button" id="btnRestaurarCAC" onclick="restaurarCACAutomatico()" style="display: none; border: none; background: transparent; color: var(--color-primary); font-size: 0.72rem; font-weight: 600; cursor: pointer; text-decoration: underline; padding: 0;">↺ Usar % do preço</button>
+              </label>
+              <input type="number" id="inputCAC" class="form-input" min="0" step="0.50" oninput="handleFieldEdit('cac', this.value)">
+            </div>
+          </div>
+          <div class="form-row">
             <div class="form-group">
               <label class="form-label">Subsídio de Frete da Loja (R$):</label>
               <input type="number" id="inputFreteSubsidio" class="form-input" min="0" step="1.00" oninput="handleFieldEdit('freteSubsidio', this.value)">
@@ -1696,6 +1708,7 @@
       taxaCartao: 4.99,
       margemMinima: 15.00,
       margemAlvo: 40.00,
+      cacPercReferencia: 40.00,
       fixoHospedagem: 65.00,
       fixoSistemas: 80.00,
       fixoEnergia: 150.00,
@@ -1722,20 +1735,21 @@
       { id: "acendedor_usb", nome: "Acendedor Elétrico de Plasma USB (Revenda/Upsell)", categoria: "Acessório", fornecedor: "Mercado Livre", qtd: 5, unidade: "un", precoCompra: 50.99, frete: 12.99, perda: 0, usoVela: 0, usoDifusor: 0, usoHomeSpray: 0, usoKitEssencialVela: 0, usoKitEssencialDifusor: 0, usoKitSacola: 0, usoKitCaixa: 0, ativo: true }
     ];
 
-    // Preços Oficiais da Dom Duarte (sincronizados com data/catalogo.json)
+    // Preços Oficiais da Dom Duarte (sincronizados com data/catalogo.json; CAC padrão = 40% do preço)
+    const DEFAULT_CAC_PERCENT = 40.0;
     const officialPricing = {
-      vela: { pix: 69.90, card: 74.90, defaultCAC: 12.00, embalagem: 2.50 },
-      difusor: { pix: 79.90, card: 84.90, defaultCAC: 12.00, embalagem: 2.50 },
-      home_spray: { pix: 59.90, card: 64.90, defaultCAC: 10.00, embalagem: 2.50 },
-      kit_essencial_vela: { pix: 81.90, card: 86.90, defaultCAC: 14.00, embalagem: 2.00 },
-      kit_essencial_difusor: { pix: 91.90, card: 96.90, defaultCAC: 14.00, embalagem: 2.00 },
-      kit_sacola: { pix: 169.00, card: 179.00, defaultCAC: 20.00, embalagem: 3.00 },
-      kit_sacola_spray: { pix: 169.00, card: 179.00, defaultCAC: 20.00, embalagem: 3.00 },
-      kit_caixa: { pix: 219.00, card: 229.00, defaultCAC: 25.00, embalagem: 3.50 },
-      acendedor: { pix: 39.90, card: 44.90, comboPix: 29.90, comboCard: 34.90, defaultCAC: 0.00, embalagem: 0.00 }
+      vela: { pix: 69.90, card: 74.90, defaultCAC: 27.96, embalagem: 2.50 },
+      difusor: { pix: 79.90, card: 84.90, defaultCAC: 31.96, embalagem: 2.50 },
+      home_spray: { pix: 59.90, card: 64.90, defaultCAC: 23.96, embalagem: 2.50 },
+      kit_essencial_vela: { pix: 81.90, card: 86.90, defaultCAC: 32.76, embalagem: 2.00 },
+      kit_essencial_difusor: { pix: 91.90, card: 96.90, defaultCAC: 36.76, embalagem: 2.00 },
+      kit_sacola: { pix: 169.00, card: 179.00, defaultCAC: 67.60, embalagem: 3.00 },
+      kit_sacola_spray: { pix: 169.00, card: 179.00, defaultCAC: 67.60, embalagem: 3.00 },
+      kit_caixa: { pix: 219.00, card: 229.00, defaultCAC: 87.60, embalagem: 3.50 },
+      acendedor: { pix: 39.90, card: 44.90, comboPix: 29.90, comboCard: 34.90, defaultCAC: 15.96, embalagem: 0.00 }
     };
 
-    // Parâmetros Editáveis Individuais por Produto e Pagamento (Preservam digitação)
+    // Parâmetros Editáveis Individuais por Produto e Pagamento (manualCac: null => usa cacPercReferencia% do preço)
     let productParams = {
       vela: {
         customPricePix: null,
@@ -1743,7 +1757,8 @@
         manualMaoDeObra: null,
         maoDeObraContratada: 0.00,
         embalagem: 2.50,
-        cac: 12.00,
+        manualCac: null,
+        cac: 27.96,
         perdaPerc: 2.0,
         freteSubsidio: 0.00,
         customTaxaCartao: null,
@@ -1755,7 +1770,8 @@
         manualMaoDeObra: null,
         maoDeObraContratada: 0.00,
         embalagem: 2.50,
-        cac: 12.00,
+        manualCac: null,
+        cac: 31.96,
         perdaPerc: 2.0,
         freteSubsidio: 0.00,
         customTaxaCartao: null,
@@ -1767,7 +1783,8 @@
         manualMaoDeObra: null,
         maoDeObraContratada: 0.00,
         embalagem: 3.00,
-        cac: 20.00,
+        manualCac: null,
+        cac: 67.60,
         perdaPerc: 1.0,
         freteSubsidio: 0.00,
         customTaxaCartao: null,
@@ -1779,7 +1796,8 @@
         manualMaoDeObra: null,
         maoDeObraContratada: 0.00,
         embalagem: 3.50,
-        cac: 25.00,
+        manualCac: null,
+        cac: 87.60,
         perdaPerc: 1.0,
         freteSubsidio: 0.00,
         customTaxaCartao: null,
@@ -1791,7 +1809,8 @@
         manualMaoDeObra: null,
         maoDeObraContratada: 0.00,
         embalagem: 2.50,
-        cac: 10.00,
+        manualCac: null,
+        cac: 23.96,
         perdaPerc: 2.0,
         freteSubsidio: 0.00,
         customTaxaCartao: null,
@@ -1803,7 +1822,8 @@
         manualMaoDeObra: null,
         maoDeObraContratada: 0.00,
         embalagem: 2.00,
-        cac: 14.00,
+        manualCac: null,
+        cac: 32.76,
         perdaPerc: 2.0,
         freteSubsidio: 0.00,
         customTaxaCartao: null,
@@ -1815,7 +1835,8 @@
         manualMaoDeObra: null,
         maoDeObraContratada: 0.00,
         embalagem: 2.00,
-        cac: 14.00,
+        manualCac: null,
+        cac: 36.76,
         perdaPerc: 2.0,
         freteSubsidio: 0.00,
         customTaxaCartao: null,
@@ -1823,16 +1844,31 @@
       }
     };
 
-    // Parâmetros do Planejamento Mensal
+    // Parâmetros do Planejamento Mensal (CAC padrão = 40% do preço ponderado Pix/Cartão)
     let planData = {
-      vela: { qtd: 25, pix: 50, cac: 12.00 },
-      difusor: { qtd: 15, pix: 50, cac: 12.00 },
-      home_spray: { qtd: 10, pix: 50, cac: 10.00 },
-      kit_essencial_vela: { qtd: 10, pix: 60, cac: 14.00 },
-      kit_essencial_difusor: { qtd: 10, pix: 60, cac: 14.00 },
-      kit_sacola: { qtd: 20, pix: 60, cac: 20.00 },
-      kit_caixa: { qtd: 15, pix: 60, cac: 25.00 }
+      vela: { qtd: 25, pix: 50, cac: 28.96, manualCac: false },
+      difusor: { qtd: 15, pix: 50, cac: 32.96, manualCac: false },
+      home_spray: { qtd: 10, pix: 50, cac: 24.96, manualCac: false },
+      kit_essencial_vela: { qtd: 10, pix: 60, cac: 33.56, manualCac: false },
+      kit_essencial_difusor: { qtd: 10, pix: 60, cac: 37.56, manualCac: false },
+      kit_sacola: { qtd: 20, pix: 60, cac: 69.20, manualCac: false },
+      kit_caixa: { qtd: 15, pix: 60, cac: 89.20, manualCac: false }
     };
+
+    function getCacPercentRef() {
+      return Math.max(0, Math.min(95, parseSafeNum(globalConfig.cacPercReferencia, DEFAULT_CAC_PERCENT)));
+    }
+
+    function calcPlanReferenceCac(prodKey, pixPerc, cacPercOverride = null) {
+      const pParams = productParams[prodKey] || {};
+      const official = officialPricing[prodKey] || { pix: 0, card: 0 };
+      const pPix = pParams.customPricePix !== null && pParams.customPricePix !== undefined ? parseSafeNum(pParams.customPricePix, official.pix) : official.pix;
+      const pCard = pParams.customPriceCard !== null && pParams.customPriceCard !== undefined ? parseSafeNum(pParams.customPriceCard, official.card) : official.card;
+      const wPix = Math.max(0, Math.min(100, parseSafeNum(pixPerc, 50))) / 100;
+      const precoMedio = (pPix * wPix) + (pCard * (1 - wPix));
+      const perc = cacPercOverride !== null && cacPercOverride !== undefined ? parseSafeNum(cacPercOverride, DEFAULT_CAC_PERCENT) : getCacPercentRef();
+      return Number(((precoMedio * perc) / 100).toFixed(2));
+    }
 
     // Garante compatibilidade com configurações antigas salvas no Neon antes da criação do Home Spray e Kits Essenciais
     function ensureHomeSprayDefaults() {
@@ -1872,38 +1908,62 @@
       if (!productParams.home_spray) {
         productParams.home_spray = {
           customPricePix: null, customPriceCard: null, manualMaoDeObra: null,
-          maoDeObraContratada: 0.00, embalagem: 2.50, cac: 10.00, perdaPerc: 2.0,
+          maoDeObraContratada: 0.00, embalagem: 2.50, manualCac: null, cac: 23.96, perdaPerc: 2.0,
           freteSubsidio: 0.00, customTaxaCartao: null, customImposto: null
         };
       }
       if (!productParams.kit_essencial_vela) {
         productParams.kit_essencial_vela = {
           customPricePix: null, customPriceCard: null, manualMaoDeObra: null,
-          maoDeObraContratada: 0.00, embalagem: 2.00, cac: 14.00, perdaPerc: 2.0,
+          maoDeObraContratada: 0.00, embalagem: 2.00, manualCac: null, cac: 32.76, perdaPerc: 2.0,
           freteSubsidio: 0.00, customTaxaCartao: null, customImposto: null
         };
       }
       if (!productParams.kit_essencial_difusor) {
         productParams.kit_essencial_difusor = {
           customPricePix: null, customPriceCard: null, manualMaoDeObra: null,
-          maoDeObraContratada: 0.00, embalagem: 2.00, cac: 14.00, perdaPerc: 2.0,
+          maoDeObraContratada: 0.00, embalagem: 2.00, manualCac: null, cac: 36.76, perdaPerc: 2.0,
           freteSubsidio: 0.00, customTaxaCartao: null, customImposto: null
         };
       }
       if (!planData.home_spray) {
-        planData.home_spray = { qtd: 10, pix: 50, cac: 10.00 };
+        planData.home_spray = { qtd: 10, pix: 50, cac: calcPlanReferenceCac('home_spray', 50), manualCac: false };
       }
       if (!planData.kit_essencial_vela) {
-        planData.kit_essencial_vela = { qtd: 10, pix: 60, cac: 14.00 };
+        planData.kit_essencial_vela = { qtd: 10, pix: 60, cac: calcPlanReferenceCac('kit_essencial_vela', 60), manualCac: false };
       }
       if (!planData.kit_essencial_difusor) {
-        planData.kit_essencial_difusor = { qtd: 10, pix: 60, cac: 14.00 };
+        planData.kit_essencial_difusor = { qtd: 10, pix: 60, cac: calcPlanReferenceCac('kit_essencial_difusor', 60), manualCac: false };
       }
       if (globalConfig.tempoLoteSpray === undefined) globalConfig.tempoLoteSpray = 40;
       if (globalConfig.qtdLoteSpray === undefined) globalConfig.qtdLoteSpray = 10;
       if (globalConfig.tempoKitEssencialVela === undefined) globalConfig.tempoKitEssencialVela = 4;
       if (globalConfig.tempoKitEssencialDifusor === undefined) globalConfig.tempoKitEssencialDifusor = 4;
       ensureExplicitKitRecipes();
+      ensureCacReference40Migration();
+    }
+
+    // Migração única e idempotente para configs antigas salvas no Neon antes da referência de 40% de CAC
+    function ensureCacReference40Migration() {
+      if (globalConfig.cacPercReferencia === undefined || globalConfig.cacPercReferencia === null) {
+        globalConfig.cacPercReferencia = DEFAULT_CAC_PERCENT;
+      }
+      if (globalConfig._cacRef40MigratedV1 === true) return;
+      globalConfig.cacPercReferencia = DEFAULT_CAC_PERCENT;
+      Object.keys(productParams).forEach(k => {
+        if (!productParams[k]) return;
+        productParams[k].manualCac = null;
+        const official = officialPricing[k];
+        if (official) {
+          productParams[k].cac = Number(((official.pix * DEFAULT_CAC_PERCENT) / 100).toFixed(2));
+        }
+      });
+      Object.keys(planData).forEach(k => {
+        if (!planData[k]) return;
+        planData[k].manualCac = false;
+        planData[k].cac = calcPlanReferenceCac(k, planData[k].pix, DEFAULT_CAC_PERCENT);
+      });
+      globalConfig._cacRef40MigratedV1 = true;
     }
 
     // Migração única e segura para configurações antigas salvas no Neon:
@@ -2224,7 +2284,12 @@
       const perdaPerc = parseSafeNum(pParams.perdaPerc, 0);
       const perdaTecnicaValor = (cmv * perdaPerc) / 100;
       const embalagem = parseSafeNum(pParams.embalagem, 0);
-      const cac = parseSafeNum(pParams.cac, 0);
+      const cacPercRef = getCacPercentRef();
+      const isManualCac = pParams.manualCac !== null && pParams.manualCac !== undefined;
+      const cac = isManualCac
+        ? parseSafeNum(pParams.manualCac, 0)
+        : Number(((precoVenda * cacPercRef) / 100).toFixed(2));
+      const cacPercAplicado = precoVenda > 0 ? (cac / precoVenda) * 100 : cacPercRef;
       const frete = parseSafeNum(pParams.freteSubsidio, 0);
 
       // Taxas financeiras
@@ -2255,16 +2320,18 @@
       const custoVariavelSemMoPropria = cmv + moContratada + perdaTecnicaValor + embalagem + taxaCartaoValor + impostoValor + cac + frete;
       const margemAntesRemuneracaoPropria = precoVenda - custoVariavelSemMoPropria;
 
-      // Preço Mínimo Viável (com base na margem mínima configurada)
+      // Composição de Preço Mínimo e Preço Sugerido com referência percentual de CAC (padrão 40%)
       const margemMinConfig = parseSafeNum(globalConfig.margemMinima, 15);
-      const custosFixosUnitNominais = cmv + moPropria + moContratada + perdaTecnicaValor + embalagem + cac + frete;
-      const divisorMin = 1 - ((taxaCartaoPerc + impostoPerc + margemMinConfig) / 100);
-      const precoMinimo = divisorMin > 0 ? (custosFixosUnitNominais / divisorMin) : 0;
-
-      // Preço Sugerido com Margem Comercial Alvo
       const margemAlvoConfig = parseSafeNum(globalConfig.margemAlvo, 40);
-      const divisorAlvo = 1 - ((taxaCartaoPerc + impostoPerc + margemAlvoConfig) / 100);
-      const precoSugeridoAlvo = divisorAlvo > 0 ? (custosFixosUnitNominais / divisorAlvo) : 0;
+      const custosUnitSemCac = cmv + moPropria + moContratada + perdaTecnicaValor + embalagem + frete;
+      const custosNominaisBase = isManualCac ? (custosUnitSemCac + cac) : custosUnitSemCac;
+      const percCacFormula = isManualCac ? 0 : cacPercRef;
+
+      const divisorMin = 1 - ((taxaCartaoPerc + impostoPerc + percCacFormula + margemMinConfig) / 100);
+      const precoMinimo = divisorMin > 0 ? (custosNominaisBase / divisorMin) : null;
+
+      const divisorAlvo = 1 - ((taxaCartaoPerc + impostoPerc + percCacFormula + margemAlvoConfig) / 100);
+      const precoSugeridoAlvo = divisorAlvo > 0 ? (custosNominaisBase / divisorAlvo) : null;
 
       // CAC Máximo Teórico
       const cacMaximo = Math.max(0, precoVenda - (custoVariavelTotal - cac));
@@ -2279,6 +2346,9 @@
         embalagem,
         frete,
         cac,
+        cacPercRef,
+        cacPercAplicado,
+        isManualCac,
         taxaCartaoPerc,
         taxaCartaoValor,
         impostoPerc,
@@ -2375,15 +2445,31 @@
 
       // Atualiza valores dos inputs do simulador apenas se não estiverem focados (para evitar sobrescrever digitação)
       updateInputIfNotActive('inputPrecoVenda', unitData.precoVenda.toFixed(2));
-      document.getElementById('kpiPrecoMinimo').value = `R$ ${unitData.precoMinimo.toFixed(2).replace('.', ',')}`;
+      document.getElementById('kpiPrecoMinimo').value = unitData.precoMinimo !== null
+        ? `R$ ${unitData.precoMinimo.toFixed(2).replace('.', ',')}`
+        : 'Inviável (soma ≥ 100%)';
       updateInputIfNotActive('inputMaoDeObra', unitData.moPropria.toFixed(2));
       updateInputIfNotActive('inputMaoDeObraContratada', unitData.moContratada.toFixed(2));
       updateInputIfNotActive('inputPercPerda', unitData.perdaPerc.toFixed(2));
       updateInputIfNotActive('inputEmbalagemProtecao', unitData.embalagem.toFixed(2));
       updateInputIfNotActive('inputTaxaCartao', unitData.taxaCartaoPerc.toFixed(2));
       updateInputIfNotActive('inputImposto', unitData.impostoPerc.toFixed(2));
+      updateInputIfNotActive('inputCACPercRef', unitData.cacPercRef.toFixed(1));
       updateInputIfNotActive('inputCAC', unitData.cac.toFixed(2));
       updateInputIfNotActive('inputFreteSubsidio', unitData.frete.toFixed(2));
+
+      // Indicador de CAC automático (% do preço) vs manual
+      const btnRestaurarCAC = document.getElementById('btnRestaurarCAC');
+      const hintCAC = document.getElementById('hintCAC');
+      if (hintCAC && btnRestaurarCAC) {
+        if (unitData.isManualCac) {
+          hintCAC.textContent = `(${unitData.cacPercAplicado.toFixed(1).replace('.', ',')}% — manual)`;
+          btnRestaurarCAC.style.display = "inline";
+        } else {
+          hintCAC.textContent = `(${unitData.cacPercRef.toFixed(0)}% do preço)`;
+          btnRestaurarCAC.style.display = "none";
+        }
+      }
 
       // Indicador de mão de obra manual vs automática
       const btnRestaurar = document.getElementById('btnRestaurarMO');
@@ -2444,7 +2530,9 @@
       }
 
       document.getElementById('indCACMax').textContent = `R$ ${unitData.cacMaximo.toFixed(2).replace('.', ',')}`;
-      document.getElementById('indPrecoSugerido').textContent = `R$ ${unitData.precoSugeridoAlvo.toFixed(2).replace('.', ',')}`;
+      document.getElementById('indPrecoSugerido').textContent = unitData.precoSugeridoAlvo !== null
+        ? `R$ ${unitData.precoSugeridoAlvo.toFixed(2).replace('.', ',')}`
+        : 'Inviável (soma ≥ 100%)';
       document.getElementById('indCustoVariavel').textContent = `R$ ${unitData.custoVariavelTotal.toFixed(2).replace('.', ',')}`;
       document.getElementById('indProj50').textContent = `R$ ${(unitData.margemContribuicao * 50).toFixed(2).replace('.', ',')}`;
 
@@ -2478,13 +2566,33 @@
       const pixRiv = Math.max(0, Math.min(100, parseSafeNum(planData.kit_sacola.pix, 60))) / 100;
       const pixLux = Math.max(0, Math.min(100, parseSafeNum(planData.kit_caixa.pix, 60))) / 100;
 
+      // Sincroniza CAC de planejamento com a referência percentual (40% do preço) quando não editado manualmente
+      const planKeysMap = [
+        ['vela', 'planCAC_vela'],
+        ['difusor', 'planCAC_difusor'],
+        ['home_spray', 'planCAC_home_spray'],
+        ['kit_essencial_vela', 'planCAC_essencial_vela'],
+        ['kit_essencial_difusor', 'planCAC_essencial_difusor'],
+        ['kit_sacola', 'planCAC_riviera'],
+        ['kit_caixa', 'planCAC_grandluxo']
+      ];
+      planKeysMap.forEach(([k, inputId]) => {
+        if (planData[k] && !planData[k].manualCac) {
+          planData[k].cac = calcPlanReferenceCac(k, planData[k].pix);
+          updateInputIfNotActive(inputId, planData[k].cac.toFixed(2));
+        }
+      });
+
       function getProdPlanMetrics(key, pixWeight, cacCustom) {
+        const origManualCAC = productParams[key].manualCac;
         const origCAC = productParams[key].cac;
+        productParams[key].manualCac = cacCustom;
         productParams[key].cac = cacCustom;
 
         const resPix = calculateProductUnit(key, 'pix', labor, fixedExp);
         const resCard = calculateProductUnit(key, 'cartao', labor, fixedExp);
 
+        productParams[key].manualCac = origManualCAC;
         productParams[key].cac = origCAC;
 
         const pmPonderado = (resPix.precoVenda * pixWeight) + (resCard.precoVenda * (1 - pixWeight));
@@ -2495,13 +2603,13 @@
         return { pmPonderado, mcPonderada, mcAntesRemPonderada };
       }
 
-      const pVela = getProdPlanMetrics('vela', pixVela, parseSafeNum(planData.vela.cac, 12));
-      const pDif = getProdPlanMetrics('difusor', pixDif, parseSafeNum(planData.difusor.cac, 12));
-      const pSpray = getProdPlanMetrics('home_spray', pixSpray, parseSafeNum(planData.home_spray.cac, 10));
-      const pEssVela = getProdPlanMetrics('kit_essencial_vela', pixEssVela, parseSafeNum(planData.kit_essencial_vela.cac, 14));
-      const pEssDif = getProdPlanMetrics('kit_essencial_difusor', pixEssDif, parseSafeNum(planData.kit_essencial_difusor.cac, 14));
-      const pRiv = getProdPlanMetrics('kit_sacola', pixRiv, parseSafeNum(planData.kit_sacola.cac, 20));
-      const pLux = getProdPlanMetrics('kit_caixa', pixLux, parseSafeNum(planData.kit_caixa.cac, 25));
+      const pVela = getProdPlanMetrics('vela', pixVela, parseSafeNum(planData.vela.cac, calcPlanReferenceCac('vela', planData.vela.pix)));
+      const pDif = getProdPlanMetrics('difusor', pixDif, parseSafeNum(planData.difusor.cac, calcPlanReferenceCac('difusor', planData.difusor.pix)));
+      const pSpray = getProdPlanMetrics('home_spray', pixSpray, parseSafeNum(planData.home_spray.cac, calcPlanReferenceCac('home_spray', planData.home_spray.pix)));
+      const pEssVela = getProdPlanMetrics('kit_essencial_vela', pixEssVela, parseSafeNum(planData.kit_essencial_vela.cac, calcPlanReferenceCac('kit_essencial_vela', planData.kit_essencial_vela.pix)));
+      const pEssDif = getProdPlanMetrics('kit_essencial_difusor', pixEssDif, parseSafeNum(planData.kit_essencial_difusor.cac, calcPlanReferenceCac('kit_essencial_difusor', planData.kit_essencial_difusor.pix)));
+      const pRiv = getProdPlanMetrics('kit_sacola', pixRiv, parseSafeNum(planData.kit_sacola.cac, calcPlanReferenceCac('kit_sacola', planData.kit_sacola.pix)));
+      const pLux = getProdPlanMetrics('kit_caixa', pixLux, parseSafeNum(planData.kit_caixa.cac, calcPlanReferenceCac('kit_caixa', planData.kit_caixa.pix)));
 
       // Receitas e MC Totais
       const recVela = qVela * pVela.pmPonderado;
@@ -2723,12 +2831,24 @@
       } else if (field === 'imposto') {
         pParams.customImposto = val;
       } else if (field === 'cac') {
+        pParams.manualCac = val;
         pParams.cac = val;
       } else if (field === 'freteSubsidio') {
         pParams.freteSubsidio = val;
       }
 
       recalcularTudo();
+    }
+
+    function handleCACPercRefEdit(value) {
+      globalConfig.cacPercReferencia = Math.max(0, Math.min(95, parseSafeNum(value, DEFAULT_CAC_PERCENT)));
+      recalcularTudo();
+    }
+
+    function restaurarCACAutomatico() {
+      productParams[currentProduct].manualCac = null;
+      recalcularTudo();
+      agendarAutoSaveConfig();
     }
 
     function restaurarMaoDeObraAutomatica() {
@@ -2786,6 +2906,9 @@
     function handlePlanEdit(prodKey, field, value) {
       const num = parseSafeNum(value, 0);
       planData[prodKey][field] = num;
+      if (field === 'cac') {
+        planData[prodKey].manualCac = true;
+      }
       recalcularTudo();
     }
 
@@ -2840,16 +2963,22 @@
       document.getElementById('btnCen_otimista').classList.toggle('active', cen === 'otimista');
 
       ensureHomeSprayDefaults();
+      const baseRefPerc = getCacPercentRef();
+      let scenarioCacPerc = baseRefPerc;
       if (cen === 'conservador') {
         planData.vela.qtd = 15; planData.difusor.qtd = 8; planData.home_spray.qtd = 6; planData.kit_essencial_vela.qtd = 6; planData.kit_essencial_difusor.qtd = 6; planData.kit_sacola.qtd = 10; planData.kit_caixa.qtd = 8;
-        planData.vela.cac = 15; planData.difusor.cac = 15; planData.home_spray.cac = 12; planData.kit_essencial_vela.cac = 16; planData.kit_essencial_difusor.cac = 16; planData.kit_sacola.cac = 25; planData.kit_caixa.cac = 30;
+        scenarioCacPerc = Math.min(95, baseRefPerc + 5);
       } else if (cen === 'otimista') {
         planData.vela.qtd = 50; planData.difusor.qtd = 30; planData.home_spray.qtd = 25; planData.kit_essencial_vela.qtd = 25; planData.kit_essencial_difusor.qtd = 25; planData.kit_sacola.qtd = 40; planData.kit_caixa.qtd = 30;
-        planData.vela.cac = 10; planData.difusor.cac = 10; planData.home_spray.cac = 8; planData.kit_essencial_vela.cac = 12; planData.kit_essencial_difusor.cac = 12; planData.kit_sacola.cac = 18; planData.kit_caixa.cac = 22;
+        scenarioCacPerc = Math.max(5, baseRefPerc - 10);
       } else {
         planData.vela.qtd = 25; planData.difusor.qtd = 15; planData.home_spray.qtd = 10; planData.kit_essencial_vela.qtd = 10; planData.kit_essencial_difusor.qtd = 10; planData.kit_sacola.qtd = 20; planData.kit_caixa.qtd = 15;
-        planData.vela.cac = 12; planData.difusor.cac = 12; planData.home_spray.cac = 10; planData.kit_essencial_vela.cac = 14; planData.kit_essencial_difusor.cac = 14; planData.kit_sacola.cac = 20; planData.kit_caixa.cac = 25;
+        scenarioCacPerc = baseRefPerc;
       }
+      ['vela', 'difusor', 'home_spray', 'kit_essencial_vela', 'kit_essencial_difusor', 'kit_sacola', 'kit_caixa'].forEach(k => {
+        planData[k].manualCac = cen !== 'base';
+        planData[k].cac = calcPlanReferenceCac(k, planData[k].pix, scenarioCacPerc);
+      });
 
       // Sincroniza inputs da tabela
       document.getElementById('planQtd_vela').value = planData.vela.qtd;
@@ -3272,8 +3401,10 @@
           if (result.config.globalConfig) {
             Object.assign(globalConfig, result.config.globalConfig);
             globalConfig._kitRecipesExplicitV1 = Boolean(result.config.globalConfig._kitRecipesExplicitV1);
+            globalConfig._cacRef40MigratedV1 = Boolean(result.config.globalConfig._cacRef40MigratedV1);
           } else {
             globalConfig._kitRecipesExplicitV1 = false;
+            globalConfig._cacRef40MigratedV1 = false;
           }
           if (result.config.masterInsumos && Array.isArray(result.config.masterInsumos)) masterInsumos = result.config.masterInsumos;
           if (result.config.productParams) {
@@ -3326,6 +3457,7 @@
       document.getElementById('cfgTaxaCartao').value = globalConfig.taxaCartao;
       document.getElementById('cfgMargemMinima').value = globalConfig.margemMinima;
       document.getElementById('cfgMargemAlvo').value = globalConfig.margemAlvo;
+      setVal('inputCACPercRef', getCacPercentRef().toFixed(1));
 
       document.getElementById('fixoHospedagem').value = globalConfig.fixoHospedagem;
       document.getElementById('fixoSistemas').value = globalConfig.fixoSistemas;
@@ -3529,8 +3661,10 @@
       if (snap.globalConfig) {
         Object.assign(globalConfig, snap.globalConfig);
         globalConfig._kitRecipesExplicitV1 = Boolean(snap.globalConfig._kitRecipesExplicitV1);
+        globalConfig._cacRef40MigratedV1 = Boolean(snap.globalConfig._cacRef40MigratedV1);
       } else {
         globalConfig._kitRecipesExplicitV1 = false;
+        globalConfig._cacRef40MigratedV1 = false;
       }
       if (snap.productParams) Object.assign(productParams, snap.productParams);
       if (snap.planData) Object.assign(planData, snap.planData);
@@ -3675,8 +3809,17 @@
           const pix = parseSafeNum(planData[item.k].pix, 50) / 100;
           const cac = parseSafeNum(planData[item.k].cac, 0);
 
+          const origManualCAC = productParams[item.k].manualCac;
+          const origCAC = productParams[item.k].cac;
+          productParams[item.k].manualCac = cac;
+          productParams[item.k].cac = cac;
+
           const rPix = calculateProductUnit(item.k, 'pix', labor, fixedExp);
           const rCard = calculateProductUnit(item.k, 'cartao', labor, fixedExp);
+
+          productParams[item.k].manualCac = origManualCAC;
+          productParams[item.k].cac = origCAC;
+
           const pm = (rPix.precoVenda * pix) + (rCard.precoVenda * (1 - pix));
           const mc = (rPix.margemContribuicao * pix) + (rCard.margemContribuicao * (1 - pix));
 
